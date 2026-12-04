@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "filename": "main-control-board.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "c775d755-2c2b-4b80-96e0-d5462109dcf4",
+      "Root"
+    ]
+  ],
+  "text_variables": {}
+}
