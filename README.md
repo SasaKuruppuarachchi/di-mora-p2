@@ -64,7 +64,7 @@ Nodes, buses, sensors and their purpose: [`docs/architecture.md`](docs/architect
 |---|---|---|---|
 | ETC + BSPD board | [`hardware/etc-bspd/`](hardware/etc-bspd/) | **Original** (Altium, Jan 2018) + **converted** to KiCad 9 in 2026 | Schematics, placed (unrouted) PCB, BOM, netlist-verified KiCad conversion, circuit description, revision history, design review. The routed April 2018 revision survives only as a photo and a screenshot. |
 | Tyre-temperature prototype (Grid-EYE) | [`daq/legacy-2018/tyre-thermal/`](daq/legacy-2018/tyre-thermal/) | **Original** code (Nov 2017 - Feb 2018), unchanged | Arduino sketches, Processing bicubic viewer, 2026 code review |
-| Whole-car CAD | [`cad/`](cad/) | **Recovered** in 2026 from the SolidWorks display cache | Car GLB/STL, meshes of the team-designed frame, dash, steering wheel, paddle shifter and gear actuator, renders, a web viewer |
+| Whole-car CAD | [`cad/`](cad/) | **Recovered** in 2026: exact STEP via Onshape, plus display meshes from the SolidWorks cache | Car STEP (AP242) and GLB/STL, meshes of the team-designed frame, dash, steering wheel, paddle shifter and gear actuator, renders, a web viewer |
 | Solenoid clutch and gear actuators | [`docs/solenoid/`](docs/solenoid/), [`cad/`](cad/) | **Recovered** (2018 figures, CAD mesh) + coil calculator **reconstructed** in 2026 | Trade study, 2018 hand calc reproduced in copper and recomputed for the aluminium coils, Maxwell results |
 | Dashboard and steering wheel | [`cad/`](cad/), [`docs/architecture.md`](docs/architecture.md) | **Recovered** CAD mesh and photos | No PCB or firmware survives |
 | System architecture and sensor list | [`docs/`](docs/) | **Reconstructed** in 2026 from the 2018 report, slides and notebook | Architecture write-up, sensor CSV, results |
@@ -75,7 +75,7 @@ Nodes, buses, sensors and their purpose: [`docs/architecture.md`](docs/architect
 
 | Whole car | Solenoid gear actuator | Steering wheel and paddles |
 |---|---|---|
-| ![Car](cad/renders/car_iso.png) | ![Gear actuator](cad/renders/sub_gear_actuator.png) | ![Wheel](cad/renders/sub_steering_wheel.png) |
+| ![Car](cad/renders/exact_iso.png) | ![Gear actuator](cad/renders/sub_gear_actuator.png) | ![Wheel](cad/renders/sub_steering_wheel.png) |
 
 To spin the car in 3D: `cd cad && python3 -m http.server`, then open `http://localhost:8000/viewer.html`.
 
@@ -83,7 +83,7 @@ To spin the car in 3D: `cd cad && python3 -m http.server`, then open `http://loc
 
 ```
 hardware/etc-bspd/     ETC + BSPD board: Altium originals, KiCad 9 conversion, exports, docs
-cad/                   recovered meshes (GLB/STL), renders, viewer.html, extraction script
+cad/                   recovered STEP, meshes (GLB/STL), renders, viewer.html, extraction script
 docs/                  architecture.md, sensors.csv, results.md, solenoid/ (coil calculator), img/
 daq/legacy-2018/       original 2017-18 DAQ code (tyre-thermal)
 daq/                   2026 DAQ reconstruction (hardware/, firmware/, software/, spec/)
