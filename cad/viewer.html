@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DI-MORA P2 (Team SHARK Racing, 2018): recovered CAD</title>
+<!-- Serve this folder over HTTP (python3 -m http.server); browsers block GLB loads from file:// -->
+<script type="module" src="https://unpkg.com/@google/model-viewer@3/dist/model-viewer.min.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #eef0f3; color: #222; }
+  header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 16px; }
+  h1 { font-size: 16px; margin: 0; font-weight: 600; }
+  select { font-size: 14px; padding: 4px 6px; }
+  model-viewer { width: 100vw; height: calc(100vh - 110px); background: linear-gradient(#f7f8fa, #d9dde3); }
+  p { margin: 6px 16px; font-size: 13px; color: #555; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #1b1d21; color: #ddd; }
+    model-viewer { background: linear-gradient(#2a2d33, #16181b); }
+    p { color: #aaa; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>DI-MORA P2: recovered CAD</h1>
+  <label>Model
+    <select id="pick">
+      <option value="mesh/Chassis_ColumnMount.glb">Whole car (includes low-fidelity vendor models)</option>
+      <option value="mesh/subassemblies/frame.glb">Space frame</option>
+      <option value="mesh/subassemblies/dash.glb">Dash panel</option>
+      <option value="mesh/subassemblies/steering_wheel.glb">Steering wheel and paddle shifters</option>
+      <option value="mesh/subassemblies/shifter.glb">Paddle shifter</option>
+      <option value="mesh/subassemblies/gear_actuator.glb">Solenoid gear actuator</option>
+    </select>
+  </label>
+</header>
+<model-viewer id="mv" src="mesh/Chassis_ColumnMount.glb" camera-controls auto-rotate shadow-intensity="1"
+              exposure="1.0" alt="Recovered 3D mesh of the DI-MORA P2 Formula Student car"></model-viewer>
+<p>Display meshes recovered from the SolidWorks tessellation cache (not exact geometry; fasteners and the E-stop are
+missing; colours approximate). Team SHARK Racing, University of Moratuwa. See README.md.</p>
+<script>
+  const mv = document.getElementById('mv');
+  document.getElementById('pick').addEventListener('change', e => { mv.src = e.target.value; });
+</script>
+</body>
+</html>
