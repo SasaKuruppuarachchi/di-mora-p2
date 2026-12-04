@@ -1,0 +1,357 @@
+VERSION "DI-MORA P2 DAQ 2026 reconstruction"
+
+NS_ :
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	BA_DEF_DEF_
+
+BS_:
+
+BU_: MCB WN_FL WN_FR WN_RL WN_RR DASH GCU ETC
+
+BO_ 160 GEAR_REQ: 4 DASH
+ SG_ GearRequest : 0|4@1+ (1,0) [0|3] "" GCU,MCB
+ SG_ LaunchArm : 4|1@1+ (1,0) [0|1] "" GCU,MCB
+ SG_ ClutchPaddle : 8|8@1+ (0.5,0) [0|100] "%" GCU,MCB
+ SG_ Counter : 16|8@1+ (1,0) [0|255] "" GCU,MCB
+
+BO_ 161 GEAR_STATUS: 8 GCU
+ SG_ Gear : 0|4@1+ (1,0) [0|15] "" MCB,DASH
+ SG_ ShiftState : 4|4@1+ (1,0) [0|4] "" MCB,DASH
+ SG_ ClutchPosition : 8|8@1+ (0.5,0) [0|100] "%" MCB,DASH
+ SG_ SolenoidCurrent : 16|8@1+ (0.1,0) [0.0|25.5] "A" MCB,DASH
+ SG_ SupplyVoltage : 24|8@1+ (0.1,0) [0.0|25.5] "V" MCB,DASH
+ SG_ FaultFlags : 32|8@1+ (1,0) [0|255] "" MCB,DASH
+ SG_ Counter : 40|8@1+ (1,0) [0|255] "" MCB,DASH
+ SG_ IgnitionCutRequest : 48|1@1+ (1,0) [0|1] "" MCB,DASH
+
+BO_ 256 MCB_STATUS: 8 MCB
+ SG_ Uptime : 0|32@1+ (0.001,0) [0.0|4294967.295] "s" DASH,GCU,ETC
+ SG_ LogState : 32|2@1+ (1,0) [0|3] "" DASH,GCU,ETC
+ SG_ EkfStatus : 34|2@1+ (1,0) [0|3] "" DASH,GCU,ETC
+ SG_ TelemetryOn : 36|1@1+ (1,0) [0|1] "" DASH,GCU,ETC
+ SG_ GpsFixQuality : 40|4@1+ (1,0) [0|15] "" DASH,GCU,ETC
+ SG_ NodesAlive : 48|8@1+ (1,0) [0|255] "" DASH,GCU,ETC
+ SG_ Counter : 56|8@1+ (1,0) [0|255] "" DASH,GCU,ETC
+
+BO_ 272 IMU_ACCEL: 8 MCB
+ SG_ AccelX : 0|16@1- (0.01,0) [-327.68|327.67] "m/s^2" Vector__XXX
+ SG_ AccelY : 16|16@1- (0.01,0) [-327.68|327.67] "m/s^2" Vector__XXX
+ SG_ AccelZ : 32|16@1- (0.01,0) [-327.68|327.67] "m/s^2" Vector__XXX
+ SG_ Counter : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ CalibStatus : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 273 IMU_GYRO: 8 MCB
+ SG_ GyroX : 0|16@1- (0.001,0) [-32.768|32.767] "rad/s" Vector__XXX
+ SG_ GyroY : 16|16@1- (0.001,0) [-32.768|32.767] "rad/s" Vector__XXX
+ SG_ GyroZ : 32|16@1- (0.001,0) [-32.768|32.767] "rad/s" Vector__XXX
+ SG_ Counter : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 274 IMU_EULER: 6 MCB
+ SG_ Heading : 0|16@1+ (0.01,0) [0|360] "deg" Vector__XXX
+ SG_ Roll : 16|16@1- (0.01,0) [-327.68|327.67] "deg" Vector__XXX
+ SG_ Pitch : 32|16@1- (0.01,0) [-327.68|327.67] "deg" Vector__XXX
+
+BO_ 288 GPS_POS: 8 MCB
+ SG_ Latitude : 0|32@1- (0.0000001,0) [-90|90] "deg" Vector__XXX
+ SG_ Longitude : 32|32@1- (0.0000001,0) [-180|180] "deg" Vector__XXX
+
+BO_ 289 GPS_VEL: 8 MCB
+ SG_ SpeedOverGround : 0|16@1+ (0.01,0) [0.0|655.35] "m/s" Vector__XXX
+ SG_ CourseOverGround : 16|16@1+ (0.01,0) [0|360] "deg" Vector__XXX
+ SG_ FixQuality : 32|8@1+ (1,0) [0|8] "" Vector__XXX
+ SG_ NumSatellites : 40|8@1+ (1,0) [0|64] "" Vector__XXX
+ SG_ Hdop : 48|8@1+ (0.1,0) [0.0|25.5] "" Vector__XXX
+ SG_ Counter : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 290 GPS_TIME: 8 MCB
+ SG_ UtcTimeOfDay : 0|32@1+ (0.001,0) [0|86400] "s" Vector__XXX
+ SG_ DaysSince2000 : 32|16@1+ (1,0) [0|65535] "day" Vector__XXX
+ SG_ AltitudeMsl : 48|16@1- (0.1,0) [-3276.8|3276.7] "m" Vector__XXX
+
+BO_ 304 STATE_POS: 8 MCB
+ SG_ PosX : 0|32@1- (0.001,0) [-2147483.648|2147483.647] "m" Vector__XXX
+ SG_ PosY : 32|32@1- (0.001,0) [-2147483.648|2147483.647] "m" Vector__XXX
+
+BO_ 305 STATE_VEL: 8 MCB
+ SG_ Speed : 0|16@1- (0.01,0) [-327.68|327.67] "m/s" Vector__XXX
+ SG_ Yaw : 16|16@1- (0.0001,0) [-3.1416|3.1416] "rad" Vector__XXX
+ SG_ YawRate : 32|16@1- (0.001,0) [-32.768|32.767] "rad/s" Vector__XXX
+ SG_ AccelLong : 48|16@1- (0.01,0) [-327.68|327.67] "m/s^2" Vector__XXX
+
+BO_ 306 STATE_QUAL: 8 MCB
+ SG_ PosStd : 0|16@1+ (0.001,0) [0.0|65.535] "m" Vector__XXX
+ SG_ YawStd : 16|16@1+ (0.0001,0) [0.0|6.5535] "rad" Vector__XXX
+ SG_ GyroBias : 32|16@1- (0.0001,0) [-3.2768|3.2767] "rad/s" Vector__XXX
+ SG_ AccelBias : 48|8@1- (0.01,0) [-1.28|1.27] "m/s^2" Vector__XXX
+ SG_ EkfStatus : 56|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ RejectCount : 60|4@1+ (1,0) [0|15] "" Vector__XXX
+
+BO_ 512 WHEEL_FAST_FL: 8 WN_FL
+ SG_ WheelSpeed : 0|16@1+ (0.01,0) [0.0|655.35] "rad/s" MCB
+ SG_ DamperPos : 16|16@1+ (0.01,0) [0.0|655.35] "mm" MCB
+ SG_ DamperVel : 32|16@1- (0.1,0) [-3276.8|3276.7] "mm/s" MCB
+ SG_ Status : 48|8@1+ (1,0) [0|255] "" MCB
+ SG_ Counter : 56|8@1+ (1,0) [0|255] "" MCB
+
+BO_ 513 WHEEL_FAST_FR: 8 WN_FR
+ SG_ WheelSpeed : 0|16@1+ (0.01,0) [0.0|655.35] "rad/s" MCB
+ SG_ DamperPos : 16|16@1+ (0.01,0) [0.0|655.35] "mm" MCB
+ SG_ DamperVel : 32|16@1- (0.1,0) [-3276.8|3276.7] "mm/s" MCB
+ SG_ Status : 48|8@1+ (1,0) [0|255] "" MCB
+ SG_ Counter : 56|8@1+ (1,0) [0|255] "" MCB
+
+BO_ 514 WHEEL_FAST_RL: 8 WN_RL
+ SG_ WheelSpeed : 0|16@1+ (0.01,0) [0.0|655.35] "rad/s" MCB
+ SG_ DamperPos : 16|16@1+ (0.01,0) [0.0|655.35] "mm" MCB
+ SG_ DamperVel : 32|16@1- (0.1,0) [-3276.8|3276.7] "mm/s" MCB
+ SG_ Status : 48|8@1+ (1,0) [0|255] "" MCB
+ SG_ Counter : 56|8@1+ (1,0) [0|255] "" MCB
+
+BO_ 515 WHEEL_FAST_RR: 8 WN_RR
+ SG_ WheelSpeed : 0|16@1+ (0.01,0) [0.0|655.35] "rad/s" MCB
+ SG_ DamperPos : 16|16@1+ (0.01,0) [0.0|655.35] "mm" MCB
+ SG_ DamperVel : 32|16@1- (0.1,0) [-3276.8|3276.7] "mm/s" MCB
+ SG_ Status : 48|8@1+ (1,0) [0|255] "" MCB
+ SG_ Counter : 56|8@1+ (1,0) [0|255] "" MCB
+
+BO_ 528 WHEEL_TYRE_FL: 8 WN_FL
+ SG_ TyreInner : 0|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ TyreMiddle : 16|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ TyreOuter : 32|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ TyreMax : 48|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+
+BO_ 529 WHEEL_TYRE_FR: 8 WN_FR
+ SG_ TyreInner : 0|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ TyreMiddle : 16|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ TyreOuter : 32|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ TyreMax : 48|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+
+BO_ 530 WHEEL_TYRE_RL: 8 WN_RL
+ SG_ TyreInner : 0|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ TyreMiddle : 16|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ TyreOuter : 32|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ TyreMax : 48|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+
+BO_ 531 WHEEL_TYRE_RR: 8 WN_RR
+ SG_ TyreInner : 0|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ TyreMiddle : 16|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ TyreOuter : 32|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ TyreMax : 48|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+
+BO_ 544 WHEEL_BRAKE_FL: 8 WN_FL
+ SG_ BrakeDiscTemp : 0|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ BrakeSensorTemp : 16|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ TyreSensorTemp : 32|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ Status : 48|8@1+ (1,0) [0|255] "" MCB
+ SG_ Counter : 56|8@1+ (1,0) [0|255] "" MCB
+
+BO_ 545 WHEEL_BRAKE_FR: 8 WN_FR
+ SG_ BrakeDiscTemp : 0|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ BrakeSensorTemp : 16|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ TyreSensorTemp : 32|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ Status : 48|8@1+ (1,0) [0|255] "" MCB
+ SG_ Counter : 56|8@1+ (1,0) [0|255] "" MCB
+
+BO_ 546 WHEEL_BRAKE_RL: 8 WN_RL
+ SG_ BrakeDiscTemp : 0|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ BrakeSensorTemp : 16|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ TyreSensorTemp : 32|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ Status : 48|8@1+ (1,0) [0|255] "" MCB
+ SG_ Counter : 56|8@1+ (1,0) [0|255] "" MCB
+
+BO_ 547 WHEEL_BRAKE_RR: 8 WN_RR
+ SG_ BrakeDiscTemp : 0|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ BrakeSensorTemp : 16|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ TyreSensorTemp : 32|16@1- (0.1,0) [-3276.8|3276.7] "degC" MCB
+ SG_ Status : 48|8@1+ (1,0) [0|255] "" MCB
+ SG_ Counter : 56|8@1+ (1,0) [0|255] "" MCB
+
+BO_ 768 POWER_STATUS: 8 MCB
+ SG_ BatteryVoltage : 0|16@1+ (0.001,0) [0.0|65.535] "V" DASH
+ SG_ AlternatorCurrent : 16|16@1- (0.01,0) [-327.68|327.67] "A" DASH
+ SG_ TotalCurrent : 32|16@1- (0.01,0) [-327.68|327.67] "A" DASH
+ SG_ PowerMode : 48|4@1+ (1,0) [0|15] "" DASH
+ SG_ Counter : 56|8@1+ (1,0) [0|255] "" DASH
+
+BO_ 1024 DASH_DISPLAY: 8 MCB
+ SG_ EngineSpeed : 0|16@1+ (1,0) [0|65535] "rpm" DASH
+ SG_ Gear : 16|4@1+ (1,0) [0|15] "" DASH
+ SG_ ShiftLights : 20|4@1+ (1,0) [0|15] "" DASH
+ SG_ CoolantTemp : 24|8@1+ (1,-40) [-40|215] "degC" DASH
+ SG_ OilPressure : 32|8@1+ (0.05,0) [0.0|12.75] "bar" DASH
+ SG_ BatteryVoltage : 40|8@1+ (0.1,0) [0.0|25.5] "V" DASH
+ SG_ WarningFlags : 48|8@1+ (1,0) [0|255] "" DASH
+ SG_ Counter : 56|8@1+ (1,0) [0|255] "" DASH
+
+BO_ 1025 DASH_DISPLAY2: 8 MCB
+ SG_ VehicleSpeed : 0|16@1+ (0.1,0) [0.0|6553.5] "km/h" DASH
+ SG_ Lambda : 16|8@1+ (0.01,0) [0.0|2.55] "lambda" DASH
+ SG_ ThrottlePosition : 24|8@1+ (0.5,0) [0|100] "%" DASH
+ SG_ AirTemp : 32|8@1+ (1,-40) [-40|215] "degC" DASH
+ SG_ OilTemp : 40|8@1+ (1,-40) [-40|215] "degC" DASH
+ SG_ TyreTempMax : 48|8@1+ (1,-40) [-40|215] "degC" DASH
+ SG_ Counter : 56|8@1+ (1,0) [0|255] "" DASH
+
+BO_ 1040 DASH_INPUTS: 4 DASH
+ SG_ Buttons : 0|8@1+ (1,0) [0|255] "" MCB
+ SG_ RotarySwitch : 8|4@1+ (1,0) [0|15] "" MCB
+ SG_ DisplayPage : 12|4@1+ (1,0) [0|15] "" MCB
+ SG_ LogMarkerRequest : 16|1@1+ (1,0) [0|1] "" MCB
+ SG_ Counter : 24|8@1+ (1,0) [0|255] "" MCB
+
+BO_ 2032 LOG_MARKER: 4 MCB
+ SG_ MarkerCount : 0|16@1+ (1,0) [0|65535] "" DASH
+ SG_ Source : 16|8@1+ (1,0) [0|255] "" DASH
+
+CM_ "DI-MORA P2 CAN1 auxiliary/DAQ bus, 500 kbit/s, 11-bit IDs, Intel byte order. 2026 reconstruction of the 2018 design; generated by gen_dbc.py, do not edit by hand.";
+CM_ BO_ 160 "Steering-wheel paddle and clutch request to the gear control unit.";
+CM_ SG_ 160 GearRequest "Paddle request. Event-driven plus 50 Hz repeat while held.";
+CM_ SG_ 160 LaunchArm "Launch-control arm switch on the steering wheel (reserved).";
+CM_ SG_ 160 ClutchPaddle "Hand-clutch paddle position.";
+CM_ SG_ 160 Counter "Rolling counter, increments every frame.";
+CM_ BO_ 161 "Gear control unit (electromagnetic shift and clutch solenoids) status.";
+CM_ SG_ 161 Gear "0 = neutral, 1..6 = gear, 15 = unknown.";
+CM_ SG_ 161 FaultFlags "bit0 shift timeout, bit1 solenoid open circuit, bit2 over-current, bit3 gear sensor invalid.";
+CM_ SG_ 161 IgnitionCutRequest "Set during an upshift; the MCB may forward it to the ECU (not implemented).";
+CM_ BO_ 256 "Main control board heartbeat.";
+CM_ SG_ 256 LogState "0 off, 1 logging, 2 SD error, 3 card full.";
+CM_ SG_ 256 EkfStatus "0 not initialised, 1 running, 2 degraded (no GPS > 2 s).";
+CM_ SG_ 256 GpsFixQuality "NMEA GGA fix quality (0 invalid, 1 GPS, 2 DGPS, 4 RTK fixed, 5 RTK float).";
+CM_ SG_ 256 NodesAlive "bit0 FL, bit1 FR, bit2 RL, bit3 RR, bit4 DASH, bit5 GCU, bit6 ETC, bit7 ECU (CAN0).";
+CM_ BO_ 272 "IMU acceleration (BNO055, 100 Hz).";
+CM_ SG_ 272 AccelX "Vehicle frame, x forward. Includes gravity.";
+CM_ SG_ 272 AccelY "y left.";
+CM_ SG_ 272 AccelZ "z up.";
+CM_ SG_ 272 CalibStatus "BNO055 CALIB_STAT register (sys|gyro|accel|mag, 2 bits each).";
+CM_ BO_ 273 "IMU angular rate (BNO055, 100 Hz).";
+CM_ SG_ 273 GyroZ "Yaw rate, positive counter-clockwise seen from above.";
+CM_ BO_ 274 "IMU orientation (BNO055 NDOF fusion, 50 Hz).";
+CM_ SG_ 274 Heading "BNO055 fused heading, clockwise from magnetic north.";
+CM_ BO_ 288 "GPS position from NMEA GGA (10 Hz).";
+CM_ BO_ 289 "GPS velocity and fix quality from NMEA RMC/GGA (10 Hz).";
+CM_ SG_ 289 CourseOverGround "Clockwise from true north.";
+CM_ BO_ 290 "GPS UTC time (1 Hz). Lets the logger align the SD log with wall-clock time and video.";
+CM_ BO_ 304 "EKF position (50 Hz). Origin = first valid GPS fix after power-up (see GPS origin in protocol.md).";
+CM_ SG_ 304 PosX "EKF east position in the local tangent plane.";
+CM_ SG_ 304 PosY "EKF north position.";
+CM_ BO_ 305 "EKF velocity and heading (50 Hz).";
+CM_ SG_ 305 Yaw "Counter-clockwise from east.";
+CM_ SG_ 305 YawRate "Gyro z minus estimated bias.";
+CM_ SG_ 305 AccelLong "IMU x minus estimated bias.";
+CM_ BO_ 306 "EKF quality (10 Hz).";
+CM_ SG_ 306 PosStd "sqrt(max eigenvalue) of the position covariance, approximated by sqrt(max(Pxx, Pyy)).";
+CM_ SG_ 306 RejectCount "Measurements rejected by the innovation gate in the last 100 ms (saturates at 15).";
+CM_ BO_ 512 "FL wheel node fast channels (100 Hz).";
+CM_ SG_ 512 WheelSpeed "From Hall-edge period, averaged over the last 10 ms.";
+CM_ SG_ 512 DamperPos "Damper position from the linear pot, low-pass filtered. 0 = full droop.";
+CM_ SG_ 512 DamperVel "Derivative of the filtered position (positive = bump).";
+CM_ SG_ 512 Status "bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 AMG8833 not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the AMG8833 80 C limit";
+CM_ BO_ 513 "FR wheel node fast channels (100 Hz).";
+CM_ SG_ 513 WheelSpeed "From Hall-edge period, averaged over the last 10 ms.";
+CM_ SG_ 513 DamperPos "Damper position from the linear pot, low-pass filtered. 0 = full droop.";
+CM_ SG_ 513 DamperVel "Derivative of the filtered position (positive = bump).";
+CM_ SG_ 513 Status "bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 AMG8833 not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the AMG8833 80 C limit";
+CM_ BO_ 514 "RL wheel node fast channels (100 Hz).";
+CM_ SG_ 514 WheelSpeed "From Hall-edge period, averaged over the last 10 ms.";
+CM_ SG_ 514 DamperPos "Damper position from the linear pot, low-pass filtered. 0 = full droop.";
+CM_ SG_ 514 DamperVel "Derivative of the filtered position (positive = bump).";
+CM_ SG_ 514 Status "bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 AMG8833 not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the AMG8833 80 C limit";
+CM_ BO_ 515 "RR wheel node fast channels (100 Hz).";
+CM_ SG_ 515 WheelSpeed "From Hall-edge period, averaged over the last 10 ms.";
+CM_ SG_ 515 DamperPos "Damper position from the linear pot, low-pass filtered. 0 = full droop.";
+CM_ SG_ 515 DamperVel "Derivative of the filtered position (positive = bump).";
+CM_ SG_ 515 Status "bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 AMG8833 not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the AMG8833 80 C limit";
+CM_ BO_ 528 "FL tyre surface temperature bands (AMG8833, 10 Hz).";
+CM_ SG_ 528 TyreInner "Mean of the inboard tread band of the AMG8833 grid.";
+CM_ SG_ 528 TyreMax "Hottest pixel in the tread rows.";
+CM_ BO_ 529 "FR tyre surface temperature bands (AMG8833, 10 Hz).";
+CM_ SG_ 529 TyreInner "Mean of the inboard tread band of the AMG8833 grid.";
+CM_ SG_ 529 TyreMax "Hottest pixel in the tread rows.";
+CM_ BO_ 530 "RL tyre surface temperature bands (AMG8833, 10 Hz).";
+CM_ SG_ 530 TyreInner "Mean of the inboard tread band of the AMG8833 grid.";
+CM_ SG_ 530 TyreMax "Hottest pixel in the tread rows.";
+CM_ BO_ 531 "RR tyre surface temperature bands (AMG8833, 10 Hz).";
+CM_ SG_ 531 TyreInner "Mean of the inboard tread band of the AMG8833 grid.";
+CM_ SG_ 531 TyreMax "Hottest pixel in the tread rows.";
+CM_ BO_ 544 "FL brake disc temperature and board health (10 Hz).";
+CM_ SG_ 544 BrakeDiscTemp "IR object temperature (TMP007 or MLX90614).";
+CM_ SG_ 544 BrakeSensorTemp "IR sensor die/ambient temperature.";
+CM_ SG_ 544 TyreSensorTemp "AMG8833 thermistor.";
+CM_ SG_ 544 Status "bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 AMG8833 not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the AMG8833 80 C limit";
+CM_ BO_ 545 "FR brake disc temperature and board health (10 Hz).";
+CM_ SG_ 545 BrakeDiscTemp "IR object temperature (TMP007 or MLX90614).";
+CM_ SG_ 545 BrakeSensorTemp "IR sensor die/ambient temperature.";
+CM_ SG_ 545 TyreSensorTemp "AMG8833 thermistor.";
+CM_ SG_ 545 Status "bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 AMG8833 not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the AMG8833 80 C limit";
+CM_ BO_ 546 "RL brake disc temperature and board health (10 Hz).";
+CM_ SG_ 546 BrakeDiscTemp "IR object temperature (TMP007 or MLX90614).";
+CM_ SG_ 546 BrakeSensorTemp "IR sensor die/ambient temperature.";
+CM_ SG_ 546 TyreSensorTemp "AMG8833 thermistor.";
+CM_ SG_ 546 Status "bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 AMG8833 not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the AMG8833 80 C limit";
+CM_ BO_ 547 "RR brake disc temperature and board health (10 Hz).";
+CM_ SG_ 547 BrakeDiscTemp "IR object temperature (TMP007 or MLX90614).";
+CM_ SG_ 547 BrakeSensorTemp "IR sensor die/ambient temperature.";
+CM_ SG_ 547 TyreSensorTemp "AMG8833 thermistor.";
+CM_ SG_ 547 Status "bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 AMG8833 not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the AMG8833 80 C limit";
+CM_ BO_ 768 "Power management (measured on the main board through the power board harness, 20 Hz).";
+CM_ SG_ 768 AlternatorCurrent "ACS713-30A on the alternator feed.";
+CM_ SG_ 768 TotalCurrent "ACS713-30A on the total circuit feed.";
+CM_ SG_ 768 PowerMode "0 normal, 1 alternator load shed (ALT_CUT high), 2 low battery.";
+CM_ BO_ 1024 "Main board to dashboard: primary driver display (20 Hz).";
+CM_ SG_ 1024 Gear "Copy of GEAR_STATUS.Gear.";
+CM_ SG_ 1024 ShiftLights "Number of shift LEDs to light (0..8), 15 = flash all (limiter).";
+CM_ SG_ 1024 WarningFlags "bit0 coolant hot, bit1 oil pressure low, bit2 battery low, bit3 logging off, bit4 wheel node missing, bit5 no GPS fix, bit6 ECU silent, bit7 gear fault.";
+CM_ BO_ 1025 "Main board to dashboard: secondary pages (10 Hz).";
+CM_ SG_ 1025 VehicleSpeed "EKF speed.";
+CM_ SG_ 1025 TyreTempMax "Hottest of the four TyreMax values.";
+CM_ BO_ 1040 "Dashboard inputs (20 Hz).";
+CM_ SG_ 1040 Buttons "Steering-wheel buttons bitfield (bit0..bit7).";
+CM_ SG_ 1040 LogMarkerRequest "Driver 'mark' button: the MCB writes a LOG_MARKER record.";
+CM_ BO_ 2032 "Event marker. Written to the SD log on pseudo-bus 2 and sent once on CAN1 when created.";
+CM_ SG_ 2032 Source "0 driver button, 1 ground station, 2 power-up, 3 GPS time sync.";
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 10000;
+BA_DEF_  "BusType" STRING ;
+BA_DEF_  "Baudrate" INT 0 1000000;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_DEF_DEF_ "BusType" "CAN";
+BA_DEF_DEF_ "Baudrate" 500000;
+BA_ "BusType" "CAN";
+BA_ "Baudrate" 500000;
+BA_ "GenMsgCycleTime" BO_ 160 20;
+BA_ "GenMsgCycleTime" BO_ 161 50;
+BA_ "GenMsgCycleTime" BO_ 256 100;
+BA_ "GenMsgCycleTime" BO_ 272 10;
+BA_ "GenMsgCycleTime" BO_ 273 10;
+BA_ "GenMsgCycleTime" BO_ 274 20;
+BA_ "GenMsgCycleTime" BO_ 288 100;
+BA_ "GenMsgCycleTime" BO_ 289 100;
+BA_ "GenMsgCycleTime" BO_ 290 1000;
+BA_ "GenMsgCycleTime" BO_ 304 20;
+BA_ "GenMsgCycleTime" BO_ 305 20;
+BA_ "GenMsgCycleTime" BO_ 306 100;
+BA_ "GenMsgCycleTime" BO_ 512 10;
+BA_ "GenMsgCycleTime" BO_ 513 10;
+BA_ "GenMsgCycleTime" BO_ 514 10;
+BA_ "GenMsgCycleTime" BO_ 515 10;
+BA_ "GenMsgCycleTime" BO_ 528 100;
+BA_ "GenMsgCycleTime" BO_ 529 100;
+BA_ "GenMsgCycleTime" BO_ 530 100;
+BA_ "GenMsgCycleTime" BO_ 531 100;
+BA_ "GenMsgCycleTime" BO_ 544 100;
+BA_ "GenMsgCycleTime" BO_ 545 100;
+BA_ "GenMsgCycleTime" BO_ 546 100;
+BA_ "GenMsgCycleTime" BO_ 547 100;
+BA_ "GenMsgCycleTime" BO_ 768 50;
+BA_ "GenMsgCycleTime" BO_ 1024 50;
+BA_ "GenMsgCycleTime" BO_ 1025 100;
+BA_ "GenMsgCycleTime" BO_ 1040 50;
+VAL_ 160 GearRequest 3 "Neutral" 2 "Down" 1 "Up" 0 "None" ;
+VAL_ 161 ShiftState 4 "Fault" 3 "NeutralSeek" 2 "Downshift" 1 "Upshift" 0 "Idle" ;
+VAL_ 256 LogState 3 "CardFull" 2 "SdError" 1 "Logging" 0 "Off" ;
+VAL_ 256 EkfStatus 2 "Degraded" 1 "Running" 0 "NotInit" ;
+VAL_ 306 EkfStatus 2 "Degraded" 1 "Running" 0 "NotInit" ;
+VAL_ 768 PowerMode 2 "LowBattery" 1 "AltLoadShed" 0 "Normal" ;
+VAL_ 2032 Source 3 "GpsTimeSync" 2 "PowerUp" 1 "GroundStation" 0 "Driver" ;
