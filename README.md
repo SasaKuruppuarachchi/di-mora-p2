@@ -68,7 +68,7 @@ Nodes, buses, sensors and their purpose: [`docs/architecture.md`](docs/architect
 | Solenoid clutch and gear actuators | [`docs/solenoid/`](docs/solenoid/), [`cad/`](cad/) | **Recovered** (2018 figures, CAD mesh) + coil calculator **reconstructed** in 2026 | Trade study, 2018 hand calc reproduced in copper and recomputed for the aluminium coils, Maxwell results |
 | Dashboard and steering wheel | [`cad/`](cad/), [`docs/architecture.md`](docs/architecture.md) | **Recovered** CAD mesh and photos | No PCB or firmware survives |
 | System architecture and sensor list | [`docs/`](docs/) | **Reconstructed** in 2026 from the 2018 report, slides and notebook | Architecture write-up, sensor CSV, results |
-| DAQ: main board, wheel boards, power board, logger | [`daq/`](daq/) | 2018 files **lost** (images only); **reconstructed** in 2026 | See `daq/` (work in progress) |
+| DAQ: main board, wheel boards, power board, logger | [`daq/`](daq/) | 2018 files **lost** (images only); **reconstructed** in 2026 | KiCad 9 schematics for 3 boards (ERC clean, no PCB layout yet), Teensy firmware (PlatformIO, CI-built), CAN DBC + protocol, Python ground station with EKF + lap simulator (38 tests). Not yet run on hardware |
 | Gear-control driver, ETC firmware, wire harness, Haltech tune | - | **Not recovered** | - |
 
 ## Renders

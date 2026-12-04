@@ -1,0 +1,217 @@
+# DI-MORA P2 DAQ protocol (2026 reconstruction)
+
+> **This is a reconstruction.** The 2018 CAN message set, radio framing and log format were lost with the
+> original code. What survives from 2018 is the architecture: two CAN buses, the node list, the sensors and the
+> 900 MHz XTend link (see [`../README.md`](../README.md#provenance)). Every ID, rate, scaling and byte layout in
+> this document was defined in 2026 to fit that architecture.
+
+Machine-readable sources of truth:
+
+| What | File |
+|---|---|
+| CAN1 (DAQ / auxiliary bus) messages | [`can_dbc/di_mora_p2_can1.dbc`](can_dbc/di_mora_p2_can1.dbc) |
+| CAN0 (ECU bus) subset that the main board decodes | [`can_dbc/di_mora_p2_can0_haltech.dbc`](can_dbc/di_mora_p2_can0_haltech.dbc) |
+| Generator for both DBCs (edit here) | [`can_dbc/gen_dbc.py`](can_dbc/gen_dbc.py) |
+| Pins, bit rates, connector pinout (owned by the hardware design) | [`pinmap.yaml`](pinmap.yaml) |
+| Telemetry framing, log format, telemetry schedule (C++) | [`../firmware/lib/dimora_core/src/dimora_proto.h`](../firmware/lib/dimora_core/src/dimora_proto.h) |
+| The same, Python | [`../software/src/dimora_daq/protocol.py`](../software/src/dimora_daq/protocol.py) |
+
+Workflow after changing a message: `python3 daq/spec/can_dbc/gen_dbc.py`, then `python -m dimora_daq codegen`
+(regenerates `firmware/lib/dimora_can/src/*.c,h` with cantools), then rebuild the firmware. CI fails if either
+generated output is stale.
+
+## 1. Buses
+
+| Bus | Bit rate | Nodes | Byte order of our frames | Notes |
+|---|---|---|---|---|
+| CAN0 | 1 Mbit/s | Haltech Elite 1500 ECU, main control board | Motorola (Haltech) | Critical bus. The main board only listens and ACKs; it never transmits here, so a DAQ fault cannot load the ECU bus. |
+| CAN1 | 500 kbit/s | main control board, dashboard, gear control unit, ETC, wheel nodes FL/FR/RL/RR | Intel (little-endian) | All DAQ traffic. 120 R termination at the main board and the far-end node. |
+
+All identifiers are 11-bit standard IDs. Lower ID = higher arbitration priority, so driver commands (gear) sit
+lowest, then the main board's state, then the wheel nodes, power, dash, and diagnostics.
+
+| Range (CAN1) | Use |
+|---|---|
+| 0x0A0-0x0AF | Gear control (paddle request, GCU status) |
+| 0x0B0-0x0BF | Reserved for the ETC controller (not defined here; the main board only counts it as alive) |
+| 0x100-0x13F | Main board: heartbeat, IMU, GPS, EKF state |
+| 0x200-0x22F | Wheel nodes, base + corner (0 FL, 1 FR, 2 RL, 3 RR) |
+| 0x300-0x30F | Power management |
+| 0x400-0x41F | Dashboard (main board -> dash, dash inputs) |
+| 0x7F0-0x7FF | Diagnostics / log markers |
+
+**Estimated bus load** (from the DBC cycle times, 8-byte worst-case bit stuffing): CAN1 about 1010 frames/s,
+133 kbit/s = **27 %** of 500 kbit/s. CAN0 (the Haltech subset below) about 205 frames/s, 2.8 % of 1 Mbit/s; the
+real ECU stream will be larger if more Haltech frames are enabled.
+
+## 2. CAN1 messages
+
+Signals are little-endian; "s" after the length means signed. Physical = raw x factor + offset. Every wheel-node
+message has the same layout for all four corners (the firmware uses the FL pack/unpack functions and adds the
+corner to the ID). Unless a signal says otherwise, `Counter` is a rolling 8-bit counter, incremented once per
+frame, so receivers can detect drops.
+
+| ID | Message | Sender | Rate | DLC | Signals: name [start bit\|length, factor, offset, unit] |
+|---|---|---|---|---|---|
+| 0x0A0 | GEAR_REQ | DASH | 50 Hz | 4 | GearRequest [0\|4, 1, 0]<br>LaunchArm [4\|1, 1, 0]<br>ClutchPaddle [8\|8, 0.5, 0, %]<br>Counter [16\|8, 1, 0] |
+| 0x0A1 | GEAR_STATUS | GCU | 20 Hz | 8 | Gear [0\|4, 1, 0]<br>ShiftState [4\|4, 1, 0]<br>ClutchPosition [8\|8, 0.5, 0, %]<br>SolenoidCurrent [16\|8, 0.1, 0, A]<br>SupplyVoltage [24\|8, 0.1, 0, V]<br>FaultFlags [32\|8, 1, 0]<br>Counter [40\|8, 1, 0]<br>IgnitionCutRequest [48\|1, 1, 0] |
+| 0x100 | MCB_STATUS | MCB | 10 Hz | 8 | Uptime [0\|32, 0.001, 0, s]<br>LogState [32\|2, 1, 0]<br>EkfStatus [34\|2, 1, 0]<br>TelemetryOn [36\|1, 1, 0]<br>GpsFixQuality [40\|4, 1, 0]<br>NodesAlive [48\|8, 1, 0]<br>Counter [56\|8, 1, 0] |
+| 0x110 | IMU_ACCEL | MCB | 100 Hz | 8 | AccelX [0\|16s, 0.01, 0, m/s^2]<br>AccelY [16\|16s, 0.01, 0, m/s^2]<br>AccelZ [32\|16s, 0.01, 0, m/s^2]<br>Counter [48\|8, 1, 0]<br>CalibStatus [56\|8, 1, 0] |
+| 0x111 | IMU_GYRO | MCB | 100 Hz | 8 | GyroX [0\|16s, 0.001, 0, rad/s]<br>GyroY [16\|16s, 0.001, 0, rad/s]<br>GyroZ [32\|16s, 0.001, 0, rad/s]<br>Counter [48\|8, 1, 0] |
+| 0x112 | IMU_EULER | MCB | 50 Hz | 6 | Heading [0\|16, 0.01, 0, deg]<br>Roll [16\|16s, 0.01, 0, deg]<br>Pitch [32\|16s, 0.01, 0, deg] |
+| 0x120 | GPS_POS | MCB | 10 Hz | 8 | Latitude [0\|32s, 1e-07, 0, deg]<br>Longitude [32\|32s, 1e-07, 0, deg] |
+| 0x121 | GPS_VEL | MCB | 10 Hz | 8 | SpeedOverGround [0\|16, 0.01, 0, m/s]<br>CourseOverGround [16\|16, 0.01, 0, deg]<br>FixQuality [32\|8, 1, 0]<br>NumSatellites [40\|8, 1, 0]<br>Hdop [48\|8, 0.1, 0]<br>Counter [56\|8, 1, 0] |
+| 0x122 | GPS_TIME | MCB | 1 Hz | 8 | UtcTimeOfDay [0\|32, 0.001, 0, s]<br>DaysSince2000 [32\|16, 1, 0, day]<br>AltitudeMsl [48\|16s, 0.1, 0, m] |
+| 0x130 | STATE_POS | MCB | 50 Hz | 8 | PosX [0\|32s, 0.001, 0, m]<br>PosY [32\|32s, 0.001, 0, m] |
+| 0x131 | STATE_VEL | MCB | 50 Hz | 8 | Speed [0\|16s, 0.01, 0, m/s]<br>Yaw [16\|16s, 0.0001, 0, rad]<br>YawRate [32\|16s, 0.001, 0, rad/s]<br>AccelLong [48\|16s, 0.01, 0, m/s^2] |
+| 0x132 | STATE_QUAL | MCB | 10 Hz | 8 | PosStd [0\|16, 0.001, 0, m]<br>YawStd [16\|16, 0.0001, 0, rad]<br>GyroBias [32\|16s, 0.0001, 0, rad/s]<br>AccelBias [48\|8s, 0.01, 0, m/s^2]<br>EkfStatus [56\|4, 1, 0]<br>RejectCount [60\|4, 1, 0] |
+| 0x200-0x203 | WHEEL_FAST_{FL,FR,RL,RR} | WN_xx | 100 Hz | 8 | WheelSpeed [0\|16, 0.01, 0, rad/s]<br>DamperPos [16\|16, 0.01, 0, mm]<br>DamperVel [32\|16s, 0.1, 0, mm/s]<br>Status [48\|8, 1, 0]<br>Counter [56\|8, 1, 0] |
+| 0x210-0x213 | WHEEL_TYRE_{FL,FR,RL,RR} | WN_xx | 10 Hz | 8 | TyreInner [0\|16s, 0.1, 0, degC]<br>TyreMiddle [16\|16s, 0.1, 0, degC]<br>TyreOuter [32\|16s, 0.1, 0, degC]<br>TyreMax [48\|16s, 0.1, 0, degC] |
+| 0x220-0x223 | WHEEL_BRAKE_{FL,FR,RL,RR} | WN_xx | 10 Hz | 8 | BrakeDiscTemp [0\|16s, 0.1, 0, degC]<br>BrakeSensorTemp [16\|16s, 0.1, 0, degC]<br>TyreSensorTemp [32\|16s, 0.1, 0, degC]<br>Status [48\|8, 1, 0]<br>Counter [56\|8, 1, 0] |
+| 0x300 | POWER_STATUS | MCB | 20 Hz | 8 | BatteryVoltage [0\|16, 0.001, 0, V]<br>AlternatorCurrent [16\|16s, 0.01, 0, A]<br>TotalCurrent [32\|16s, 0.01, 0, A]<br>PowerMode [48\|4, 1, 0]<br>Counter [56\|8, 1, 0] |
+| 0x400 | DASH_DISPLAY | MCB | 20 Hz | 8 | EngineSpeed [0\|16, 1, 0, rpm]<br>Gear [16\|4, 1, 0]<br>ShiftLights [20\|4, 1, 0]<br>CoolantTemp [24\|8, 1, -40, degC]<br>OilPressure [32\|8, 0.05, 0, bar]<br>BatteryVoltage [40\|8, 0.1, 0, V]<br>WarningFlags [48\|8, 1, 0]<br>Counter [56\|8, 1, 0] |
+| 0x401 | DASH_DISPLAY2 | MCB | 10 Hz | 8 | VehicleSpeed [0\|16, 0.1, 0, km/h]<br>Lambda [16\|8, 0.01, 0, lambda]<br>ThrottlePosition [24\|8, 0.5, 0, %]<br>AirTemp [32\|8, 1, -40, degC]<br>OilTemp [40\|8, 1, -40, degC]<br>TyreTempMax [48\|8, 1, -40, degC]<br>Counter [56\|8, 1, 0] |
+| 0x410 | DASH_INPUTS | DASH | 20 Hz | 4 | Buttons [0\|8, 1, 0]<br>RotarySwitch [8\|4, 1, 0]<br>DisplayPage [12\|4, 1, 0]<br>LogMarkerRequest [16\|1, 1, 0]<br>Counter [24\|8, 1, 0] |
+| 0x7F0 | LOG_MARKER | MCB | event | 4 | MarkerCount [0\|16, 1, 0]<br>Source [16\|8, 1, 0] |
+
+Bitfields and enumerations (also in the DBC as `VAL_` tables and comments):
+
+* `GEAR_REQ.GearRequest`: 0 none, 1 up, 2 down, 3 neutral. `GEAR_STATUS.Gear`: 0 neutral, 1-6, 15 unknown.
+  `ShiftState`: 0 idle, 1 upshift, 2 downshift, 3 neutral seek, 4 fault.
+* `MCB_STATUS.LogState`: 0 off, 1 logging, 2 SD error, 3 card full. `EkfStatus`: 0 not initialised, 1 running,
+  2 degraded (no GPS for > 2 s). `NodesAlive`: bit0 FL, bit1 FR, bit2 RL, bit3 RR, bit4 dash, bit5 GCU,
+  bit6 ETC, bit7 ECU (seen on CAN0), each meaning "a frame within the last 500 ms".
+* Wheel `Status`: bit0 no Hall edge for > 0.5 s, bit1 damper ADC out of range (open/short pot), bit2 AMG8833 not
+  responding, bit3 brake IR sensor not responding, bit4 brake IR is an MLX90614 (else TMP007), bit5 last reset was
+  not a power-on reset, bit6 a tyre pixel is at or above the AMG8833's 80 C limit.
+* `POWER_STATUS.PowerMode`: 0 normal, 1 alternator load shed (`ALT_CUT` high), 2 low battery.
+* `DASH_DISPLAY.ShiftLights`: number of LEDs to light (0-8), 15 = flash all (limiter).
+  `WarningFlags`: bit0 coolant hot, bit1 oil pressure low, bit2 battery low, bit3 not logging, bit4 a wheel node is
+  missing, bit5 no GPS fix, bit6 ECU silent, bit7 gear fault.
+* `LOG_MARKER.Source`: 0 driver button, 1 ground station, 2 power-up, 3 GPS time sync (reserved).
+
+### Coordinate frames
+
+* **Vehicle frame** (IMU signals): x forward, y left, z up. Yaw rate is positive counter-clockwise seen from above.
+* **Local frame** (`STATE_POS`, EKF): x east, y north in metres, an equirectangular projection about the
+  **first valid GPS fix after power-up**. Yaw is counter-clockwise from east, wrapped to (-pi, pi].
+  GPS course and BNO055 heading are clockwise from north; yaw = pi/2 - course.
+* Wheel speed is the wheel's angular speed. Ground speed = WheelSpeed x rolling radius (0.2286 m assumed).
+
+## 3. CAN0: Haltech broadcast subset
+
+The ECU is a Haltech Elite 1500 (2018 fact). Haltech publishes a "CAN Broadcast Protocol" for the Elite series;
+the frames below were written from memory of its **V2** layout in 2026 and are a **placeholder until checked
+against Haltech's current document** (IDs, scaling and offsets especially). They are big-endian (Motorola), so
+the DBC start bit is the MSB in sawtooth numbering. The main board uses only `EngineSpeed`, `ThrottlePosition`,
+`OilPressure`, `Wideband1`, `BatteryVoltage` and the temperatures; everything on CAN0 is logged raw regardless,
+so a corrected DBC can be applied to old logs afterwards.
+
+| ID | Message | Sender | Rate | DLC | Signals: name [start bit\|length, factor, offset, unit] |
+|---|---|---|---|---|---|
+| 0x360 | HT_RPM_MAP_TPS | ECU | 50 Hz | 8 | EngineSpeed [7\|16, 1, 0, rpm]<br>ManifoldPressure [23\|16, 0.1, 0, kPa]<br>ThrottlePosition [39\|16s, 0.1, 0, %]<br>CoolantPressure [55\|16, 0.1, -101.3, kPa] |
+| 0x361 | HT_PRESSURES | ECU | 50 Hz | 8 | FuelPressure [7\|16, 0.1, -101.3, kPa]<br>OilPressure [23\|16, 0.1, -101.3, kPa]<br>EngineDemand [39\|16, 0.1, 0, %]<br>WastegatePressure [55\|16, 0.1, -101.3, kPa] |
+| 0x362 | HT_INJ_IGN | ECU | 50 Hz | 8 | InjDutyStage1 [7\|16, 0.1, 0, %]<br>InjDutyStage2 [23\|16, 0.1, 0, %]<br>IgnAngleLeading [39\|16s, 0.1, 0, deg]<br>IgnAngleTrailing [55\|16s, 0.1, 0, deg] |
+| 0x368 | HT_WIDEBAND | ECU | 20 Hz | 8 | Wideband1 [7\|16, 0.001, 0, lambda]<br>Wideband2 [23\|16, 0.001, 0, lambda]<br>Wideband3 [39\|16, 0.001, 0, lambda]<br>Wideband4 [55\|16, 0.001, 0, lambda] |
+| 0x370 | HT_SPEED_CAM | ECU | 20 Hz | 8 | VehicleSpeed [7\|16, 0.1, 0, km/h]<br>IntakeCamAngle1 [39\|16s, 0.1, 0, deg]<br>IntakeCamAngle2 [55\|16s, 0.1, 0, deg] |
+| 0x372 | HT_BATTERY_BARO | ECU | 10 Hz | 8 | BatteryVoltage [7\|16, 0.1, 0, V]<br>TargetBoost [39\|16, 0.1, 0, kPa]<br>BarometricPressure [55\|16, 0.1, 0, kPa] |
+| 0x3E0 | HT_TEMPS | ECU | 5 Hz | 8 | CoolantTemp [7\|16, 0.1, -273.15, degC]<br>AirTemp [23\|16, 0.1, -273.15, degC]<br>FuelTemp [39\|16, 0.1, -273.15, degC]<br>OilTemp [55\|16, 0.1, -273.15, degC] |
+
+## 4. Telemetry radio (Digi XTend 900 MHz)
+
+The main board forwards a decimated subset of the CAN traffic to the pits over the XTend on `Serial1`. The link is
+one-way (car -> pits). The XTend's factory interface rate is 9600 baud (8N1, 960 bytes/s), so the schedule below
+was sized for about **740 bytes/s** including framing, roughly 77 % of the link. If the radios are reconfigured
+(`ATBD`/`ATBR`) the schedule can be made denser.
+
+### Frame
+
+```
++------+------+------+-----+-----+-----------------+---------+
+| 0xA5 | 0x5A | type | seq | len | payload[len]    | crc16   |
++------+------+------+-----+-----+-----------------+---------+
+   sync (2)     1      1     1     0..240 bytes      2 (LE)
+```
+
+* `type`: 0x01 = CAN batch, 0x02 = UTF-8 text (boot banner, diagnostics).
+* `seq`: increments by 1 per frame (mod 256); the receiver counts gaps as lost frames.
+* `crc16`: **CRC-16/CCITT-FALSE** (poly 0x1021, init 0xFFFF, no reflection, no final XOR) over
+  `type, seq, len, payload`, sent little-endian. Check value: `CRC("123456789") = 0x29B1`.
+* Maximum frame size: 247 bytes. Receivers resynchronise by scanning for `A5 5A` and validating the CRC; on a CRC
+  failure they drop one byte and scan again.
+
+### CAN batch payload (type 0x01)
+
+```
+u32 t_ms                       main-board millis() when the batch was built (LE)
+repeat:
+  u16 id_bus                   bits 0-10 CAN ID, bits 11-12 bus (0 CAN0, 1 CAN1, 2 internal), bits 13-15 zero
+  u8  dlc                      0..8
+  u8  data[dlc]
+```
+
+A batch is built every 100 ms from the latest copy of each scheduled frame that has been refreshed since it was
+last sent and whose period has elapsed. If the UART transmit buffer cannot take a whole frame the batch is
+dropped rather than blocking the loop.
+
+### Schedule
+
+| Period | Frames |
+|---|---|
+| 200 ms (5 Hz) | STATE_POS 0x130, STATE_VEL 0x131, WHEEL_FAST 0x200-0x203, Haltech 0x360 |
+| 500 ms (2 Hz) | IMU_EULER 0x112, GPS_VEL 0x121, POWER_STATUS 0x300, GEAR_STATUS 0x0A1, Haltech 0x368 |
+| 1000 ms (1 Hz) | STATE_QUAL 0x132, WHEEL_TYRE 0x210-0x213, WHEEL_BRAKE 0x220-0x223, GPS_POS 0x120, MCB_STATUS 0x100, Haltech 0x3E0 |
+
+That is 57 records/s; each record is 11 bytes for an 8-byte frame. The schedule is defined once in C++
+(`TELEMETRY_SCHEDULE` in `dimora_proto.h`) and mirrored in Python (`protocol.TELEMETRY_SCHEDULE`).
+
+## 5. SD log format (`LOGnnnnn.DPL`)
+
+The main board logs **every frame seen on CAN0 and CAN1, plus every frame it transmits itself**, to the
+Teensy 3.6's built-in microSD card (SDIO). A new file `LOG00001.DPL`, `LOG00002.DPL`, ... is opened at each
+power-up. All fields are little-endian.
+
+Header, 64 bytes:
+
+| Offset | Type | Field |
+|---|---|---|
+| 0 | char[8] | magic `"DMP2LOG\0"` |
+| 8 | u16 | format version (1) |
+| 10 | u16 | header size (64) |
+| 12 | u16 | record size (16) |
+| 14 | u16 | file index (the `nnnnn` in the name) |
+| 16 | u32 | `millis()` when the file was opened |
+| 20 | char[16] | firmware version, NUL-padded |
+| 36 | u8[28] | reserved, zero |
+
+Records, 16 bytes each (32 per 512-byte SD sector):
+
+| Offset | Type | Field |
+|---|---|---|
+| 0 | u32 | timestamp, microseconds since boot, bits 0-31 |
+| 4 | u8 | timestamp bits 32-39 (40-bit total: wraps after 12.7 days) |
+| 5 | u8 | `bus << 4 \| dlc`. Bus 0 = CAN0, 1 = CAN1, 2 = main-board internal pseudo-bus (log markers). Readers skip bus > 2 or dlc > 8. |
+| 6 | u16 | 11-bit CAN ID (bits 11-15 zero) |
+| 8 | u8[8] | data, zero-padded |
+
+Write strategy: frames are queued in a 4096-record (64 KiB) RAM ring and written in whole 512-byte sectors, so an
+SD-card stall of up to about 4 s at 1 kHz frame rate loses nothing. The file is flushed once a second; a power cut
+loses at most about 1 s plus one partial sector, and a truncated final record is ignored by the reader.
+
+Timestamps are taken when the main loop dispatches the frame (FlexCAN_T4 `events()`), not at the CAN controller,
+so they carry the loop's latency (typically well under 1 ms, longer during an SD write). Frames are stored in
+dispatch order.
+
+Convert with `dimora-daq log2csv LOG00001.DPL out/` (one CSV per message) or
+`--layout long --format parquet` (one table of `t, bus, message, signal, value`).
+
+## 6. Rates and timing on the nodes
+
+| Node | Task | Rate |
+|---|---|---|
+| Wheel node | damper ADC sample + 25 Hz Butterworth low-pass + 15 Hz velocity filter | 1 kHz (IntervalTimer) |
+| Wheel node | Hall edges time-stamped in an interrupt; speed = (2 pi / 12 teeth) x edges / time over the last 20 ms, capped at "one tooth since the last edge" while slowing, 0 after 0.5 s without an edge | per edge, reported at 100 Hz |
+| Wheel node | AMG8833 frame -> inner/middle/outer bands; brake IR read | 10 Hz |
+| Main board | IMU read, EKF predict, front-wheel-speed update | 100 Hz |
+| Main board | GPS (MTK3339 switched to 115200 baud, 10 Hz, GGA+RMC); EKF GPS update once GGA and RMC of the same epoch arrive | 10 Hz |
+| Main board | state 50 Hz, quality 10 Hz, status 10 Hz, power 20 Hz, dash 20/10 Hz, GPS time 1 Hz | |
