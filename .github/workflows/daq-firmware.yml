@@ -1,0 +1,60 @@
+# DI-MORA P2 DAQ (2026 reconstruction): build both firmware images and run the
+# ground-station tests (which also compile the firmware's shared core with g++
+# and compare its EKF against the Python reference).
+name: daq-firmware
+
+on:
+  push:
+    paths: ["daq/firmware/**", "daq/software/**", "daq/spec/**", ".github/workflows/daq-firmware.yml"]
+  pull_request:
+    paths: ["daq/firmware/**", "daq/software/**", "daq/spec/**", ".github/workflows/daq-firmware.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [main-control-board, wheel-node]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ runner.os }}-${{ hashFiles('daq/firmware/*/platformio.ini') }}
+      - name: Install PlatformIO
+        run: pip install platformio
+      - name: Build ${{ matrix.project }}
+        working-directory: daq/firmware/${{ matrix.project }}
+        run: pio run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.project }}-firmware
+          path: daq/firmware/${{ matrix.project }}/.pio/build/*/firmware.hex
+
+  software:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dimora-daq
+        working-directory: daq/software
+        run: pip install -e ".[test]"
+      - name: Generated DBC and C code are up to date
+        run: |
+          python -I daq/spec/can_dbc/gen_dbc.py --check
+          python -m dimora_daq codegen --check
+      - name: Tests
+        working-directory: daq/software
+        env:
+          MPLBACKEND: Agg
+        run: pytest -q

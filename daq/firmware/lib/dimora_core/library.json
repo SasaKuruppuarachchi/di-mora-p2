@@ -1,0 +1,8 @@
+{
+  "name": "dimora_core",
+  "version": "0.1.0",
+  "description": "DI-MORA P2 DAQ shared core (2026 reconstruction): telemetry framing, SD log format, EKF, NMEA parser, signal helpers. No Arduino dependency.",
+  "license": "MIT",
+  "frameworks": "*",
+  "platforms": "*"
+}

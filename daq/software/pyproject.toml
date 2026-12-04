@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dimora-daq"
+version = "0.1.0"
+description = "Ground-station software for the DI-MORA P2 Formula Student DAQ (2026 reconstruction of a lost 2018 design)"
+license = "MIT"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.22",
+    "cantools>=39",
+    "pyserial>=3.5",
+    "matplotlib>=3.5",
+]
+
+[project.optional-dependencies]
+parquet = ["pandas>=1.4", "pyarrow>=10"]
+test = ["pytest>=7", "pyyaml>=6", "pandas>=1.4", "pyarrow>=10"]
+
+[project.scripts]
+dimora-daq = "dimora_daq.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dimora_daq"]
+
+# Bundle the DBC files into the wheel so an installed package finds them.
+[tool.hatch.build.targets.wheel.force-include]
+"../spec/can_dbc/di_mora_p2_can1.dbc" = "dimora_daq/can_dbc/di_mora_p2_can1.dbc"
+"../spec/can_dbc/di_mora_p2_can0_haltech.dbc" = "dimora_daq/can_dbc/di_mora_p2_can0_haltech.dbc"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
