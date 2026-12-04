@@ -1,0 +1,7698 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "8d1bce05-43d1-4048-8fbe-49520ad095fe")
+	(paper "A4")
+	(lib_symbols
+		(symbol "Miscellaneous Devices:root_0_Cap_Miscellaneous Devices.IntLib"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Capacitor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "*RAD-0.3*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "root_0_Cap_Miscellaneous Devices.IntLib_1_0"
+				(polyline
+					(pts
+						(xy -4.572 -0.762) (xy -0.508 -0.762)
+					)
+					(stroke
+						(width 0)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 0) (xy -2.54 -0.762)
+					)
+					(stroke
+						(width 0)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 -2.54) (xy -2.54 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.508 -1.778) (xy -4.572 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -2.54 2.54 270)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 -5.08 90)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Miscellaneous Devices:root_0_RPot_Miscellaneous Devices.IntLib_0"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Potentiometer"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "*VR5*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "root_0_RPot_Miscellaneous Devices.IntLib_0_1_0"
+				(polyline
+					(pts
+						(xy -5.08 -2.54) (xy -4.064 -2.54) (xy -3.81 -2.032) (xy -3.302 -3.048) (xy -2.794 -2.032) (xy -2.286 -3.048)
+						(xy -1.778 -2.032) (xy -1.27 -3.048) (xy -1.016 -2.54) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 -1.27) (xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 -1.778) (xy -3.048 -0.508) (xy -2.032 -0.508) (xy -2.54 -1.778)
+					)
+					(stroke
+						(width -0.0001)
+						(type solid)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(pin passive line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "BOT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 2.54 270)
+					(length 2.54)
+					(name "TAP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -2.54 180)
+					(length 2.54)
+					(name "TOP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Miscellaneous Devices:root_0_Res3_Miscellaneous Devices.IntLib"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "*J1-0603*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "root_0_Res3_Miscellaneous Devices.IntLib_1_0"
+				(polyline
+					(pts
+						(xy -2.54 -7.62) (xy -1.778 -6.858) (xy -3.302 -5.334) (xy -1.778 -3.81) (xy -3.302 -2.286) (xy -1.778 -0.762)
+						(xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -2.54 2.54 270)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 -10.16 90)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Miscellaneous Devices:root_1_Cap_Miscellaneous Devices.IntLib"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Capacitor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "*RAD-0.3*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "root_1_Cap_Miscellaneous Devices.IntLib_1_0"
+				(polyline
+					(pts
+						(xy -4.572 -0.762) (xy -0.508 -0.762)
+					)
+					(stroke
+						(width 0)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 0) (xy -2.54 -0.762)
+					)
+					(stroke
+						(width 0)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 -2.54) (xy -2.54 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.508 -1.778) (xy -4.572 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -2.54 2.54 270)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 -5.08 90)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Miscellaneous Devices:root_1_Res3_Miscellaneous Devices.IntLib"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "*J1-0603*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "root_1_Res3_Miscellaneous Devices.IntLib_1_0"
+				(polyline
+					(pts
+						(xy -2.54 -7.62) (xy -1.778 -6.858) (xy -3.302 -5.334) (xy -1.778 -3.81) (xy -3.302 -2.286) (xy -1.778 -0.762)
+						(xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -2.54 2.54 270)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 -10.16 90)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Miscellaneous Devices:root_2_D Schottky_Miscellaneous Devices.IntLib"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Schottky Diode"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "*SMB*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "root_2_D Schottky_Miscellaneous Devices.IntLib_1_0"
+				(polyline
+					(pts
+						(xy -5.08 0) (xy -2.54 -2.54) (xy 0 0) (xy -5.08 0)
+					)
+					(stroke
+						(width -0.0001)
+						(type solid)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -4.572 -3.048) (xy -5.08 -3.048) (xy -5.08 -2.54) (xy 0 -2.54) (xy 0 -2.032) (xy -0.508 -2.032)
+					)
+					(stroke
+						(width 0)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -2.54 5.08 270)
+					(length 5.08)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 -7.62 90)
+					(length 5.08)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "SN74LS08N:root_0_SN74LS08N_SN74LS08N.IntLib"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "AND Gate 4 Element 2 Input Bipolar 14-Pin Plastic DIP Tube"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "*DIP254P762X508-14*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "root_0_SN74LS08N_SN74LS08N.IntLib_1_0"
+				(rectangle
+					(start 15 -7.5)
+					(end -22.5 12.5)
+					(stroke
+						(width 0.0254)
+						(type solid)
+						(color 128 0 0 1)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at -27.5 -5 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -17.5 17.5 270)
+					(length 5.08)
+					(name "4B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -15 -12.5 90)
+					(length 5.08)
+					(name "4Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -14.96 17.5 270)
+					(length 5.08)
+					(name "4A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -9.92 17.5 270)
+					(length 5.08)
+					(name "3B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -7.5 -12.5 90)
+					(length 5.08)
+					(name "3Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.38 17.5 270)
+					(length 5.08)
+					(name "3A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -2.54 17.78 270)
+					(length 5.08)
+					(name "2B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 0 17.78 270)
+					(length 5.08)
+					(name "2A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 0 -12.5 90)
+					(length 5.08)
+					(name "2Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 5 17.5 270)
+					(length 5.08)
+					(name "1B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 7.5 -12.5 90)
+					(length 5.08)
+					(name "1Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 7.54 17.5 270)
+					(length 5.08)
+					(name "1A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 20 7.5 180)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "SN74LS32N:root_0_SN74LS32N_SN74LS32N.IntLib"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "IC GATE OR 4CH 2-INP 14-DIP"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "*DIP254P762X508-14*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "root_0_SN74LS32N_SN74LS32N.IntLib_1_0"
+				(rectangle
+					(start 15 -10)
+					(end -25 12.5)
+					(stroke
+						(width 0.0254)
+						(type solid)
+						(color 128 0 0 1)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at -30 0 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -17.5 17.5 270)
+					(length 5.08)
+					(name "4B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15 17.5 270)
+					(length 5.08)
+					(name "4A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -15 -15 90)
+					(length 5.08)
+					(name "4Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10 17.5 270)
+					(length 5.08)
+					(name "3B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.5 17.5 270)
+					(length 5.08)
+					(name "3A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -7.5 -15 90)
+					(length 5.08)
+					(name "3Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -2.54 17.78 270)
+					(length 5.08)
+					(name "2B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 0 17.78 270)
+					(length 5.08)
+					(name "2A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 0 -15 90)
+					(length 5.08)
+					(name "2Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 5 17.5 270)
+					(length 5.08)
+					(name "1B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 7.5 17.5 270)
+					(length 5.08)
+					(name "1A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 7.5 -15 90)
+					(length 5.08)
+					(name "1Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 20 -2.5 180)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "SN74LS74AN:root_0_SN74LS74AN_SN74LS74AN.IntLib"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "IC D-TYPE POS TRG DUAL 14DIP"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "*DIP254P762X508-14*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "root_0_SN74LS74AN_SN74LS74AN.IntLib_1_0"
+				(rectangle
+					(start 15 -10)
+					(end -12.5 12.5)
+					(stroke
+						(width 0.0254)
+						(type solid)
+						(color 128 0 0 1)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -17.5 5 0)
+					(length 5.08)
+					(name "2~{PRE}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -17.5 2.46 0)
+					(length 5.08)
+					(name "2~{CLR}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -17.5 -2.5 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -2.5 17.5 270)
+					(length 5.08)
+					(name "2CLK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -2.5 -15 90)
+					(length 5.08)
+					(name "2Q"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 0 17.5 270)
+					(length 5.08)
+					(name "2D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 0.04 -15 90)
+					(length 5.08)
+					(name "2~{Q}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 5 17.5 270)
+					(length 5.08)
+					(name "1CLK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 5 -15 90)
+					(length 5.08)
+					(name "1Q"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 7.54 -15 90)
+					(length 5.08)
+					(name "1~{Q}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 7.62 17.78 270)
+					(length 5.08)
+					(name "1D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 20 5 180)
+					(length 5.08)
+					(name "1~{PRE}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 20 2.46 180)
+					(length 5.08)
+					(name "1~{CLR}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 20 -2.5 180)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "TSR_ETC-altium-import:GND_POWER_GROUND"
+			(power)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -6.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name 'GND'"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "power-flag"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "GND_POWER_GROUND_0_0"
+				(polyline
+					(pts
+						(xy -2.54 -2.54) (xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 -3.302) (xy 1.778 -3.302)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 -4.064) (xy 1.016 -4.064)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.254 -4.826) (xy 0.254 -4.826)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin power_in line
+					(at 0 0 0)
+					(length 0)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "UA741CN opamp:root_0_Op Amp_UA741CN opamp.IntLib"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "OpAmp"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "*DIP-8*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "root_0_Op Amp_UA741CN opamp.IntLib_1_0"
+				(rectangle
+					(start 10 -15)
+					(end -10 5)
+					(stroke
+						(width 0.0254)
+						(type solid)
+						(color 128 0 0 1)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at -15 -5 0)
+					(length 5)
+					(name "V-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5 -20 90)
+					(length 5)
+					(name "Offset"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.5 10 270)
+					(length 5)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -20 90)
+					(length 5)
+					(name "Out"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.5 10 270)
+					(length 5)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5 -20 90)
+					(length 5)
+					(name "NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.5 10 270)
+					(length 5)
+					(name "Offset"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15 -5 180)
+					(length 5)
+					(name "V+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "BSPD (Break System Plausibility Device)"
+		(exclude_from_sim no)
+		(at 210 190.0072 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+			)
+			(justify left bottom)
+		)
+		(uuid "97568d3d-52ea-4f19-b1e5-b8900741940d")
+	)
+	(text "0.1"
+		(exclude_from_sim no)
+		(at 272.5 197.5072 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+			)
+			(justify left bottom)
+		)
+		(uuid "b0e6b584-27cb-44e2-ba33-5b9a8a0670b0")
+	)
+	(text "K.A.S. Kuruppuarachchi"
+		(exclude_from_sim no)
+		(at 262.5 205.0072 0)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify left bottom)
+		)
+		(uuid "e9c812d9-7eda-4b7f-9192-b922c649f058")
+	)
+	(text "TSR_ES_ETC_01_BSPD"
+		(exclude_from_sim no)
+		(at 222.5 197.5072 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+			)
+			(justify left bottom)
+		)
+		(uuid "f6604e2b-4afb-4656-a047-90f1f988adcb")
+	)
+	(junction
+		(at 265 47.5872)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0a2fe51b-850d-4f94-98f8-9dc29c6d7dd0")
+	)
+	(junction
+		(at 94.8 55.0072)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0a6c74a1-6d6b-4a1d-aaa4-203737732a5b")
+	)
+	(junction
+		(at 257.58 37.4272)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0d7e8fdd-0937-4faa-88fa-8ab2cc89fa5c")
+	)
+	(junction
+		(at 52.5 55.0072)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3a357210-f243-45b9-898e-e311d8b79a7c")
+	)
+	(junction
+		(at 147.5 130.0072)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "52476b68-adbf-4fee-bf06-aac966a82f66")
+	)
+	(junction
+		(at 160 130.0072)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5ac75817-7005-478c-8c86-8a28fc9e3c41")
+	)
+	(junction
+		(at 107.7 55.0072)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "65ca6b09-ba20-4976-bc6b-b820e323259e")
+	)
+	(junction
+		(at 257.58 47.5872)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7b324972-a335-47b9-93c5-325e9f2cced3")
+	)
+	(junction
+		(at 202.5 115.0072)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a4da04d6-7ae5-44b6-865c-c0a44e5dc551")
+	)
+	(junction
+		(at 57.5 62.5072)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c08cd13c-ffb4-45bb-a215-87fcd9f6981e")
+	)
+	(junction
+		(at 177.5 130.0072)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d5713a66-ffd5-4c05-923c-4417f3f54da0")
+	)
+	(junction
+		(at 162.5 142.5072)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "db8d88c0-0cba-4f04-a4c5-c9d1977b9646")
+	)
+	(junction
+		(at 197.54 115.0072)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e729b1fa-4511-4daa-b951-98b3961e27b8")
+	)
+	(junction
+		(at 167.5 129.8072)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "eefc207e-daca-4020-8bab-a3800bf96f7f")
+	)
+	(wire
+		(pts
+			(xy 94.8 42.5072) (xy 94.8 55.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "002f01b8-5a91-477b-ae4d-7fdaa33b9665")
+	)
+	(wire
+		(pts
+			(xy 55 110.0072) (xy 55 117.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0077fffa-7203-4835-ad6a-23fdf55c08b2")
+	)
+	(wire
+		(pts
+			(xy 74.88 35.0072) (xy 72.5 35.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "08eeb8a4-ca53-4df3-8f96-c5fe89c9f868")
+	)
+	(wire
+		(pts
+			(xy 257.58 47.5872) (xy 265 47.5872)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "08f09ed9-4212-47a0-86af-54f282a13a48")
+	)
+	(wire
+		(pts
+			(xy 132.5 85.0072) (xy 137.5 85.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0900e0af-4733-4d38-97b7-460b8645647d")
+	)
+	(wire
+		(pts
+			(xy 160 142.5072) (xy 162.5 142.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c5b0b0e-f0f0-4ded-830d-ba1feea97eb7")
+	)
+	(wire
+		(pts
+			(xy 160 129.8072) (xy 167.5 129.8072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "128f5030-ea3a-4730-b4c9-1051a2a8a304")
+	)
+	(wire
+		(pts
+			(xy 262.5 42.5072) (xy 270 42.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "17273947-0218-449d-8cb3-92b81f5b00bc")
+	)
+	(wire
+		(pts
+			(xy 52.5 30.0072) (xy 135 30.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "17dbf9d8-3b78-46cb-9e7b-bfef3b5a7ef1")
+	)
+	(wire
+		(pts
+			(xy 87.5 55.0072) (xy 87.5 57.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "19f3c5ac-2844-4f7e-8d18-68862af550d2")
+	)
+	(wire
+		(pts
+			(xy 115.12 142.5072) (xy 120 142.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1aca6b12-7fdf-407f-a545-1ed41944c411")
+	)
+	(wire
+		(pts
+			(xy 160 130.0072) (xy 160 129.8072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1cee77d5-cf7c-42fc-baed-02c5879890db")
+	)
+	(wire
+		(pts
+			(xy 155 27.5072) (xy 155 35.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1eae5ad9-77e4-4693-afbb-703df7d95243")
+	)
+	(wire
+		(pts
+			(xy 177.5 127.3872) (xy 177.5 130.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2139c991-063b-4848-a547-94ae2cf2dcb5")
+	)
+	(wire
+		(pts
+			(xy 237.58 47.5872) (xy 257.58 47.5872)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24886dc8-0f79-4385-9849-0f44d1131612")
+	)
+	(wire
+		(pts
+			(xy 135 30.0072) (xy 135 47.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26b4aec8-9f26-451b-9546-6af8deb5c80f")
+	)
+	(wire
+		(pts
+			(xy 175 50.0072) (xy 175 75.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "29cf39d2-98ab-49e7-9609-6e556d56af0f")
+	)
+	(wire
+		(pts
+			(xy 70 132.5072) (xy 75 132.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2bda5e2e-59c8-4003-860d-8050c4e3b3ba")
+	)
+	(wire
+		(pts
+			(xy 40 180.0072) (xy 40 182.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2df3fb7b-aa52-4c9b-a21e-13cf8c6b2f65")
+	)
+	(wire
+		(pts
+			(xy 40 137.5072) (xy 25 137.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2f5474a0-7a82-481d-a8ae-9afd08bbe77d")
+	)
+	(wire
+		(pts
+			(xy 75 177.5072) (xy 75 157.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31dafb89-d46c-4051-b2c6-0769915e74ab")
+	)
+	(wire
+		(pts
+			(xy 202.5 115.0072) (xy 197.54 115.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "32d05d91-f6c3-484f-9ef6-ca33f90f5dca")
+	)
+	(wire
+		(pts
+			(xy 237.58 37.4272) (xy 257.58 37.4272)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33577b4e-b2bc-4847-a2ba-260efb98f627")
+	)
+	(wire
+		(pts
+			(xy 102.5 137.5072) (xy 102.5 105.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33ac3a3e-40bd-4bfd-b3b3-b0d0888e413c")
+	)
+	(wire
+		(pts
+			(xy 35 62.5072) (xy 44.8 62.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3852a917-7af2-4e08-bcca-3ee2c19a90f9")
+	)
+	(wire
+		(pts
+			(xy 52.5 55.0072) (xy 52.5 30.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e00d14a-1f20-4c29-80f3-d5e3d1298460")
+	)
+	(wire
+		(pts
+			(xy 82.5 35.0072) (xy 87.5 35.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3f86ecea-1207-43d8-9e37-c0899317dd8d")
+	)
+	(wire
+		(pts
+			(xy 54.88 110.0072) (xy 55 110.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47b4bb3c-7fe7-41da-80ea-c7f87e114392")
+	)
+	(wire
+		(pts
+			(xy 265 47.5872) (xy 275.08 47.5872)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "48067a0a-4433-4276-8d42-0cb7e820c9bb")
+	)
+	(wire
+		(pts
+			(xy 154.88 27.5072) (xy 155 27.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4da765ca-a7ed-42e7-902c-efc8e43f0ac1")
+	)
+	(wire
+		(pts
+			(xy 40 175.0072) (xy 25 175.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "553b62bd-5287-44fc-91fe-bdc582a7c73c")
+	)
+	(wire
+		(pts
+			(xy 62.5 160.0072) (xy 67.5 160.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58eaf29b-3d0c-4642-823d-70a304b564d8")
+	)
+	(wire
+		(pts
+			(xy 210 102.5072) (xy 215 102.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "59b071c3-9479-4615-a47d-94019b6b097d")
+	)
+	(wire
+		(pts
+			(xy 257.5 30.0072) (xy 257.58 30.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "64794a93-db5e-43f8-b768-4aa4e67aced7")
+	)
+	(wire
+		(pts
+			(xy 40 182.5072) (xy 25 182.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "66e4e08e-13b7-4fce-8267-5ca4386261a1")
+	)
+	(wire
+		(pts
+			(xy 140 55.0072) (xy 107.7 55.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "685e2651-b54a-4ccf-93f8-6c2eb8677f98")
+	)
+	(wire
+		(pts
+			(xy 125 155.0072) (xy 125 137.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6da67758-a343-42f4-a097-219769d14aa3")
+	)
+	(wire
+		(pts
+			(xy 62.5 110.0072) (xy 67.5 110.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "710b2138-9cd4-4f32-ae10-90b9067dd1b5")
+	)
+	(wire
+		(pts
+			(xy 140 52.5072) (xy 140 55.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "77bd2b25-7080-455c-b97a-7814dfde41b8")
+	)
+	(wire
+		(pts
+			(xy 95 42.5072) (xy 94.8 42.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7b0b99d8-2318-4305-a2ac-081bb50fe18d")
+	)
+	(wire
+		(pts
+			(xy 107.5 55.0072) (xy 107.7 55.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8e10f90e-b635-4a6f-9e0e-7aa22244f551")
+	)
+	(wire
+		(pts
+			(xy 257.58 37.4272) (xy 275.08 37.4272)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8fc9f544-a0ac-4aeb-bf48-59f4f109a6af")
+	)
+	(wire
+		(pts
+			(xy 120 85.0072) (xy 124.88 85.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "910e1b68-a4bf-4a4a-b464-536530813687")
+	)
+	(wire
+		(pts
+			(xy 162.5 142.5072) (xy 167.5 142.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "92eb404c-3346-4ec8-948e-88c22010a7ed")
+	)
+	(wire
+		(pts
+			(xy 102.5 102.4672) (xy 110 102.4672)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9301bf66-30f1-4c34-ab90-abf212ef345c")
+	)
+	(wire
+		(pts
+			(xy 167.5 130.0072) (xy 177.5 130.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "97280307-abf5-4345-aad0-33f5e9a88e7f")
+	)
+	(wire
+		(pts
+			(xy 120 90.0072) (xy 120 85.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "994aaa83-1661-44af-9bf6-ae9cbd43c2bf")
+	)
+	(wire
+		(pts
+			(xy 147.5 102.5072) (xy 147.5 130.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9cdaa4bc-c847-4eec-a5df-d10ad4c3523a")
+	)
+	(wire
+		(pts
+			(xy 54.88 160.0072) (xy 55 160.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a09a7891-18d3-4b71-bd9d-2186416151e4")
+	)
+	(wire
+		(pts
+			(xy 160 137.6272) (xy 160 142.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a0d37fc0-d913-437b-9cf5-21ba20f7c54b")
+	)
+	(wire
+		(pts
+			(xy 57.5 55.0072) (xy 52.5 55.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a2104bff-8b43-4dd0-8456-5da0439a730e")
+	)
+	(wire
+		(pts
+			(xy 202.5 102.5072) (xy 202.5 115.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a29d8eb9-583c-414e-a9df-91d53a8c8094")
+	)
+	(wire
+		(pts
+			(xy 75 155.0072) (xy 87.5 155.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a2c922d0-2aaf-49d1-85c4-f9bc03b798ce")
+	)
+	(wire
+		(pts
+			(xy 257.58 30.0072) (xy 257.58 37.4272)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a559f91c-197a-4f07-b8c1-697a95e6a4a8")
+	)
+	(wire
+		(pts
+			(xy 57.5 60.0072) (xy 57.5 62.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a6954d26-c476-4ab8-a78a-50a85c83515d")
+	)
+	(wire
+		(pts
+			(xy 72.5 35.0072) (xy 72.5 42.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "abd60fab-d0f4-4438-9d91-82bf4ae6da39")
+	)
+	(wire
+		(pts
+			(xy 177.5 130.0072) (xy 182.5 130.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af5e5f8c-07aa-4a0e-9960-02492bac0ba8")
+	)
+	(wire
+		(pts
+			(xy 102.5 105.0072) (xy 110 105.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b0d3edae-3c75-48a4-aedd-8c40e3c327e1")
+	)
+	(wire
+		(pts
+			(xy 120 155.0072) (xy 125 155.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b7091178-7bc3-42e2-855b-6b69e46e11c4")
+	)
+	(wire
+		(pts
+			(xy 75 157.5072) (xy 87.5 157.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b74f844b-070d-4b9f-956f-9c7397b69287")
+	)
+	(wire
+		(pts
+			(xy 245 42.5072) (xy 252.5 42.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c37b16d7-51f4-4a62-8774-a3a56ed86832")
+	)
+	(wire
+		(pts
+			(xy 75 132.5072) (xy 75 155.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c82a4e17-cc29-4252-b81e-09ff7a1fc550")
+	)
+	(wire
+		(pts
+			(xy 40 135.0072) (xy 40 137.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc4b3554-23bd-454d-ad08-c3579d26f07b")
+	)
+	(wire
+		(pts
+			(xy 170 50.0072) (xy 175 50.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cdd2cc80-9f15-4bb5-a8b4-7f2f4d03eb12")
+	)
+	(wire
+		(pts
+			(xy 147.5 130.0072) (xy 160 130.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ce4ff6b3-658d-4898-9504-6258d845160a")
+	)
+	(wire
+		(pts
+			(xy 125 137.5072) (xy 102.5 137.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf964941-10be-4e0a-b857-8f4ae9bf46e3")
+	)
+	(wire
+		(pts
+			(xy 162.5 27.5072) (xy 167.5 27.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d4469d23-4321-4d39-94da-bd1ec20890e8")
+	)
+	(wire
+		(pts
+			(xy 102.5 75.0072) (xy 102.5 102.4672)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d58be462-79bb-4fe0-90fb-7899ef85d91d")
+	)
+	(wire
+		(pts
+			(xy 167.5 129.8072) (xy 167.5 130.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d73c53fe-9e17-4eba-961f-66404ee34413")
+	)
+	(wire
+		(pts
+			(xy 55 160.0072) (xy 55 162.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd25211f-e750-4b50-acd4-8662c48fbe97")
+	)
+	(wire
+		(pts
+			(xy 225 42.5072) (xy 232.5 42.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dfa08acb-a80a-4577-8f94-395e4e90ebbe")
+	)
+	(wire
+		(pts
+			(xy 94.8 55.0072) (xy 87.5 55.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dfc36824-5878-44c1-97f3-af987824ddca")
+	)
+	(wire
+		(pts
+			(xy 70 177.5072) (xy 75 177.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e287ba05-0864-4899-9ce9-2a9b600d5c2e")
+	)
+	(wire
+		(pts
+			(xy 107.7 55.0072) (xy 107.7 42.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ede0f5a1-19b4-4d3c-a569-df8912594a27")
+	)
+	(wire
+		(pts
+			(xy 147.5 130.2472) (xy 147.5 130.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f042b76e-3834-4f2a-a41b-191cb1166360")
+	)
+	(wire
+		(pts
+			(xy 140 102.5072) (xy 147.5 102.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f18ba4c6-3116-46d6-a81b-05fb8b99302f")
+	)
+	(wire
+		(pts
+			(xy 52.5 55.0072) (xy 35 55.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f1a8a298-b480-4cfc-9830-d043dbb71dd2")
+	)
+	(wire
+		(pts
+			(xy 40 130.0072) (xy 25 130.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fac199a0-1d46-4c05-ab92-2d04029660a8")
+	)
+	(wire
+		(pts
+			(xy 202.38 102.5072) (xy 202.5 102.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fddb7da5-dd90-4097-9283-e0f5298a926e")
+	)
+	(wire
+		(pts
+			(xy 182.22 127.3872) (xy 177.5 127.3872)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fdf0ffe2-926e-428c-9e8a-ae3453815c17")
+	)
+	(wire
+		(pts
+			(xy 197.54 115.0072) (xy 195 115.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ff4c6ae6-78aa-4af1-b39b-cfc244105cbf")
+	)
+	(wire
+		(pts
+			(xy 135 47.5072) (xy 140 47.5072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ff9eb687-2955-4f58-a81d-e63b25f677e8")
+	)
+	(wire
+		(pts
+			(xy 175 75.0072) (xy 102.5 75.0072)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ffd6f75f-8650-4e7a-982e-0dde56b81a83")
+	)
+	(global_label "5V"
+		(shape passive)
+		(at 155 35.0072 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "03a93157-61ad-470d-9354-7db9af62b7e7")
+	)
+	(global_label "5V"
+		(shape passive)
+		(at 107.5 142.5072 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0636d1ab-5fc8-45d6-be8f-6eb98cee4eba")
+	)
+	(global_label "TPS1"
+		(shape passive)
+		(at 25 137.5072 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "092a3375-2bb9-4f69-9db3-2ac331be6723")
+	)
+	(global_label "5V"
+		(shape passive)
+		(at 72.5 42.5072 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "20d37973-3e38-4135-9574-70f5c6a9ab45")
+	)
+	(global_label "5V"
+		(shape passive)
+		(at 257.5 30.0072 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "43213935-6a72-4668-8dd5-c1aa14b4840f")
+	)
+	(global_label "TPSREF2"
+		(shape passive)
+		(at 25 182.5072 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "44c9214e-4d34-4688-985e-78f18e5c1538")
+	)
+	(global_label "BSEREF"
+		(shape passive)
+		(at 35 55.0072 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "54af983f-35c4-4382-a4b9-13b66b7d2f58")
+	)
+	(global_label "ADVSHUTDOWN"
+		(shape passive)
+		(at 215 127.4672 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5d277eb6-5391-41fb-a6aa-4485f7bc51bf")
+	)
+	(global_label "TPS2"
+		(shape passive)
+		(at 25 175.0072 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "803afb13-0361-4a65-a3e5-bbbb843f2aaf")
+	)
+	(global_label "TPSREF1"
+		(shape passive)
+		(at 245 42.5072 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "875a7721-8576-4ec0-a910-d78d6cfa745c")
+	)
+	(global_label "5V"
+		(shape passive)
+		(at 55 162.5072 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "909ccf19-68f3-4356-9e39-9c643bd1f7fe")
+	)
+	(global_label "TPSREF1"
+		(shape passive)
+		(at 25 130.0072 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9cd490d1-39e8-4829-893c-0b7797369e8c")
+	)
+	(global_label "5V"
+		(shape passive)
+		(at 202.5 107.5072 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ac5b89dc-74b3-4ef4-905b-169437d58b3f")
+	)
+	(global_label "BSE"
+		(shape passive)
+		(at 35 62.5072 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d1e0434b-1afe-4e91-89a2-d58725faf0b5")
+	)
+	(global_label "BSEREF"
+		(shape passive)
+		(at 225 42.5072 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d68e1190-e5bd-4a27-a938-26f16203d41c")
+	)
+	(global_label "5V"
+		(shape passive)
+		(at 55 117.5072 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ef3b3a1a-1ac0-44fb-ad6f-fdd0eaffcbc8")
+	)
+	(global_label "TPSREF2"
+		(shape passive)
+		(at 262.5 42.5072 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f0d1ab3e-ba03-43d6-b2d9-946a4c5ac7da")
+	)
+	(global_label "5V"
+		(shape passive)
+		(at 120 90.0072 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f73eea33-9bf7-4bd0-9d49-ae617895fec0")
+	)
+	(symbol
+		(lib_id "TSR_ETC-altium-import:GND_POWER_GROUND")
+		(at 132.5 137.5072 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "07458a06-dc9b-43d2-a22e-ab4c97d7da7f")
+		(property "Reference" "#PWR?"
+			(at 132.5 137.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 132.5 143.8572 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 132.5 137.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 132.5 137.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 132.5 137.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin ""
+			(uuid "d59b4599-a0d2-43cd-9005-0f3398b4bb4d")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "#PWR?")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "TSR_ETC-altium-import:GND_POWER_GROUND")
+		(at 202.5 152.5072 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "07e08361-f0f2-4d08-bba2-7199c81b8a86")
+		(property "Reference" "#PWR?"
+			(at 202.5 152.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 202.5 158.8572 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 202.5 152.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 202.5 152.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 202.5 152.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin ""
+			(uuid "43876f42-0d2e-48bc-a22e-5691224592b6")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "#PWR?")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "TSR_ETC-altium-import:GND_POWER_GROUND")
+		(at 67.5 110.0072 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "091b7b93-899b-4584-b869-0886598f77be")
+		(property "Reference" "#PWR?"
+			(at 67.5 110.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 67.5 116.3572 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 67.5 110.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 67.5 110.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 67.5 110.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin ""
+			(uuid "b7cb7968-a56b-40bb-ac51-ef539a8dbc5d")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "#PWR?")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "UA741CN opamp:root_0_Op Amp_UA741CN opamp.IntLib")
+		(at 50 132.5072 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0bcd163d-496e-4170-8bf4-532f0e6c81cd")
+		(property "Reference" "U104"
+			(at 45 122.5072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "UA741CN"
+			(at 57.5 145.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Footprint" "DIP-8"
+			(at 50 132.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50 132.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "OpAmp"
+			(at 50 132.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "20e2ff46-e844-4c6c-aa93-12107d2fc60d")
+		)
+		(pin "2"
+			(uuid "624e941d-0bd3-45cf-9fa2-12d5362e0f0b")
+		)
+		(pin "3"
+			(uuid "ef5b0ed6-8632-4002-bf51-8b85273e708e")
+		)
+		(pin "4"
+			(uuid "c34ed8a5-8db2-4181-b47c-7b6bc8be56d8")
+		)
+		(pin "5"
+			(uuid "c643fe81-ad81-49ca-978d-c19a3512361c")
+		)
+		(pin "6"
+			(uuid "a01715b4-19a7-4392-ae49-aa8da03b78d5")
+		)
+		(pin "7"
+			(uuid "a3c3d672-6198-44a3-810c-a0e0ba7390f4")
+		)
+		(pin "8"
+			(uuid "c77ad2bb-adad-4e1d-9108-2245ed934cd5")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "U104")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SN74LS74AN:root_0_SN74LS74AN_SN74LS74AN.IntLib")
+		(at 200 135.0072 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "11f07e38-e560-49b4-8f67-e33e76cb547d")
+		(property "Reference" "U103"
+			(at 187.5 120.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "SN74LS74AN"
+			(at 205 150.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Footprint" "DIP254P762X508-14"
+			(at 200 135.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200 135.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "IC D-TYPE POS TRG DUAL 14DIP"
+			(at 200 135.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PACKAGE" "DIP-14 Texas Instruments"
+			(at 200 135.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "MP" "SN74LS74AN"
+			(at 200 135.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "AVAILABILITY" "Good"
+			(at 200 135.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "MF" "Texas Instruments"
+			(at 200 135.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PRICE" "0.39 USD"
+			(at 200 135.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTIUM_VALUE" "*"
+			(at 200 135.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(pin "9"
+			(uuid "d74d35a9-6bba-4694-ba05-2a80c4ca7e1d")
+		)
+		(pin "8"
+			(uuid "e5c04ae5-0e98-4cea-b272-79b608c25ad4")
+		)
+		(pin "5"
+			(uuid "5da96032-6115-49c7-b5fd-ac6e96b32f5a")
+		)
+		(pin "6"
+			(uuid "75003a80-7aa4-4a2e-ab64-67b884ec918a")
+		)
+		(pin "7"
+			(uuid "cd6117ed-c651-4f2c-83cd-cc4d253f22a5")
+		)
+		(pin "13"
+			(uuid "ad55ff2a-e1e9-4d55-a548-418be6afc1db")
+		)
+		(pin "10"
+			(uuid "91436c43-d4e3-4bab-b5af-8c855fca59ea")
+		)
+		(pin "11"
+			(uuid "5384bf84-c7ce-4757-a9b8-9d46acfdd9d5")
+		)
+		(pin "4"
+			(uuid "a6b9706e-f96d-45cd-872d-24d0158d9650")
+		)
+		(pin "1"
+			(uuid "e4a073a7-8a52-4066-bc49-419a166a8fc1")
+		)
+		(pin "3"
+			(uuid "8a9acc27-d364-4bea-ac71-aa910120ed9f")
+		)
+		(pin "12"
+			(uuid "9e146999-8272-42d9-a45d-80dcdacc62f7")
+		)
+		(pin "2"
+			(uuid "70491a8d-451c-4cf8-86eb-856833b06b48")
+		)
+		(pin "14"
+			(uuid "ca9b7542-97b5-4bce-bc97-06e1a4c73724")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "U103")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "TSR_ETC-altium-import:GND_POWER_GROUND")
+		(at 57.5 75.2072 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "129f0c4d-be9f-4e26-92ef-42ddbfd26457")
+		(property "Reference" "#PWR?"
+			(at 57.5 75.2072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 57.5 81.5572 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 57.5 75.2072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 57.5 75.2072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 57.5 75.2072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin ""
+			(uuid "27686916-561b-4eda-9661-baf8b83354d1")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "#PWR?")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "UA741CN opamp:root_0_Op Amp_UA741CN opamp.IntLib")
+		(at 50 177.5072 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1714bba7-10eb-416e-90a1-57d5bd8a3692")
+		(property "Reference" "U106"
+			(at 45 167.5072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "UA741CN"
+			(at 57.5 190.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Footprint" "DIP-8"
+			(at 50 177.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50 177.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "OpAmp"
+			(at 50 177.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "553eb4b4-612d-4638-9992-b1eabc17a4e8")
+		)
+		(pin "2"
+			(uuid "21e4a7bb-7097-479d-96bd-b40a2151b589")
+		)
+		(pin "3"
+			(uuid "01a6ef9c-eced-4228-ba00-c54ae45e16d3")
+		)
+		(pin "4"
+			(uuid "462e2ba4-e455-42e7-95b7-f8a0a94f357b")
+		)
+		(pin "5"
+			(uuid "1b717ed1-78d8-43b5-9a69-62c92f98177a")
+		)
+		(pin "6"
+			(uuid "d7e16603-e081-40a6-b251-352496481912")
+		)
+		(pin "7"
+			(uuid "a2161e44-9f7c-4e63-96d8-bb7650671ef0")
+		)
+		(pin "8"
+			(uuid "a60e9204-6cff-455d-a429-33f2b20716cb")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "U106")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SN74LS08N:root_0_SN74LS08N_SN74LS08N.IntLib")
+		(at 127.5 110.0072 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "17ba553b-06c4-439c-8019-1a9ba346b2b6")
+		(property "Reference" "U102"
+			(at 132.5 95.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "SN74LS08N"
+			(at 115 135.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Footprint" "DIP254P762X508-14"
+			(at 127.5 110.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127.5 110.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "AND Gate 4 Element 2 Input Bipolar 14-Pin Plastic DIP Tube"
+			(at 127.5 110.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PRICE" "0.43 USD"
+			(at 127.5 110.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "MF" "Texas Instruments"
+			(at 127.5 110.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGE" "DIP-14 Texas Instruments"
+			(at 127.5 110.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "MP" "SN74LS08N"
+			(at 127.5 110.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "AVAILABILITY" "Good"
+			(at 127.5 110.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTIUM_VALUE" "*"
+			(at 127.5 110.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(pin "11"
+			(uuid "f21dc783-fd7e-435f-972f-d8d1fa1e7c77")
+		)
+		(pin "8"
+			(uuid "7d98d99f-3fab-45ec-8305-45e32160ba3c")
+		)
+		(pin "6"
+			(uuid "1916f0fd-a904-4bfe-b5d7-72e154d86167")
+		)
+		(pin "3"
+			(uuid "1a36befc-b762-49a2-932b-83d5fe63856a")
+		)
+		(pin "7"
+			(uuid "102e7708-9b2b-4f04-8217-514df3ab774a")
+		)
+		(pin "13"
+			(uuid "97700276-c1ba-42db-9834-f61d6ad788be")
+		)
+		(pin "12"
+			(uuid "5b9b494c-0449-4cb3-b502-ba89162a3527")
+		)
+		(pin "10"
+			(uuid "cea3663d-d467-4ec5-9a09-2e04ab6acf4a")
+		)
+		(pin "9"
+			(uuid "f263f15f-610f-4766-b4b6-94110206b288")
+		)
+		(pin "5"
+			(uuid "47a0e85e-3266-4a8d-9776-99764621ff74")
+		)
+		(pin "4"
+			(uuid "2b1d1787-3658-4d62-b85b-0da14da1cffc")
+		)
+		(pin "2"
+			(uuid "35d6d785-3890-4cbc-8cd2-a3306c1bd138")
+		)
+		(pin "1"
+			(uuid "26511f43-b5e8-4528-8949-7574e2a9b870")
+		)
+		(pin "14"
+			(uuid "c508b2c9-675c-4f9d-a13c-0b0207fbd2c5")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "U102")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Miscellaneous Devices:root_1_Cap_Miscellaneous Devices.IntLib")
+		(at 157.46 135.0872 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1a914a01-4c30-4426-909d-39d2ee4cc8de")
+		(property "Reference" "C106"
+			(at 162.286 134.8332 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "1uF"
+			(at 162.286 137.3732 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "RAD-0.3"
+			(at 157.46 135.0872 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 157.46 135.0872 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Capacitor"
+			(at 157.46 135.0872 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHED" "8-Jun-2000"
+			(at 157.714 129.4992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONDATE" "17-Jul-2002"
+			(at 157.714 129.4992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONNOTE" "Re-released for DXP Platform."
+			(at 157.714 129.4992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEREFERENCE" "RAD-0.3"
+			(at 157.714 129.4992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHER" "Altium Limited"
+			(at 157.714 129.4992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEDESCRIPTION" "Radial Cap, Thru-Hole; 2 Leads; 0.3 in Pin Spacing"
+			(at 157.714 129.4992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTIUM_VALUE" "1uF"
+			(at 162.3 137.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(pin "1"
+			(uuid "2b32f157-29de-4d47-a678-b87552424026")
+		)
+		(pin "2"
+			(uuid "63dcfe57-7a38-4257-8cb1-2b28d79f6546")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "C106")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "UA741CN opamp:root_0_Op Amp_UA741CN opamp.IntLib")
+		(at 150 50.0072 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1d581452-a0c5-498a-9015-b3275599c3de")
+		(property "Reference" "U100"
+			(at 145 40.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "UA741CN"
+			(at 157.5 62.5072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Footprint" "DIP-8"
+			(at 150 50.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 150 50.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "OpAmp"
+			(at 150 50.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "230c7d1f-2e72-402c-b6c6-b8ea47fb566d")
+		)
+		(pin "2"
+			(uuid "3d3f3693-37a4-40c7-a4f0-1ec79ed3711b")
+		)
+		(pin "3"
+			(uuid "b9a0e627-c992-4eea-8614-02b6bcbb40ae")
+		)
+		(pin "4"
+			(uuid "856c15ed-c4d0-4246-aeec-a0285fcc34e5")
+		)
+		(pin "5"
+			(uuid "2e74e7ad-c715-4d45-88cc-681a858d9db2")
+		)
+		(pin "6"
+			(uuid "2caff6f7-0689-43c0-abc9-199352398664")
+		)
+		(pin "7"
+			(uuid "0bce158c-3d2f-4d0f-bcf4-ca17b5669d3f")
+		)
+		(pin "8"
+			(uuid "38cb657a-1399-4659-82a4-adb801832854")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "U100")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Miscellaneous Devices:root_0_Cap_Miscellaneous Devices.IntLib")
+		(at 204.92 99.9672 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "25665c46-c13d-4b3c-9c11-1885930a0a50")
+		(property "Reference" "C104"
+			(at 204.666 100.2212 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "0.1uF"
+			(at 204.666 107.3332 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "RAD-0.3"
+			(at 204.92 99.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 204.92 99.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Capacitor"
+			(at 204.92 99.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHED" "8-Jun-2000"
+			(at 204.92 99.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONDATE" "17-Jul-2002"
+			(at 204.92 99.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONNOTE" "Re-released for DXP Platform."
+			(at 204.92 99.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEREFERENCE" "RAD-0.3"
+			(at 204.92 99.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHER" "Altium Limited"
+			(at 204.92 99.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEDESCRIPTION" "Radial Cap, Thru-Hole; 2 Leads; 0.3 in Pin Spacing"
+			(at 204.92 99.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTIUM_VALUE" "0.1uF"
+			(at 204.666 109.8732 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(pin "2"
+			(uuid "59cc2141-ea5b-4534-8363-2ced10b670d6")
+		)
+		(pin "1"
+			(uuid "97f74863-2ff7-45fc-b2b2-5d8b00a0069d")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "C104")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Miscellaneous Devices:root_0_Cap_Miscellaneous Devices.IntLib")
+		(at 57.42 157.4672 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "32c21021-3c86-4931-ba39-a44ba5dbafda")
+		(property "Reference" "C108"
+			(at 57.166 157.7212 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "0.1uF"
+			(at 57.166 164.8332 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "RAD-0.3"
+			(at 57.42 157.4672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 57.42 157.4672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Capacitor"
+			(at 57.42 157.4672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHED" "8-Jun-2000"
+			(at 57.42 157.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONDATE" "17-Jul-2002"
+			(at 57.42 157.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONNOTE" "Re-released for DXP Platform."
+			(at 57.42 157.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEREFERENCE" "RAD-0.3"
+			(at 57.42 157.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHER" "Altium Limited"
+			(at 57.42 157.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEDESCRIPTION" "Radial Cap, Thru-Hole; 2 Leads; 0.3 in Pin Spacing"
+			(at 57.42 157.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTIUM_VALUE" "0.1uF"
+			(at 57.166 167.3732 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(pin "1"
+			(uuid "13e4a3d4-654f-4a98-bc82-590190034f1a")
+		)
+		(pin "2"
+			(uuid "6593646c-d11c-4b42-8298-7c665615e406")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "C108")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Miscellaneous Devices:root_0_Cap_Miscellaneous Devices.IntLib")
+		(at 77.42 32.4672 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "35ba3da1-f3b3-4f2f-abbe-a1ca2f081eb1")
+		(property "Reference" "C101"
+			(at 77.166 32.7212 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "0.1uF"
+			(at 77.166 39.8332 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "RAD-0.3"
+			(at 77.42 32.4672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 77.42 32.4672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Capacitor"
+			(at 77.42 32.4672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHED" "8-Jun-2000"
+			(at 77.42 32.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONDATE" "17-Jul-2002"
+			(at 77.42 32.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONNOTE" "Re-released for DXP Platform."
+			(at 77.42 32.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEREFERENCE" "RAD-0.3"
+			(at 77.42 32.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHER" "Altium Limited"
+			(at 77.42 32.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEDESCRIPTION" "Radial Cap, Thru-Hole; 2 Leads; 0.3 in Pin Spacing"
+			(at 77.42 32.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTIUM_VALUE" "0.1uF"
+			(at 77.5 40.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(pin "1"
+			(uuid "304270c4-3af4-48e7-aaf2-4fe49dd5296f")
+		)
+		(pin "2"
+			(uuid "eaa9e6ce-ceb5-40bb-aad3-797b7385488d")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "C101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Miscellaneous Devices:root_0_RPot_Miscellaneous Devices.IntLib_0")
+		(at 272.54 39.9672 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "37fd114b-0ad3-425d-a29a-bd60245716e3")
+		(property "Reference" "R102"
+			(at 275.842 42.2532 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "10K"
+			(at 275.842 44.7932 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "VR5"
+			(at 272.54 39.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 272.54 39.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Potentiometer"
+			(at 272.54 39.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHED" "8-Jun-2000"
+			(at 272.54 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONDATE" "17-Jul-2002"
+			(at 272.54 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONNOTE" "Re-released for DXP Platform."
+			(at 272.54 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEREFERENCE" "VR5"
+			(at 272.54 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHER" "Altium Limited"
+			(at 272.54 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEDESCRIPTION" "Variable Resistor, Thru-Hole; 3 Leads"
+			(at 272.54 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "SIM NOTE" "Enter the Resistance value and the set point into parameter fields."
+			(at 272.54 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "SET POSITION" "0.5"
+			(at 272.54 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTIUM_VALUE" "10K"
+			(at 275.842 47.3332 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(pin "2"
+			(uuid "ce6fdcab-9bf9-458e-9b86-0f0840006ce6")
+		)
+		(pin "1"
+			(uuid "a60a6456-f849-4299-a7f7-ae13b4697ff1")
+		)
+		(pin "3"
+			(uuid "178ff98f-a751-46bf-863a-f4f207a9e270")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "R102")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "TSR_ETC-altium-import:GND_POWER_GROUND")
+		(at 55 147.5072 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3c36bf7d-fe99-4226-b2d4-5e708659f2f2")
+		(property "Reference" "#PWR?"
+			(at 55 147.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 55 153.8572 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 55 147.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 55 147.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 55 147.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin ""
+			(uuid "34b948ff-32fd-441e-b6cb-b742f158cd01")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "#PWR?")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Miscellaneous Devices:root_0_Res3_Miscellaneous Devices.IntLib")
+		(at 47.34 59.9672 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3d98282b-c338-4992-b9b9-e7f0f8628173")
+		(property "Reference" "R104"
+			(at 47.086 61.4912 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "1K"
+			(at 47.086 66.0632 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "J1-0603"
+			(at 47.34 59.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 47.34 59.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 47.34 59.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHED" "8-Jun-2000"
+			(at 47.34 59.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONDATE" "29-May-2009"
+			(at 47.34 59.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONNOTE" "IPC-7351 Footprint Added."
+			(at 47.34 59.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEREFERENCE" "J1-0603"
+			(at 47.34 59.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHER" "Altium Limited"
+			(at 47.34 59.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEDESCRIPTION" "Chip Resistor"
+			(at 47.34 59.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTIUM_VALUE" "1K"
+			(at 47.086 66.0632 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(pin "1"
+			(uuid "e147f7cb-7490-4011-b81a-0066ea86be99")
+		)
+		(pin "2"
+			(uuid "3af3b05f-aa98-46bb-b8d8-d647604a98f3")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "R104")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Miscellaneous Devices:root_0_RPot_Miscellaneous Devices.IntLib_0")
+		(at 255.04 39.9672 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "444af3f6-f52e-4240-ae75-b7d92c2fa7b3")
+		(property "Reference" "R101"
+			(at 258.342 42.2532 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "10K"
+			(at 258.342 44.7932 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "VR5"
+			(at 255.04 39.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 255.04 39.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Potentiometer"
+			(at 255.04 39.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHED" "8-Jun-2000"
+			(at 255.04 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONDATE" "17-Jul-2002"
+			(at 255.04 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONNOTE" "Re-released for DXP Platform."
+			(at 255.04 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEREFERENCE" "VR5"
+			(at 255.04 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHER" "Altium Limited"
+			(at 255.04 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEDESCRIPTION" "Variable Resistor, Thru-Hole; 3 Leads"
+			(at 255.04 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "SIM NOTE" "Enter the Resistance value and the set point into parameter fields."
+			(at 255.04 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "SET POSITION" "0.5"
+			(at 255.04 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTIUM_VALUE" "10K"
+			(at 258.342 47.3332 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(pin "2"
+			(uuid "8fe57ffa-76c4-436c-a380-7ef179e3d947")
+		)
+		(pin "1"
+			(uuid "d8f7878d-5b3a-4207-b98f-50cbdc0196c6")
+		)
+		(pin "3"
+			(uuid "e7522391-2da7-4e54-8d18-6566901820a5")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "R101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Miscellaneous Devices:root_1_Res3_Miscellaneous Devices.IntLib")
+		(at 164.96 139.9672 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "447483e0-db7f-471e-98d3-f77b3f1a0444")
+		(property "Reference" "R106"
+			(at 168.516 134.6332 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "1K"
+			(at 166.484 129.2992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "J1-0603"
+			(at 164.96 139.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 164.96 139.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 164.96 139.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHED" "8-Jun-2000"
+			(at 166.484 129.2992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONDATE" "29-May-2009"
+			(at 166.484 129.2992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONNOTE" "IPC-7351 Footprint Added."
+			(at 166.484 129.2992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEREFERENCE" "J1-0603"
+			(at 166.484 129.2992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHER" "Altium Limited"
+			(at 166.484 129.2992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEDESCRIPTION" "Chip Resistor"
+			(at 166.484 129.2992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTIUM_VALUE" "1K"
+			(at 168.516 137.1732 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(pin "2"
+			(uuid "e34ab2f8-fb2e-4d1e-9c15-8a76769ebf02")
+		)
+		(pin "1"
+			(uuid "3cb1dba1-5ce2-4733-9f15-0c784b2e97ef")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "R106")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Miscellaneous Devices:root_0_Cap_Miscellaneous Devices.IntLib")
+		(at 57.42 107.4672 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "467ea83c-7641-4adb-ae83-8e77111b555b")
+		(property "Reference" "C105"
+			(at 57.166 107.7212 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "0.1uF"
+			(at 57.166 114.8332 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "RAD-0.3"
+			(at 57.42 107.4672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 57.42 107.4672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Capacitor"
+			(at 57.42 107.4672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHED" "8-Jun-2000"
+			(at 57.42 107.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONDATE" "17-Jul-2002"
+			(at 57.42 107.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONNOTE" "Re-released for DXP Platform."
+			(at 57.42 107.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEREFERENCE" "RAD-0.3"
+			(at 57.42 107.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHER" "Altium Limited"
+			(at 57.42 107.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEDESCRIPTION" "Radial Cap, Thru-Hole; 2 Leads; 0.3 in Pin Spacing"
+			(at 57.42 107.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTIUM_VALUE" "0.1uF"
+			(at 57.5 115.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(pin "1"
+			(uuid "0fb54c40-e450-4f16-811d-e1518ebb5694")
+		)
+		(pin "2"
+			(uuid "1416ed5d-6c01-4b83-a96d-8c0d19651a23")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "C105")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Miscellaneous Devices:root_0_RPot_Miscellaneous Devices.IntLib_0")
+		(at 235.04 39.9672 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4e6fdd86-828a-475c-b8bf-c2d185c2a827")
+		(property "Reference" "R100"
+			(at 238.342 42.2532 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "10K"
+			(at 238.342 44.7932 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "VR5"
+			(at 235.04 39.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 235.04 39.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Potentiometer"
+			(at 235.04 39.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHED" "8-Jun-2000"
+			(at 235.04 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONDATE" "17-Jul-2002"
+			(at 235.04 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONNOTE" "Re-released for DXP Platform."
+			(at 235.04 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEREFERENCE" "VR5"
+			(at 235.04 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHER" "Altium Limited"
+			(at 235.04 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEDESCRIPTION" "Variable Resistor, Thru-Hole; 3 Leads"
+			(at 235.04 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "SIM NOTE" "Enter the Resistance value and the set point into parameter fields."
+			(at 235.04 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "SET POSITION" "0.5"
+			(at 235.04 39.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTIUM_VALUE" "10K"
+			(at 238.342 47.3332 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(pin "1"
+			(uuid "6fb8e925-7ef6-45fe-a097-f4cd7696a4b1")
+		)
+		(pin "2"
+			(uuid "93795c80-5535-4b05-a989-397a68f9ebb9")
+		)
+		(pin "3"
+			(uuid "f6b60107-d951-410a-97ff-9a190f36da58")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "R100")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Miscellaneous Devices:root_1_Res3_Miscellaneous Devices.IntLib")
+		(at 54.96 72.6672 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "51186925-734b-479f-988c-5529d9cab456")
+		(property "Reference" "R105"
+			(at 50 70.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "1K"
+			(at 56.484 61.9992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "J1-0603"
+			(at 54.96 72.6672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 54.96 72.6672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 54.96 72.6672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHED" "8-Jun-2000"
+			(at 56.484 61.9992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONDATE" "29-May-2009"
+			(at 56.484 61.9992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONNOTE" "IPC-7351 Footprint Added."
+			(at 56.484 61.9992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEREFERENCE" "J1-0603"
+			(at 56.484 61.9992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHER" "Altium Limited"
+			(at 56.484 61.9992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEDESCRIPTION" "Chip Resistor"
+			(at 56.484 61.9992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTIUM_VALUE" "1K"
+			(at 58.516 69.8732 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(pin "1"
+			(uuid "f086ffa0-43d4-4898-ae00-63896fe85ddf")
+		)
+		(pin "2"
+			(uuid "1085ea1a-34eb-420b-bece-9a2036294729")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "R105")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SN74LS32N:root_0_SN74LS32N_SN74LS32N.IntLib")
+		(at 105 162.5072 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5644c7e8-98d8-4071-835c-7962eda68945")
+		(property "Reference" "U105"
+			(at 99.217 145.2092 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "SN74LS32N"
+			(at 107.5 190.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Footprint" "DIP254P762X508-14"
+			(at 105 162.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105 162.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "IC GATE OR 4CH 2-INP 14-DIP"
+			(at 105 162.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PRICE" "0.39 USD"
+			(at 105 162.5072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "MF" "Texas Instruments"
+			(at 105 162.5072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGE" "DIP-14 Texas Instruments"
+			(at 105 162.5072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "MP" "SN74LS32N"
+			(at 105 162.5072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "AVAILABILITY" "Good"
+			(at 105 162.5072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTIUM_VALUE" "*"
+			(at 105 162.5072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(pin "11"
+			(uuid "d52d0701-1157-43e9-b8c5-635b7b46d61a")
+		)
+		(pin "8"
+			(uuid "b281b99d-d91f-4ffe-9d94-1504038e3ca8")
+		)
+		(pin "6"
+			(uuid "ef779ba6-db41-44e0-a7f0-fb28f131d0dc")
+		)
+		(pin "3"
+			(uuid "11f17061-92e5-4205-8f6d-296dfd6061e0")
+		)
+		(pin "7"
+			(uuid "f2ab60d5-3f0d-4b56-bac6-1480f27a8a2d")
+		)
+		(pin "13"
+			(uuid "67f06c2d-3a6c-4bb9-a0c0-581fb76f689b")
+		)
+		(pin "12"
+			(uuid "387bd6d8-c448-451f-9b58-32d3d7f28aa5")
+		)
+		(pin "10"
+			(uuid "ce2677a4-4b91-4d9c-b53c-d42bdb5dcf69")
+		)
+		(pin "9"
+			(uuid "73b483dc-f14c-4cf1-b2d7-8a960c75ef37")
+		)
+		(pin "5"
+			(uuid "09d86361-d8b3-4a94-ad25-33a8d33d4c4f")
+		)
+		(pin "4"
+			(uuid "162ebfbe-5b89-44ea-90e0-216d2c93f2f5")
+		)
+		(pin "2"
+			(uuid "2a737dff-a870-42b0-9d15-0a8f4a5cb661")
+		)
+		(pin "1"
+			(uuid "35d2fd4f-43b8-49e1-89f0-1e8e18fc78f0")
+		)
+		(pin "14"
+			(uuid "467cc525-1cfd-4079-8cb9-30ce00a11d67")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "U105")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "TSR_ETC-altium-import:GND_POWER_GROUND")
+		(at 162.5 142.5072 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "586377db-78a6-4ef7-add5-da29c1b05a85")
+		(property "Reference" "#PWR?"
+			(at 162.5 142.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 162.5 148.8572 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 162.5 142.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.5 142.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 162.5 142.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin ""
+			(uuid "449fc29f-e86e-4064-b656-f6310329f295")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "#PWR?")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Miscellaneous Devices:root_2_D Schottky_Miscellaneous Devices.IntLib")
+		(at 102.62 45.0472 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "64df3421-e787-4dcc-9cf0-194fb918671c")
+		(property "Reference" "D100"
+			(at 99.318 39.7132 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "D Schottky"
+			(at 99.318 47.8412 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "SMB"
+			(at 102.62 45.0472 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 102.62 45.0472 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Schottky Diode"
+			(at 102.62 45.0472 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHED" "8-Jun-2000"
+			(at 94.492 39.7132 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONDATE" "17-Jul-2002"
+			(at 94.492 39.7132 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONNOTE" "Re-released for DXP Platform."
+			(at 94.492 39.7132 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEREFERENCE" "SMB"
+			(at 94.492 39.7132 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHER" "Altium Limited"
+			(at 94.492 39.7132 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEDESCRIPTION" "DO-214-AA/SMB; 2 C-Bend Leads; Body 5.3 x 3.6 mm, inc. leads (LxW)"
+			(at 94.492 39.7132 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "CODE_JEDEC" "DO-214-AA"
+			(at 94.492 39.7132 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f24a3e96-51ae-4567-a7b8-4e290b59aede")
+		)
+		(pin "2"
+			(uuid "1dfd12fc-d3b4-4e84-b4a7-d0b6f0859fc6")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "D100")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "UA741CN opamp:root_0_Op Amp_UA741CN opamp.IntLib")
+		(at 67.5 57.5072 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8e9b1403-7e73-4d6a-af8b-c7b39b29b795")
+		(property "Reference" "U101"
+			(at 62.5 47.5072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "UA741CN"
+			(at 75 70.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Footprint" "DIP-8"
+			(at 67.5 57.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 67.5 57.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "OpAmp"
+			(at 67.5 57.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bba3b03f-7b7d-46d7-b83f-51399b2675be")
+		)
+		(pin "2"
+			(uuid "0a97ce72-13e9-4e4c-8870-2d735f44f0a4")
+		)
+		(pin "3"
+			(uuid "2f17a211-5463-450e-9451-b239c6501667")
+		)
+		(pin "4"
+			(uuid "3d7a94f5-9bf2-454b-ad52-14e023841183")
+		)
+		(pin "5"
+			(uuid "98c3f397-84a9-4d08-bc4f-5ca81883fa8c")
+		)
+		(pin "6"
+			(uuid "83f1e39c-6ff2-45af-9090-4d88d5a39705")
+		)
+		(pin "7"
+			(uuid "9f3dbcef-ca31-4ddf-9ea3-aa63efd2f971")
+		)
+		(pin "8"
+			(uuid "9f3f7571-0142-43d1-8629-d8434cc6afd4")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "U101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "TSR_ETC-altium-import:GND_POWER_GROUND")
+		(at 87.5 35.0072 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "93dcf7c1-298b-4c2b-a64a-58af57bd42ab")
+		(property "Reference" "#PWR?"
+			(at 87.5 35.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 87.5 41.3572 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 87.5 35.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 87.5 35.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 87.5 35.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin ""
+			(uuid "861cff68-b9e6-46c3-b98d-72d074a08057")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "#PWR?")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "TSR_ETC-altium-import:GND_POWER_GROUND")
+		(at 120 142.5072 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "985c0b79-a0e4-46f4-acd9-061acfbd6949")
+		(property "Reference" "#PWR?"
+			(at 120 142.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 120 148.8572 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 120 142.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 120 142.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 120 142.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin ""
+			(uuid "fc4c5fd0-82a7-43b6-beb1-1b568955cbea")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "#PWR?")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Miscellaneous Devices:root_1_Cap_Miscellaneous Devices.IntLib")
+		(at 105.16 60.0872 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a6e9efdb-4b7e-4513-8b53-884ef28f3699")
+		(property "Reference" "C102"
+			(at 109.986 59.8332 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "11uF"
+			(at 109.986 62.3732 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "RAD-0.3"
+			(at 105.16 60.0872 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105.16 60.0872 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Capacitor"
+			(at 105.16 60.0872 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHED" "8-Jun-2000"
+			(at 105.414 54.4992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONDATE" "17-Jul-2002"
+			(at 105.414 54.4992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONNOTE" "Re-released for DXP Platform."
+			(at 105.414 54.4992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEREFERENCE" "RAD-0.3"
+			(at 105.414 54.4992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHER" "Altium Limited"
+			(at 105.414 54.4992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEDESCRIPTION" "Radial Cap, Thru-Hole; 2 Leads; 0.3 in Pin Spacing"
+			(at 105.414 54.4992 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTIUM_VALUE" "11uF"
+			(at 110 62.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(pin "1"
+			(uuid "62ac20f2-4dc7-4e6e-b81c-212b1960a77f")
+		)
+		(pin "2"
+			(uuid "4f648eeb-6928-40b0-ba91-ce209fe976ee")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "C102")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Miscellaneous Devices:root_0_Cap_Miscellaneous Devices.IntLib")
+		(at 157.42 24.9672 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a8ebea08-f189-458c-943b-27f60a1a91ea")
+		(property "Reference" "C100"
+			(at 157.166 25.2212 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "0.1uF"
+			(at 157.166 32.3332 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "RAD-0.3"
+			(at 157.42 24.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 157.42 24.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Capacitor"
+			(at 157.42 24.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHED" "8-Jun-2000"
+			(at 157.42 24.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONDATE" "17-Jul-2002"
+			(at 157.42 24.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONNOTE" "Re-released for DXP Platform."
+			(at 157.42 24.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEREFERENCE" "RAD-0.3"
+			(at 157.42 24.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHER" "Altium Limited"
+			(at 157.42 24.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEDESCRIPTION" "Radial Cap, Thru-Hole; 2 Leads; 0.3 in Pin Spacing"
+			(at 157.42 24.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTIUM_VALUE" "0.1uF"
+			(at 157.5 32.5072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(pin "2"
+			(uuid "68701a7f-d8d7-4797-b4db-a46c2b6d43d5")
+		)
+		(pin "1"
+			(uuid "65b4210a-d468-48c5-b461-590814470ff2")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "C100")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "TSR_ETC-altium-import:GND_POWER_GROUND")
+		(at 55 192.5072 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c76fd1d0-6b6d-44f6-8b4b-252b8c4f4df0")
+		(property "Reference" "#PWR?"
+			(at 55 192.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 55 198.8572 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 55 192.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 55 192.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 55 192.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin ""
+			(uuid "88ffa0dc-e1d0-44b5-a9f9-041b992b42e3")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "#PWR?")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Miscellaneous Devices:root_0_Res3_Miscellaneous Devices.IntLib")
+		(at 97.34 52.4672 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d0e789bf-8a07-4693-94c4-b8d6443dc009")
+		(property "Reference" "R103"
+			(at 97.086 53.9912 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "100K"
+			(at 94.292 53.9912 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "J1-0603"
+			(at 97.34 52.4672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 97.34 52.4672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 97.34 52.4672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHED" "8-Jun-2000"
+			(at 94.292 53.9912 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONDATE" "29-May-2009"
+			(at 94.292 53.9912 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONNOTE" "IPC-7351 Footprint Added."
+			(at 94.292 53.9912 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEREFERENCE" "J1-0603"
+			(at 94.292 53.9912 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHER" "Altium Limited"
+			(at 94.292 53.9912 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEDESCRIPTION" "Chip Resistor"
+			(at 94.292 53.9912 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTIUM_VALUE" "100K"
+			(at 97.086 58.5632 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(pin "1"
+			(uuid "d3dd65b3-3366-48ad-938c-9ab85bc336c6")
+		)
+		(pin "2"
+			(uuid "430f3082-4707-4019-8b0b-2fbcf311f1a3")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "R103")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "TSR_ETC-altium-import:GND_POWER_GROUND")
+		(at 137.5 85.0072 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d589a7a5-bf9e-4633-a3ca-51d69c6cf0c8")
+		(property "Reference" "#PWR?"
+			(at 137.5 85.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 137.5 91.3572 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 137.5 85.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 137.5 85.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 137.5 85.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin ""
+			(uuid "e5b35517-f0ed-4e8d-8e80-c28577ce6c3c")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "#PWR?")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "TSR_ETC-altium-import:GND_POWER_GROUND")
+		(at 67.5 160.0072 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d6fb51ae-2017-43e2-a74d-79752c6be390")
+		(property "Reference" "#PWR?"
+			(at 67.5 160.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 67.5 166.3572 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 67.5 160.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 67.5 160.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 67.5 160.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin ""
+			(uuid "e3a8a030-a5fe-4063-83f6-d8f052ddbd9d")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "#PWR?")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "TSR_ETC-altium-import:GND_POWER_GROUND")
+		(at 167.5 27.5072 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "db3b53f1-3026-4a30-bc06-5dddf1f09f95")
+		(property "Reference" "#PWR?"
+			(at 167.5 27.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 167.5 33.8572 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 167.5 27.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 167.5 27.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 167.5 27.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin ""
+			(uuid "dbf24da6-592d-438d-b9bc-d874c04db78e")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "#PWR?")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Miscellaneous Devices:root_0_Cap_Miscellaneous Devices.IntLib")
+		(at 110.04 139.9672 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e38080c4-a925-48b7-8112-f2bc1c8f069c")
+		(property "Reference" "C107"
+			(at 109.786 140.2212 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "0.1uF"
+			(at 109.786 147.3332 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "RAD-0.3"
+			(at 110.04 139.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 110.04 139.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Capacitor"
+			(at 110.04 139.9672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHED" "8-Jun-2000"
+			(at 110.04 139.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONDATE" "17-Jul-2002"
+			(at 110.04 139.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONNOTE" "Re-released for DXP Platform."
+			(at 110.04 139.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEREFERENCE" "RAD-0.3"
+			(at 110.04 139.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHER" "Altium Limited"
+			(at 110.04 139.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEDESCRIPTION" "Radial Cap, Thru-Hole; 2 Leads; 0.3 in Pin Spacing"
+			(at 110.04 139.9672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTIUM_VALUE" "0.1uF"
+			(at 112.5 142.5072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(pin "1"
+			(uuid "b700e427-afa7-47ee-b92e-9b69b74dc13e")
+		)
+		(pin "2"
+			(uuid "60c73dcf-ba7b-4dac-875d-2eb72908bfd9")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "C107")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Miscellaneous Devices:root_0_Cap_Miscellaneous Devices.IntLib")
+		(at 127.42 82.4672 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e9fcab1e-873f-4e61-87f9-e53c3f82e00f")
+		(property "Reference" "C103"
+			(at 127.166 82.7212 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "0.1uF"
+			(at 127.166 89.8332 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "RAD-0.3"
+			(at 127.42 82.4672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127.42 82.4672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Capacitor"
+			(at 127.42 82.4672 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHED" "8-Jun-2000"
+			(at 127.42 82.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONDATE" "17-Jul-2002"
+			(at 127.42 82.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "LATESTREVISIONNOTE" "Re-released for DXP Platform."
+			(at 127.42 82.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEREFERENCE" "RAD-0.3"
+			(at 127.42 82.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PUBLISHER" "Altium Limited"
+			(at 127.42 82.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGEDESCRIPTION" "Radial Cap, Thru-Hole; 2 Leads; 0.3 in Pin Spacing"
+			(at 127.42 82.4672 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTIUM_VALUE" "0.1uF"
+			(at 127.5 90.0072 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(pin "1"
+			(uuid "8feef14a-67ae-4047-a82d-05ead738888e")
+		)
+		(pin "2"
+			(uuid "25eed591-5e63-444a-95ac-6cd45c0ad21d")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "C103")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "TSR_ETC-altium-import:GND_POWER_GROUND")
+		(at 155 65.0072 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ed32d8ce-be6a-4509-8f04-437a0bac5956")
+		(property "Reference" "#PWR?"
+			(at 155 65.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 155 71.3572 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 155 65.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 155 65.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 155 65.0072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin ""
+			(uuid "9554aad3-b611-45a2-ae61-f0325650ca5d")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "#PWR?")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "TSR_ETC-altium-import:GND_POWER_GROUND")
+		(at 265 47.5872 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "efe20eae-b0c2-4286-a736-4a73bb091ca0")
+		(property "Reference" "#PWR?"
+			(at 265 47.5872 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 265 53.9372 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 265 47.5872 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 265 47.5872 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 265 47.5872 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin ""
+			(uuid "55e8ea8d-8333-467a-9c13-0cd5ecda09ab")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "#PWR?")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "TSR_ETC-altium-import:GND_POWER_GROUND")
+		(at 107.7 62.6272 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f43ceaa3-bd36-4d39-a2fd-f21c91ee2c8b")
+		(property "Reference" "#PWR?"
+			(at 107.7 62.6272 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 107.7 68.9772 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 107.7 62.6272 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 107.7 62.6272 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 107.7 62.6272 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin ""
+			(uuid "6b53d93c-49a3-4096-b2ce-abe1917b10ab")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "#PWR?")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "TSR_ETC-altium-import:GND_POWER_GROUND")
+		(at 105 192.5072 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f64b8766-a758-4b7c-aa84-2768e757875c")
+		(property "Reference" "#PWR?"
+			(at 105 192.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 105 198.8572 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 105 192.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105 192.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 105 192.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin ""
+			(uuid "5c722521-bc0f-4a9d-bdc0-1c3eb50690d9")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "#PWR?")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "TSR_ETC-altium-import:GND_POWER_GROUND")
+		(at 215 102.5072 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f8c4c889-9efd-4bba-8679-5f943bf396ef")
+		(property "Reference" "#PWR?"
+			(at 215 102.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 215 108.8572 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 215 102.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 215 102.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 215 102.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin ""
+			(uuid "1bc28958-5f7c-4b90-a987-417a1c5db6e3")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "#PWR?")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "TSR_ETC-altium-import:GND_POWER_GROUND")
+		(at 72.5 72.5072 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fbfe3ea2-867c-41d7-8ce7-99a0ef8c58c3")
+		(property "Reference" "#PWR?"
+			(at 72.5 72.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 72.5 78.8572 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 72.5 72.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 72.5 72.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 72.5 72.5072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin ""
+			(uuid "5b06c88c-3f9f-45a5-97fa-6c33ec4653ff")
+		)
+		(instances
+			(project "TSR_ETC"
+				(path "/f07567f7-e384-46a7-b85d-357792954f74/3331c94d-84c1-4a75-b192-ea72b81ea04e"
+					(reference "#PWR?")
+					(unit 1)
+				)
+			)
+		)
+	)
+)

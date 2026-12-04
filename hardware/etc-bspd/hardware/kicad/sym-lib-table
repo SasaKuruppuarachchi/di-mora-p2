@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 0)
+  (lib (name "TSR_ETC-altium-import")(type "KiCad")(uri "${KIPRJMOD}/TSR_ETC-altium-import.kicad_sym")(options "")(descr ""))
+)

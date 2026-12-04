@@ -1,0 +1,108 @@
+# DI-MORA P2: electrical & systems (Team SHARK Racing, 2017-18)
+
+Electrical, electronics and systems work for **DI-MORA P2**, the Formula Student Class 1 car that
+**Team SHARK Racing** (University of Moratuwa, Sri Lanka) designed, built and raced at **Formula Student UK 2018**,
+Silverstone. The 2018 files were scattered across old backups; in 2026 they were recovered, converted to open formats
+where possible, and documented here. Some parts are original, some recovered, and some reconstructed: the
+[status table](#subsystems-and-status) says which.
+
+![DI-MORA P2 render](docs/img/architecture/car_render_project_progress_card_tsr_bd.jpg)
+
+| The lit dash at the unveiling | The ETC + BSPD board as built (April 2018) | On-board, gear digit reading "2" |
+|---|---|---|
+| ![Dash](docs/img/photos/cockpit-dash-lit.jpg) | ![ETC board](docs/img/photos/etc-bspd-pcb-assembled.jpg) | ![Onboard](docs/img/photos/onboard-gear-indicator.jpg) |
+
+## The car
+
+| | |
+|---|---|
+| Engine | Yamaha MT-07, 689 cc parallel twin, naturally aspirated, 65 bhp / 62 Nm, dry sump |
+| ECU | Haltech Elite 1500 (speed-density, tuned on a dynamometer) |
+| Chassis | 4130 steel tube space frame, carbon-fibre body |
+| Drivetrain | Chain, limited-slip differential |
+| Shifting | Steering-wheel paddles driving custom solenoid clutch and gear actuators |
+| Throttle | Electronic throttle control (Bosch DV-E5 40 mm) with a hard-wired BSPD |
+| Mass | **209 kg** at FSUK 2018 scrutineering (target 210 kg) |
+
+### FSUK 2018 results (car #44)
+
+| Overall | Design | Endurance | Skid pad | Acceleration |
+|---|---|---|---|---|
+| **33rd** | 22nd | 22nd (completed) | 11th | 26th |
+
+More in [`docs/results.md`](docs/results.md).
+
+## Architecture in one picture
+
+Two separate CAN buses keep engine-critical traffic away from everything else:
+
+* **CAN0** carries the **Haltech Elite 1500 ECU** and the main control board.
+* **CAN1** (DAQ / auxiliary) carries the main control board, the **dashboard** (Teensy 3.5), the **ETC + BSPD**
+  unit (Teensy 3.2), the **gear control unit** for the solenoids, and **four wheel sensor boards** (Teensy 3.2:
+  wheel speed, damper travel, tyre temperature, brake-disc temperature).
+
+The **main control board** (Teensy 3.6, two native CAN controllers) is the only node on both buses. It also carries
+the GPS, an absolute-orientation IMU, data logging, power management (LT3501 buck, ACS713 current sensors) and a
+900 MHz XTend telemetry radio to a C# logger on a pit laptop.
+
+```mermaid
+flowchart LR
+  ECU["Haltech Elite 1500 ECU"] <-- CAN0 --> MB["Main control board<br/>Teensy 3.6, GPS, IMU, logging"]
+  MB <-- CAN1 --> DASH["Dashboard<br/>Teensy 3.5"]
+  MB <-- CAN1 --> ETC["ETC + BSPD<br/>Teensy 3.2"]
+  MB <-- CAN1 --> GCU["Gear control unit<br/>(solenoids)"]
+  MB <-- CAN1 --> WB["4x wheel sensor boards<br/>Teensy 3.2"]
+  MB -. "XTend 900 MHz" .-> PIT["Pit laptop logger"]
+```
+
+Nodes, buses, sensors and their purpose: [`docs/architecture.md`](docs/architecture.md) and
+[`docs/sensors.csv`](docs/sensors.csv).
+
+## Subsystems and status
+
+| Subsystem | Where | Status | What is there |
+|---|---|---|---|
+| ETC + BSPD board | [`hardware/etc-bspd/`](hardware/etc-bspd/) | **Original** (Altium, Jan 2018) + **converted** to KiCad 9 in 2026 | Schematics, placed (unrouted) PCB, BOM, netlist-verified KiCad conversion, circuit description, revision history, design review. The routed April 2018 revision survives only as a photo and a screenshot. |
+| Tyre-temperature prototype (Grid-EYE) | [`daq/legacy-2018/tyre-thermal/`](daq/legacy-2018/tyre-thermal/) | **Original** code (Nov 2017 - Feb 2018), unchanged | Arduino sketches, Processing bicubic viewer, 2026 code review |
+| Whole-car CAD | [`cad/`](cad/) | **Recovered** in 2026 from the SolidWorks display cache | Car GLB/STL, meshes of the team-designed frame, dash, steering wheel, paddle shifter and gear actuator, renders, a web viewer |
+| Solenoid clutch and gear actuators | [`docs/solenoid/`](docs/solenoid/), [`cad/`](cad/) | **Recovered** (2018 figures, CAD mesh) + coil calculator **reconstructed** in 2026 | Trade study, 2018 hand calc reproduced in copper and recomputed for the aluminium coils, Maxwell results |
+| Dashboard and steering wheel | [`cad/`](cad/), [`docs/architecture.md`](docs/architecture.md) | **Recovered** CAD mesh and photos | No PCB or firmware survives |
+| System architecture and sensor list | [`docs/`](docs/) | **Reconstructed** in 2026 from the 2018 report, slides and notebook | Architecture write-up, sensor CSV, results |
+| DAQ: main board, wheel boards, power board, logger | [`daq/`](daq/) | 2018 files **lost** (images only); **reconstructed** in 2026 | See `daq/` (work in progress) |
+| Gear-control driver, ETC firmware, wire harness, Haltech tune | - | **Not recovered** | - |
+
+## Renders
+
+| Whole car | Solenoid gear actuator | Steering wheel and paddles |
+|---|---|---|
+| ![Car](cad/renders/car_iso.png) | ![Gear actuator](cad/renders/sub_gear_actuator.png) | ![Wheel](cad/renders/sub_steering_wheel.png) |
+
+To spin the car in 3D: `cd cad && python3 -m http.server`, then open `http://localhost:8000/viewer.html`.
+
+## Repository layout
+
+```
+hardware/etc-bspd/     ETC + BSPD board: Altium originals, KiCad 9 conversion, exports, docs
+cad/                   recovered meshes (GLB/STL), renders, viewer.html, extraction script
+docs/                  architecture.md, sensors.csv, results.md, solenoid/ (coil calculator), img/
+daq/legacy-2018/       original 2017-18 DAQ code (tyre-thermal)
+daq/                   2026 DAQ reconstruction (hardware/, firmware/, software/, spec/)
+LICENSES/              licence texts
+```
+
+## Licences
+
+* Hardware design files: **CERN-OHL-P-2.0**
+* Code: **MIT**
+* Documentation, figures, photos and renders: **CC-BY-4.0**
+
+See [`LICENSE`](LICENSE) for which files fall under which licence and for the third-party exceptions (vendor models
+in the whole-car mesh). Nothing here is certified for use on a vehicle.
+
+## Credits
+
+**Team SHARK Racing, University of Moratuwa** (2017-18 season). The car, its photos and the 2018 figures are the
+team's work.
+
+Electrical and systems design, and the 2026 recovery: Sasanka Kuruppuarachchi
+([@SasaKuruppuarachchi](https://github.com/SasaKuruppuarachchi)), Chief Electrical & Systems Engineer.

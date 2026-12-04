@@ -1,0 +1,42 @@
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# KiCad
+*-backups/
+*.lck
+~*.lck
+*.kicad_prl
+fp-info-cache
+_autosave-*
+\#auto_saved_files#
+
+# Altium
+History/
+__Previews/
+Project Logs for */
+Project Outputs for */
+*.PrjPcbStructure.bak
+*.SchDocPreview
+*.PcbDocPreview
+
+# Arduino / Processing build output
+daq/legacy-2018/**/application.*/
+daq/legacy-2018/**/build/
+daq/legacy-2018/**/*.hex
+daq/legacy-2018/**/*.elf
+
+# Not redistributable (commercial font rasterised by Processing)
+*.vlw
+GUI_BUILDER_DATA/
+
+# Unzipped whole-car STL (ship the .zip only)
+cad/mesh/Chassis_ColumnMount.stl
