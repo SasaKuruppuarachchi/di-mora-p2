@@ -1,0 +1,28 @@
+# Text files: normalise line endings
+*.md          text eol=lf
+*.csv         text eol=lf
+*.py          text eol=lf
+*.html        text eol=lf
+*.kicad_*     text eol=lf
+*.net         text eol=lf
+*.svg         text eol=lf
+
+# 2017-18 originals: store byte-for-byte (mixed CRLF/LF line endings as found)
+daq/legacy-2018/**/*.ino   -text
+daq/legacy-2018/**/*.pde   -text
+*.PrjPcb                   -text
+*.PrjPcbStructure          -text
+
+# Binary design and mesh files: never diff or convert
+*.SchDoc      binary
+*.PcbDoc      binary
+*.glb         binary
+*.stl         binary
+*.zip         binary
+*.pdf         binary
+*.png         binary
+*.jpg         binary
+
+# GitHub language statistics: exports and meshes are not source
+hardware/**/exports/**  linguist-generated
+cad/mesh/**             linguist-generated

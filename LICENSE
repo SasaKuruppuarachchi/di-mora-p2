@@ -1,0 +1,39 @@
+DI-MORA P2 electrical & systems (Team SHARK Racing, University of Moratuwa, 2017-18)
+Copyright (c) 2017-2026 Sasanka Kuruppuarachchi and Team SHARK Racing, University of Moratuwa
+
+This repository uses three licences, chosen by the kind of file. The full texts are in LICENSES/.
+
+1. Hardware design files: CERN Open Hardware Licence Version 2 - Permissive (CERN-OHL-P-2.0)
+   LICENSES/CERN-OHL-P-2.0.txt
+   - hardware/       (Altium originals, KiCad files, BOMs, netlists, layout exports)
+   - cad/mesh/subassemblies/   (team-designed mechanical parts)
+   - daq/hardware/   (if present)
+
+2. Software: MIT License
+   LICENSES/MIT.txt
+   - daq/legacy-2018/ code (Arduino .ino, Processing .pde, Python)
+   - docs/solenoid/coil_calc.py, cad/scripts/
+   - daq/firmware/ and daq/software/ (if present)
+
+3. Documentation and images: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+   LICENSES/CC-BY-4.0.txt
+   - all Markdown, CSV data tables, photos, figures and renders: docs/, cad/renders/,
+     cad/README.md, hardware/*/docs/ and READMEs anywhere
+   - (the schematic/PCB/BOM exports in hardware/*/exports/ are part of the hardware
+     design and follow licence 1)
+   - Attribution: "Team SHARK Racing, University of Moratuwa" (photos and 2018 figures);
+     "Sasanka Kuruppuarachchi / Team SHARK Racing" (2026 documentation)
+
+If a file or folder carries its own licence notice, that notice applies.
+
+Exceptions and third-party material
+- cad/mesh/Chassis_ColumnMount.glb and Chassis_ColumnMount.stl.zip (the whole car) contain
+  low-fidelity display meshes of bought-in parts (Haltech, Tilton, Bosch, Adafruit, Yamaha
+  engine, switches, E-stop and others). Those shapes belong to their manufacturers and are
+  NOT licensed by this repository; they are included only as visual context.
+- daq/legacy-2018/tyre-thermal/viewer: the bicubic interpolation follows Paul Breeuwsma's
+  public "Cubic interpolation" example; keep that credit (see its docs/code-review.md).
+- Product names and logos are trademarks of their owners.
+
+No warranty. This is archival student racing hardware; nothing here is certified for use
+on a vehicle.

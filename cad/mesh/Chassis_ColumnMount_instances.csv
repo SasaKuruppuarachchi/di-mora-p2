@@ -1,0 +1,130 @@
+component_path,file,status,triangles
+chassis 5.8-1,chassis 5.8.SLDPRT,ok,52727
+Part2-1,Part2.sldprt,NO CACHED TESSELLATION (only B-rep in file),0
+Part1-1,Part1.sldprt,ok,1254
+Steering rack assembly-1@Chassis_ColumnMount/Housing-1,Housing.SLDPRT,ok,366
+Steering rack assembly-1@Chassis_ColumnMount/Shaft-1,Shaft.SLDPRT,ok,152
+Steering rack assembly-1@Chassis_ColumnMount/heavy hex jam nut_ai-1,heavy hex jam nut_ai.sldprt,MISSING (file not in archive),0
+Steering rack assembly-1@Chassis_ColumnMount/heavy hex jam nut_ai-3,heavy hex jam nut_ai.sldprt,MISSING (file not in archive),0
+Seat-new-1,Seat-new.SLDPRT,ok,27218
+Dash-1@Chassis_ColumnMount/8 neopixel-1,8 neopixel.SLDPRT,ok,1232
+Dash-1@Chassis_ColumnMount/TopPlate1-4,TopPlate1.SLDPRT,ok,128
+Dash-1@Chassis_ColumnMount/BasePlate-4,BasePlate.SLDPRT,ok,408
+Dash-1@Chassis_ColumnMount/8 neopixel-2,8 neopixel.SLDPRT,ok,1232
+Dash-1@Chassis_ColumnMount/8 neopixel-3,8 neopixel.SLDPRT,ok,1232
+Dash-1@Chassis_ColumnMount/8 neopixel-4,8 neopixel.SLDPRT,ok,1232
+Dash-1@Chassis_ColumnMount/AdafruitRdig7Seg-1,AdafruitRdig7Seg.SLDPRT,ok,3144
+Dash-1@Chassis_ColumnMount/Gear Digit-1,Gear Digit.SLDPRT,ok,1858
+Dash-1@Chassis_ColumnMount/E-Stop_Assembled-1@Dash/E-Stop Base^E-Stop_Assembled-1,E-Stop Base^E-Stop_Assembled.sldprt,MISSING (file not in archive),0
+Dash-1@Chassis_ColumnMount/E-Stop_Assembled-1@Dash/E-Stop Button^E-Stop_Assembled-1,E-Stop Button^E-Stop_Assembled.sldprt,MISSING (file not in archive),0
+Dash-1@Chassis_ColumnMount/E-Stop_Assembled-1@Dash/Cable_1^E-Stop_Assembled-1@E-Stop_Assembled/Cable^Cable_1_E-Stop_Assembled-1,Cable^Cable_1_E-Stop_Assembled.sldprt,MISSING (file not in archive),0
+Dash-1@Chassis_ColumnMount/Boton azul-1,Boton azul.SLDPRT,ok,2676
+Dash-1@Chassis_ColumnMount/DisplayOLED-1,DisplayOLED.SLDPRT,ok,244
+Dash-1@Chassis_ColumnMount/3 switches and indicators mounted-2,3 switches and indicators mounted.SLDPRT,ok,21492
+Dash-1@Chassis_ColumnMount/Micro Push-1,Micro Push.SLDPRT,ok,5580
+Dash-1@Chassis_ColumnMount/Micro Push-2,Micro Push.SLDPRT,ok,5580
+Dash-1@Chassis_ColumnMount/Micro Push-3,Micro Push.SLDPRT,ok,5580
+Dash-1@Chassis_ColumnMount/Outer-1,Outer.sldprt,ok,372
+SteeringWheelAssembly-3@Chassis_ColumnMount/wheel-1@SteeringWheelAssembly/shifter-1@wheel/shifter cover-1,shifter cover.SLDPRT,ok,1220
+SteeringWheelAssembly-3@Chassis_ColumnMount/wheel-1@SteeringWheelAssembly/shifter-1@wheel/M3-1,M3.SLDPRT,ok,1616
+SteeringWheelAssembly-3@Chassis_ColumnMount/wheel-1@SteeringWheelAssembly/shifter-1@wheel/Lever-1,Lever.SLDPRT,ok,1538
+SteeringWheelAssembly-3@Chassis_ColumnMount/wheel-1@SteeringWheelAssembly/shifter-1@wheel/M3-2,M3.SLDPRT,ok,1616
+SteeringWheelAssembly-3@Chassis_ColumnMount/wheel-1@SteeringWheelAssembly/shifter-1@wheel/micro switch-2,micro switch.SLDPRT,ok,508
+SteeringWheelAssembly-3@Chassis_ColumnMount/wheel-1@SteeringWheelAssembly/shifter-1@wheel/shifter cover lid-2,shifter cover lid.SLDPRT,ok,176
+SteeringWheelAssembly-3@Chassis_ColumnMount/wheel-1@SteeringWheelAssembly/shifter-1@wheel/Lever-2,Lever.SLDPRT,ok,1538
+SteeringWheelAssembly-3@Chassis_ColumnMount/wheel-1@SteeringWheelAssembly/Spacer-1,Spacer.SLDPRT,ok,256
+SteeringWheelAssembly-3@Chassis_ColumnMount/wheel-1@SteeringWheelAssembly/Spacer-2,Spacer.SLDPRT,ok,256
+SteeringWheelAssembly-3@Chassis_ColumnMount/wheel-1@SteeringWheelAssembly/Spacer-3,Spacer.SLDPRT,ok,256
+SteeringWheelAssembly-3@Chassis_ColumnMount/wheel-1@SteeringWheelAssembly/Wheel quick connector-5,Wheel quick connector.SLDPRT,ok,564
+SteeringWheelAssembly-3@Chassis_ColumnMount/wheel-1@SteeringWheelAssembly/Steering wheel Mount-2,Steering wheel Mount.SLDPRT,ok,4284
+SteeringWheelAssembly-3@Chassis_ColumnMount/Ass_STW_1-1@SteeringWheelAssembly/itr_1-1,itr_1.SLDPRT,ok,3224
+SteeringWheelAssembly-3@Chassis_ColumnMount/Ass_STW_1-1@SteeringWheelAssembly/Grip_2-1,Grip_2.SLDPRT,ok,3390
+SteeringWheelAssembly-3@Chassis_ColumnMount/Ass_STW_1-1@SteeringWheelAssembly/hex thin nut chamfered gradeab_iso-1,hex thin nut chamfered gradeab_iso.sldprt,MISSING (file not in archive),0
+SteeringWheelAssembly-3@Chassis_ColumnMount/Ass_STW_1-1@SteeringWheelAssembly/hex nut style 1 gradeab_iso-3,hex nut style 1 gradeab_iso.sldprt,MISSING (file not in archive),0
+SteeringWheelAssembly-3@Chassis_ColumnMount/Ass_STW_1-1@SteeringWheelAssembly/Grip_2_BottomPart-1,Grip_2_BottomPart.SLDPRT,ok,2982
+SteeringWheelAssembly-3@Chassis_ColumnMount/Ass_STW_1-1@SteeringWheelAssembly/Grip_2_mirror-1,Grip_2_mirror.SLDPRT,ok,3386
+SteeringWheelAssembly-3@Chassis_ColumnMount/Ass_STW_1-1@SteeringWheelAssembly/Grip_BottomPart_mirror-1,Grip_BottomPart_mirror.SLDPRT,ok,2978
+SteeringWheelAssembly-3@Chassis_ColumnMount/Ass_STW_1-1@SteeringWheelAssembly/socket head cap screw_iso-2,socket head cap screw_iso.sldprt,MISSING (file not in archive),0
+SteeringWheelAssembly-3@Chassis_ColumnMount/Ass_STW_1-1@SteeringWheelAssembly/socket head cap screw_iso-3,socket head cap screw_iso.sldprt,MISSING (file not in archive),0
+SteeringWheelAssembly-3@Chassis_ColumnMount/Ass_STW_1-1@SteeringWheelAssembly/hex thin nut chamfered gradeab_iso-2,hex thin nut chamfered gradeab_iso.sldprt,MISSING (file not in archive),0
+SteeringWheelAssembly-3@Chassis_ColumnMount/Ass_STW_1-1@SteeringWheelAssembly/socket head cap screw_iso-9,socket head cap screw_iso.sldprt,MISSING (file not in archive),0
+SteeringWheelAssembly-3@Chassis_ColumnMount/Ass_STW_1-1@SteeringWheelAssembly/socket head cap screw_iso-7,socket head cap screw_iso.sldprt,MISSING (file not in archive),0
+SteeringWheelAssembly-3@Chassis_ColumnMount/Ass_STW_1-1@SteeringWheelAssembly/hex thin nut chamfered gradeab_iso-3,hex thin nut chamfered gradeab_iso.sldprt,MISSING (file not in archive),0
+SteeringWheelAssembly-3@Chassis_ColumnMount/Ass_STW_1-1@SteeringWheelAssembly/socket head cap screw_iso-8,socket head cap screw_iso.sldprt,MISSING (file not in archive),0
+SteeringWheelAssembly-3@Chassis_ColumnMount/Ass_STW_1-1@SteeringWheelAssembly/hex thin nut chamfered gradeab_iso-4,hex thin nut chamfered gradeab_iso.sldprt,MISSING (file not in archive),0
+SteeringWheelAssembly-3@Chassis_ColumnMount/Ass_STW_1-1@SteeringWheelAssembly/socket head cap screw_iso-10,socket head cap screw_iso.sldprt,MISSING (file not in archive),0
+SteeringWheelAssembly-3@Chassis_ColumnMount/Ass_STW_1-1@SteeringWheelAssembly/hex nut style 1 gradeab_iso-4,hex nut style 1 gradeab_iso.sldprt,MISSING (file not in archive),0
+SteeringWheelAssembly-3@Chassis_ColumnMount/Spline rod-1,Spline rod.SLDPRT,NO CACHED TESSELLATION (only B-rep in file),0
+SteeringWheelAssembly-3@Chassis_ColumnMount/IC184-Montage-1@SteeringWheelAssembly/ic184-thread-1,ic184-thread.SLDPRT,ok,6214
+SteeringWheelAssembly-3@Chassis_ColumnMount/IC184-Montage-1@SteeringWheelAssembly/ic184-Bolt-1,ic184-Bolt.SLDPRT,ok,1370
+SteeringWheelAssembly-3@Chassis_ColumnMount/IC184-Montage-1@SteeringWheelAssembly/IC184-Washer-1,IC184-Washer.SLDPRT,ok,3364
+SteeringWheelAssembly-3@Chassis_ColumnMount/IC184-Montage-2@SteeringWheelAssembly/ic184-thread-1,ic184-thread.SLDPRT,ok,6214
+SteeringWheelAssembly-3@Chassis_ColumnMount/IC184-Montage-2@SteeringWheelAssembly/ic184-Bolt-1,ic184-Bolt.SLDPRT,ok,1370
+SteeringWheelAssembly-3@Chassis_ColumnMount/IC184-Montage-2@SteeringWheelAssembly/IC184-Washer-1,IC184-Washer.SLDPRT,ok,3364
+SteeringWheelAssembly-3@Chassis_ColumnMount/PB-2P-MPBS-1,PB-2P-MPBS.SLDPRT,ok,6622
+SteeringWheelAssembly-3@Chassis_ColumnMount/PB-2P-MPBS-2,PB-2P-MPBS.SLDPRT,ok,6622
+packaging-1@Chassis_ColumnMount/EngineAssembly-1,EngineAssembly.SLDPRT,ok,38318
+packaging-1@Chassis_ColumnMount/pump asiiiii    hoowaaaaaa-1@packaging/housing clutch cover side-1,housing clutch cover side.SLDPRT,ok,2330
+packaging-1@Chassis_ColumnMount/pump asiiiii    hoowaaaaaa-1@packaging/housing out side-1,housing out side.SLDPRT,ok,3514
+packaging-1@Chassis_ColumnMount/pump asiiiii    hoowaaaaaa-1@packaging/housing out side most-1,housing out side most.SLDPRT,ok,1494
+packaging-1@Chassis_ColumnMount/pump asiiiii    hoowaaaaaa-1@packaging/gerotor pump fR 16cc inner-1,gerotor pump fR 16cc inner.SLDPRT,ok,536
+packaging-1@Chassis_ColumnMount/pump asiiiii    hoowaaaaaa-1@packaging/gerotor pump fR 16cc out-1,gerotor pump fR 16cc out.SLDPRT,ok,608
+packaging-1@Chassis_ColumnMount/pump asiiiii    hoowaaaaaa-1@packaging/impiller-1,impiller.SLDPRT,ok,2346
+packaging-1@Chassis_ColumnMount/pump asiiiii    hoowaaaaaa-1@packaging/internal shaft-2,internal shaft.SLDPRT,ok,864
+packaging-1@Chassis_ColumnMount/Drivetrain assembly-1,Drivetrain assembly.SLDPRT,ok,46492
+packaging-1@Chassis_ColumnMount/chain-1,chain.sldprt,ok,348
+packaging-1@Chassis_ColumnMount/IgnitionCoils-1,IgnitionCoils.sldprt,NO CACHED TESSELLATION (only B-rep in file),0
+packaging-1@Chassis_ColumnMount/AlternatorWire-1,AlternatorWire.sldprt,NO CACHED TESSELLATION (only B-rep in file),0
+packaging-1@Chassis_ColumnMount/GearActuatorASS2-1@packaging/CoilHolder-1,CoilHolder.SLDPRT,ok,1450
+packaging-1@Chassis_ColumnMount/GearActuatorASS2-1@packaging/Plunger-1,Plunger.SLDPRT,ok,688
+packaging-1@Chassis_ColumnMount/GearActuatorASS2-1@packaging/Coil-1,Coil.SLDPRT,ok,300
+packaging-1@Chassis_ColumnMount/GearActuatorASS2-1@packaging/OuterCasing-1,OuterCasing.SLDPRT,ok,316
+packaging-1@Chassis_ColumnMount/GearActuatorASS2-1@packaging/EndCap2-2,EndCap2.SLDPRT,ok,688
+packaging-1@Chassis_ColumnMount/GearActuatorASS2-1@packaging/EndCap1-1,EndCap1.SLDPRT,ok,966
+packaging-1@Chassis_ColumnMount/GearActuatorASS2-1@packaging/PlungerRod-1,PlungerRod.sldprt,ok,236
+packaging-1@Chassis_ColumnMount/GearActuatorASS2-1@packaging/CoilHolder-2,CoilHolder.SLDPRT,ok,1450
+packaging-1@Chassis_ColumnMount/GearActuatorASS2-1@packaging/Coil-2,Coil.SLDPRT,ok,300
+packaging-1@Chassis_ColumnMount/GearActuatorASS2-1@packaging/EndCap1-2,EndCap1.SLDPRT,ok,966
+packaging-1@Chassis_ColumnMount/GearActuatorASS2-1@packaging/MountingBracket2-1,MountingBracket2.SLDPRT,ok,1192
+packaging-1@Chassis_ColumnMount/GearFork-1,GearFork.SLDPRT,ok,344
+packaging-1@Chassis_ColumnMount/5.16 intake part-1,5.16 intake part.SLDPRT,ok,70554
+packaging-1@Chassis_ColumnMount/GearFork-2,GearFork.SLDPRT,ok,344
+Final Pedal Box Assembly-1,Final Pedal Box Assembly.SLDPRT,ok,190176
+Battery box-1,Battery box.SLDPRT,ok,4926
+rectifier-1,rectifier.SLDPRT,ok,10944
+FuseBoc-1,FuseBoc.SLDPRT,ok,1656
+Haltech Elite 1500-1,Haltech Elite 1500.SLDPRT,ok,3546
+HaltechIgnighter-1,HaltechIgnighter.SLDPRT,ok,2406
+HaltechWB-1,HaltechWB.SLDPRT,ok,2880
+MCB-1,MCB.SLDPRT,ok,2844
+ETCB-1,ETCB.SLDPRT,ok,368
+GearController-1,GearController.SLDPRT,ok,1776
+Steering rack assembly-1@Chassis_ColumnMount/tierod_clevis_assembly-1,,suppressed,0
+Steering rack assembly-1@Chassis_ColumnMount/tierod_clevis_assembly-2,,suppressed,0
+DRIVER-2,,suppressed,0
+Ujoint-1,,suppressed,0
+Ujoint-3,,suppressed,0
+Clevis_MisAli_bushing-1,,suppressed,0
+TieRodAssembly-1,,suppressed,0
+Metric_misalignmentBushing-1,,suppressed,0
+Metric_misalignmentBushing-2,,suppressed,0
+socket head cap screw_ai-1,,suppressed,0
+hex nut_ai-1,,suppressed,0
+LinearBearingMount-1,,suppressed,0
+Coupler-1,,suppressed,0
+Lower column-1,,suppressed,0
+Lower column-2,,suppressed,0
+Uppper column-1,,suppressed,0
+SteeringWheelAssembly-1,,suppressed,0
+Dash-1@Chassis_ColumnMount/toggle_mts1_assembly-1,,hidden,0
+Dash-1@Chassis_ColumnMount/toggle_mts1_assembly-2,,hidden,0
+Dash-1@Chassis_ColumnMount/toggle_mts1_assembly-3,,hidden,0
+SteeringWheelAssembly-3@Chassis_ColumnMount/wheel-1@SteeringWheelAssembly/Wheel plate-1,,suppressed,0
+SteeringWheelAssembly-3@Chassis_ColumnMount/wheel-1@SteeringWheelAssembly/wheel handle front-1,,suppressed,0
+SteeringWheelAssembly-3@Chassis_ColumnMount/wheel-1@SteeringWheelAssembly/wheel handle rear-1,,suppressed,0
+SteeringWheelAssembly-3@Chassis_ColumnMount/wheel-1@SteeringWheelAssembly/wheel handle rear mirror-2,,suppressed,0
+SteeringWheelAssembly-3@Chassis_ColumnMount/wheel-1@SteeringWheelAssembly/wheel handle front mirror-1,,suppressed,0
+SteeringWheelAssembly-3@Chassis_ColumnMount/wheel-1@SteeringWheelAssembly/shifter-1@wheel/micro switch-1,,hidden,0
+SteeringWheelAssembly-3@Chassis_ColumnMount/wheel-1@SteeringWheelAssembly/shifter-1@wheel/shifter cover lid-1,,hidden,0
+packaging-1@Chassis_ColumnMount/GearActuatorASS2-1@packaging/Air-1,,hidden,0
+packaging-1@Chassis_ColumnMount/GearActuatorASS2-1@packaging/PlungerRod-2,,hidden,0

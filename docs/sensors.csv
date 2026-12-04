@@ -1,0 +1,26 @@
+sensor,quantity,part_or_type,node,bus,interface,purpose,status_2018,source
+Lambda (wideband O2),1,Haltech wideband controller (HaltechWB in CAD),ECU,CAN0,ECU input,Closed-loop fuelling (speed-density lambda feedback),fitted,notebook 2017; report 2.6.1; CAD packaging
+Throttle position (engine),1,From throttle body TPS,ECU,CAN0,ECU analogue input,Engine load and transient fuelling,fitted,notebook 2017
+Manifold absolute pressure (MAP),1,not recorded,ECU,CAN0,ECU analogue input,Speed-density load,fitted,notebook 2017; report 2.6.1
+Crank position,1,Hall effect,ECU,CAN0,ECU trigger input,Engine speed and ignition timing,fitted,notebook 2017
+Oil temperature,1,not recorded,ECU,CAN0,ECU analogue input,Engine protection and logging,fitted,notebook 2017
+Oil pressure,1,not recorded,ECU,CAN0,ECU analogue input,Engine protection; logger channel,fitted,notebook 2017; logger UI
+Coolant temperature,1,not recorded,ECU,CAN0,ECU analogue input,Engine protection; dash and logger channel,fitted,notebook 2017; logger UI
+Intake air temperature,1,not recorded,ECU,CAN0,ECU analogue input,Air density correction,fitted,notebook 2017; report 2.6.1
+Battery voltage,1,ECU / main board measurement,ECU and main board,CAN0,analogue,Electrical system health,fitted,notebook 2017 (critical functionalities)
+Accelerator pedal position (APPS1/APPS2),2,Bosch 0 280 120 407 (ETC notice of intent) or 0 280 122 001 (layout diagrams),ETC + BSPD,CAN1,analogue (3.3 V supply),Driver throttle demand; two channels for plausibility (rule CV1.6.8),designed (ETC board fabricated Apr 2018),ETC notice of intent; Altium ETC_Main
+Throttle body position (TPS1/TPS2),2,Bosch DV-E5 40 mm (integrated opposite-slope tracks),ETC + BSPD,CAN1,analogue,Closed-loop throttle control; BSPD throttle-open detection,designed (ETC board fabricated Apr 2018),Altium ETC_Main and ETC_BSPD
+Brake pressure (BSE),1,Bosch OEM sensor (per notice of intent),ETC + BSPD,CAN1,analogue,Brake input for BSPD and ETC plausibility,designed (ETC board fabricated Apr 2018),ETC notice of intent; Altium ETC_BSPD
+Brake over-travel switch,1,switch,shutdown circuit,-,hard-wired,Rules safety switch in the shutdown circuit,listed,notebook 2017
+Wheel speed,4,Cherry GS101201 (Hall effect),wheel sensor board,CAN1,digital pulse,Slip detection; vehicle speed,designed,report Table 3
+Damper displacement,4,LVDT or rotary sensor ("ASS035" in the report; unverified),wheel sensor board,CAN1,analogue,Roll and dive; suspension set-up,designed,report Table 3; notebook 2017
+Tyre temperature,4,Panasonic AMG8833 Grid-EYE (8x8 thermopile; 10 Hz),wheel sensor board,CAN1,I2C,Tread temperature profile for camber and pressure tuning,prototyped (see daq/legacy-2018/tyre-thermal),report Table 3; GridEYE code
+Brake disc temperature,4,TI TMP006 (report text) / TMP007 (prototype and schematic),wheel sensor board,CAN1,I2C,Brake fade detection; brake bias,prototyped,report Table 3; wheel-board schematic
+GPS,1,GPS breakout,main control board,CAN1 (logged),UART,Position and speed for logging and telemetry,designed,report Fig. 17; notebook 2017
+IMU,1,absolute-orientation IMU breakout (labelled AbsOrientIMU; probably BNO055),main control board,CAN1 (logged),I2C,Vehicle attitude and acceleration,designed,report Fig. 17; notebook 2017
+Alternator current,1,Allegro ACS713 (Hall),power management,CAN1 (logged),analogue,Charging current; planned alternator load management,designed,report Fig. 27
+Total circuit current,1,Allegro ACS713 (Hall),power management,CAN1 (logged),analogue,Electrical load monitoring,designed,report Fig. 27
+Telemetry transceiver,1,Digi XTend 900 MHz,main control board,radio,UART,Live data to the pit laptop logger,designed,notebook 2017; report Fig. 17
+Fuel flow / level,1,not selected,-,-,-,Fuel consumption,listed only,notebook 2017
+Steering position,1,rotary sensor (not selected),-,-,-,Driver input logging,listed only,notebook 2017
+Valve pressure sensors,-,not selected,-,-,-,(listed without detail),listed only,notebook 2017
