@@ -3,16 +3,30 @@
 The car's CAD was a SolidWorks 2016 "final assembly" pack (`Chassis_ColumnMount.SLDASM`, about 120 part and
 assembly files, last saved 17 January 2018). In 2026 the pack no longer opened cleanly: Pack and Go had left out
 the Toolbox fasteners, and the E-stop's two parts were virtual components that pointed into a temporary folder.
-The meshes in this folder were recovered **without SolidWorks** and are display meshes, not exact geometry.
+Two recoveries live here:
 
-| | |
+1. **Exact geometry (STEP).** The pack was imported into Onshape (which regenerates SolidWorks 2016 files without
+   needing SolidWorks), and the top assembly was exported as STEP AP242: 142 products, 294 solid bodies. SolidCraft
+   converted that STEP to GLB and rendered it. This is the version to use for anything dimensional.
+2. **Display meshes, recovered without any CAD tool**, by decoding the tessellation SolidWorks caches inside each part
+   and placing the parts with the assembly's own transforms. Kept because it was done first and gives per-subassembly
+   files; it is an approximation.
+
+| Exact (STEP, rendered with SolidCraft) | Display-mesh recovery |
 |---|---|
-| ![Car, iso](renders/car_iso.png) | ![Car, left](renders/car_left.png) |
+| ![Car from STEP, iso](renders/exact_iso.png) | ![Car mesh, iso](renders/car_iso.png) |
+
+Missing from both: the Toolbox fasteners and the E-stop body/button (not in the archive). In the STEP-based GLB the
+seat, coil holders, coils, casing, shifter lid, NeoPixel strip and dash outer shell, which were see-through in the
+original, are recoloured opaque grey.
 
 ## Contents
 
 | Path | What | Origin of the geometry |
 |---|---|---|
+| `step/DI-MORA_P2_Chassis_ColumnMount.step.zip` | **Whole car as STEP AP242**, exact B-rep, millimetres (41.5 MB unzipped), exported from Onshape | Team design **plus vendor models** (see below) |
+| `mesh/DI-MORA_P2_exact.glb` | Whole car from the STEP via SolidCraft, simplified to about 3 % of the triangles and quantised for the web (4.2 MB), metres, Y up | as above |
+| `renders/exact_*.png` | SolidCraft renders of the STEP (iso, left, top, front) | - |
 | `mesh/Chassis_ColumnMount.glb` | Whole car, 79 part instances, about 597k triangles, metres, Y up, approximate colours (9.7 MB) | Team design **plus vendor models** (see below) |
 | `mesh/Chassis_ColumnMount.stl.zip` | Same model merged into one binary STL, millimetres (29 MB unzipped) | as above |
 | `mesh/Chassis_ColumnMount_instances.csv` | Every component instance with its status (ok / missing / suppressed / hidden / no mesh) | - |
