@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "filename": "power-management-board.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "51d99fd4-d6e7-44bc-9058-4f4ddacde45e",
+      "Root"
+    ]
+  ],
+  "text_variables": {}
+}

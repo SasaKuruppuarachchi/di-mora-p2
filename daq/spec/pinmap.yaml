@@ -1,0 +1,114 @@
+# DI-MORA P2 DAQ -- MCU pin map (2026 reconstruction)
+#
+# Contract between daq/hardware (schematics) and the DAQ firmware.
+# Pin numbers are Teensy/Arduino pin numbers (digitalWrite(N)), not
+# header positions. Every entry carries `src`:
+#   2018  = taken from a surviving 2018 schematic (file/page in `ref`)
+#   2026  = reconstruction choice (original unknown or original was wrong)
+#
+# Schematics implementing this: daq/hardware/*/ (KiCad 9). Main board J3 is "J_PWR".
+#
+# Sources:
+#   TSR  = extra_sources/TEAM SHARK RACING FSUK 2018/TSR work.pdf
+#          Fig.17 main board HL schematic (PDF p.28), Fig.19 wheel board
+#          schematic TSR_ES_WB_01 dated 1/11/2017 (PDF p.30), Fig.27 main
+#          board power TSR_ES_MB_01_Pwr dated 27/9/2017 (PDF p.35).
+#
+# Change log (edit in place, newest first):
+#   v1.1 2026-12-04  notes only (XTend divider 1k/1.8k, Hall pull-up 4.7k to 5V). No pin changed.
+#   v1   2026-12-04  initial version.
+
+version: 1
+
+can_buses:
+  CAN0:
+    role: "ECU / critical bus (Haltech Elite 1500 + main board only)"
+    src: 2018
+    ref: "Electrical_Final_Progress.pdf slide 3 (CAN 0 -> Data logging); TSR Fig.13 PDF p.25; OneNote 'isolate two CAN bus'"
+    bitrate_bps: 1000000          # 2026 assumption: Haltech default 1 Mbit/s
+    termination: "120R on main board (solder jumper JP1) + ECU end"
+  CAN1:
+    role: "Auxiliary bus: main board, dash, ETC, gear control, 4x wheel boards"
+    src: 2018
+    ref: "Electrical_Final_Progress.pdf slide 3; TSR p.24 calls the wheel-board bus 'CAN 2' (naming inconsistency, treated as CAN1)"
+    bitrate_bps: 500000           # 2026 assumption
+    termination: "120R on main board (solder jumper JP2) + far-end node"
+
+# Harness connector used for every CAN node (main board J_CAN0/J_CAN1, wheel board J1)
+can_connector_pinout:
+  src: 2018
+  ref: "TSR Fig.17 PDF p.28, P4/P5 4-pin"
+  pins: {1: CANL, 2: CANH, 3: GND, 4: "+12V_FIL (node supply)"}
+
+boards:
+
+  main_control_board:
+    mcu: teensy36
+    can_bus: [CAN0, CAN1]
+    pins:
+      CAN0_TX:      {pin: 29, src: 2018, ref: "TSR Fig.17", note: "FlexCAN0 ALT pins; FlexCAN_T4: Can0.setTX(ALT); Can0.setRX(ALT)"}
+      CAN0_RX:      {pin: 30, src: 2018, ref: "TSR Fig.17"}
+      CAN0_RS:      {pin: 28, src: 2018, ref: "TSR Fig.17 'CAN0 Rs'", note: "SN65HVD230 Rs; LOW = high-speed (10k pull-down), HIGH = standby"}
+      CAN1_TX:      {pin: 33, src: 2018, ref: "TSR Fig.17"}
+      CAN1_RX:      {pin: 34, src: 2018, ref: "TSR Fig.17"}
+      CAN1_RS:      {pin: 35, src: 2018, ref: "TSR Fig.17 'CAN1 Rs'", note: "as CAN0_RS"}
+      XTEND_RX:     {pin: 0,  uart: Serial1, src: 2018, ref: "TSR Fig.17 (XTend DO -> RX1)", note: "XTend DO via 1k/1.8k divider (XTend on 5 V)"}
+      XTEND_TX:     {pin: 1,  uart: Serial1, src: 2018, ref: "TSR Fig.17 (TX1 -> XTend DI)"}
+      XTEND_SHDN:   {pin: 24, src: 2018, ref: "TSR Fig.17", note: "HIGH = radio on; 10k pull-up to 3V3"}
+      XTEND_BAUD:   {value: 9600, src: 2026, note: "XTend factory default; firmware may reconfigure"}
+      GPS_RX:       {pin: 9,  uart: Serial2, src: 2026, note: "2018 used pins 26/27 = Serial1 ALT pins, which collide with XTend on Serial1; moved to Serial2"}
+      GPS_TX:       {pin: 10, uart: Serial2, src: 2026}
+      GPS_FIX:      {pin: 25, src: 2018, ref: "TSR Fig.17 GPS 'LED' net", note: "input, Adafruit Ultimate GPS FIX pin"}
+      GPS_PPS:      {pin: 26, src: 2026, note: "input, 1PPS, attachInterrupt RISING"}
+      GPS_BAUD:     {value: 9600, src: 2026, note: "MTK3339 default; firmware may switch to 115200 + 10 Hz"}
+      IMU_SDA:      {pin: 18, bus: Wire,  src: 2018, ref: "TSR Fig.17 AbsOrientIMU SDA"}
+      IMU_SCL:      {pin: 19, bus: Wire,  src: 2018, ref: "TSR Fig.17 AbsOrientIMU SCL"}
+      IMU_I2C_ADDR: {value: 0x28, src: 2026, note: "BNO055 with ADR low; 2018 schematic only says 'AbsOrientIMU'"}
+      IMU_INT:      {pin: 20, src: 2026}
+      IMU_RST:      {pin: 21, src: 2026, note: "active low"}
+      SD:           {value: BUILTIN_SDCARD, src: 2026, note: "Teensy 3.6 on-module SDIO microSD socket; no external SD on the board"}
+      ADC_ALT_CURRENT: {pin: 14, adc: A0, src: 2026, ref: "net ALTCURRENT from TSR Fig.27", note: "ACS713-30A via 10k/20k divider: V_pin = 2/3 * (0.5 V + 0.133 V/A * I)"}
+      ADC_TOT_CURRENT: {pin: 15, adc: A1, src: 2026, ref: "net CCTCURRENT from TSR Fig.27", note: "same scaling as ALT"}
+      ADC_VBAT:     {pin: 16, adc: A2, src: 2026, note: "12 V via 47k/10k divider: V_bat = V_pin * 5.7"}
+      ALT_CUT:      {pin: 2,  src: 2026, ref: "intent from TSR p.43 'cut alternator load'", note: "HIGH = open alternator relay on power board"}
+      LED_HEARTBEAT: {pin: 13, src: 2026, note: "Teensy on-module LED"}
+      LED_CAN0:     {pin: 5,  src: 2026}
+      LED_CAN1:     {pin: 6,  src: 2026}
+      LED_LOG:      {pin: 36, src: 2026, note: "SD logging active"}
+    analog_reference_v: 3.3
+    adc_bits: 12
+
+  wheel_sensor_board:
+    mcu: teensy32
+    instances: [FL, FR, RL, RR]
+    can_bus: [CAN1]
+    pins:
+      CAN_TX:       {pin: 3,  src: 2026, note: "native FlexCAN0. 2018 TSR_ES_WB_01 wired MCP2551 to pins 0/1 (UART) - corrected"}
+      CAN_RX:       {pin: 4,  src: 2026}
+      CAN_STBY:     {pin: 5,  src: 2026, note: "MCP2562 STBY, LOW = normal (10k pull-down)"}
+      WHEEL_SPEED:  {pin: 2,  src: 2018, ref: "TSR Fig.19 net WS_OUT", note: "Cherry GS101201 open-collector, 4.7k pull-up to 5V, 1k/1nF RC + 74LVC1G17 Schmitt (3V3 out); count FALLING edges"}
+      DAMPER_POS:   {pin: 14, adc: A0, src: 2026, note: "2018 'SD_OUT' went to pin 13 (not an ADC pin) - moved to A0. Pot excited from 3V3A (ratiometric), 1k/1uF RC (~160 Hz)"}
+      I2C_SDA:      {pin: 18, bus: Wire, src: 2018, ref: "TSR Fig.19 TMP007 SDA"}
+      I2C_SCL:      {pin: 19, bus: Wire, src: 2018, ref: "TSR Fig.19 TMP007 SCL", note: "AMG8833 header moved from 16/17 (alt Wire pins) onto the same 18/19 bus"}
+      AMG8833_ADDR: {value: 0x69, src: 2026, note: "AD_SELECT high on Adafruit breakout default"}
+      AMG8833_INT:  {pin: 22, src: 2026}
+      BRAKE_IR_ADDR: {value: 0x40, src: 2018, ref: "TSR Fig.19 TMP007 U4, ADR0/ADR1 low", note: "TMP007 (2018). Same header accepts MLX90614 at 0x5A (2026 substitute, TMP007 obsolete)"}
+      AUX_A1:       {pin: 15, adc: A1, src: 2018, ref: "TSR Fig.19 AIO header P1"}
+      AUX_A2:       {pin: 16, adc: A2, src: 2018, ref: "TSR Fig.19 AIO header P1"}
+      AUX_A6:       {pin: 20, adc: A6, src: 2018, ref: "TSR Fig.19 AIO header P1"}
+      AUX_A7:       {pin: 21, adc: A7, src: 2018, ref: "TSR Fig.19 AIO header P1"}
+      BOARD_ID0:    {pin: 11, src: 2026, note: "INPUT_PULLUP, solder jumper to GND = 0"}
+      BOARD_ID1:    {pin: 12, src: 2026, note: "ID = (!ID1<<1)|!ID0 ; 0=FL 1=FR 2=RL 3=RR"}
+      LED_HEARTBEAT: {pin: 13, src: 2026, note: "Teensy on-module LED"}
+      LED_STATUS:   {pin: 6,  src: 2026}
+    analog_reference_v: 3.3
+    adc_bits: 12
+
+  power_management_board:
+    mcu: none
+    can_bus: []
+    note: "2018 power stage (TSR_ES_MB_01_Pwr) was a sheet of the main board; split out as its own board in 2026. Measured and switched by the main board over J_PWR."
+    harness_to_main_board:
+      connector: "J4 (power board) <-> J_PWR (main board), 10-pin 2x5 2.54 mm IDC"
+      src: 2026
+      pins: {1: "+12V_FIL", 2: "+12V_FIL", 3: "+5V", 4: "+5V", 5: "+3V3", 6: GND, 7: GND, 8: ALT_CURRENT, 9: TOT_CURRENT, 10: ALT_CUT}
