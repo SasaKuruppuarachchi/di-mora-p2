@@ -1,8 +1,7 @@
 // =====================================================================================
-//  PROPOSED CAN1 FRAMES -- NOT YET IN daq/spec/can_dbc (gen_dbc.py).
-//  Pending change request: daq/spec/dbc_change_requests/gear.md
-//  Hand-written Intel (little-endian) pack/unpack. When the DBC is updated, delete this
-//  file and use the cantools-generated functions in dimora_can instead.
+//  CAN1 frames first proposed in daq/spec/dbc_change_requests/gear.md, now in daq/spec/can_dbc.
+//  Hand-written codecs, checked against the cantools-generated code by firmware/can_conformance (CI).
+//  Intel (little-endian). The firmware could switch to the dimora_can functions; kept for the host tests.
 // =====================================================================================
 #pragma once
 #include <stdint.h>

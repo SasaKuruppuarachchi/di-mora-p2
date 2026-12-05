@@ -57,18 +57,99 @@ CAN1.append(M(0x0A0, "GEAR_REQ", 4, "DASH", 20, [
     S("LaunchArm", 4, 1, comment="Launch-control arm switch on the steering wheel (reserved)."),
     S("ClutchPaddle", 8, 8, factor=0.5, mn=0, mx=100, unit="%", comment="Hand-clutch paddle position."),
     S("Counter", 16, 8, comment="Rolling counter, increments every frame."),
-], "Steering-wheel paddle and clutch request to the gear control unit.", ("GCU", "MCB")))
+], "Steering-wheel paddle and clutch request to the gear control unit. The paddles are wired directly to the GCU; "
+   "the dash sends GEAR_REQ at 50 Hz in MONITOR mode (GearRequest = 0, LaunchArm and ClutchPaddle valid). In OWNER "
+   "mode (dash config) GearRequest is 1/2/3 for 100 ms per push; the GCU de-duplicates against its hard-wired inputs.",
+   ("GCU", "MCB")))
 
 CAN1.append(M(0x0A1, "GEAR_STATUS", 8, "GCU", 50, [
     S("Gear", 0, 4, mn=0, mx=15, comment="0 = neutral, 1..6 = gear, 15 = unknown."),
     S("ShiftState", 4, 4, mn=0, mx=4),
-    S("ClutchPosition", 8, 8, factor=0.5, mn=0, mx=100, unit="%"),
+    S("ClutchPosition", 8, 8, factor=0.5, mn=0, mx=100, unit="%",
+      comment="Clutch solenoid PWM duty command (0 when the clutch solenoid is not fitted)."),
     S("SolenoidCurrent", 16, 8, factor=0.1, unit="A"),
-    S("SupplyVoltage", 24, 8, factor=0.1, unit="V"),
-    S("FaultFlags", 32, 8, comment="bit0 shift timeout, bit1 solenoid open circuit, bit2 over-current, bit3 gear sensor invalid."),
+    S("SupplyVoltage", 24, 8, factor=0.25, unit="V", comment="48 V solenoid rail (12->48 V boost)."),
+    S("FaultFlags", 32, 8, comment="bit0 shift timeout, bit1 solenoid open circuit, bit2 over-current, bit3 gear sensor invalid, "
+      "bit4 coil thermal/duty limit, bit5 engine-speed data stale, bit6 coil current with driver off (stuck-on/FET short), "
+      "bit7 48 V supply outside 36-56 V."),
     S("Counter", 40, 8),
-    S("IgnitionCutRequest", 48, 1, comment="Set during an upshift; the MCB may forward it to the ECU (not implemented)."),
+    S("IgnitionCutRequest", 48, 1, comment="Mirrors the GCU hard-wired ignition-cut opto (J4 -> Haltech DPI). Informational; "
+      "the torque request to the ETC is GEAR_TORQUE_REQ."),
 ], "Gear control unit (electromagnetic shift and clutch solenoids) status.", ("MCB", "DASH")))
+
+CAN1.append(M(0x0A2, "GEAR_TORQUE_REQ", 4, "GCU", 10, [
+    S("Request", 0, 2, mn=0, mx=2, comment="0 none, 1 cut (upshift: close the throttle), 2 blip (downshift: open to BlipTarget)."),
+    S("IgnCutHw", 2, 1, comment="The hard-wired ignition cut to the Haltech is active."),
+    S("ShiftId", 4, 4, comment="Rolling id of the shift, increments per accepted shift."),
+    S("BlipTarget", 8, 8, factor=0.5, mn=0, mx=100, unit="%", comment="Capped by the GCU below the BSPD throttle threshold."),
+    S("BlipDuration", 16, 8, factor=2, unit="ms", comment="Remaining blip budget; the ETC ends the blip after this even if no further frame arrives."),
+    S("Counter", 24, 8),
+], "Torque intervention for clutch-less shifts. 100 Hz during a shift, 10 Hz idle. The ETC drops any intervention "
+   "if no frame arrives for 30 ms; plausibility checks stay active during a blip.", ("ETC", "MCB")))
+
+CAN1.append(M(0x0A3, "GCU_DIAG", 8, "GCU", 100, [
+    S("CoilCurrentUp", 0, 8, factor=0.1, unit="A"),
+    S("CoilCurrentDn", 8, 8, factor=0.1, unit="A"),
+    S("CoilTempUp", 16, 8, offset=-40, unit="degC", comment="Thermal-model estimate."),
+    S("CoilTempDn", 24, 8, offset=-40, unit="degC", comment="Thermal-model estimate."),
+    S("SupplyVoltage48", 32, 8, factor=0.25, unit="V"),
+    S("LastShiftTime", 40, 8, factor=2, unit="ms", comment="Request to end of cut/blip of the last shift."),
+    S("LastReject", 48, 4, mn=0, mx=11),
+    S("CoilsDisabled", 52, 4, comment="Bit per coil: 0 up, 1 down, 2 clutch, 3 aux."),
+    S("Counter", 56, 8),
+], "Gear control unit diagnostics (logged, 10 Hz).", ("MCB",)))
+
+CAN1.append(M(0x0A4, "ENGINE_FAST", 4, "MCB", 10, [
+    S("EngineSpeed", 0, 16, unit="rpm"),
+    S("ThrottlePosition", 16, 8, factor=0.5, mn=0, mx=100, unit="%"),
+    S("Counter", 24, 8),
+], "Fast copy of Haltech 0x360 for the shift logic, forwarded by the MCB as each CAN0 frame arrives. "
+   "The GCU falls back to DASH_DISPLAY.EngineSpeed when it is absent.", ("GCU", "DASH")))
+
+CAN1.append(M(0x0B0, "ETC_STATUS", 8, "ETC", 20, [
+    S("TorqueIntervention", 0, 2, mn=0, mx=2, comment="Intervention applied now: 0 none, 1 cut, 2 blip."),
+    S("BspdOk", 2, 1, comment="BSPD latch read-back, 1 = not tripped."),
+    S("BrakeActive", 3, 1, comment="BSE above the brakes-engaged threshold."),
+    S("MotorEnabled", 4, 1, comment="MCU enable to the H-bridge (also gated by the BSPD in hardware)."),
+    S("SdcClosed", 5, 1, comment="ETC shutdown-circuit relay K2 energised."),
+    S("ThrottleActual", 8, 8, factor=0.5, mn=0, mx=100, unit="%", comment="Mean of TPS1/TPS2."),
+    S("ThrottleTarget", 16, 8, factor=0.5, mn=0, mx=100, unit="%", comment="After map, blip and cut."),
+    S("Counter", 24, 8),
+    S("PedalPosition", 32, 8, factor=0.5, mn=0, mx=100, unit="%", comment="Lower of APPS1/APPS2."),
+    S("State", 40, 4, mn=0, mx=5),
+    S("Map", 44, 4, mn=0, mx=3),
+    S("FaultFlags", 48, 16, comment="bit0 APPS1 range, bit1 APPS2 range, bit2 APPS disagree >10 pp >100 ms, bit3 TPS1 range, "
+      "bit4 TPS2 range, bit5 TPS disagree >10 pp >100 ms, bit6 BSE range, bit7 brake + APPS >25 % (until APPS <5 %), "
+      "bit8 throttle vs target >10 pp >500 ms (SDC opened), bit9 sensor supply A, bit10 sensor supply B, bit11 battery <9 V, "
+      "bit12 motor over-current, bit13 BSPD tripped, bit14 no valid calibration, bit15 watchdog reset."),
+], "Electronic throttle control status (50 Hz). Bytes 0-3 are the layout the GCU parses.", ("GCU", "MCB", "DASH")))
+
+CAN1.append(M(0x0B1, "ETC_SENSORS", 8, "ETC", 20, [
+    S("Apps1Voltage", 0, 12, factor=0.002, unit="V"),
+    S("Apps2Voltage", 12, 12, factor=0.002, unit="V"),
+    S("Tps1Voltage", 24, 12, factor=0.002, unit="V"),
+    S("Tps2Voltage", 36, 12, factor=0.002, unit="V"),
+    S("MotorDuty", 48, 8, True, unit="%", comment="Positive opens."),
+    S("Counter", 56, 8),
+], "ETC raw sensor voltages at the pins (logged, 50 Hz).", ("MCB",)))
+
+CAN1.append(M(0x0B2, "ETC_DIAG", 8, "ETC", 100, [
+    S("BseVoltage", 0, 12, factor=0.002, unit="V"),
+    S("MotorCurrent", 12, 12, factor=0.01, unit="A", comment="BTS7960 IS, larger of the two halves."),
+    S("SupplyA", 24, 8, factor=0.025, unit="V", comment="Sensor 5 V rail A."),
+    S("SupplyB", 32, 8, factor=0.025, unit="V", comment="Sensor 5 V rail B."),
+    S("BatteryVoltage", 40, 8, factor=0.1, unit="V"),
+    S("CalStep", 48, 4),
+    S("Counter", 56, 8),
+], "ETC diagnostics (logged, 10 Hz).", ("MCB",)))
+
+CAN1.append(M(0x0B8, "ETC_CMD", 4, "DASH", 0, [
+    S("MapSelect", 0, 4, comment="0-3 map, 15 keep current. Applied only with the pedal released (<5 %)."),
+    S("CalCommand", 4, 4),
+    S("CalKey", 8, 16, comment="Must be 0xCA1B (51739) for any CalCommand other than 0."),
+    S("Counter", 24, 8),
+], "Map and calibration commands to the ETC (event; repeat at 10 Hz while a button is held). Also sent by the MCB "
+   "or a laptop. Calibration only with the pedal released, never from the SDC-open or BSPD states, engine off.", ("ETC",)))
 
 CAN1.append(M(0x100, "MCB_STATUS", 8, "MCB", 100, [
     S("Uptime", 0, 32, factor=0.001, unit="s"),
@@ -199,12 +280,22 @@ CAN1.append(M(0x401, "DASH_DISPLAY2", 8, "MCB", 100, [
 ], "Main board to dashboard: secondary pages (10 Hz).", ("DASH",)))
 
 CAN1.append(M(0x410, "DASH_INPUTS", 4, "DASH", 50, [
-    S("Buttons", 0, 8, comment="Steering-wheel buttons bitfield (bit0..bit7)."),
-    S("RotarySwitch", 8, 4),
+    S("Buttons", 0, 8, comment="1 = pressed/closed, debounced. bit0 wheel button L, bit1 wheel button R, bit2 panel push 1 "
+      "(page back), bit3 panel push 2 (page forward), bit4 panel push 3 (acknowledge; hold = brightness), bit5 green "
+      "button (launch arm), bit6 wet-map switch, bit7 shutdown circuit closed (dash SDC sense)."),
+    S("RotarySwitch", 8, 4, comment="Map index as ETC_STATUS.Map (the 2018 dash has a two-position switch: 0 or 3)."),
     S("DisplayPage", 12, 4),
     S("LogMarkerRequest", 16, 1, comment="Driver 'mark' button: the MCB writes a LOG_MARKER record."),
     S("Counter", 24, 8),
-], "Dashboard inputs (20 Hz)."))
+], "Dashboard inputs (20 Hz). Long press of wheel button L sets LogMarkerRequest for one frame."))
+
+CAN1.append(M(0x411, "DASH_STATUS", 4, "DASH", 500, [
+    S("ShownWarning", 0, 4, mn=0, mx=10),
+    S("BrightnessMode", 4, 2, mn=0, mx=2),
+    S("Brightness", 8, 8),
+    S("DashSupply", 16, 8, factor=0.1, unit="V"),
+    S("Counter", 24, 8),
+], "Dashboard heartbeat (2 Hz)."))
 
 CAN1.append(M(0x7F0, "LOG_MARKER", 4, "MCB", 0, [
     S("MarkerCount", 0, 16),
@@ -219,6 +310,22 @@ CAN1_VALUES = {
     ("STATE_QUAL", "EkfStatus"): {0: "NotInit", 1: "Running", 2: "Degraded"},
     ("POWER_STATUS", "PowerMode"): {0: "Normal", 1: "AltLoadShed", 2: "LowBattery"},
     ("LOG_MARKER", "Source"): {0: "Driver", 1: "GroundStation", 2: "PowerUp", 3: "GpsTimeSync"},
+    ("GEAR_TORQUE_REQ", "Request"): {0: "None", 1: "Cut", 2: "Blip"},
+    ("ETC_STATUS", "TorqueIntervention"): {0: "None", 1: "Cut", 2: "Blip"},
+    ("GCU_DIAG", "LastReject"): {0: "None", 1: "Busy", 2: "TopGear", 3: "BottomGear", 4: "OverRev", 5: "RpmStale",
+                                 6: "GearUnknown", 7: "Thermal", 8: "Supply", 9: "CoilFault", 10: "AlreadyNeutral",
+                                 11: "NotAllowed"},
+    ("ETC_STATUS", "State"): {0: "Init", 1: "Run", 2: "MotorOff", 3: "SdcOpen", 4: "Calibration", 5: "BspdTripped"},
+    ("ETC_STATUS", "Map"): {0: "Linear", 1: "Progressive", 2: "Aggressive", 3: "Wet"},
+    ("ETC_CMD", "MapSelect"): {0: "Linear", 1: "Progressive", 2: "Aggressive", 3: "Wet", 15: "Keep"},
+    ("ETC_CMD", "CalCommand"): {0: "None", 1: "Enter", 2: "StoreReleased", 3: "StoreFull", 4: "Sweep", 5: "Save",
+                                6: "Exit", 7: "Abort"},
+    ("ETC_DIAG", "CalStep"): {0: "Idle", 1: "ReleasedStored", 2: "FullStored", 3: "SweepRest", 4: "SweepClose",
+                              5: "SweepOpen", 6: "SpringReturn", 7: "SweepOk", 8: "Saved", 15: "Error"},
+    ("DASH_INPUTS", "DisplayPage"): {0: "Race", 1: "Temps", 2: "Electrical", 3: "Inputs", 4: "Diag"},
+    ("DASH_STATUS", "ShownWarning"): {0: "None", 1: "Oil", 2: "Coolant", 3: "EtcBspd", 4: "EcuLost", 5: "Gear",
+                                      6: "Battery", 7: "SdcOpen", 8: "NotLogging", 9: "WheelNode", 10: "Gps"},
+    ("DASH_STATUS", "BrightnessMode"): {0: "Auto", 1: "Day", 2: "Night"},
 }
 
 # --------------------------------------------------------------------------- CAN0

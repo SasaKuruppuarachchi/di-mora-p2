@@ -1,7 +1,7 @@
 (export (version "E")
   (design
-    (source "hardware/gear-shift-controller/kicad/gear-shift-controller.kicad_sch")
-    (date "2026-12-05T11:29:58+0000")
+    (source "kicad/gear-shift-controller.kicad_sch")
+    (date "2026-12-05T21:12:03+0000")
     (tool "Eeschema 9.0.9")
     (sheet (number "1") (name "/") (tstamps "/")
       (title_block
@@ -3441,7 +3441,7 @@
         (pin (num "8") (name "ENB") (type "input")))))
   (libraries
     (library (logical "GCU_2026")
-      (uri "hardware/gear-shift-controller/kicad/GCU_2026.kicad_sym")))
+      (uri "kicad/GCU_2026.kicad_sym")))
   (nets
     (net (code "1") (name "+3V3") (class "Power")
       (node (ref "A1") (pin "26") (pinfunction "3.3V") (pintype "power_out"))

@@ -1,9 +1,9 @@
 // DI-MORA P2 ETC CAN1 frames -- 2026 RECONSTRUCTION.
 //
-// PROPOSED messages: they are not yet in daq/spec/can_dbc (see the change request
-// daq/spec/dbc_change_requests/etc.md). Hand-written pack/unpack with the CAN1 conventions
-// (11-bit IDs, Intel/little-endian signals, raw = (phys - offset) / factor). Once the DBC
-// is updated, replace these with the cantools-generated functions from dimora_can.
+// These messages are defined in daq/spec/can_dbc (merged from dbc_change_requests/etc.md).
+// Hand-written pack/unpack with the CAN1 conventions (11-bit IDs, Intel/little-endian signals,
+// raw = (phys - offset) / factor), checked against the cantools-generated code by
+// firmware/can_conformance (CI).
 #pragma once
 #include <stdint.h>
 
@@ -12,11 +12,11 @@
 namespace etc {
 namespace can {
 
-static const uint32_t ID_GEAR_TORQUE_REQ = 0x0A2;  // GCU -> ETC (proposed by the gear controller, gear.md)
+static const uint32_t ID_GEAR_TORQUE_REQ = 0x0A2;  // GCU -> ETC
 static const uint32_t ID_ETC_STATUS = 0x0B0;       // ETC, 50 Hz (bytes 0-3 as gear.md, extended to 8)
 static const uint32_t ID_ETC_SENSORS = 0x0B1;      // ETC, 50 Hz
 static const uint32_t ID_ETC_DIAG = 0x0B2;         // ETC, 10 Hz
-static const uint32_t ID_ETC_CMD = 0x0B8;          // DASH / MCB / laptop -> ETC (proposed)
+static const uint32_t ID_ETC_CMD = 0x0B8;          // DASH / MCB / laptop -> ETC
 
 static const uint32_t PERIOD_STATUS_MS = 20;
 static const uint32_t PERIOD_SENSORS_MS = 20;

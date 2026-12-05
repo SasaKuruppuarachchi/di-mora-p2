@@ -84,6 +84,7 @@ static bool altCut = false;
 static uint32_t altCutSinceMs = 0;
 static uint8_t powerMode = 0;
 
+static uint8_t cEngineFast = 0;
 static uint8_t cStatus = 0, cAccel = 0, cGyro = 0, cGps = 0, cPower = 0, cDash = 0, cDash2 = 0;
 
 static inline uint64_t nowUs() { return clk.update(micros()); }
@@ -119,6 +120,17 @@ static void decodeEcu(const CAN_message_t& m) {
       di_mora_p2_can0_haltech_ht_rpm_map_tps_unpack(&s, m.buf, m.len);
       ecu.rpm = di_mora_p2_can0_haltech_ht_rpm_map_tps_engine_speed_decode(s.engine_speed);
       ecu.tps = di_mora_p2_can0_haltech_ht_rpm_map_tps_throttle_position_decode(s.throttle_position);
+      // Forward at once to CAN1 as ENGINE_FAST for the gear controller's over-rev checks (one frame per
+      // Haltech 0x360, so it runs at the ECU's rate; DASH_DISPLAY carries RPM only at 20 Hz).
+      di_mora_p2_can1_engine_fast_t ef = {};
+      const float rpm = ecu.rpm < 0 ? 0.0f : (ecu.rpm > 65535.0f ? 65535.0f : (float)ecu.rpm);
+      const float tps = ecu.tps < 0 ? 0.0f : (ecu.tps > 100.0f ? 100.0f : (float)ecu.tps);
+      ef.engine_speed = di_mora_p2_can1_engine_fast_engine_speed_encode(rpm);
+      ef.throttle_position = di_mora_p2_can1_engine_fast_throttle_position_encode(tps);
+      ef.counter = cEngineFast++;
+      uint8_t buf[4];
+      di_mora_p2_can1_engine_fast_pack(buf, &ef, sizeof(buf));
+      sendCan1(DI_MORA_P2_CAN1_ENGINE_FAST_FRAME_ID, buf, 4, false);  // the 0x360 source frame is logged already
       break;
     }
     case DI_MORA_P2_CAN0_HALTECH_HT_PRESSURES_FRAME_ID: {

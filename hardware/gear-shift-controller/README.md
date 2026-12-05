@@ -258,8 +258,14 @@ downshifts (over-rev protection) and reports a fault.
 Regenerate:
 
 ```
-KICAD_SYMBOL_DIR=/path/to/kicad9/symbols hardware/gear-shift-controller/generator/build.sh
+hardware/gear-shift-controller/generator/build.sh        # everything (re-routes the board)
+hardware/gear-shift-controller/generator/build.sh fab    # schematic + exports only, keeps the committed board
 ```
+
+The schematic generator reads the stock KiCad 9 symbols: from `KICAD_SYMBOL_DIR` if set, else
+`/usr/share/kicad/symbols`, else a copy taken once from the `kicad/kicad:9.0` image into `~/.cache/di-mora-p2/`.
+The 2 oz copper is written into the board's stackup (`write_stackup` in `pcb_build.py`), so the Gerber job file
+carries it (0.07 mm per layer); still state it in the order notes.
 
 `build.sh` runs the schematic generator, ERC, netlist, placement, the scripted hand routes, Specctra DSN export,
 Freerouting (`ghcr.io/freerouting/freerouting`, headless) and SES import, pours, DRC and the fab outputs, all in

@@ -41,17 +41,21 @@ bool dash_rx(DashState& s, uint32_t id, const uint8_t* d, uint8_t len, uint32_t 
       s.gs_ms = now_ms; s.gs_seen = true;
       return true;
     }
-    case ETC_STATUS_ID: {
-      // etc.md: BspdOk [2|1], Counter [24|8]; State [40|4], Map [44|4], FaultFlags [48|16] in the 8-byte form.
-      if (len < 4) return false;
-      s.bspd_ok = (d[0] >> 2) & 1u;
-      if (len >= 8) {
-        s.etc_state = d[5] & 0x0F;
-        s.etc_map = d[5] >> 4;
-        s.etc_faults = (uint16_t)(d[6] | (d[7] << 8));
-      } else {
+    case DI_MORA_P2_CAN1_ETC_STATUS_FRAME_ID: {
+      if (len >= DI_MORA_P2_CAN1_ETC_STATUS_LENGTH) {
+        di_mora_p2_can1_etc_status_t m;
+        if (di_mora_p2_can1_etc_status_unpack(&m, d, len) != 0) return false;
+        s.bspd_ok = m.bspd_ok;
+        s.etc_state = m.state;
+        s.etc_map = m.map;
+        s.etc_faults = m.fault_flags;
+      } else if (len >= 4) {
+        // Short 4-byte form (first proposal in gear.md): BspdOk only.
+        s.bspd_ok = (d[0] >> 2) & 1u;
         s.etc_state = s.bspd_ok ? etc_state::RUN : etc_state::BSPD_TRIPPED;
         s.etc_faults = 0;
+      } else {
+        return false;
       }
       s.etc_ms = now_ms; s.etc_seen = true;
       return true;

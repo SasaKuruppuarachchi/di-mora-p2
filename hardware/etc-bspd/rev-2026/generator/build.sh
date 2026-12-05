@@ -38,6 +38,7 @@ if [ "$stage" = all ] || [ "$stage" = sch ]; then
   dk kicad-cli sch erc --severity-all -o exports/$N-erc.rpt $N.kicad_sch
   dk kicad-cli sch export pdf -o exports/$N-schematic.pdf $N.kicad_sch
   dk kicad-cli sch export netlist --format kicadsexpr -o exports/$N.net $N.kicad_sch
+  sed -i "s#$D/##g" "$D/exports/$N.net"   # keep machine-specific absolute paths out of the repo
   dk kicad-cli sch export bom -o exports/$N-bom.csv \
      --fields 'Reference,Value,Footprint,${QUANTITY},Description,Provenance' \
      --labels 'Refs,Value,Footprint,Qty,Description,Provenance' \

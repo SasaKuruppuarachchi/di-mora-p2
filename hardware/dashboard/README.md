@@ -138,7 +138,6 @@ Check the lengths against the real panel before ordering; these come from a mesh
 * OLED module pin order (J7) and backpack pin order (J8): the module footprints say "VERIFY PINOUT".
 * SA15-11 forward voltage and the segment resistors.
 * Standoff lengths, measured on the real panel.
-* ETC/BSPD status on CAN: `ETC_STATUS` 0x0B0 is only proposed (`daq/spec/dbc_change_requests/dashboard.md`).
 
 ## Regenerating
 

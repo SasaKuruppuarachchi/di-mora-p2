@@ -47,6 +47,13 @@ extern "C" {
 /* Frame ids. */
 #define DI_MORA_P2_CAN1_GEAR_REQ_FRAME_ID (0xa0u)
 #define DI_MORA_P2_CAN1_GEAR_STATUS_FRAME_ID (0xa1u)
+#define DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_FRAME_ID (0xa2u)
+#define DI_MORA_P2_CAN1_GCU_DIAG_FRAME_ID (0xa3u)
+#define DI_MORA_P2_CAN1_ENGINE_FAST_FRAME_ID (0xa4u)
+#define DI_MORA_P2_CAN1_ETC_STATUS_FRAME_ID (0xb0u)
+#define DI_MORA_P2_CAN1_ETC_SENSORS_FRAME_ID (0xb1u)
+#define DI_MORA_P2_CAN1_ETC_DIAG_FRAME_ID (0xb2u)
+#define DI_MORA_P2_CAN1_ETC_CMD_FRAME_ID (0xb8u)
 #define DI_MORA_P2_CAN1_MCB_STATUS_FRAME_ID (0x100u)
 #define DI_MORA_P2_CAN1_IMU_ACCEL_FRAME_ID (0x110u)
 #define DI_MORA_P2_CAN1_IMU_GYRO_FRAME_ID (0x111u)
@@ -73,11 +80,19 @@ extern "C" {
 #define DI_MORA_P2_CAN1_DASH_DISPLAY_FRAME_ID (0x400u)
 #define DI_MORA_P2_CAN1_DASH_DISPLAY2_FRAME_ID (0x401u)
 #define DI_MORA_P2_CAN1_DASH_INPUTS_FRAME_ID (0x410u)
+#define DI_MORA_P2_CAN1_DASH_STATUS_FRAME_ID (0x411u)
 #define DI_MORA_P2_CAN1_LOG_MARKER_FRAME_ID (0x7f0u)
 
 /* Frame lengths in bytes. */
 #define DI_MORA_P2_CAN1_GEAR_REQ_LENGTH (4u)
 #define DI_MORA_P2_CAN1_GEAR_STATUS_LENGTH (8u)
+#define DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_LENGTH (4u)
+#define DI_MORA_P2_CAN1_GCU_DIAG_LENGTH (8u)
+#define DI_MORA_P2_CAN1_ENGINE_FAST_LENGTH (4u)
+#define DI_MORA_P2_CAN1_ETC_STATUS_LENGTH (8u)
+#define DI_MORA_P2_CAN1_ETC_SENSORS_LENGTH (8u)
+#define DI_MORA_P2_CAN1_ETC_DIAG_LENGTH (8u)
+#define DI_MORA_P2_CAN1_ETC_CMD_LENGTH (4u)
 #define DI_MORA_P2_CAN1_MCB_STATUS_LENGTH (8u)
 #define DI_MORA_P2_CAN1_IMU_ACCEL_LENGTH (8u)
 #define DI_MORA_P2_CAN1_IMU_GYRO_LENGTH (8u)
@@ -104,11 +119,19 @@ extern "C" {
 #define DI_MORA_P2_CAN1_DASH_DISPLAY_LENGTH (8u)
 #define DI_MORA_P2_CAN1_DASH_DISPLAY2_LENGTH (8u)
 #define DI_MORA_P2_CAN1_DASH_INPUTS_LENGTH (4u)
+#define DI_MORA_P2_CAN1_DASH_STATUS_LENGTH (4u)
 #define DI_MORA_P2_CAN1_LOG_MARKER_LENGTH (4u)
 
 /* Extended or standard frame types. */
 #define DI_MORA_P2_CAN1_GEAR_REQ_IS_EXTENDED (0)
 #define DI_MORA_P2_CAN1_GEAR_STATUS_IS_EXTENDED (0)
+#define DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_IS_EXTENDED (0)
+#define DI_MORA_P2_CAN1_GCU_DIAG_IS_EXTENDED (0)
+#define DI_MORA_P2_CAN1_ENGINE_FAST_IS_EXTENDED (0)
+#define DI_MORA_P2_CAN1_ETC_STATUS_IS_EXTENDED (0)
+#define DI_MORA_P2_CAN1_ETC_SENSORS_IS_EXTENDED (0)
+#define DI_MORA_P2_CAN1_ETC_DIAG_IS_EXTENDED (0)
+#define DI_MORA_P2_CAN1_ETC_CMD_IS_EXTENDED (0)
 #define DI_MORA_P2_CAN1_MCB_STATUS_IS_EXTENDED (0)
 #define DI_MORA_P2_CAN1_IMU_ACCEL_IS_EXTENDED (0)
 #define DI_MORA_P2_CAN1_IMU_GYRO_IS_EXTENDED (0)
@@ -135,11 +158,18 @@ extern "C" {
 #define DI_MORA_P2_CAN1_DASH_DISPLAY_IS_EXTENDED (0)
 #define DI_MORA_P2_CAN1_DASH_DISPLAY2_IS_EXTENDED (0)
 #define DI_MORA_P2_CAN1_DASH_INPUTS_IS_EXTENDED (0)
+#define DI_MORA_P2_CAN1_DASH_STATUS_IS_EXTENDED (0)
 #define DI_MORA_P2_CAN1_LOG_MARKER_IS_EXTENDED (0)
 
 /* Frame cycle times in milliseconds. */
 #define DI_MORA_P2_CAN1_GEAR_REQ_CYCLE_TIME_MS (20u)
 #define DI_MORA_P2_CAN1_GEAR_STATUS_CYCLE_TIME_MS (50u)
+#define DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_CYCLE_TIME_MS (10u)
+#define DI_MORA_P2_CAN1_GCU_DIAG_CYCLE_TIME_MS (100u)
+#define DI_MORA_P2_CAN1_ENGINE_FAST_CYCLE_TIME_MS (10u)
+#define DI_MORA_P2_CAN1_ETC_STATUS_CYCLE_TIME_MS (20u)
+#define DI_MORA_P2_CAN1_ETC_SENSORS_CYCLE_TIME_MS (20u)
+#define DI_MORA_P2_CAN1_ETC_DIAG_CYCLE_TIME_MS (100u)
 #define DI_MORA_P2_CAN1_MCB_STATUS_CYCLE_TIME_MS (100u)
 #define DI_MORA_P2_CAN1_IMU_ACCEL_CYCLE_TIME_MS (10u)
 #define DI_MORA_P2_CAN1_IMU_GYRO_CYCLE_TIME_MS (10u)
@@ -166,6 +196,7 @@ extern "C" {
 #define DI_MORA_P2_CAN1_DASH_DISPLAY_CYCLE_TIME_MS (50u)
 #define DI_MORA_P2_CAN1_DASH_DISPLAY2_CYCLE_TIME_MS (100u)
 #define DI_MORA_P2_CAN1_DASH_INPUTS_CYCLE_TIME_MS (50u)
+#define DI_MORA_P2_CAN1_DASH_STATUS_CYCLE_TIME_MS (500u)
 
 /* Signal choices. */
 #define DI_MORA_P2_CAN1_GEAR_REQ_GEAR_REQUEST_NONE_CHOICE (0u)
@@ -178,6 +209,65 @@ extern "C" {
 #define DI_MORA_P2_CAN1_GEAR_STATUS_SHIFT_STATE_DOWNSHIFT_CHOICE (2u)
 #define DI_MORA_P2_CAN1_GEAR_STATUS_SHIFT_STATE_NEUTRAL_SEEK_CHOICE (3u)
 #define DI_MORA_P2_CAN1_GEAR_STATUS_SHIFT_STATE_FAULT_CHOICE (4u)
+
+#define DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_REQUEST_NONE_CHOICE (0u)
+#define DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_REQUEST_CUT_CHOICE (1u)
+#define DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_REQUEST_BLIP_CHOICE (2u)
+
+#define DI_MORA_P2_CAN1_GCU_DIAG_LAST_REJECT_NONE_CHOICE (0u)
+#define DI_MORA_P2_CAN1_GCU_DIAG_LAST_REJECT_BUSY_CHOICE (1u)
+#define DI_MORA_P2_CAN1_GCU_DIAG_LAST_REJECT_TOP_GEAR_CHOICE (2u)
+#define DI_MORA_P2_CAN1_GCU_DIAG_LAST_REJECT_BOTTOM_GEAR_CHOICE (3u)
+#define DI_MORA_P2_CAN1_GCU_DIAG_LAST_REJECT_OVER_REV_CHOICE (4u)
+#define DI_MORA_P2_CAN1_GCU_DIAG_LAST_REJECT_RPM_STALE_CHOICE (5u)
+#define DI_MORA_P2_CAN1_GCU_DIAG_LAST_REJECT_GEAR_UNKNOWN_CHOICE (6u)
+#define DI_MORA_P2_CAN1_GCU_DIAG_LAST_REJECT_THERMAL_CHOICE (7u)
+#define DI_MORA_P2_CAN1_GCU_DIAG_LAST_REJECT_SUPPLY_CHOICE (8u)
+#define DI_MORA_P2_CAN1_GCU_DIAG_LAST_REJECT_COIL_FAULT_CHOICE (9u)
+#define DI_MORA_P2_CAN1_GCU_DIAG_LAST_REJECT_ALREADY_NEUTRAL_CHOICE (10u)
+#define DI_MORA_P2_CAN1_GCU_DIAG_LAST_REJECT_NOT_ALLOWED_CHOICE (11u)
+
+#define DI_MORA_P2_CAN1_ETC_STATUS_TORQUE_INTERVENTION_NONE_CHOICE (0u)
+#define DI_MORA_P2_CAN1_ETC_STATUS_TORQUE_INTERVENTION_CUT_CHOICE (1u)
+#define DI_MORA_P2_CAN1_ETC_STATUS_TORQUE_INTERVENTION_BLIP_CHOICE (2u)
+
+#define DI_MORA_P2_CAN1_ETC_STATUS_STATE_INIT_CHOICE (0u)
+#define DI_MORA_P2_CAN1_ETC_STATUS_STATE_RUN_CHOICE (1u)
+#define DI_MORA_P2_CAN1_ETC_STATUS_STATE_MOTOR_OFF_CHOICE (2u)
+#define DI_MORA_P2_CAN1_ETC_STATUS_STATE_SDC_OPEN_CHOICE (3u)
+#define DI_MORA_P2_CAN1_ETC_STATUS_STATE_CALIBRATION_CHOICE (4u)
+#define DI_MORA_P2_CAN1_ETC_STATUS_STATE_BSPD_TRIPPED_CHOICE (5u)
+
+#define DI_MORA_P2_CAN1_ETC_STATUS_MAP_LINEAR_CHOICE (0u)
+#define DI_MORA_P2_CAN1_ETC_STATUS_MAP_PROGRESSIVE_CHOICE (1u)
+#define DI_MORA_P2_CAN1_ETC_STATUS_MAP_AGGRESSIVE_CHOICE (2u)
+#define DI_MORA_P2_CAN1_ETC_STATUS_MAP_WET_CHOICE (3u)
+
+#define DI_MORA_P2_CAN1_ETC_DIAG_CAL_STEP_IDLE_CHOICE (0u)
+#define DI_MORA_P2_CAN1_ETC_DIAG_CAL_STEP_RELEASED_STORED_CHOICE (1u)
+#define DI_MORA_P2_CAN1_ETC_DIAG_CAL_STEP_FULL_STORED_CHOICE (2u)
+#define DI_MORA_P2_CAN1_ETC_DIAG_CAL_STEP_SWEEP_REST_CHOICE (3u)
+#define DI_MORA_P2_CAN1_ETC_DIAG_CAL_STEP_SWEEP_CLOSE_CHOICE (4u)
+#define DI_MORA_P2_CAN1_ETC_DIAG_CAL_STEP_SWEEP_OPEN_CHOICE (5u)
+#define DI_MORA_P2_CAN1_ETC_DIAG_CAL_STEP_SPRING_RETURN_CHOICE (6u)
+#define DI_MORA_P2_CAN1_ETC_DIAG_CAL_STEP_SWEEP_OK_CHOICE (7u)
+#define DI_MORA_P2_CAN1_ETC_DIAG_CAL_STEP_SAVED_CHOICE (8u)
+#define DI_MORA_P2_CAN1_ETC_DIAG_CAL_STEP_ERROR_CHOICE (15u)
+
+#define DI_MORA_P2_CAN1_ETC_CMD_MAP_SELECT_LINEAR_CHOICE (0u)
+#define DI_MORA_P2_CAN1_ETC_CMD_MAP_SELECT_PROGRESSIVE_CHOICE (1u)
+#define DI_MORA_P2_CAN1_ETC_CMD_MAP_SELECT_AGGRESSIVE_CHOICE (2u)
+#define DI_MORA_P2_CAN1_ETC_CMD_MAP_SELECT_WET_CHOICE (3u)
+#define DI_MORA_P2_CAN1_ETC_CMD_MAP_SELECT_KEEP_CHOICE (15u)
+
+#define DI_MORA_P2_CAN1_ETC_CMD_CAL_COMMAND_NONE_CHOICE (0u)
+#define DI_MORA_P2_CAN1_ETC_CMD_CAL_COMMAND_ENTER_CHOICE (1u)
+#define DI_MORA_P2_CAN1_ETC_CMD_CAL_COMMAND_STORE_RELEASED_CHOICE (2u)
+#define DI_MORA_P2_CAN1_ETC_CMD_CAL_COMMAND_STORE_FULL_CHOICE (3u)
+#define DI_MORA_P2_CAN1_ETC_CMD_CAL_COMMAND_SWEEP_CHOICE (4u)
+#define DI_MORA_P2_CAN1_ETC_CMD_CAL_COMMAND_SAVE_CHOICE (5u)
+#define DI_MORA_P2_CAN1_ETC_CMD_CAL_COMMAND_EXIT_CHOICE (6u)
+#define DI_MORA_P2_CAN1_ETC_CMD_CAL_COMMAND_ABORT_CHOICE (7u)
 
 #define DI_MORA_P2_CAN1_MCB_STATUS_LOG_STATE_OFF_CHOICE (0u)
 #define DI_MORA_P2_CAN1_MCB_STATUS_LOG_STATE_LOGGING_CHOICE (1u)
@@ -196,6 +286,28 @@ extern "C" {
 #define DI_MORA_P2_CAN1_POWER_STATUS_POWER_MODE_ALT_LOAD_SHED_CHOICE (1u)
 #define DI_MORA_P2_CAN1_POWER_STATUS_POWER_MODE_LOW_BATTERY_CHOICE (2u)
 
+#define DI_MORA_P2_CAN1_DASH_INPUTS_DISPLAY_PAGE_RACE_CHOICE (0u)
+#define DI_MORA_P2_CAN1_DASH_INPUTS_DISPLAY_PAGE_TEMPS_CHOICE (1u)
+#define DI_MORA_P2_CAN1_DASH_INPUTS_DISPLAY_PAGE_ELECTRICAL_CHOICE (2u)
+#define DI_MORA_P2_CAN1_DASH_INPUTS_DISPLAY_PAGE_INPUTS_CHOICE (3u)
+#define DI_MORA_P2_CAN1_DASH_INPUTS_DISPLAY_PAGE_DIAG_CHOICE (4u)
+
+#define DI_MORA_P2_CAN1_DASH_STATUS_SHOWN_WARNING_NONE_CHOICE (0u)
+#define DI_MORA_P2_CAN1_DASH_STATUS_SHOWN_WARNING_OIL_CHOICE (1u)
+#define DI_MORA_P2_CAN1_DASH_STATUS_SHOWN_WARNING_COOLANT_CHOICE (2u)
+#define DI_MORA_P2_CAN1_DASH_STATUS_SHOWN_WARNING_ETC_BSPD_CHOICE (3u)
+#define DI_MORA_P2_CAN1_DASH_STATUS_SHOWN_WARNING_ECU_LOST_CHOICE (4u)
+#define DI_MORA_P2_CAN1_DASH_STATUS_SHOWN_WARNING_GEAR_CHOICE (5u)
+#define DI_MORA_P2_CAN1_DASH_STATUS_SHOWN_WARNING_BATTERY_CHOICE (6u)
+#define DI_MORA_P2_CAN1_DASH_STATUS_SHOWN_WARNING_SDC_OPEN_CHOICE (7u)
+#define DI_MORA_P2_CAN1_DASH_STATUS_SHOWN_WARNING_NOT_LOGGING_CHOICE (8u)
+#define DI_MORA_P2_CAN1_DASH_STATUS_SHOWN_WARNING_WHEEL_NODE_CHOICE (9u)
+#define DI_MORA_P2_CAN1_DASH_STATUS_SHOWN_WARNING_GPS_CHOICE (10u)
+
+#define DI_MORA_P2_CAN1_DASH_STATUS_BRIGHTNESS_MODE_AUTO_CHOICE (0u)
+#define DI_MORA_P2_CAN1_DASH_STATUS_BRIGHTNESS_MODE_DAY_CHOICE (1u)
+#define DI_MORA_P2_CAN1_DASH_STATUS_BRIGHTNESS_MODE_NIGHT_CHOICE (2u)
+
 #define DI_MORA_P2_CAN1_LOG_MARKER_SOURCE_DRIVER_CHOICE (0u)
 #define DI_MORA_P2_CAN1_LOG_MARKER_SOURCE_GROUND_STATION_CHOICE (1u)
 #define DI_MORA_P2_CAN1_LOG_MARKER_SOURCE_POWER_UP_CHOICE (2u)
@@ -204,6 +316,13 @@ extern "C" {
 /* Frame Names. */
 #define DI_MORA_P2_CAN1_GEAR_REQ_NAME "GEAR_REQ"
 #define DI_MORA_P2_CAN1_GEAR_STATUS_NAME "GEAR_STATUS"
+#define DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_NAME "GEAR_TORQUE_REQ"
+#define DI_MORA_P2_CAN1_GCU_DIAG_NAME "GCU_DIAG"
+#define DI_MORA_P2_CAN1_ENGINE_FAST_NAME "ENGINE_FAST"
+#define DI_MORA_P2_CAN1_ETC_STATUS_NAME "ETC_STATUS"
+#define DI_MORA_P2_CAN1_ETC_SENSORS_NAME "ETC_SENSORS"
+#define DI_MORA_P2_CAN1_ETC_DIAG_NAME "ETC_DIAG"
+#define DI_MORA_P2_CAN1_ETC_CMD_NAME "ETC_CMD"
 #define DI_MORA_P2_CAN1_MCB_STATUS_NAME "MCB_STATUS"
 #define DI_MORA_P2_CAN1_IMU_ACCEL_NAME "IMU_ACCEL"
 #define DI_MORA_P2_CAN1_IMU_GYRO_NAME "IMU_GYRO"
@@ -230,6 +349,7 @@ extern "C" {
 #define DI_MORA_P2_CAN1_DASH_DISPLAY_NAME "DASH_DISPLAY"
 #define DI_MORA_P2_CAN1_DASH_DISPLAY2_NAME "DASH_DISPLAY2"
 #define DI_MORA_P2_CAN1_DASH_INPUTS_NAME "DASH_INPUTS"
+#define DI_MORA_P2_CAN1_DASH_STATUS_NAME "DASH_STATUS"
 #define DI_MORA_P2_CAN1_LOG_MARKER_NAME "LOG_MARKER"
 
 /* Signal Names. */
@@ -245,6 +365,53 @@ extern "C" {
 #define DI_MORA_P2_CAN1_GEAR_STATUS_FAULT_FLAGS_NAME "FaultFlags"
 #define DI_MORA_P2_CAN1_GEAR_STATUS_COUNTER_NAME "Counter"
 #define DI_MORA_P2_CAN1_GEAR_STATUS_IGNITION_CUT_REQUEST_NAME "IgnitionCutRequest"
+#define DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_REQUEST_NAME "Request"
+#define DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_IGN_CUT_HW_NAME "IgnCutHw"
+#define DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_SHIFT_ID_NAME "ShiftId"
+#define DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_BLIP_TARGET_NAME "BlipTarget"
+#define DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_BLIP_DURATION_NAME "BlipDuration"
+#define DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_COUNTER_NAME "Counter"
+#define DI_MORA_P2_CAN1_GCU_DIAG_COIL_CURRENT_UP_NAME "CoilCurrentUp"
+#define DI_MORA_P2_CAN1_GCU_DIAG_COIL_CURRENT_DN_NAME "CoilCurrentDn"
+#define DI_MORA_P2_CAN1_GCU_DIAG_COIL_TEMP_UP_NAME "CoilTempUp"
+#define DI_MORA_P2_CAN1_GCU_DIAG_COIL_TEMP_DN_NAME "CoilTempDn"
+#define DI_MORA_P2_CAN1_GCU_DIAG_SUPPLY_VOLTAGE48_NAME "SupplyVoltage48"
+#define DI_MORA_P2_CAN1_GCU_DIAG_LAST_SHIFT_TIME_NAME "LastShiftTime"
+#define DI_MORA_P2_CAN1_GCU_DIAG_LAST_REJECT_NAME "LastReject"
+#define DI_MORA_P2_CAN1_GCU_DIAG_COILS_DISABLED_NAME "CoilsDisabled"
+#define DI_MORA_P2_CAN1_GCU_DIAG_COUNTER_NAME "Counter"
+#define DI_MORA_P2_CAN1_ENGINE_FAST_ENGINE_SPEED_NAME "EngineSpeed"
+#define DI_MORA_P2_CAN1_ENGINE_FAST_THROTTLE_POSITION_NAME "ThrottlePosition"
+#define DI_MORA_P2_CAN1_ENGINE_FAST_COUNTER_NAME "Counter"
+#define DI_MORA_P2_CAN1_ETC_STATUS_TORQUE_INTERVENTION_NAME "TorqueIntervention"
+#define DI_MORA_P2_CAN1_ETC_STATUS_BSPD_OK_NAME "BspdOk"
+#define DI_MORA_P2_CAN1_ETC_STATUS_BRAKE_ACTIVE_NAME "BrakeActive"
+#define DI_MORA_P2_CAN1_ETC_STATUS_MOTOR_ENABLED_NAME "MotorEnabled"
+#define DI_MORA_P2_CAN1_ETC_STATUS_SDC_CLOSED_NAME "SdcClosed"
+#define DI_MORA_P2_CAN1_ETC_STATUS_THROTTLE_ACTUAL_NAME "ThrottleActual"
+#define DI_MORA_P2_CAN1_ETC_STATUS_THROTTLE_TARGET_NAME "ThrottleTarget"
+#define DI_MORA_P2_CAN1_ETC_STATUS_COUNTER_NAME "Counter"
+#define DI_MORA_P2_CAN1_ETC_STATUS_PEDAL_POSITION_NAME "PedalPosition"
+#define DI_MORA_P2_CAN1_ETC_STATUS_STATE_NAME "State"
+#define DI_MORA_P2_CAN1_ETC_STATUS_MAP_NAME "Map"
+#define DI_MORA_P2_CAN1_ETC_STATUS_FAULT_FLAGS_NAME "FaultFlags"
+#define DI_MORA_P2_CAN1_ETC_SENSORS_APPS1_VOLTAGE_NAME "Apps1Voltage"
+#define DI_MORA_P2_CAN1_ETC_SENSORS_APPS2_VOLTAGE_NAME "Apps2Voltage"
+#define DI_MORA_P2_CAN1_ETC_SENSORS_TPS1_VOLTAGE_NAME "Tps1Voltage"
+#define DI_MORA_P2_CAN1_ETC_SENSORS_TPS2_VOLTAGE_NAME "Tps2Voltage"
+#define DI_MORA_P2_CAN1_ETC_SENSORS_MOTOR_DUTY_NAME "MotorDuty"
+#define DI_MORA_P2_CAN1_ETC_SENSORS_COUNTER_NAME "Counter"
+#define DI_MORA_P2_CAN1_ETC_DIAG_BSE_VOLTAGE_NAME "BseVoltage"
+#define DI_MORA_P2_CAN1_ETC_DIAG_MOTOR_CURRENT_NAME "MotorCurrent"
+#define DI_MORA_P2_CAN1_ETC_DIAG_SUPPLY_A_NAME "SupplyA"
+#define DI_MORA_P2_CAN1_ETC_DIAG_SUPPLY_B_NAME "SupplyB"
+#define DI_MORA_P2_CAN1_ETC_DIAG_BATTERY_VOLTAGE_NAME "BatteryVoltage"
+#define DI_MORA_P2_CAN1_ETC_DIAG_CAL_STEP_NAME "CalStep"
+#define DI_MORA_P2_CAN1_ETC_DIAG_COUNTER_NAME "Counter"
+#define DI_MORA_P2_CAN1_ETC_CMD_MAP_SELECT_NAME "MapSelect"
+#define DI_MORA_P2_CAN1_ETC_CMD_CAL_COMMAND_NAME "CalCommand"
+#define DI_MORA_P2_CAN1_ETC_CMD_CAL_KEY_NAME "CalKey"
+#define DI_MORA_P2_CAN1_ETC_CMD_COUNTER_NAME "Counter"
 #define DI_MORA_P2_CAN1_MCB_STATUS_UPTIME_NAME "Uptime"
 #define DI_MORA_P2_CAN1_MCB_STATUS_LOG_STATE_NAME "LogState"
 #define DI_MORA_P2_CAN1_MCB_STATUS_EKF_STATUS_NAME "EkfStatus"
@@ -368,13 +535,18 @@ extern "C" {
 #define DI_MORA_P2_CAN1_DASH_INPUTS_DISPLAY_PAGE_NAME "DisplayPage"
 #define DI_MORA_P2_CAN1_DASH_INPUTS_LOG_MARKER_REQUEST_NAME "LogMarkerRequest"
 #define DI_MORA_P2_CAN1_DASH_INPUTS_COUNTER_NAME "Counter"
+#define DI_MORA_P2_CAN1_DASH_STATUS_SHOWN_WARNING_NAME "ShownWarning"
+#define DI_MORA_P2_CAN1_DASH_STATUS_BRIGHTNESS_MODE_NAME "BrightnessMode"
+#define DI_MORA_P2_CAN1_DASH_STATUS_BRIGHTNESS_NAME "Brightness"
+#define DI_MORA_P2_CAN1_DASH_STATUS_DASH_SUPPLY_NAME "DashSupply"
+#define DI_MORA_P2_CAN1_DASH_STATUS_COUNTER_NAME "Counter"
 #define DI_MORA_P2_CAN1_LOG_MARKER_MARKER_COUNT_NAME "MarkerCount"
 #define DI_MORA_P2_CAN1_LOG_MARKER_SOURCE_NAME "Source"
 
 /**
  * Signals in message GEAR_REQ.
  *
- * Steering-wheel paddle and clutch request to the gear control unit.
+ * Steering-wheel paddle and clutch request to the gear control unit. The paddles are wired directly to the GCU; the dash sends GEAR_REQ at 50 Hz in MONITOR mode (GearRequest = 0, LaunchArm and ClutchPaddle valid). In OWNER mode (dash config) GearRequest is 1/2/3 for 100 ms per push; the GCU de-duplicates against its hard-wired inputs.
  *
  * All signal values are as on the CAN bus.
  */
@@ -441,6 +613,8 @@ struct di_mora_p2_can1_gear_status_t {
     uint8_t shift_state;
 
     /**
+     * Clutch solenoid PWM duty command (0 when the clutch solenoid is not fitted).
+     *
      * Range: 0..200 (0..100 %)
      * Scale: 0.5
      * Offset: 0
@@ -455,14 +629,16 @@ struct di_mora_p2_can1_gear_status_t {
     uint8_t solenoid_current;
 
     /**
-     * Range: 0..255 (0.0..25.5 V)
-     * Scale: 0.1
+     * 48 V solenoid rail (12->48 V boost).
+     *
+     * Range: 0..255 (0.0..63.75 V)
+     * Scale: 0.25
      * Offset: 0
      */
     uint8_t supply_voltage;
 
     /**
-     * bit0 shift timeout, bit1 solenoid open circuit, bit2 over-current, bit3 gear sensor invalid.
+     * bit0 shift timeout, bit1 solenoid open circuit, bit2 over-current, bit3 gear sensor invalid, bit4 coil thermal/duty limit, bit5 engine-speed data stale, bit6 coil current with driver off (stuck-on/FET short), bit7 48 V supply outside 36-56 V.
      *
      * Range: 0..255 (0..255 -)
      * Scale: 1
@@ -478,13 +654,453 @@ struct di_mora_p2_can1_gear_status_t {
     uint8_t counter;
 
     /**
-     * Set during an upshift; the MCB may forward it to the ECU (not implemented).
+     * Mirrors the GCU hard-wired ignition-cut opto (J4 -> Haltech DPI). Informational; the torque request to the ETC is GEAR_TORQUE_REQ.
      *
      * Range: 0..1 (0..1 -)
      * Scale: 1
      * Offset: 0
      */
     uint8_t ignition_cut_request;
+};
+
+/**
+ * Signals in message GEAR_TORQUE_REQ.
+ *
+ * Torque intervention for clutch-less shifts. 100 Hz during a shift, 10 Hz idle. The ETC drops any intervention if no frame arrives for 30 ms; plausibility checks stay active during a blip.
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct di_mora_p2_can1_gear_torque_req_t {
+    /**
+     * 0 none, 1 cut (upshift: close the throttle), 2 blip (downshift: open to BlipTarget).
+     *
+     * Range: 0..2 (0..2 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t request;
+
+    /**
+     * The hard-wired ignition cut to the Haltech is active.
+     *
+     * Range: 0..1 (0..1 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t ign_cut_hw;
+
+    /**
+     * Rolling id of the shift, increments per accepted shift.
+     *
+     * Range: 0..15 (0..15 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t shift_id;
+
+    /**
+     * Capped by the GCU below the BSPD throttle threshold.
+     *
+     * Range: 0..200 (0..100 %)
+     * Scale: 0.5
+     * Offset: 0
+     */
+    uint8_t blip_target;
+
+    /**
+     * Remaining blip budget; the ETC ends the blip after this even if no further frame arrives.
+     *
+     * Range: 0..255 (0..510 ms)
+     * Scale: 2
+     * Offset: 0
+     */
+    uint8_t blip_duration;
+
+    /**
+     * Range: 0..255 (0..255 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t counter;
+};
+
+/**
+ * Signals in message GCU_DIAG.
+ *
+ * Gear control unit diagnostics (logged, 10 Hz).
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct di_mora_p2_can1_gcu_diag_t {
+    /**
+     * Range: 0..255 (0.0..25.5 A)
+     * Scale: 0.1
+     * Offset: 0
+     */
+    uint8_t coil_current_up;
+
+    /**
+     * Range: 0..255 (0.0..25.5 A)
+     * Scale: 0.1
+     * Offset: 0
+     */
+    uint8_t coil_current_dn;
+
+    /**
+     * Thermal-model estimate.
+     *
+     * Range: 0..255 (-40..215 degC)
+     * Scale: 1
+     * Offset: -40
+     */
+    uint8_t coil_temp_up;
+
+    /**
+     * Thermal-model estimate.
+     *
+     * Range: 0..255 (-40..215 degC)
+     * Scale: 1
+     * Offset: -40
+     */
+    uint8_t coil_temp_dn;
+
+    /**
+     * Range: 0..255 (0.0..63.75 V)
+     * Scale: 0.25
+     * Offset: 0
+     */
+    uint8_t supply_voltage48;
+
+    /**
+     * Request to end of cut/blip of the last shift.
+     *
+     * Range: 0..255 (0..510 ms)
+     * Scale: 2
+     * Offset: 0
+     */
+    uint8_t last_shift_time;
+
+    /**
+     * Range: 0..11 (0..11 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t last_reject;
+
+    /**
+     * Bit per coil: 0 up, 1 down, 2 clutch, 3 aux.
+     *
+     * Range: 0..15 (0..15 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t coils_disabled;
+
+    /**
+     * Range: 0..255 (0..255 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t counter;
+};
+
+/**
+ * Signals in message ENGINE_FAST.
+ *
+ * Fast copy of Haltech 0x360 for the shift logic, forwarded by the MCB as each CAN0 frame arrives. The GCU falls back to DASH_DISPLAY.EngineSpeed when it is absent.
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct di_mora_p2_can1_engine_fast_t {
+    /**
+     * Range: 0..65535 (0..65535 rpm)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint16_t engine_speed;
+
+    /**
+     * Range: 0..200 (0..100 %)
+     * Scale: 0.5
+     * Offset: 0
+     */
+    uint8_t throttle_position;
+
+    /**
+     * Range: 0..255 (0..255 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t counter;
+};
+
+/**
+ * Signals in message ETC_STATUS.
+ *
+ * Electronic throttle control status (50 Hz). Bytes 0-3 are the layout the GCU parses.
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct di_mora_p2_can1_etc_status_t {
+    /**
+     * Intervention applied now: 0 none, 1 cut, 2 blip.
+     *
+     * Range: 0..2 (0..2 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t torque_intervention;
+
+    /**
+     * BSPD latch read-back, 1 = not tripped.
+     *
+     * Range: 0..1 (0..1 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t bspd_ok;
+
+    /**
+     * BSE above the brakes-engaged threshold.
+     *
+     * Range: 0..1 (0..1 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t brake_active;
+
+    /**
+     * MCU enable to the H-bridge (also gated by the BSPD in hardware).
+     *
+     * Range: 0..1 (0..1 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t motor_enabled;
+
+    /**
+     * ETC shutdown-circuit relay K2 energised.
+     *
+     * Range: 0..1 (0..1 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t sdc_closed;
+
+    /**
+     * Mean of TPS1/TPS2.
+     *
+     * Range: 0..200 (0..100 %)
+     * Scale: 0.5
+     * Offset: 0
+     */
+    uint8_t throttle_actual;
+
+    /**
+     * After map, blip and cut.
+     *
+     * Range: 0..200 (0..100 %)
+     * Scale: 0.5
+     * Offset: 0
+     */
+    uint8_t throttle_target;
+
+    /**
+     * Range: 0..255 (0..255 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t counter;
+
+    /**
+     * Lower of APPS1/APPS2.
+     *
+     * Range: 0..200 (0..100 %)
+     * Scale: 0.5
+     * Offset: 0
+     */
+    uint8_t pedal_position;
+
+    /**
+     * Range: 0..5 (0..5 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t state;
+
+    /**
+     * Range: 0..3 (0..3 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t map;
+
+    /**
+     * bit0 APPS1 range, bit1 APPS2 range, bit2 APPS disagree >10 pp >100 ms, bit3 TPS1 range, bit4 TPS2 range, bit5 TPS disagree >10 pp >100 ms, bit6 BSE range, bit7 brake + APPS >25 % (until APPS <5 %), bit8 throttle vs target >10 pp >500 ms (SDC opened), bit9 sensor supply A, bit10 sensor supply B, bit11 battery <9 V, bit12 motor over-current, bit13 BSPD tripped, bit14 no valid calibration, bit15 watchdog reset.
+     *
+     * Range: 0..65535 (0..65535 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint16_t fault_flags;
+};
+
+/**
+ * Signals in message ETC_SENSORS.
+ *
+ * ETC raw sensor voltages at the pins (logged, 50 Hz).
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct di_mora_p2_can1_etc_sensors_t {
+    /**
+     * Range: 0..4095 (0.0..8.19 V)
+     * Scale: 0.002
+     * Offset: 0
+     */
+    uint16_t apps1_voltage;
+
+    /**
+     * Range: 0..4095 (0.0..8.19 V)
+     * Scale: 0.002
+     * Offset: 0
+     */
+    uint16_t apps2_voltage;
+
+    /**
+     * Range: 0..4095 (0.0..8.19 V)
+     * Scale: 0.002
+     * Offset: 0
+     */
+    uint16_t tps1_voltage;
+
+    /**
+     * Range: 0..4095 (0.0..8.19 V)
+     * Scale: 0.002
+     * Offset: 0
+     */
+    uint16_t tps2_voltage;
+
+    /**
+     * Positive opens.
+     *
+     * Range: -128..127 (-128..127 %)
+     * Scale: 1
+     * Offset: 0
+     */
+    int8_t motor_duty;
+
+    /**
+     * Range: 0..255 (0..255 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t counter;
+};
+
+/**
+ * Signals in message ETC_DIAG.
+ *
+ * ETC diagnostics (logged, 10 Hz).
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct di_mora_p2_can1_etc_diag_t {
+    /**
+     * Range: 0..4095 (0.0..8.19 V)
+     * Scale: 0.002
+     * Offset: 0
+     */
+    uint16_t bse_voltage;
+
+    /**
+     * BTS7960 IS, larger of the two halves.
+     *
+     * Range: 0..4095 (0.0..40.95 A)
+     * Scale: 0.01
+     * Offset: 0
+     */
+    uint16_t motor_current;
+
+    /**
+     * Sensor 5 V rail A.
+     *
+     * Range: 0..255 (0.0..6.375 V)
+     * Scale: 0.025
+     * Offset: 0
+     */
+    uint8_t supply_a;
+
+    /**
+     * Sensor 5 V rail B.
+     *
+     * Range: 0..255 (0.0..6.375 V)
+     * Scale: 0.025
+     * Offset: 0
+     */
+    uint8_t supply_b;
+
+    /**
+     * Range: 0..255 (0.0..25.5 V)
+     * Scale: 0.1
+     * Offset: 0
+     */
+    uint8_t battery_voltage;
+
+    /**
+     * Range: 0..15 (0..15 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t cal_step;
+
+    /**
+     * Range: 0..255 (0..255 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t counter;
+};
+
+/**
+ * Signals in message ETC_CMD.
+ *
+ * Map and calibration commands to the ETC (event; repeat at 10 Hz while a button is held). Also sent by the MCB or a laptop. Calibration only with the pedal released, never from the SDC-open or BSPD states, engine off.
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct di_mora_p2_can1_etc_cmd_t {
+    /**
+     * 0-3 map, 15 keep current. Applied only with the pedal released (<5 %).
+     *
+     * Range: 0..15 (0..15 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t map_select;
+
+    /**
+     * Range: 0..15 (0..15 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t cal_command;
+
+    /**
+     * Must be 0xCA1B (51739) for any CalCommand other than 0.
+     *
+     * Range: 0..65535 (0..65535 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint16_t cal_key;
+
+    /**
+     * Range: 0..255 (0..255 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t counter;
 };
 
 /**
@@ -1673,13 +2289,13 @@ struct di_mora_p2_can1_dash_display2_t {
 /**
  * Signals in message DASH_INPUTS.
  *
- * Dashboard inputs (20 Hz).
+ * Dashboard inputs (20 Hz). Long press of wheel button L sets LogMarkerRequest for one frame.
  *
  * All signal values are as on the CAN bus.
  */
 struct di_mora_p2_can1_dash_inputs_t {
     /**
-     * Steering-wheel buttons bitfield (bit0..bit7).
+     * 1 = pressed/closed, debounced. bit0 wheel button L, bit1 wheel button R, bit2 panel push 1 (page back), bit3 panel push 2 (page forward), bit4 panel push 3 (acknowledge; hold = brightness), bit5 green button (launch arm), bit6 wet-map switch, bit7 shutdown circuit closed (dash SDC sense).
      *
      * Range: 0..255 (0..255 -)
      * Scale: 1
@@ -1688,6 +2304,8 @@ struct di_mora_p2_can1_dash_inputs_t {
     uint8_t buttons;
 
     /**
+     * Map index as ETC_STATUS.Map (the 2018 dash has a two-position switch: 0 or 3).
+     *
      * Range: 0..15 (0..15 -)
      * Scale: 1
      * Offset: 0
@@ -1709,6 +2327,50 @@ struct di_mora_p2_can1_dash_inputs_t {
      * Offset: 0
      */
     uint8_t log_marker_request;
+
+    /**
+     * Range: 0..255 (0..255 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t counter;
+};
+
+/**
+ * Signals in message DASH_STATUS.
+ *
+ * Dashboard heartbeat (2 Hz).
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct di_mora_p2_can1_dash_status_t {
+    /**
+     * Range: 0..10 (0..10 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t shown_warning;
+
+    /**
+     * Range: 0..2 (0..2 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t brightness_mode;
+
+    /**
+     * Range: 0..255 (0..255 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t brightness;
+
+    /**
+     * Range: 0..255 (0.0..25.5 V)
+     * Scale: 0.1
+     * Offset: 0
+     */
+    uint8_t dash_supply;
 
     /**
      * Range: 0..255 (0..255 -)
@@ -2296,6 +2958,2145 @@ bool di_mora_p2_can1_gear_status_ignition_cut_request_is_in_range(uint8_t value)
  * @return true if in range, false otherwise.
  */
 bool di_mora_p2_can1_gear_status_ignition_cut_request_is_in_phys_range(float value);
+
+/**
+ * Pack message GEAR_TORQUE_REQ.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code.
+ */
+int di_mora_p2_can1_gear_torque_req_pack(
+    uint8_t *dst_p,
+    const struct di_mora_p2_can1_gear_torque_req_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message GEAR_TORQUE_REQ.
+ *
+ * @param[out] dst_p Object to unpack the message into.
+ * @param[in] src_p Message to unpack.
+ * @param[in] size Size of src_p.
+ *
+ * @return zero(0) or negative error code.
+ */
+int di_mora_p2_can1_gear_torque_req_unpack(
+    struct di_mora_p2_can1_gear_torque_req_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Init message fields to default values from GEAR_TORQUE_REQ.
+ *
+ * @param[in] msg_p Message to init.
+ *
+ * @return zero(0) on success or (-1) in case of nullptr argument.
+ */
+int di_mora_p2_can1_gear_torque_req_init(struct di_mora_p2_can1_gear_torque_req_t *msg_p);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_gear_torque_req_request_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_gear_torque_req_request_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gear_torque_req_request_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gear_torque_req_request_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_gear_torque_req_ign_cut_hw_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_gear_torque_req_ign_cut_hw_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gear_torque_req_ign_cut_hw_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gear_torque_req_ign_cut_hw_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_gear_torque_req_shift_id_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_gear_torque_req_shift_id_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gear_torque_req_shift_id_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gear_torque_req_shift_id_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_gear_torque_req_blip_target_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_gear_torque_req_blip_target_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gear_torque_req_blip_target_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gear_torque_req_blip_target_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_gear_torque_req_blip_duration_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_gear_torque_req_blip_duration_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gear_torque_req_blip_duration_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gear_torque_req_blip_duration_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_gear_torque_req_counter_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_gear_torque_req_counter_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gear_torque_req_counter_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gear_torque_req_counter_is_in_phys_range(float value);
+
+/**
+ * Pack message GCU_DIAG.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code.
+ */
+int di_mora_p2_can1_gcu_diag_pack(
+    uint8_t *dst_p,
+    const struct di_mora_p2_can1_gcu_diag_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message GCU_DIAG.
+ *
+ * @param[out] dst_p Object to unpack the message into.
+ * @param[in] src_p Message to unpack.
+ * @param[in] size Size of src_p.
+ *
+ * @return zero(0) or negative error code.
+ */
+int di_mora_p2_can1_gcu_diag_unpack(
+    struct di_mora_p2_can1_gcu_diag_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Init message fields to default values from GCU_DIAG.
+ *
+ * @param[in] msg_p Message to init.
+ *
+ * @return zero(0) on success or (-1) in case of nullptr argument.
+ */
+int di_mora_p2_can1_gcu_diag_init(struct di_mora_p2_can1_gcu_diag_t *msg_p);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_gcu_diag_coil_current_up_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_gcu_diag_coil_current_up_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gcu_diag_coil_current_up_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gcu_diag_coil_current_up_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_gcu_diag_coil_current_dn_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_gcu_diag_coil_current_dn_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gcu_diag_coil_current_dn_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gcu_diag_coil_current_dn_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_gcu_diag_coil_temp_up_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_gcu_diag_coil_temp_up_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gcu_diag_coil_temp_up_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gcu_diag_coil_temp_up_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_gcu_diag_coil_temp_dn_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_gcu_diag_coil_temp_dn_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gcu_diag_coil_temp_dn_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gcu_diag_coil_temp_dn_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_gcu_diag_supply_voltage48_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_gcu_diag_supply_voltage48_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gcu_diag_supply_voltage48_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gcu_diag_supply_voltage48_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_gcu_diag_last_shift_time_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_gcu_diag_last_shift_time_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gcu_diag_last_shift_time_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gcu_diag_last_shift_time_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_gcu_diag_last_reject_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_gcu_diag_last_reject_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gcu_diag_last_reject_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gcu_diag_last_reject_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_gcu_diag_coils_disabled_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_gcu_diag_coils_disabled_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gcu_diag_coils_disabled_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gcu_diag_coils_disabled_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_gcu_diag_counter_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_gcu_diag_counter_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gcu_diag_counter_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_gcu_diag_counter_is_in_phys_range(float value);
+
+/**
+ * Pack message ENGINE_FAST.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code.
+ */
+int di_mora_p2_can1_engine_fast_pack(
+    uint8_t *dst_p,
+    const struct di_mora_p2_can1_engine_fast_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message ENGINE_FAST.
+ *
+ * @param[out] dst_p Object to unpack the message into.
+ * @param[in] src_p Message to unpack.
+ * @param[in] size Size of src_p.
+ *
+ * @return zero(0) or negative error code.
+ */
+int di_mora_p2_can1_engine_fast_unpack(
+    struct di_mora_p2_can1_engine_fast_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Init message fields to default values from ENGINE_FAST.
+ *
+ * @param[in] msg_p Message to init.
+ *
+ * @return zero(0) on success or (-1) in case of nullptr argument.
+ */
+int di_mora_p2_can1_engine_fast_init(struct di_mora_p2_can1_engine_fast_t *msg_p);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t di_mora_p2_can1_engine_fast_engine_speed_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_engine_fast_engine_speed_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_engine_fast_engine_speed_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_engine_fast_engine_speed_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_engine_fast_throttle_position_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_engine_fast_throttle_position_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_engine_fast_throttle_position_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_engine_fast_throttle_position_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_engine_fast_counter_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_engine_fast_counter_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_engine_fast_counter_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_engine_fast_counter_is_in_phys_range(float value);
+
+/**
+ * Pack message ETC_STATUS.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code.
+ */
+int di_mora_p2_can1_etc_status_pack(
+    uint8_t *dst_p,
+    const struct di_mora_p2_can1_etc_status_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message ETC_STATUS.
+ *
+ * @param[out] dst_p Object to unpack the message into.
+ * @param[in] src_p Message to unpack.
+ * @param[in] size Size of src_p.
+ *
+ * @return zero(0) or negative error code.
+ */
+int di_mora_p2_can1_etc_status_unpack(
+    struct di_mora_p2_can1_etc_status_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Init message fields to default values from ETC_STATUS.
+ *
+ * @param[in] msg_p Message to init.
+ *
+ * @return zero(0) on success or (-1) in case of nullptr argument.
+ */
+int di_mora_p2_can1_etc_status_init(struct di_mora_p2_can1_etc_status_t *msg_p);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_etc_status_torque_intervention_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_status_torque_intervention_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_torque_intervention_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_torque_intervention_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_etc_status_bspd_ok_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_status_bspd_ok_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_bspd_ok_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_bspd_ok_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_etc_status_brake_active_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_status_brake_active_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_brake_active_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_brake_active_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_etc_status_motor_enabled_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_status_motor_enabled_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_motor_enabled_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_motor_enabled_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_etc_status_sdc_closed_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_status_sdc_closed_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_sdc_closed_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_sdc_closed_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_etc_status_throttle_actual_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_status_throttle_actual_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_throttle_actual_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_throttle_actual_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_etc_status_throttle_target_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_status_throttle_target_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_throttle_target_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_throttle_target_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_etc_status_counter_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_status_counter_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_counter_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_counter_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_etc_status_pedal_position_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_status_pedal_position_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_pedal_position_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_pedal_position_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_etc_status_state_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_status_state_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_state_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_state_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_etc_status_map_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_status_map_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_map_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_map_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t di_mora_p2_can1_etc_status_fault_flags_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_status_fault_flags_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_fault_flags_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_status_fault_flags_is_in_phys_range(float value);
+
+/**
+ * Pack message ETC_SENSORS.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code.
+ */
+int di_mora_p2_can1_etc_sensors_pack(
+    uint8_t *dst_p,
+    const struct di_mora_p2_can1_etc_sensors_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message ETC_SENSORS.
+ *
+ * @param[out] dst_p Object to unpack the message into.
+ * @param[in] src_p Message to unpack.
+ * @param[in] size Size of src_p.
+ *
+ * @return zero(0) or negative error code.
+ */
+int di_mora_p2_can1_etc_sensors_unpack(
+    struct di_mora_p2_can1_etc_sensors_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Init message fields to default values from ETC_SENSORS.
+ *
+ * @param[in] msg_p Message to init.
+ *
+ * @return zero(0) on success or (-1) in case of nullptr argument.
+ */
+int di_mora_p2_can1_etc_sensors_init(struct di_mora_p2_can1_etc_sensors_t *msg_p);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t di_mora_p2_can1_etc_sensors_apps1_voltage_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_sensors_apps1_voltage_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_sensors_apps1_voltage_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_sensors_apps1_voltage_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t di_mora_p2_can1_etc_sensors_apps2_voltage_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_sensors_apps2_voltage_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_sensors_apps2_voltage_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_sensors_apps2_voltage_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t di_mora_p2_can1_etc_sensors_tps1_voltage_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_sensors_tps1_voltage_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_sensors_tps1_voltage_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_sensors_tps1_voltage_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t di_mora_p2_can1_etc_sensors_tps2_voltage_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_sensors_tps2_voltage_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_sensors_tps2_voltage_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_sensors_tps2_voltage_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+int8_t di_mora_p2_can1_etc_sensors_motor_duty_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_sensors_motor_duty_decode(int8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_sensors_motor_duty_is_in_range(int8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_sensors_motor_duty_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_etc_sensors_counter_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_sensors_counter_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_sensors_counter_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_sensors_counter_is_in_phys_range(float value);
+
+/**
+ * Pack message ETC_DIAG.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code.
+ */
+int di_mora_p2_can1_etc_diag_pack(
+    uint8_t *dst_p,
+    const struct di_mora_p2_can1_etc_diag_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message ETC_DIAG.
+ *
+ * @param[out] dst_p Object to unpack the message into.
+ * @param[in] src_p Message to unpack.
+ * @param[in] size Size of src_p.
+ *
+ * @return zero(0) or negative error code.
+ */
+int di_mora_p2_can1_etc_diag_unpack(
+    struct di_mora_p2_can1_etc_diag_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Init message fields to default values from ETC_DIAG.
+ *
+ * @param[in] msg_p Message to init.
+ *
+ * @return zero(0) on success or (-1) in case of nullptr argument.
+ */
+int di_mora_p2_can1_etc_diag_init(struct di_mora_p2_can1_etc_diag_t *msg_p);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t di_mora_p2_can1_etc_diag_bse_voltage_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_diag_bse_voltage_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_diag_bse_voltage_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_diag_bse_voltage_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t di_mora_p2_can1_etc_diag_motor_current_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_diag_motor_current_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_diag_motor_current_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_diag_motor_current_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_etc_diag_supply_a_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_diag_supply_a_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_diag_supply_a_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_diag_supply_a_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_etc_diag_supply_b_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_diag_supply_b_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_diag_supply_b_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_diag_supply_b_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_etc_diag_battery_voltage_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_diag_battery_voltage_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_diag_battery_voltage_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_diag_battery_voltage_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_etc_diag_cal_step_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_diag_cal_step_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_diag_cal_step_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_diag_cal_step_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_etc_diag_counter_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_diag_counter_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_diag_counter_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_diag_counter_is_in_phys_range(float value);
+
+/**
+ * Pack message ETC_CMD.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code.
+ */
+int di_mora_p2_can1_etc_cmd_pack(
+    uint8_t *dst_p,
+    const struct di_mora_p2_can1_etc_cmd_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message ETC_CMD.
+ *
+ * @param[out] dst_p Object to unpack the message into.
+ * @param[in] src_p Message to unpack.
+ * @param[in] size Size of src_p.
+ *
+ * @return zero(0) or negative error code.
+ */
+int di_mora_p2_can1_etc_cmd_unpack(
+    struct di_mora_p2_can1_etc_cmd_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Init message fields to default values from ETC_CMD.
+ *
+ * @param[in] msg_p Message to init.
+ *
+ * @return zero(0) on success or (-1) in case of nullptr argument.
+ */
+int di_mora_p2_can1_etc_cmd_init(struct di_mora_p2_can1_etc_cmd_t *msg_p);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_etc_cmd_map_select_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_cmd_map_select_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_cmd_map_select_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_cmd_map_select_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_etc_cmd_cal_command_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_cmd_cal_command_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_cmd_cal_command_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_cmd_cal_command_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t di_mora_p2_can1_etc_cmd_cal_key_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_cmd_cal_key_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_cmd_cal_key_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_cmd_cal_key_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_etc_cmd_counter_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_etc_cmd_counter_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_cmd_counter_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_etc_cmd_counter_is_in_phys_range(float value);
 
 /**
  * Pack message MCB_STATUS.
@@ -8178,6 +10979,243 @@ bool di_mora_p2_can1_dash_inputs_counter_is_in_range(uint8_t value);
  * @return true if in range, false otherwise.
  */
 bool di_mora_p2_can1_dash_inputs_counter_is_in_phys_range(float value);
+
+/**
+ * Pack message DASH_STATUS.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code.
+ */
+int di_mora_p2_can1_dash_status_pack(
+    uint8_t *dst_p,
+    const struct di_mora_p2_can1_dash_status_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message DASH_STATUS.
+ *
+ * @param[out] dst_p Object to unpack the message into.
+ * @param[in] src_p Message to unpack.
+ * @param[in] size Size of src_p.
+ *
+ * @return zero(0) or negative error code.
+ */
+int di_mora_p2_can1_dash_status_unpack(
+    struct di_mora_p2_can1_dash_status_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Init message fields to default values from DASH_STATUS.
+ *
+ * @param[in] msg_p Message to init.
+ *
+ * @return zero(0) on success or (-1) in case of nullptr argument.
+ */
+int di_mora_p2_can1_dash_status_init(struct di_mora_p2_can1_dash_status_t *msg_p);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_dash_status_shown_warning_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_dash_status_shown_warning_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_dash_status_shown_warning_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_dash_status_shown_warning_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_dash_status_brightness_mode_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_dash_status_brightness_mode_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_dash_status_brightness_mode_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_dash_status_brightness_mode_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_dash_status_brightness_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_dash_status_brightness_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_dash_status_brightness_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_dash_status_brightness_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_dash_status_dash_supply_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_dash_status_dash_supply_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_dash_status_dash_supply_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_dash_status_dash_supply_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_dash_status_counter_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_dash_status_counter_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_dash_status_counter_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_dash_status_counter_is_in_phys_range(float value);
 
 /**
  * Pack message LOG_MARKER.

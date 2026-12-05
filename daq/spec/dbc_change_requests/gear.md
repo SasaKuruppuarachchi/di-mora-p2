@@ -1,6 +1,6 @@
 # DBC change request: gear-shift controller (GCU)
 
-Requested by: `firmware/gear-controller` (2026 reconstruction). Status: **open**. The firmware implements the
+Requested by: `firmware/gear-controller` (2026 reconstruction). Status: **merged into `gen_dbc.py` on 2026-12-05** (kept for the rationale). The firmware implements the
 proposed frames by hand in `firmware/gear-controller/lib/gear_core/src/can_proposed.h`; once `gen_dbc.py` carries
 them, that header is deleted and the cantools-generated code in `dimora_can` is used instead.
 
