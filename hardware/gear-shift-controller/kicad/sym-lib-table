@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "GCU_2026")(type "KiCad")(uri "${KIPRJMOD}/GCU_2026.kicad_sym")(options "")(descr "DI-MORA P2 gear-shift controller 2026 reconstruction symbols"))
+)

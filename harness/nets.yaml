@@ -1,0 +1,27 @@
+# Board net name -> car-level (harness) net name, where they differ. Used by check.py.
+# A board net not listed here keeps its own name. Several boards call their CAN1 pins CAN_L / CAN_H
+# and their supply pin +12V_IN; on the car these are different nets depending on what feeds them.
+main-control-board:
+  "+12V": 12VFIL            # 12VFIL from the power board (TSR Fig.27 net name)
+power-management-board:
+  "+12V": 12VFIL
+wheel-sensor-board:
+  CAN_L: CAN1_L
+  CAN_H: CAN1_H
+  "+12V_IN": 12V_NODES      # main-board PTC-protected node supply, daisy-chained
+etc-bspd-2026:
+  CAN_L: CAN1_L
+  CAN_H: CAN1_H
+  "+12V_IN": ETC_12V        # fuse box F10 1 A
+  SDC_IN: SDC_5             # from the BOTS
+  SDC_OUT: SDC_6            # to K1 coil via FB-C2
+dashboard:
+  CAN_L: CAN1_L
+  CAN_H: CAN1_H
+  "+12V_IN": DASH_12V       # fuse box F08 3 A
+gear-shift-controller:
+  CAN_L: CAN1_L
+  CAN_H: CAN1_H
+  "+12V_IN": GCU_12V        # fuse box F09 2 A
+  IGNCUT_C: IGNCUT          # to the Haltech flat-shift DPI
+  IGNCUT_E: SENS_GND        # Haltech sensor ground

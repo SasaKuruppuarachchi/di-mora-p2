@@ -1,0 +1,33 @@
+2026-12-05 10:31:22.791 INFO   Freerouting v2.6.0 (build-date: 2026-11-25)
+2026-12-05 10:31:23.060 INFO   Hardware: 48 CPU cores, 587 CPU score, 30688 MB RAM
+2026-12-05 10:31:23.061 WARN   GUI is disabled and you don't have a console available, so the only feedback from Freerouting is in the log.
+2026-12-05 10:31:24.090 WARN   The '-mp' command-line flag is deprecated and will be removed in a future release; use '--router.autorouter.max_passes' instead.
+2026-12-05 10:31:24.091 WARN   The '-mt' command-line flag is deprecated and will be removed in a future release; use '--router.max_threads=<n>' instead.
+2026-12-05 10:31:24.359 INFO   [721666\740E7F] Loading board file 'main-control-board.dsn'...
+2026-12-05 10:31:24.468 INFO   [721666\740E7F] Job '721666\740E7F' started at 2026-12-05T10:31:24.467967141Z.
+2026-12-05 10:31:24.539 INFO   [721666\740E7F] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=1.
+2026-12-05 10:31:24.562 INFO   [721666\740E7F] Fanout stage started on board '8808566416901adece61f8979d9a58b2' with 90 of 92 SMD pins needing fanout (2 already connected, 0 netless, 0 ignored).
+2026-12-05 10:31:24.565 INFO   BGA detector: evaluated 40 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-05 10:31:24.565 INFO   [721666\740E7F] BGA detector: evaluated 40 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-05 10:31:24.965 INFO   [721666\740E7F] Fanout pass #1 on board '64da4a2802ba07e77d1761bee47d359a' completed in 0.39 seconds with 87 SMD pins fanouted, 0 not routed, 0 insert errors, +50 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-12-05 10:31:25.013 INFO   [721666\740E7F] Fanout pass #2 on board '65c267e0f28b44cd8ef3d2379baf379b' completed in 0.04 seconds with 7 SMD pins fanouted, 1 not routed, 0 insert errors, +5 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-12-05 10:31:25.025 INFO   [721666\740E7F] Fanout pass #3 on board '65c267e0f28b44cd8ef3d2379baf379b' completed in 0.01 seconds with 0 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2026-12-05 10:31:25.027 INFO   [721666\740E7F] Fanout stage completed: started with 92 total SMD pins, completed in 0.46 seconds, escaped pins: 89/92 (96.7%), using 0.46 total CPU seconds, 0.29 GB total allocated, and 109.5 MB peak heap usage.
+2026-12-05 10:31:25.035 INFO   [721666\740E7F] Auto-routing stage started on board '65c267e0f28b44cd8ef3d2379baf379b' with baseline score 189.60 for 78 unrouted items.
+2026-12-05 10:31:26.587 INFO   [721666\740E7F] Auto-routing pass #1 on board '65c267e0f28b44cd8ef3d2379baf379b' was completed in 1.54 seconds with score 926.61 (6 unrouted and 0 violations), using 1.95 CPU seconds and the job allocated 1.96 GB of memory so far.
+2026-12-05 10:31:26.839 INFO   [721666\740E7F] Auto-routing pass #2 on board '05cb4697122d270bd779b606c5a5fda5' was completed in 0.24 seconds with score 1000.00 (0 unrouted and 0 violations), using 1.95 CPU seconds and the job allocated 1.96 GB of memory so far.
+2026-12-05 10:31:26.853 INFO   [721666\740E7F] Auto-routing pass #3 on board '56df867cc04ed63c8b10afabadad9216' was completed in 0.00 seconds with score 1000.00 (0 unrouted and 0 violations), using 1.95 CPU seconds and the job allocated 1.96 GB of memory so far.
+2026-12-05 10:31:26.887 INFO   [721666\740E7F] Auto-routing stage completed: started with 109 unrouted nets, completed in 2.34 seconds, final score: 1000.00 (0 unrouted and 0 violations), using 1.95 total CPU seconds, 1.96 GB total allocated, and 401.3 MB peak heap usage.
+2026-12-05 10:31:26.928 INFO   [721666\740E7F] Optimization stage started on board 'e4d28d41f0f7da3055ace41c8bb8302c'. Baseline router score: 1000.00, optimizer score: 249.36, incomplete connections: 0, clearance violations: 0.
+2026-12-05 10:31:31.667 INFO   [721666\740E7F] Optimizer pass #1 on board '9976569fd120e0ef34f49b1769f285da' was completed in 4.71 seconds with the score of 257.54 (0 unrouted and 0 violations).
+2026-12-05 10:31:31.684 INFO   [721666\740E7F] Optimizer pass #1: optimizer score 249.36 -> 257.54 (IMPROVED, 3.2802%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-05 10:31:37.815 INFO   [721666\740E7F] Optimizer pass #2 on board 'a2254dd6ffce6e28be4ecfc9de289278' was completed in 6.11 seconds with the score of 268.69 (0 unrouted and 0 violations).
+2026-12-05 10:31:37.827 INFO   [721666\740E7F] Optimizer pass #2: optimizer score 257.54 -> 268.69 (IMPROVED, 4.3281%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-05 10:31:41.494 INFO   [721666\740E7F] Optimizer pass #3 on board '1063bbba1b9d8b06006f0adbecd117c6' was completed in 3.65 seconds with the score of 272.28 (0 unrouted and 0 violations).
+2026-12-05 10:31:41.507 INFO   [721666\740E7F] Optimizer pass #3: optimizer score 268.69 -> 272.28 (IMPROVED, 1.3378%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-05 10:31:41.507 INFO   [721666\740E7F] Stopping optimizer because the improvement in this pass (1.3378%) is below the threshold (2.50%).
+2026-12-05 10:31:41.694 INFO   [721666\740E7F] Step slide: 14 of 311 tried moves kept in 3 passes, trace length 2858.63 -> 2857.80 mm, bends 310 -> 306, vias 56 -> 56, incomplete connections 0 -> 0, clearance violations 0 -> 0, in 0.18 seconds using 0.18 CPU seconds.
+2026-12-05 10:31:41.704 INFO   [721666\740E7F] Optimization stage completed:. Baseline router score: 1000.00, baseline optimizer score: 249.36, final router score: 1000.00, final optimizer score: 277.70, completed in 14.77 seconds, using 14.47 total CPU seconds, 19.09 GB total allocated, and 824.1 MB peak heap usage.
+2026-12-05 10:31:41.708 INFO   [721666\740E7F] Job '721666\740E7F' finished with state: COMPLETED (elapsed: 17.24 seconds, finished at UTC: 2026-12-05T10:31:41.707454500Z).
+2026-12-05 10:31:41.743 INFO   Saving output file '/w/main-control-board.ses' (SES)...
+2026-12-05 10:31:41.745 INFO   Successfully saved output file '/w/main-control-board.ses' (39321 bytes).

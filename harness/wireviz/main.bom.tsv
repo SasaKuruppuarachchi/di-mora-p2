@@ -1,0 +1,35 @@
+Id	Description	Qty	Unit	Designators	MPN
+1	Cable, 2 wires, 2 x 20 AWG	0.9	m	W13	
+2	Cable, 2 wires, twisted, 2 x 12 AWG	2.2	m	W10, W11, W14	
+3	Cable, 2 wires, twisted, 2 x 14 AWG	0.9	m	W12	
+4	Cable, 2 wires, twisted, 2 x 16 AWG	2.2	m	W16, W17	
+5	Cable, 2 wires, twisted, 2 x 18 AWG	0.9	m	W19	
+6	Cable, 2 wires, twisted, 2 x 20 AWG	1.25	m	W18	
+7	Cable, 3 wires, 3 x 14 AWG	1.05	m	W15	
+8	Cable, single wire, 1 x 10 AWG	0.35	m	W08	
+9	Cable, single wire, 1 x 20 AWG	3.05	m	W20, W21, W22	
+10	Cable, single wire, 1 x 6 AWG	3.7	m	W01, W02, W03, W04	
+11	Cable, single wire, 1 x 8 AWG	1.55	m	W05, W06, W07	
+12	Connector, Battery terminals, M6 ring lugs, 2 pins	1		BAT	Antigravity AG-801 (8-cell Li)
+13	Connector, Chassis bond, M6 welded tab on a floor tube, 1 pins	1		CHGND	
+14	Connector, Deutsch DT, DT06-12SB (plug, harness side), 12 pins	1		FB-B	DT06-12SB + W12S + 0462-201-16141
+15	Connector, Deutsch DT, DT06-2S, 2 pins	3		BL, FAN, FP	
+16	Connector, Engine ground stud, M8 stud on the crankcase, 1 pins	1		ENG_GND	
+17	Connector, Fuse box ground stud (star point), M6 stud, 1 pins	1		FB_GND	
+18	Connector, Fuse box stud ALT IN, M5 stud, 1 pins	1		FB_ALTIN	
+19	Connector, Fuse box stud ALT OUT, M5 stud, 1 pins	1		FB_ALTOUT	
+20	Connector, Fuse box stud B+ IN, M6 stud, 1 pins	1		FB_BPLUS	
+21	Connector, Fuse box stud ENG bus IN, M5 stud, 1 pins	1		FB_ENG	
+22	Connector, Fuse box stud F01 out, M5 stud, 1 pins	1		FB_PB	
+23	Connector, Inertia switch, DTM06-3S (pin 3 NO unused), 2 pins	1		INERTIA	
+24	Connector, LV master switch, M8 studs, 2 pins	1		LVMS	
+25	Connector, Main fuse holder, MIDI 50 A, M5 studs, 2 pins	1		MF1	
+26	Connector, Molex Micro-Fit 3.0, 43645-0200 receptacle, 2 pins	1		PB_J5	43645-0200 + 43030-0001
+27	Connector, Regulator/rectifier AC, OEM coupler, 3 pins	1		REC_AC	
+28	Connector, Regulator/rectifier DC, OEM coupler, 2 pins	1		REC_DC	
+29	Connector, Shutdown button (side), NC contact block, 6.3 mm tabs, 2 pins	1		SDB_SIDE	
+30	Connector, Starter motor, M6 stud, 1 pins	1		STM	
+31	Connector, Starter relay, M6 studs + 2-way coil plug, 4 pins	1		STR	
+32	Connector, Stator coupler, OEM coupler (CAD 'AlternatorWire'), 3 pins	1		STATOR	
+33	Connector, XT30, XT30U-M, 2 pins	1		PB_J3	AMASS XT30U-M
+34	Connector, XT60, XT60H-F, 2 pins	2		PB_J1, PB_J2	AMASS XT60H-F

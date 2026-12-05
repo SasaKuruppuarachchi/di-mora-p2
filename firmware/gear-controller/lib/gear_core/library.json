@@ -1,0 +1,8 @@
+{
+  "name": "gear_core",
+  "version": "0.1.0",
+  "description": "DI-MORA P2 gear-shift controller core (2026 reconstruction): shift state machine, coil thermal model, gear decoder, input debounce/arbitration, proposed CAN frames. No Arduino dependency; unit-tested on the host.",
+  "license": "MIT",
+  "frameworks": "*",
+  "platforms": "*"
+}

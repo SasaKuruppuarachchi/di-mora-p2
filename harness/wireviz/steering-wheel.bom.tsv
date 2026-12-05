@@ -1,0 +1,14 @@
+Id	Description	Qty	Unit	Designators
+1	Cable, 10-core screened coiled lead (0.25 m retracted), 10 x 24 AWG shielded	0.6	m	SW1
+2	Cable, 2 x 26 AWG, 2 x 26 AWG	0.15	m	SW3
+3	Cable, 6 x 26 AWG ground jumpers inside the wheel, 6 x 26 AWG	0.15	m	SW2
+4	Connector, Deutsch DTM, DTM06-12SA (coiled lead), 12 pins	1		XSW
+5	Connector, Downshift paddle micro-switch, solder tabs, 2 pins	1		PADD
+6	Connector, Hand-clutch paddle pot, solder tabs, 3 pins	1		CLP
+7	Connector, Neutral button (PB-2P-MPBS), solder tabs, 2 pins	1		NB
+8	Connector, Splice +5V_SENS, ultrasonic splice + adhesive heat-shrink	1		
+9	Connector, Splice GND, ultrasonic splice + adhesive heat-shrink	1		
+10	Connector, Upshift paddle micro-switch, solder tabs, 2 pins	1		PADU
+11	Connector, Wheel button left (PB-2P-MPBS), solder tabs, 2 pins	1		WBL
+12	Connector, Wheel button right (IC184), solder tabs, 2 pins	1		WBR
+13	Connector, Wheel indicator LED + resistor, solder tabs, 2 pins	1		WLD

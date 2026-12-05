@@ -1,0 +1,21 @@
+DI-MORA P2 harness consistency check (harness/check.py)
+harnesses: 9   connectors: 167   wires: 338   board pins checked: 260   electrical nodes: 144
+boards: main-control-board (daq/hardware/main-control-board/connectors.yaml), wheel-sensor-board (daq/hardware/wheel-sensor-board/connectors.yaml), power-management-board (daq/hardware/power-management-board/connectors.yaml), etc-bspd-2026 (hardware/etc-bspd/rev-2026/connectors.yaml), dashboard (hardware/dashboard/connectors.yaml), gear-shift-controller (hardware/gear-shift-controller/connectors.yaml), fuse-relay-box (harness/fuse-relay-box/connectors.yaml), haltech-elite-1500 (harness/ecu/haltech-elite-1500.yaml)
+
+ERRORS: 0
+
+WARNINGS: 0
+
+INFO: 10
+  - C8 dashboard J4 pin 2 unwired (intended: dash grounds through J1)
+  - C8 main-control-board J1 pin 3 unwired (intended: CAN0 is a 2-wire pair; ground reference via the star ground)
+  - C8 main-control-board J1 pin 4 unwired (intended: 12V_NODES not sent to the ECU/wideband (own supplies))
+  - C8 wheel-sensor-board J7 not in the harness (intended: AIO auxiliary inputs, spare)
+  - C8 power-management-board J6 not in the harness (intended: analog rails for external sensors, spare)
+  - C8 dashboard J5 not in the harness (intended: panel buttons, inside the dash shell)
+  - C8 dashboard J6 not in the harness (intended: NeoPixel expansion, inside the dash shell)
+  - C8 dashboard J7 not in the harness (intended: OLED socket on the PCB)
+  - C8 dashboard J8 not in the harness (intended: 7-segment backpack socket on the PCB)
+  - C8 gear-shift-controller J7 not in the harness (intended: clutch solenoid channel, DNP (not fitted))
+
+RESULT: PASS

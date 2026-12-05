@@ -1,0 +1,39 @@
+# DI-MORA P2 wiring harness (2026 reconstruction): regenerate the WireViz inputs and calculation
+# tables from harness/tools/defs.py, make sure the committed files are up to date, render the
+# WireViz diagrams, and cross-check every harness pin against the board connectors.yaml files.
+name: harness
+
+on:
+  push:
+    paths: ["harness/**", "daq/hardware/*/connectors.yaml", "hardware/**/connectors.yaml", "daq/spec/pinmap.yaml",
+            ".github/workflows/harness.yml"]
+  pull_request:
+    paths: ["harness/**", "daq/hardware/*/connectors.yaml", "hardware/**/connectors.yaml", "daq/spec/pinmap.yaml",
+            ".github/workflows/harness.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install WireViz and graphviz
+        run: |
+          sudo apt-get update && sudo apt-get install -y graphviz
+          pip install wireviz==0.4.1 pyyaml
+      - name: Regenerate WireViz YAML and calc tables
+        run: python3 -I harness/tools/build.py
+      - name: Generated files are up to date
+        run: git diff --exit-code -- harness/wireviz/*.yml harness/calc harness/fuse-relay-box harness/ecu
+      - name: Render with WireViz (smoke test)
+        run: |
+          mkdir -p /tmp/wv && cp harness/wireviz/*.yml /tmp/wv/
+          cd /tmp/wv && for f in *.yml; do wireviz -f s "$f"; done
+      - name: Consistency check against the board connectors
+        run: python3 -I harness/check.py

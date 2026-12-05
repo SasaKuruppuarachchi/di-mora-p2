@@ -1,0 +1,417 @@
+# DI-MORA P2 wiring harness: 2026 reconstruction
+
+> **This is a reconstruction, not the original.** The 2018 wire-harness drawings of DI-MORA P2 (Team SHARK
+> Racing, FSUK 2018) are lost (`docs/architecture.md`, "What was not recovered"). This folder is a new design,
+> made in 2026 for the car as it is recorded in the 2018 CAD, the 2018 report and slides, and the 2026
+> reconstructions of the boards in this repository. Every choice is listed in the [provenance table](#provenance)
+> as a 2018 fact or a 2026 assumption. **Nothing here has been built or tested.** Haltech Elite 1500 and Yamaha
+> MT-07 pin numbers are deliberately not given (see [ECU side](#ecu-side-and-mt-07-sensors)).
+
+Original harness design: K.A.S. (Sasanka) Kuruppuarachchi, Chief Electrical & Systems Engineer, Team SHARK
+Racing, 2018.
+
+## Contents
+
+| What | Where |
+|---|---|
+| System diagrams (SVG, PDF, PNG) | [`schematic/1-power-distribution`](schematic/1-power-distribution.svg), [`2-shutdown-circuit`](schematic/2-shutdown-circuit.svg), [`3-can-topology`](schematic/3-can-topology.svg) |
+| Harness drawings + per-harness BOM (WireViz 0.4.1) | [`wireviz/`](wireviz/): `<harness>.yml` (input), `.svg`/`.png` (drawing), `.bom.tsv`, `.html` |
+| Routing on the car (top + side view) | [`img/harness-routing.svg`](img/harness-routing.svg) |
+| Consolidated BOM | [`bom/harness-bom.tsv`](bom/harness-bom.tsv) |
+| Wire gauge calculation, branch lengths | [`calc/wire-gauge.tsv`](calc/wire-gauge.tsv), [`calc/branch-lengths.tsv`](calc/branch-lengths.tsv) |
+| Fuse/relay box as a "board" | [`fuse-relay-box/connectors.yaml`](fuse-relay-box/connectors.yaml) |
+| ECU functions used (no pin numbers) | [`ecu/haltech-elite-1500.yaml`](ecu/haltech-elite-1500.yaml) |
+| Consistency check | [`check.py`](check.py), last result in [`check-report.txt`](check-report.txt) |
+| Sources of all the above | [`tools/`](tools/): `defs.py` (the harness), `geometry.py` (positions), `fusebox.py`, `build.sh` |
+
+Regenerate everything with `harness/tools/build.sh` (python3 + PyYAML locally; docker image built from
+[`tools/Dockerfile`](tools/Dockerfile) for WireViz 0.4.1, graphviz, matplotlib and rsvg-convert). Edit
+`tools/defs.py`, never the generated YAML. CI: [`.github/workflows/harness.yml`](../.github/workflows/harness.yml)
+regenerates the YAML, fails if it differs from the committed files, renders it with WireViz and runs `check.py`.
+
+## Overview
+
+![Harness routing](img/harness-routing.png)
+
+Nine sub-harnesses. Designators that appear in two harnesses are one mating pair (inline Deutsch connector) or a
+shared stud.
+
+| Harness | Location | Connectors | Cables | Wires | Wire length m |
+|---|---|---|---|---|---|
+| [`main`](wireviz/main.svg) | electronics bay (under the seat) and engine bay | 26 | 21 | 32 | 28.5 |
+| [`ecu`](wireviz/ecu.svg) | electronics bay, through the firewall grommet at the main hoop, engine bay | 35 | 29 | 66 | 47.9 |
+| [`chassis-front`](wireviz/chassis-front.svg) | cockpit floor, front-hoop side tube, pedal box, dash | 34 | 29 | 96 | 90.2 |
+| [`steering-wheel`](wireviz/steering-wheel.svg) | steering wheel and column | 10 | 3 | 18 | 7.2 |
+| [`rear-gear`](wireviz/rear-gear.svg) | engine bay left side, main-hoop bracing, rear suspension box | 19 | 12 | 38 | 26.1 |
+| [`corner-fl`](wireviz/corner-fl.svg) | FL upright and wishbones | 11 | 6 | 23 | 13.1 |
+| [`corner-fr`](wireviz/corner-fr.svg) | FR upright and wishbones | 11 | 6 | 23 | 13.1 |
+| [`corner-rl`](wireviz/corner-rl.svg) | RL upright and wishbones | 11 | 6 | 23 | 13.1 |
+| [`corner-rr`](wireviz/corner-rr.svg) | RR upright and wishbones | 10 | 5 | 19 | 10.5 |
+
+| Interface | Type | Between | Carries |
+|---|---|---|---|
+| FB-A | DT04-08PA / DT06-08SA | fuse box - `ecu` | ECU power, IGN/INJ/WB 12 V (from K1), K2/K3 coil low sides, ground |
+| FB-B | DT04-12PB / DT06-12SB | fuse box - `main` | fuel pump, fan, brake light, starter-relay coil, shutdown circuit (rear part), K_ALT coil |
+| FB-C | DT04-12PC / DT06-12SC | fuse box - `chassis-front` | shutdown circuit (front part), ETC logic, IBT-2 power, dash power, brake-light switch, start button |
+| FB-D | DTP04-4P / DTP06-4S | fuse box - `rear-gear` | 12->48 V boost input (25 A), GCU logic 12 V |
+| S1-S6 | M5/M6 studs | fuse box - `main`, `ecu` | B+MAIN, star ground, power board J1/J2/J3, rectifier |
+| XFW1 | DTM 12, firewall bulkhead (left) | `chassis-front` - `rear-gear` | CAN1 backbone (4 wires), GCU paddle lines (dash J3 -> GCU J2), screen |
+| XFL, XFR, XRL, XRR | DTM 8 | chassis harness - `corner-xx` | CAN1 in (1-4) and back out (5-8) through the wheel board |
+| XSW | DTM 12 at the column | `chassis-front` - `steering-wheel` | wheel lines = dash J2 pinout, pin 11 screen |
+| XEA | DTM 2 | `chassis-front` - `ecu` | TPS1 tap for the ECU |
+| XEG | DTM 2 | `rear-gear` - `ecu` | GCU ignition-cut opto (collector, emitter) |
+
+## Power distribution
+
+![Power distribution](schematic/1-power-distribution.png)
+
+* **Battery and master switch.** Battery + goes to the LV master switch (LVMS) on the right side of the main
+  hoop. All battery current, including cranking, passes the LVMS. After the LVMS: the starter relay (6 AWG,
+  unfused, short and double-insulated, the usual practice for starter cables) and the 50 A main fuse MF1 to the
+  fuse/relay box bus B+MAIN (8 AWG). Battery - goes to the engine block (6 AWG, starter return) and to the star
+  ground stud S2 in the fuse box (8 AWG); the frame is bonded to S2 (10 AWG).
+* **Alternator.** Stator -> MT-07 regulator/rectifier -> F_ALT 30 A -> K_ALT (normally closed) -> power board J2.
+  The power board measures the alternator current (ACS713 #1), joins it to the battery node (J1 <- F01 30 A <-
+  B+MAIN), and measures what leaves through VLOAD (ACS713 #2, TOT_CURRENT). Because the rectifier output is on the
+  switched side, the LVMS also disconnects the alternator. The main board can open K_ALT (ALT_CUT, power board J5)
+  to shed the alternator load, the 2018 "advanced power management" idea (TSR p.43).
+* **ENG bus.** Power board J3 (VLOAD, 15 A fuse on the board) returns to the fuse box as the ENG bus, so
+  TOT_CURRENT measures the whole engine-management load. It feeds the ECU (F11) and the main relay K1. K1's
+  output ENG_RUN feeds the fuel pump (via K2, ECU-controlled), igniter and coils, injectors, the wideband and the
+  start circuit. **K1's coil is the end of the shutdown circuit.**
+* **Everything else** hangs on B+MAIN with its own fuse: fan (K3, ECU-controlled), throttle-motor bridge (K5,
+  coil on ENG_RUN, so the throttle motor is dead when the shutdown circuit is open and the spring closes the
+  plate), the 12->48 V boost for the gear solenoids, brake light, shutdown circuit, dash, GCU and ETC logic.
+* **48 V for the shifter.** A 500 W-class 12->48 V boost module next to the GCU (2018: "500W Boost 48V @ 10A")
+  feeds GCU J5 (XT30, < 0.5 m, 16 AWG). Coils are switched to ground on the GCU; the gear actuator connector
+  carries 48 V on two pins and the two coil returns, in 16 AWG twisted pairs, orange sleeve.
+* **Node supplies.** The main board's 12V_NODES (1.1 A PTC) feeds only the four wheel boards through the CAN1
+  backbone. Dash (1.6 A worst case), ETC (0.4 A) and GCU (0.5 A) each have a fuse-box fuse, because together they
+  would exceed the PTC.
+
+### Fuses
+
+| Fuse | Rating | From | Feeds | Design current | Wire |
+|---|---|---|---|---|---|
+| MF1 | 50 A MIDI | LVMS out (B+SW) | main bus B+MAIN (fuse box stud S1) | 40 A | 8 AWG |
+| F01 | 30 A ATO | B+MAIN | power board J1 battery node (VBAT_RAW, stud S3) | 25 A | 12 AWG |
+| F_ALT | 30 A ATO | rectifier B+ (stud S4) | K_ALT (NC) -> power board J2 ALT_IN (stud S5) | 25 A | 12 AWG |
+| F02 | 10 A ATO | B+MAIN | K3 -> radiator fan (FB-B3) | 8 A | 16 AWG |
+| F03 | 10 A ATO | B+MAIN | K5 -> IBT-2 throttle motor bridge (FB-C5) | 5 A | 18 AWG |
+| F04 | 25 A ATO | B+MAIN | 12->48 V boost module for the gear solenoids (FB-D1) | 18 A | 12 AWG |
+| F05 | 5 A ATO | B+MAIN | brake light via pressure switch (FB-C9 -> FB-C10 -> FB-B5) | 0.5 A | 20 AWG |
+| F06 | 3 A ATO | B+MAIN | shutdown circuit (SDC_1, FB-B8) -> K1 coil | 0.3 A | 20 AWG |
+| F07 | 5 A ATO | B+MAIN | spare | 0 A | - |
+| F08 | 3 A ATO | B+MAIN | dashboard J1 (FB-C7) | 1.6 A | 18 AWG |
+| F09 | 2 A ATO | B+MAIN | gear-shift controller logic J1.4 (FB-D3) | 0.5 A | 14 AWG |
+| F10 | 1 A ATO | B+MAIN | ETC + BSPD logic J1.4 (FB-C3) | 0.4 A | 20 AWG |
+| PB-F1 | 15 A ATO on the power board | power board VLOAD (after TOT_CURRENT) | ENG bus (fuse box stud S6) | 10 A | 14 AWG |
+| F11 | 5 A ATO | ENG bus | ECU main power (FB-A1) | 1.0 A | 18 AWG |
+| F12 | 10 A ATO | ENG_RUN (K1) | K2 -> fuel pump (FB-B1) | 5 A | 16 AWG |
+| F13 | 10 A ATO | ENG_RUN (K1) | igniter + 2 coils (FB-A2) | 4 A | 18 AWG |
+| F14 | 5 A ATO | ENG_RUN (K1) | 2 injectors (FB-A3) | 2 A | 20 AWG |
+| F15 | 5 A ATO | ENG_RUN (K1) | wideband controller + LSU heater (FB-A4) | 2.5 A | 20 AWG |
+| F16 | 5 A ATO | ENG_RUN (K1) | relay coils K2/K3/K4/K5, start button, starter-relay coil via K4 | 3.5 A | 18 AWG |
+
+### Relays
+
+| Relay | Part | Coil | Contact | Function |
+|---|---|---|---|---|
+| K1 | mini ISO 280, SPST-NO 30 A, coil 12 V ~150 mA, diode-suppressed | coil = end of the shutdown circuit (SDC_6) to GND | ENG bus -> ENG_RUN | main engine relay: ignition, injectors, fuel pump, wideband, start circuit, K5. Opens whenever any shutdown device opens |
+| K2 | mini ISO 280, SPST-NO 20 A | coil + ENG_RUN (F16), coil - ECU DPO 'fuel pump' (FB-A5) | F12 -> FB-B1 | fuel pump |
+| K3 | mini ISO 280, SPST-NO 20 A | coil + B+MAIN (F02 side), coil - ECU DPO 'fan' (FB-A6) | F02 -> FB-B3 | radiator fan (runs on with the LVMS on) |
+| K4 | micro ISO 280, SPST-NO 20 A | coil + START_RET (dash start button fed from F16), coil - GND | F16 -> FB-B7 | starter-relay coil. Fed from ENG_RUN, so the engine cannot be cranked with the shutdown circuit open |
+| K5 | mini ISO 280, SPST-NO 20 A | coil + ENG_RUN, coil - GND | F03 -> FB-C5 | IBT-2 bridge supply: throttle motor unpowered (spring closes the plate) when the shutdown circuit is open |
+| K_ALT | mini ISO 280, SPDT 30/20 A, NC contact used | coil from power board J5 (12VFIL / RELAY_K, ALT_CUT) | F_ALT -> 87a -> S5 | alternator cut: energised = alternator disconnected from the power board (load shedding, TSR p.43) |
+
+## Shutdown circuit
+
+![Shutdown circuit](schematic/2-shutdown-circuit.png)
+
+F06 (3 A) -> side shutdown button -> inertia switch -> cockpit shutdown button (the dash E-stop) -> brake
+over-travel switch -> ETC J6 (BSPD relay and ETC-MCU relay, in series on the ETC board) -> K1 coil -> ground.
+
+How this matches the intent of the Formula Student rules (paraphrased; check the article numbers of the rule
+edition you build to):
+
+* **One series loop that stops the engine.** Opening any device in the loop removes power from ignition,
+  injectors and fuel pump. Here the loop carries K1's coil current and K1 carries the ignition, injector and
+  pump current; the start circuit and the throttle-motor bridge also hang on ENG_RUN, so nothing can crank the
+  engine or open the throttle while the loop is open.
+* **Master switch.** One switch that kills the whole LV system, alternator included, with a removable key,
+  reachable from the outside at the main hoop. Here: the LVMS ahead of everything; the rectifier is on its
+  switched side.
+* **Shutdown buttons.** One the belted driver can reach (dash E-stop) and one outside the car (right side of the
+  main hoop, next to the LVMS). Both are normally-closed contacts wired directly, not read by software.
+* **Inertia switch.** Opens the loop in a crash; mounted rigidly to the frame in the electronics bay.
+* **Brake over-travel switch.** Opens the loop if the pedal travels past its normal range (brake failure);
+  non-self-resetting.
+* **BSPD.** A non-programmable circuit that latches when hard braking and open throttle happen together and opens
+  the loop until power is cycled. 2018 design: analogue comparators + 74LS74 latch on the ETC board
+  (`hardware/etc-bspd/`). In 2018 its output was a logic line ("Advanced Shutdown": throttle closed and fuel pump
+  cut through the ECU for 1 s). The 2026 ETC board puts a relay contact in the loop instead (rev-2026 J6), which
+  is what this harness wires.
+* **ETC plausibility.** The ETC MCU's plausibility check (APPS1/APPS2, TPS) also opens the loop through the second
+  relay on J6. The dash only *reads* the loop state (J4, through a 0.5 A in-line fuse); no programmable device can
+  close it.
+* **Brake light** is on B+MAIN, switched by a hydraulic pressure switch, so it works with the engine stopped.
+
+## CAN topology
+
+![CAN topology](schematic/3-can-topology.png)
+
+* **CAN0** (1 Mbit/s, pinmap): main board J1 (120 R on JP1) -> ECU stub 0.15 m -> wideband stub 0.15 m -> TERM0
+  (120 R in a DTM04-2P plug). The main board only listens. Twisted pair, 22 AWG, 40 twists/m. **Assumption:** the
+  CAD's "HaltechWB" is a CAN wideband (Haltech WB1 type), so CAN0 gets a third node. The pinmap's intent (only
+  engine-critical traffic on CAN0) is kept. If the controller is analogue, wire it to a spare AVI and drop the
+  stub. If the ECU or the wideband has termination switched on, remove TERM0 (measure 60 R between CANH and CANL
+  with power off).
+* **CAN1** (500 kbit/s): one linear backbone of 2 twisted pairs (CAN_L/CAN_H and GND/12V_NODES): main board J2
+  (end, 120 R on JP2) -> dash tee -> FR -> FL -> ETC tee -> firewall XFW1 -> GCU tee -> RL -> RR (end, 120 R jumper
+  on the RR wheel board). The wheel boards are daisy-chained through their J1/J2 (the bus goes out to the upright
+  and back through the DTM-8 corner connector), so they add no stubs. Stubs: dash 0.30 m, ETC 0.25 m, GCU 0.15 m.
+  Total backbone about 10 m including the corner loops.
+* Every CAN node connector and every inline CAN connector uses the 2018 pinout 1 CAN_L, 2 CAN_H, 3 GND, 4 +12 V
+  (TSR Fig.17 P4/P5, `daq/spec/pinmap.yaml`).
+
+## Wire gauge
+
+Method, for every power-carrying cable (`tools/build.py`, results in `calc/wire-gauge.tsv`):
+
+1. **Fuse protects the wire:** fuse rating <= design ampacity of the gauge.
+2. **Current:** design current <= design ampacity.
+3. **Voltage drop:** dV = I x 2L x R'(60 C) <= 3 % of 12 V (0.36 V), with L the harness length from the CAD
+   estimate and 2L for supply plus return. Cranking is checked as one series path (battery + -> LVMS -> starter
+   relay -> starter, return starter -> battery -) against 8 % (0.96 V).
+
+Design ampacity (2026 choice): about 60 % of the single-wire free-air rating of 150 C ETFE wire, for bundles of up
+to ~15 wires at 60 C. R' at 20 C x 1.16 for 60 C.
+
+| AWG | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| R' 20 C (mOhm/m) | 1.30 | 2.06 | 3.28 | 5.21 | 8.28 | 13.2 | 21.0 | 33.3 | 52.9 | 84.2 |
+| design ampacity (A) | 75 | 55 | 40 | 30 | 22 | 17 | 13 | 10 | 7 | 4.5 |
+
+Signal wires are 22 AWG (24 AWG for the short I2C legs at the uprights and inside the steering wheel), the smallest
+that is robust in a car harness and fits DTM (20-24 AWG) and Micro-Fit (20-24 AWG) crimps.
+
+| Harness | Cable | Circuit | Fuse A | AWG | I design A | Ampacity A | Length m | Drop V | Drop % | Result |
+|---|---|---|---|---|---|---|---|---|---|---|
+| main | W01 | starter (unfused, short, double-insulated) |  | 6 | 150 | 75 | 1.30 | 0.294 | 2.45 | see path total |
+| main | W02 | starter |  | 6 | 150 | 75 | 0.25 | 0.057 | 0.47 | see path total |
+| main | W03 | starter |  | 6 | 150 | 75 | 1.05 | 0.238 | 1.98 | see path total |
+| main | W04 | starter return |  | 6 | 150 | 75 | 1.10 | 0.249 | 2.07 | see path total |
+| main | W05 | MF1 50 A | 50.0 | 8 | 40 | 55 | 0.75 | 0.143 | 1.19 | OK |
+| main | W06 | MF1 50 A | 50.0 | 8 | 40 | 55 | 0.25 | 0.048 | 0.40 | OK |
+| main | W07 | MF1 50 A | 50.0 | 8 | 40 | 55 | 0.55 | 0.105 | 0.88 | OK |
+| main | W08 | bond |  | 10 | 0 | 40 | 0.35 | 0.000 | 0.00 | OK |
+| main | W10 | F01 30 A | 30.0 | 12 | 25 | 30 | 0.90 | 0.272 | 2.27 | OK |
+| main | W11 | F_ALT 30 A | 30.0 | 12 | 25 | 30 | 0.90 | 0.272 | 2.27 | OK |
+| main | W12 | PB F1 15 A | 15.0 | 14 | 10 | 22 | 0.90 | 0.173 | 1.44 | OK |
+| main | W13 | PB internal |  | 20 | 0.25 | 10 | 0.90 | 0.017 | 0.14 | OK |
+| main | W14 | F_ALT 30 A | 30.0 | 12 | 25 | 30 | 0.40 | 0.121 | 1.01 | OK |
+| main | W15 | stator (unfused AC) |  | 14 | 17 | 22 | 1.05 | 0.343 | 2.86 | OK |
+| main | W16 | F12 10 A | 10.0 | 16 | 5 | 17 | 0.90 | 0.138 | 1.15 | OK |
+| main | W17 | F02 10 A | 10.0 | 16 | 8 | 17 | 1.30 | 0.318 | 2.65 | OK |
+| main | W18 | F05 5 A | 5.0 | 20 | 0.5 | 10 | 1.25 | 0.048 | 0.40 | OK |
+| main | W19 | F16 5 A | 5.0 | 18 | 3 | 13 | 0.90 | 0.132 | 1.10 | OK |
+| main | W20 | F06 3 A | 3.0 | 20 | 0.3 | 10 | 1.25 | 0.029 | 0.24 | OK |
+| main | W21 | F06 3 A | 3.0 | 20 | 0.3 | 10 | 1.45 | 0.034 | 0.28 | OK |
+| main | W22 | F06 3 A | 3.0 | 20 | 0.3 | 10 | 0.35 | 0.008 | 0.07 | OK |
+| ecu | E01 | F11 5 A | 5.0 | 18 | 1.0 | 13 | 0.25 | 0.012 | 0.10 | OK |
+| ecu | E27 | F16 5 A (relay coils) | 5.0 | 22 | 0.2 | 7 | 0.25 | 0.006 | 0.05 | OK |
+| ecu | E02 | ECU ground |  | 16 | 2 | 17 | 0.25 | 0.015 | 0.13 | OK |
+| ecu | E03 | FB-A GND |  | 18 | 2 | 13 | 0.25 | 0.024 | 0.20 | OK |
+| ecu | E04 | FB-A GND |  | 18 | 2 | 13 | 0.45 | 0.044 | 0.37 | OK |
+| ecu | E28 | F15 5 A | 5.0 | 20 | 2.5 | 10 | 0.35 | 0.068 | 0.56 | OK |
+| ecu | E05 | F13 10 A | 10.0 | 18 | 4 | 13 | 0.45 | 0.088 | 0.73 | OK |
+| ecu | E29 | F13 10 A | 10.0 | 18 | 0.5 | 13 | 0.15 | 0.004 | 0.03 | OK |
+| ecu | E07 | F13 10 A | 10.0 | 18 | 4 | 13 | 1.55 | 0.302 | 2.52 | OK |
+| ecu | E08 | F13 10 A | 10.0 | 18 | 2 | 13 | 0.25 | 0.024 | 0.20 | OK |
+| ecu | E09 | F14 5 A | 5.0 | 20 | 2 | 10 | 1.30 | 0.201 | 1.67 | OK |
+| ecu | E10 | F14 5 A | 5.0 | 20 | 1 | 10 | 0.20 | 0.015 | 0.13 | OK |
+| ecu | E26 | F15 5 A (heater) | 5.0 | 20 | 2.5 | 10 | 0.75 | 0.145 | 1.21 | OK |
+| chassis-front | C10 | MB PTC 1.1 A | 1.1 | 22 | 0.5 | 7 | 1.10 | 0.068 | 0.56 | OK |
+| chassis-front | C11 | MB PTC 1.1 A | 1.1 | 22 | 0.5 | 7 | 0.95 | 0.058 | 0.49 | OK |
+| chassis-front | C12 | MB PTC 1.1 A | 1.1 | 22 | 0.4 | 7 | 0.65 | 0.032 | 0.27 | OK |
+| chassis-front | C13 | MB PTC 1.1 A | 1.1 | 22 | 0.3 | 7 | 0.55 | 0.020 | 0.17 | OK |
+| chassis-front | C14 | MB PTC 1.1 A | 1.1 | 22 | 0.3 | 7 | 0.95 | 0.035 | 0.29 | OK |
+| chassis-front | C17 | F10 1 A | 1.0 | 20 | 0.4 | 10 | 1.00 | 0.031 | 0.26 | OK |
+| chassis-front | C18 | F08 3 A | 3.0 | 18 | 1.6 | 13 | 1.75 | 0.136 | 1.14 | OK |
+| chassis-front | C19 | F03 10 A | 10.0 | 18 | 4 | 13 | 1.05 | 0.205 | 1.71 | OK |
+| chassis-front | C21 | F03 10 A | 10.0 | 16 | 4 | 17 | 2.35 | 0.288 | 2.40 | OK |
+| chassis-front | C27 | F06 3 A | 3.0 | 20 | 0.3 | 10 | 1.70 | 0.039 | 0.33 | OK |
+| chassis-front | C28 | F06 3 A | 3.0 | 20 | 0.3 | 10 | 0.35 | 0.008 | 0.07 | OK |
+| chassis-front | C29 | F06 3 A | 3.0 | 20 | 0.3 | 10 | 1.90 | 0.044 | 0.37 | OK |
+| chassis-front | C30 | F06 3 A | 3.0 | 20 | 0.3 | 10 | 1.45 | 0.034 | 0.28 | OK |
+| chassis-front | C31 | F06 3 A | 3.0 | 20 | 0.3 | 10 | 1.35 | 0.031 | 0.26 | OK |
+| chassis-front | C34 | F05 5 A | 5.0 | 20 | 0.5 | 10 | 2.10 | 0.081 | 0.68 | OK |
+| chassis-front | C35 | F16 5 A | 5.0 | 20 | 0.2 | 10 | 1.75 | 0.027 | 0.23 | OK |
+| rear-gear | R01 | F04 25 A | 25.0 | 12 | 18 | 30 | 1.25 | 0.272 | 2.27 | OK |
+| rear-gear | R02 | GCU F1 15 A | 15.0 | 16 | 4 | 17 | 0.35 | 0.043 | 0.36 | OK |
+| rear-gear | R03 | GCU F1 15 A | 15.0 | 16 | 3 | 17 | 0.55 | 0.051 | 0.42 | OK |
+| rear-gear | R04 | F09 2 A | 2.0 | 14 | 0.5 | 22 | 1.35 | 0.013 | 0.11 | OK |
+| rear-gear | R05 | F09 2 A | 2.0 | 20 | 0.5 | 10 | 0.15 | 0.006 | 0.05 | OK |
+| rear-gear | R10 | MB PTC 1.1 A | 1.1 | 22 | 0.2 | 7 | 0.50 | 0.012 | 0.10 | OK |
+| rear-gear | R11 | MB PTC 1.1 A | 1.1 | 22 | 0.2 | 7 | 1.10 | 0.027 | 0.23 | OK |
+| rear-gear | R13 | MB PTC 1.1 A | 1.1 | 22 | 0.1 | 7 | 0.60 | 0.007 | 0.06 | OK |
+| corner-fl | K1 | MB PTC 1.1 A | 1.1 | 22 | 0.4 | 7 | 0.60 | 0.029 | 0.25 | OK |
+| corner-fl | K2 | MB PTC 1.1 A | 1.1 | 22 | 0.3 | 7 | 0.60 | 0.022 | 0.18 | OK |
+| corner-fr | K1 | MB PTC 1.1 A | 1.1 | 22 | 0.4 | 7 | 0.60 | 0.029 | 0.25 | OK |
+| corner-fr | K2 | MB PTC 1.1 A | 1.1 | 22 | 0.3 | 7 | 0.60 | 0.022 | 0.18 | OK |
+| corner-rl | K1 | MB PTC 1.1 A | 1.1 | 22 | 0.4 | 7 | 0.65 | 0.032 | 0.27 | OK |
+| corner-rl | K2 | MB PTC 1.1 A | 1.1 | 22 | 0.3 | 7 | 0.65 | 0.024 | 0.20 | OK |
+| corner-rr | K1 | MB PTC 1.1 A | 1.1 | 22 | 0.4 | 7 | 0.65 | 0.032 | 0.27 | OK |
+| main | W01+W02+W03+W04 | starter path total (battery + > LVMS > relay > motor, return motor > battery -) |  | 6 | 150 | n/a (cranking) |  | 0.837 | 6.97 | OK |
+
+## Connectors
+
+| Where | Family | Why |
+|---|---|---|
+| Inline between sub-harnesses, sensors on the chassis | Deutsch DTM (size 20, 7.5 A, 20-24 AWG) | sealed, light, FS standard; CAN, sensors, signal bulkheads |
+| Fuse box, power to loads (fan, pump, brake light, gear actuator) | Deutsch DT (size 16, 13 A, 14-20 AWG) | sealed, higher current |
+| Boost feed (25 A) | Deutsch DTP (size 12, 25 A, 10-14 AWG) | current |
+| PCBs (main, wheel, ETC, dash, GCU) | Molex Micro-Fit 3.0 (5 A, 20-24 AWG), as the boards define | the boards' own choice (connectors.yaml) |
+| Power board | XT60 / XT30 | the board's own choice |
+| GCU coils | Molex Mini-Fit Jr | the board's own choice (16 AWG) |
+| Main/power board link | 2x5 IDC, 1.27 mm ribbon, 100 mm, inside the MCB enclosure | the boards' own choice |
+| Battery, LVMS, MF1, starter, fuse-box studs | ring lugs M5-M8 | high current |
+| ECU, igniter, MT-07 sensors and actuators | the parts' own connectors | pin numbers to verify |
+
+PCB connectors sit inside enclosures; the harness enters through glands with the Micro-Fit plugs on the end. All
+CAN pairs are twisted; crank, cam, wideband, TPS, APPS, BSE, gear position, paddle lines and the I2C legs are
+screened, the screen grounded at the controller end only.
+
+## ECU side and MT-07 sensors
+
+The Haltech Elite 1500 is wired **by function**: `ecu/haltech-elite-1500.yaml` lists the 22 functions the car
+uses (power, grounds, sensor supply/ground, 2 injectors, 2 ignition outputs to the Haltech igniter, trigger and
+home, TPS/MAP/oil-pressure analogue inputs, coolant/air/oil temperature inputs, fuel-pump and fan outputs,
+flat-shift input, CAN). **Map each function to a pin with the Haltech Elite 1500 wiring diagram** and the I/O
+assignment of the tune before crimping. The same holds for the MT-07 OEM couplers (injectors, coils, crank and
+cam sensors, coolant temperature, stator, regulator/rectifier, gear position, neutral, starter relay): their pin
+orders are marked "verify against the MT-07 service manual". The ECU's throttle input is a tap of the DV-E5 TPS1
+track (powered by the ETC board at 5 V); turn the ECU's AVI pull-up off. The 2017 notebook calls the crank sensor
+Hall; if the MT-07 part is a 2-wire VR pickup, leave the supply core open.
+
+## Length estimate
+
+Positions come from the exact STEP of the car (`cad/step`): the bounding box of each electrical part in
+`cad_recovery/step_out/eval.json` (battery box, rectifier, fuse box, MCB enclosure, ETC box, ECU, igniter,
+wideband, gear controller, dash, steering quick-release, pedal box with its Bosch TPS bodies, coils, alternator
+wire, gear actuator), extracted by [`tools/extract_geometry.py`](tools/extract_geometry.py) into
+`geometry/car_geometry.json` together with a chassis outline from the cached mesh. Parts that are not in the 2018
+CAD (suspension, sensors, fuel tank, radiator, switches, boost module) are placed by estimate (`EST` in
+[`tools/geometry.py`](tools/geometry.py)); the uprights use a 1525 mm wheelbase (front axle at the front
+suspension box, rear axle at the differential) and 1200/1160 mm track.
+
+Each cable has a route through these points and through route nodes on the frame tubes (floor rails, front-hoop
+side tube, firewall at the main hoop). Cut length = **1.10 x sum of Manhattan segment lengths + 0.10 m**, rounded
+up to 50 mm: Manhattan because harnesses follow the orthogonal frame tubes, +10 % for bends and service loops,
++2 x 50 mm for breakouts. A few lengths are fixed (stubs, jumpers inside enclosures, the coiled steering-wheel
+lead). Expect +-15 %; check on the car with a string before cutting. Total copper: about 250 m of wire in 117
+cables.
+
+## Bill of materials
+
+[`bom/harness-bom.tsv`](bom/harness-bom.tsv) merges the nine WireViz BOMs (cables by type and gauge in metres,
+connectors and housings by count) and adds the fuse-box content (19 fuses, 6 relays, enclosure) and the
+consumables. Per-harness BOMs are next to each drawing in `wireviz/`. Cable lengths in the BOM are the cut lengths
+above, without scrap allowance.
+
+## Consistency check
+
+`python3 -I harness/check.py` cross-checks the harness against the boards' connector contracts:
+`daq/hardware/{main-control-board,wheel-sensor-board,power-management-board}/connectors.yaml`,
+`hardware/etc-bspd/rev-2026/connectors.yaml`, `hardware/dashboard/connectors.yaml`,
+`hardware/gear-shift-controller/connectors.yaml`, the fuse box and the ECU function list, and
+`daq/spec/pinmap.yaml`. Board net names that are renamed on the car (for example a node's `CAN_L` is the car's
+`CAN1_L`, a node's `+12V_IN` is the fuse it is fed from) are listed in [`nets.yaml`](nets.yaml).
+
+| Check | What |
+|---|---|
+| C1 | every harness connector that mates a board connector: the board and connector exist, same pin count, every pin label = the board's net name |
+| C2 | the two halves of every inline connector have the same pins and labels |
+| C3 | union of all wires, mates, splices and same-net board pins: every electrical node carries exactly one car-level net name (catches swaps, shorts and mislabels) |
+| C4 | CAN connectors and J_PWR follow the pinmap; every CAN1 node and the ECU are on the right bus; CAN0 and CAN1 are separate |
+| C5 | exactly two terminations per bus |
+| C6 | CAN stubs <= 0.3 m |
+| C7 | wire ampacity >= the current the board specifies on every wired pin |
+| C8 | board pins and connectors not wired (information) |
+
+**Last result (2026-12-05): PASS - 0 errors, 0 warnings, 10 information notes**
+
+```
+DI-MORA P2 harness consistency check (harness/check.py)
+harnesses: 9   connectors: 167   wires: 338   board pins checked: 260   electrical nodes: 144
+boards: main-control-board (daq/hardware/main-control-board/connectors.yaml), wheel-sensor-board (daq/hardware/wheel-sensor-board/connectors.yaml), power-management-board (daq/hardware/power-management-board/connectors.yaml), etc-bspd-2026 (hardware/etc-bspd/rev-2026/connectors.yaml), dashboard (hardware/dashboard/connectors.yaml), gear-shift-controller (hardware/gear-shift-controller/connectors.yaml), fuse-relay-box (harness/fuse-relay-box/connectors.yaml), haltech-elite-1500 (harness/ecu/haltech-elite-1500.yaml)
+
+ERRORS: 0
+
+WARNINGS: 0
+
+INFO: 10
+  - C8 dashboard J4 pin 2 unwired (intended: dash grounds through J1)
+  - C8 main-control-board J1 pin 3 unwired (intended: CAN0 is a 2-wire pair; ground reference via the star ground)
+  - C8 main-control-board J1 pin 4 unwired (intended: 12V_NODES not sent to the ECU/wideband (own supplies))
+  - C8 wheel-sensor-board J7 not in the harness (intended: AIO auxiliary inputs, spare)
+  - C8 power-management-board J6 not in the harness (intended: analog rails for external sensors, spare)
+  - C8 dashboard J5 not in the harness (intended: panel buttons, inside the dash shell)
+  - C8 dashboard J6 not in the harness (intended: NeoPixel expansion, inside the dash shell)
+  - C8 dashboard J7 not in the harness (intended: OLED socket on the PCB)
+  - C8 dashboard J8 not in the harness (intended: 7-segment backpack socket on the PCB)
+  - C8 gear-shift-controller J7 not in the harness (intended: clutch solenoid channel, DNP (not fitted))
+
+RESULT: PASS
+```
+
+Mutation test: swapping CAN_L/CAN_H at one wheel board or renaming one sensor pin makes C1/C3 fail, as expected.
+
+### Points to settle with the board designers
+
+These are resolved in the harness as stated, but differ from wording in another folder:
+
+1. **GCU logic supply.** `gear-shift-controller/connectors.yaml` J1.4 says "2 A fuse at the power board". The power
+   board has no such output; the harness feeds it from fuse-box F09 (2 A) instead.
+2. **Dash supply.** `dashboard/connectors.yaml` J1.4 says "3 A fuse at the power board"; the harness uses fuse-box
+   F08 (3 A). For the same reason neither the dash nor the ETC/GCU take 12V_NODES: the main board's 1.1 A PTC
+   cannot carry them together with the wheel boards.
+3. **CAN0 third node.** `daq/spec/pinmap.yaml` describes CAN0 as "ECU + main board only"; the harness adds the
+   wideband controller as a CAN0 stub (assumption, see CAN topology). The termination note "120R on main board +
+   ECU end" is implemented as the TERM0 plug at the far end of CAN0.
+4. **Main board J1 pins 3/4** (GND, 12V_NODES) are not wired on CAN0: the ECU and wideband have their own supply
+   and share the star ground.
+5. **pinmap J_PWR** names pin 1/2 "+12V_FIL"; both boards' connectors.yaml call the net "+12V". Same net
+   (12VFIL); `nets.yaml` maps both.
+6. **ETC IBT-2 power.** The ETC contract leaves "switched by the shutdown circuit / ETC relay" open; the harness
+   uses relay K5 on ENG_RUN (F03 10 A).
+
+## Provenance
+
+| Item | Status | Source / reason |
+|---|---|---|
+| 12 V system, Antigravity AG-801 battery | 2018 | TSR p.18 |
+| Haltech Elite 1500, Haltech igniter, Haltech wideband controller | 2018 | TSR p.14-16; CAD parts `Haltech Elite 1500`, `HaltechIgnighter`, `HaltechWB` |
+| Positions of battery box, rectifier, fuse box, MCB enclosure, ETC box, ECU, igniter, wideband, gear controller, dash, E-stop, steering wheel, pedal box, coils, alternator wire, gear actuator | 2018 | CAD `Chassis_ColumnMount` (Jan 2018), exact STEP bounding boxes |
+| Positions of sensors, uprights, dampers, fuel pump, fan, brake light, LVMS, side button, inertia switch, boost module, throttle body | 2026 | estimates (`EST` in `tools/geometry.py`) |
+| Two CAN buses, CAN0 ECU-only, CAN1 for dash/ETC/GCU/4 wheel boards | 2018 | TSR Fig.13, PROG slide 3, notebook |
+| CAN connector pinout 1 CANL, 2 CANH, 3 GND, 4 +12 V | 2018 | TSR Fig.17 P4/P5 |
+| Bit rates, terminations, wheel-board daisy chain | 2026 | `daq/spec/pinmap.yaml`, wheel-board J2 |
+| Wideband on CAN0 | 2026 assumption | Haltech WB1-type controller assumed |
+| Main board, power board, wheel board connectors | 2026 | their `connectors.yaml` |
+| ETC/BSPD connectors and SDC relay contacts | 2026 | `hardware/etc-bspd/rev-2026/connectors.yaml`; 2018 board had a "To SSR relay" header and separate Shutdown / Adv. Shutdown outputs |
+| BSPD, ETC Shutdown / Advanced Shutdown concept | 2018 | ETC notice of intent, `hardware/etc-bspd/` |
+| Paddles wired to the GCU through the dash, 48 V boost, coil switching | 2018 topology, 2026 connectors | `hardware/gear-shift-controller/connectors.yaml` (2018 driver schematic and blog) |
+| Ignition-cut wire GCU -> ECU | 2026 | GCU J4; the main board does not transmit on CAN0 |
+| Fuse/relay box content (fuses, relays, studs, DT connectors) | 2026 | box outline from the 2018 CAD, content unknown |
+| LVMS, MF1, K1 shutdown relay, ENG bus via power board J3 | 2026 | design; power board J3 "ECU out" is 2026 |
+| K_ALT alternator-cut relay | 2026, 2018 intent | TSR p.43 "cut alternator load"; power board J5 |
+| Shutdown circuit order and devices | 2026; BOTS listed in 2018 | notebook 2017 sensor list (brake over-travel switch) |
+| Start interlock (K4 from ENG_RUN) | 2026 | design |
+| Brake light by pressure switch | 2026 | design |
+| Connector families (Deutsch DT/DTM/DTP inline, Micro-Fit at PCBs) | 2026 | FS practice; boards' own choices |
+| Wire gauges, colours, ampacity table | 2026 | `tools/build.py` |
+| Haltech and MT-07 pin numbers | **not given** | verify against the Haltech Elite 1500 wiring diagram and the MT-07 service manual |
+| LSU 4.9, DV-E5, IBT-2 pin orders | 2026, to verify | Bosch data / 2018 ETC P3 order / IBT-2 module header |
+
+*Licence: see the top-level [`LICENSE`](../LICENSE) (documentation and drawings CC-BY-4.0, design files as the rest of the hardware).*

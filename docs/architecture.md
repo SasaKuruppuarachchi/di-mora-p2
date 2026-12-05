@@ -87,9 +87,9 @@ Arduinos.
 | **ECU**: Haltech Elite 1500 | (Haltech) | CAN0 | Speed-density fuel and ignition (MAP, IAT, RPM, lambda feedback). Chosen over MoTeC for cost, processor speed, dual CAN, UI and online help, and because it was already owned from the 2016 car. Tuned on a braking-type dynamometer. | Nothing (tune files not recovered) |
 | **Main control board** (`TSR_ES_MB_01`) | Teensy 3.6 (180 MHz, 2 native CAN) | CAN0 + CAN1 | Hub between the buses; data logging; GPS (UART breakout); absolute-orientation IMU (I2C breakout, probably a BNO055); Digi XTend 900 MHz telemetry radio (UART); dual-CAN transceiver adapter. "Tested using final components" (progress review). | Schematic image only |
 | **Power management** (`TSR_ES_MB_01_Pwr`, 27 Sep 2017) | - | - | LC-filtered 12 V; LT3501 dual buck for 5 V and 3.3 V; LT1084 LDOs for clean analogue rails (5VA, 3.3VA); two ACS713 Hall current sensors (alternator current and total current). Planned to cut alternator load during high power demand. | Schematic image only |
-| **Dashboard** | Teensy 3.5 | CAN1 | Driver display: 8-LED NeoPixel shift lights, single-digit 7-segment gear indicator, 4-digit 7-segment display, small OLED, E-stop and switches, on a carbon-fibre panel. The Teensy 3.5 was the only 5 V-tolerant MCU in the selection study. | CAD (`cad/`), photos |
+| **Dashboard** | Teensy 3.5 | CAN1 | Driver display: 8-LED NeoPixel shift lights, single-digit 7-segment gear indicator, 4-digit 7-segment display, small OLED, E-stop and switches, on a carbon-fibre panel. The Teensy 3.5 was the only 5 V-tolerant MCU in the selection study. | CAD (`cad/`), photos; 2026 rebuild in [`hardware/dashboard/`](../hardware/dashboard/) |
 | **ETC + BSPD** (`TSR_ES_ETC_01`) | Teensy 3.2 | CAN1 | Drive-by-wire throttle (Bosch DV-E5 40 mm), APPS/TPS plausibility, and a non-programmable analogue/TTL BSPD that latches Advanced Shutdown. | **Full design**, see [`hardware/etc-bspd/`](../hardware/etc-bspd/) |
-| **Gear control unit** | (not recorded) | CAN1 | Drives the clutch and double-acting gear solenoids from the steering-wheel paddles. The coils were sized for a pulse of about 43 V; the driver (an n-MOSFET stage, from the owner's description) was not recovered. | Solenoid CAD and calculations, see [`solenoid/`](solenoid/); no driver files |
+| **Gear control unit** | (not recorded) | CAN1 | Drives the clutch and double-acting gear solenoids from the steering-wheel paddles. The coils were sized for a pulse of about 43 V; the driver (an n-MOSFET stage, from the owner's description) was not recovered. | Solenoid CAD and calculations, see [`solenoid/`](solenoid/); 2018 driver schematic image; 2026 rebuild in [`hardware/gear-shift-controller/`](../hardware/gear-shift-controller/) |
 | **Wheel sensor boards** x4 (`TSR_ES_WB_01`, "TSR_V3_WheelBoard", 1 Nov 2017) | Teensy 3.2 | CAN1 | One per upright: wheel speed, damper displacement, tyre temperature, brake-disc temperature. MCP2551 transceiver, LT1084-5, LC-filtered 12 V. 3D-printed waterproof enclosure on the upright. "Tested and ready to manufacture" (progress review). | Schematic and PCB images; Grid-EYE prototype code in [`daq/legacy-2018/tyre-thermal/`](../daq/legacy-2018/tyre-thermal/) |
 | **Pit laptop** | PC | radio | "TSR MINI DAQ Logger", a C# WinForms logger that plots channels against time next to synchronised on-board video. | Screenshot only |
 
@@ -162,6 +162,14 @@ Antigravity AG-801 (8-cell lithium): chosen for safety, low weight, small size a
 
 Dashboard firmware and PCB, main-board and power-board design files, wheel-board firmware and PCB, gear-control
 driver, ETC firmware, the C# logger, the wire-harness drawings and the Haltech tune. The 2018 board images on this
-page are the only record of those boards. A 2026 reconstruction of the DAQ lives in [`daq/`](../daq/).
+page are the only record of those boards.
+
+2026 reconstructions (designed from the surviving facts, not copies of the lost files):
+[`daq/`](../daq/) (main, wheel and power boards, firmware, ground station),
+[`hardware/dashboard/`](../hardware/dashboard/) + [`firmware/dashboard/`](../firmware/dashboard/),
+[`hardware/gear-shift-controller/`](../hardware/gear-shift-controller/) + [`firmware/gear-controller/`](../firmware/gear-controller/),
+[`hardware/etc-bspd/rev-2026/`](../hardware/etc-bspd/rev-2026/) + [`firmware/etc/`](../firmware/etc/), and the wiring
+and harness in [`harness/`](../harness/). Proposed CAN additions are in
+[`daq/spec/dbc_change_requests/`](../daq/spec/dbc_change_requests/).
 
 *Figures: Team SHARK Racing, University of Moratuwa (2017-18 report, slides and notebook). CC-BY-4.0.*

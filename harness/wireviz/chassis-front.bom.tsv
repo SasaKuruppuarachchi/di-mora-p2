@@ -1,0 +1,42 @@
+Id	Description	Qty	Unit	Designators	MPN
+1	Cable, 10-core screened, 10 x 22 AWG shielded	0.35	m	C36	
+2	Cable, 10-way 1.27 mm flat ribbon, 10 x 28 AWG	0.1	m	C01	
+3	Cable, 2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES), 4 x 22 AWG	4.2	m	C10, C11, C12, C13, C14	
+4	Cable, 2 wires, 2 x 20 AWG	1.7	m	C27	
+5	Cable, 2 wires, twisted, 2 x 18 AWG	2.8	m	C18, C19	
+6	Cable, 2 wires, twisted, 2 x 20 AWG	4.85	m	C17, C34, C35	
+7	Cable, 3-core screened, 3 x 22 AWG shielded	1.4	m	C26	
+8	Cable, 4-core screened, 4 x 22 AWG shielded	2.5	m	C22, C23	
+9	Cable, 6-core screened, 6 x 22 AWG shielded	3.85	m	C25, C37	
+10	Cable, 8-way flat/round, inside the ETC enclosure, 8 x 24 AWG	0.2	m	C20	
+11	Cable, single wire, 1 x 20 AWG	5.05	m	C28, C29, C30, C31	
+12	Cable, single wire, 1 x 22 AWG	0.5	m	C24, C32, C33	
+13	Cable, twisted pair (stub), 2 x 22 AWG	0.55	m	C15, C16	
+14	Cable, twisted pair 16 AWG, 2 x 16 AWG	2.35	m	C21	
+15	Connector, APPS 1 (Bosch 0 280 122 001-type), Bosch 3-way, 3 pins	1		APPS1	
+16	Connector, APPS 2 (Bosch 0 280 122 001-type), Bosch 3-way, 3 pins	1		APPS2	
+17	Connector, Backbone tee, 4 splices under one adhesive heat-shrink boot, 4 pins	3		T_DASH, T_ETC, T_TPS	
+18	Connector, Bosch DV-E5 40 mm throttle body, Bosch 6-way, 6 pins	1		DVE5	
+19	Connector, Brake light pressure switch, DT06-2S, 2 pins	1		BLSW	
+20	Connector, Brake over-travel switch, DT06-2S, 2 pins	1		BOTS	
+21	Connector, Brake pressure sensor (Bosch, BSE), Bosch 3-way, 3 pins	1		BSE	
+22	Connector, Cockpit shutdown button (dash E-stop), NC contact block, 6.3 mm tabs, 2 pins	1		ESTOP	
+23	Connector, Deutsch DT, DT06-12SC (plug), 12 pins	1		FB-C	DT06-12SC + W12S
+24	Connector, Deutsch DTM, DTM04-12PA (column bracket), 12 pins	1		XSW	
+25	Connector, Deutsch DTM, DTM06-08SA (chassis side), 8 pins	2		XFL, XFR	
+26	Connector, Deutsch DTM, DTM06-12SA (firewall bulkhead, left), 12 pins	1		XFW1	
+27	Connector, Deutsch DTM, DTM06-2S, 2 pins	1		XEA	
+28	Connector, IBT-2 logic header, 2x4 2.54 mm Dupont housing, 8 pins	1		IBT_LOGIC	
+29	Connector, IBT-2 power terminals, screw terminals, ferrules, 4 pins	1		IBT_PWR	
+30	Connector, IDC socket 2x5, 3M 89110-0101, 10 pins	2		MB_J3, PB_J4	
+31	Connector, In-line fuse holder, mini blade 0.5 A, sealed, 2 pins	1		FSDF	
+32	Connector, Molex Micro-Fit 3.0, 43025-0800, 8 pins	1		ETC_J5	43025-0800 + 43030-0001
+33	Connector, Molex Micro-Fit 3.0, 43025-1000, 10 pins	1		DASH_J2	43025-1000 + 43030-0001
+34	Connector, Molex Micro-Fit 3.0, 43645-0200 (18 AWG crimps 43030-0007), 2 pins	1		ETC_J6	43645-0200 + 43030-0007
+35	Connector, Molex Micro-Fit 3.0, 43645-0200, 2 pins	1		DASH_J4	43645-0200 + 43030-0001
+36	Connector, Molex Micro-Fit 3.0, 43645-0300, 3 pins	1		ETC_J3	43645-0300 + 43030-0001
+37	Connector, Molex Micro-Fit 3.0, 43645-0400 receptacle, 4 pins	1		MB_J2	43645-0400 + 43030-0001
+38	Connector, Molex Micro-Fit 3.0, 43645-0400, 4 pins	3		DASH_J1, ETC_J1, ETC_J4	43645-0400 + 43030-0001
+39	Connector, Molex Micro-Fit 3.0, 43645-0600, 6 pins	2		DASH_J3, ETC_J2	43645-0600 + 43030-0001
+40	Connector, Splice SDC_4, ultrasonic splice + adhesive heat-shrink	1			
+41	Connector, Start push-button (dash switch panel), 6.3 mm tabs, 2 pins	1		STARTB	

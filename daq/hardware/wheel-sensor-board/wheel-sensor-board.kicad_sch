@@ -2,7 +2,7 @@
 	(version 20250114)
 	(generator "eeschema")
 	(generator_version "9.0")
-	(uuid "df2453a1-eb5d-46af-8b49-c8ecc678db5f")
+	(uuid "b73b530b-98bb-5abf-bb16-a2ffde92ed56")
 	(paper "A3")
 	(title_block
 		(title "Wheel Sensor Board (TSR_ES_WB, 2026 reconstruction)")
@@ -4636,7 +4636,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "73c0a1ef-1e33-4570-a347-606b3d1abd1c")
+		(uuid "e18a7d8e-dd6b-51a8-af5b-69e218403f9b")
 	)
 	(text "1. Harness, protection, 12 V LC filter, 5 V LDO"
 		(exclude_from_sim no)
@@ -4648,7 +4648,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "7e70a4f1-faff-40ad-915c-9b1bbdfd968a")
+		(uuid "92d24685-3635-55be-89a3-c8192f0f7a29")
 	)
 	(wire
 		(pts
@@ -4658,7 +4658,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "28790bf8-1acc-4246-9dad-577d2718933c")
+		(uuid "8d88e5f2-eaba-518c-bd37-b7242e3923b7")
 	)
 	(label "CAN_L"
 		(at 27.94 33.02 180)
@@ -4669,7 +4669,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a4f30fd2-e0dd-45f2-88da-1059f8ca0f6d")
+		(uuid "35d57031-7ffb-579e-b639-3dc9d17b5ccd")
 	)
 	(wire
 		(pts
@@ -4679,7 +4679,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "71a6ae52-11b5-4775-b073-79ee630d094c")
+		(uuid "ef6bf9ca-4975-5a77-b546-d2a5ed0702f9")
 	)
 	(label "CAN_H"
 		(at 27.94 35.56 180)
@@ -4690,7 +4690,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "dfd5eedd-2081-4985-9d06-f45ab8d35a21")
+		(uuid "881a61fb-39b4-5c8f-9bed-63df890df995")
 	)
 	(wire
 		(pts
@@ -4700,7 +4700,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "309b6bd4-f913-4fbc-8dee-d45452fc5168")
+		(uuid "a565856b-cace-5f85-a3ba-4ccb0135f2ec")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -4710,7 +4710,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "67df86b0-84d3-4228-a564-d5240f829a9f")
+		(uuid "7a38d932-ac81-5f91-a777-b3343306b75e")
 		(property "Reference" "#PWR001"
 			(at 27.94 38.1 90)
 			(effects
@@ -4757,11 +4757,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "e14d0d10-5008-4225-9008-8481f6fadd5e")
+			(uuid "dfbbb4b9-c45c-5cb9-9965-37fd2ba49490")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR001")
 					(unit 1)
 				)
@@ -4776,7 +4776,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4a83357e-0a9c-4387-8182-b62d6c1bc7fa")
+		(uuid "4efe1e0f-bbc0-5126-b69f-a578ed6af314")
 	)
 	(label "+12V_IN"
 		(at 27.94 40.64 180)
@@ -4787,7 +4787,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "84498eee-39b3-4029-9e26-5328022c55e7")
+		(uuid "ba6dfe31-7b9e-58f4-a035-c9db61e2a170")
 	)
 	(symbol
 		(lib_id "DAQ_2026:Conn_01x04")
@@ -4797,7 +4797,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4d2715a5-0262-4a22-9bcb-4125f48c6d24")
+		(uuid "111776bf-f93e-5eb1-a706-e5dc9851ec12")
 		(property "Reference" "J1"
 			(at 35.56 30.48 0)
 			(effects
@@ -4851,20 +4851,20 @@
 			)
 		)
 		(pin "1"
-			(uuid "114714b1-2bb5-49ab-9b34-5e2a8ebeb958")
+			(uuid "5c658717-a469-527d-ab5e-4be142cbfcbe")
 		)
 		(pin "2"
-			(uuid "8ea5feb7-b1cc-4b42-9898-606ccd0ef9e2")
+			(uuid "ab40eeff-d3ac-5eee-9387-0f1a4249345d")
 		)
 		(pin "3"
-			(uuid "d5357899-cc4b-4a8a-b17a-731885f30a80")
+			(uuid "f1faeace-f4a8-5d21-8a48-6601bdad00bb")
 		)
 		(pin "4"
-			(uuid "849e16ca-9db3-464d-81fc-e549fbefb589")
+			(uuid "a5b5e4b7-8ff4-53d3-ac1a-1ad05e3c06ab")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "J1")
 					(unit 1)
 				)
@@ -4879,7 +4879,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b490b616-a1d1-45e1-8c0a-7c43719e3c75")
+		(uuid "c0f8a3ba-8d7e-58ba-9a6c-d7798eb88703")
 	)
 	(label "CAN_L"
 		(at 27.94 63.5 180)
@@ -4890,7 +4890,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "4b73362a-cad7-460c-bb12-0e5551a3328d")
+		(uuid "368949db-564b-5688-8186-e8f884f5b2e7")
 	)
 	(wire
 		(pts
@@ -4900,7 +4900,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "45e7a3ab-3365-499c-b1ae-2c7f39529b4e")
+		(uuid "47dc6aa7-9597-5266-9be5-a98ca57e1359")
 	)
 	(label "CAN_H"
 		(at 27.94 66.04 180)
@@ -4911,7 +4911,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "9fcb5958-a673-4a6a-8e3f-db72d9b7dccb")
+		(uuid "4b52a5d7-1698-5adf-8558-23b707efcb32")
 	)
 	(wire
 		(pts
@@ -4921,7 +4921,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1bbb5bf0-ca84-47a4-a71b-f7d0d173c126")
+		(uuid "7d815b6e-b2b3-57b8-a193-1ea266962e2b")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -4931,7 +4931,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "4eb4efee-7b1c-4ee1-bef3-13b3bbb5c2df")
+		(uuid "5c318002-e220-5874-ad09-d61c674f302a")
 		(property "Reference" "#PWR002"
 			(at 27.94 68.58 90)
 			(effects
@@ -4978,11 +4978,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "7f5ef42e-40b2-4551-aa87-fa7c4a5ce6ab")
+			(uuid "bae63cd6-5579-5bf7-8a69-97827de2815b")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR002")
 					(unit 1)
 				)
@@ -4997,7 +4997,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2cbe14b6-b4e7-4c1d-be71-bdb8c021c80c")
+		(uuid "d710b4f1-578e-5716-a9e7-7da1ea41de48")
 	)
 	(label "+12V_IN"
 		(at 27.94 71.12 180)
@@ -5008,7 +5008,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "959f926e-b094-4407-aef9-6dbd469d1acc")
+		(uuid "c3f34aba-015d-5879-b878-95cf34c5d2e3")
 	)
 	(symbol
 		(lib_id "DAQ_2026:Conn_01x04")
@@ -5018,7 +5018,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "de44275e-0518-4256-9319-6005d6d0a657")
+		(uuid "b9412949-7bdf-5e89-8683-fa3c4b8d3ba3")
 		(property "Reference" "J2"
 			(at 35.56 60.96 0)
 			(effects
@@ -5072,20 +5072,20 @@
 			)
 		)
 		(pin "1"
-			(uuid "2b332be9-9e6c-474f-8212-67279ec717f2")
+			(uuid "e9e3a7a8-0216-5877-8eae-4e163f6c0ac8")
 		)
 		(pin "2"
-			(uuid "fdc2d42f-9e65-47ae-96e6-13ae24427e8a")
+			(uuid "6af29f40-2d75-5002-9da7-a597c21d5749")
 		)
 		(pin "3"
-			(uuid "5bc1469b-ed4f-42d5-9134-60e5227e1a5f")
+			(uuid "93edeb69-f521-5888-942a-73e6180a95a7")
 		)
 		(pin "4"
-			(uuid "18a5d783-12aa-4d6a-aa97-5eefcb48f6dc")
+			(uuid "0be12e95-0c90-56c7-a109-f413bf800ba7")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "J2")
 					(unit 1)
 				)
@@ -5100,7 +5100,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "99c43717-c7c5-4d78-b862-3832a47e2686")
+		(uuid "f2f692b9-8271-576f-9dae-9d07eaeb478e")
 	)
 	(label "12V_PROT"
 		(at 82.55 33.02 0)
@@ -5111,7 +5111,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a9de5bc4-cd3b-4670-ae4b-a00627783fd1")
+		(uuid "e8bcd11f-942a-58cf-b039-8d2675707b95")
 	)
 	(wire
 		(pts
@@ -5121,7 +5121,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1baa56e4-19f6-4bae-8b42-e4f42a14716c")
+		(uuid "2ae6761d-8501-57c4-92fe-828ee25767ed")
 	)
 	(label "+12V_IN"
 		(at 69.85 33.02 180)
@@ -5132,7 +5132,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "8adbc6d9-22aa-47b2-be5a-9394360043e9")
+		(uuid "122ee836-5590-53e8-83f3-e0b95cefe371")
 	)
 	(symbol
 		(lib_id "DAQ_2026:SS14")
@@ -5142,7 +5142,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f2e6b8c3-3f57-469c-81c3-163ba6de1496")
+		(uuid "353edf54-87aa-5175-8efa-97221b4bee7c")
 		(property "Reference" "D1"
 			(at 76.2 30.48 0)
 			(effects
@@ -5196,14 +5196,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "47672f07-f17a-47c1-a8f5-dc733dfcd3ac")
+			(uuid "ee797509-42aa-59b8-9ad7-fa17a51eef9c")
 		)
 		(pin "2"
-			(uuid "faa45f0f-8e4a-4ce1-9e3f-dbb6a6b56a46")
+			(uuid "81020218-d409-535e-8b60-b550b785019a")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "D1")
 					(unit 1)
 				)
@@ -5218,7 +5218,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0d6189c1-db7e-48be-8bc9-3367e6aa2387")
+		(uuid "4ffbcd25-faec-5dd6-ab13-fdc51ff8e2f4")
 	)
 	(label "12V_PROT"
 		(at 96.52 41.91 90)
@@ -5229,7 +5229,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d5d1900f-33a8-4775-9bad-6157ba032769")
+		(uuid "77dac20a-d466-5b5e-8c9f-e2827f528592")
 	)
 	(wire
 		(pts
@@ -5239,7 +5239,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "43f0835a-3ccf-4e49-a2c1-37c1957a6f3f")
+		(uuid "c86d2bbd-aba4-590f-990f-050fa345e3ee")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -5249,7 +5249,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "8a682b72-f1dc-4205-8f42-5ad34e20cf22")
+		(uuid "d6457e56-c49c-5c0f-a0f1-cf5b25c1c4a4")
 		(property "Reference" "#PWR003"
 			(at 96.52 54.61 0)
 			(effects
@@ -5295,11 +5295,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "b564c8d5-f2c9-4574-a35e-c61fcabb3f7b")
+			(uuid "43d4fed0-fdbd-55aa-af96-6da20eb97623")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR003")
 					(unit 1)
 				)
@@ -5314,7 +5314,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "46ff8b95-014e-4b12-aa31-f356f581f21e")
+		(uuid "4dcb2b2e-6f25-54ad-80dd-9990435dd4f9")
 		(property "Reference" "D2"
 			(at 96.52 46.26 90)
 			(effects
@@ -5368,14 +5368,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "6281851a-2cec-4ddf-af95-1ed2cfe38e88")
+			(uuid "9241a79a-315a-521c-888e-2e2dd8b63670")
 		)
 		(pin "2"
-			(uuid "575aac2d-f8b7-4828-b46c-5e6bbdfac33f")
+			(uuid "b99be95b-4ba0-51f2-8b8b-d80cd1d642b1")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "D2")
 					(unit 1)
 				)
@@ -5390,7 +5390,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2082c60f-6b60-450b-a641-1e9c1ee24749")
+		(uuid "0a62fcef-ce48-5de0-90a4-e9b2b4799daf")
 	)
 	(label "12V_PROT"
 		(at 111.76 41.91 90)
@@ -5401,7 +5401,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6b36020c-6a1e-47bf-80b9-80cd52df05b4")
+		(uuid "edddb87e-a754-53d6-a4cd-3ff6c70ce22b")
 	)
 	(wire
 		(pts
@@ -5411,7 +5411,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2addbbea-ebb9-4179-b2bd-6c766b45c25a")
+		(uuid "7917c65d-f345-576d-b772-66ea9a60beaa")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -5421,7 +5421,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "d1538d27-fa9a-4650-befd-dad0e605975c")
+		(uuid "eab28fc6-7203-547b-9fff-44100b9aee4d")
 		(property "Reference" "#PWR004"
 			(at 111.76 54.61 0)
 			(effects
@@ -5467,11 +5467,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "2d6e8a9c-85b6-4367-b544-8613cf283ba2")
+			(uuid "2d8dbec9-cc02-5025-b437-5037840668ef")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR004")
 					(unit 1)
 				)
@@ -5486,7 +5486,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e049881d-bee7-4b46-8958-ea0094d000b2")
+		(uuid "4ee878e5-327d-52de-b6ef-cca441f46152")
 		(property "Reference" "C1"
 			(at 114.3 47.26 0)
 			(effects
@@ -5505,7 +5505,7 @@
 			(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_8x10"
+		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x7.7"
 			(at 111.76 48.26 0)
 			(effects
 				(font
@@ -5542,14 +5542,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "29176023-add5-4a2a-b597-56f47ecd6050")
+			(uuid "36465680-7637-5902-9238-93a196d218e2")
 		)
 		(pin "2"
-			(uuid "75e9d080-c9d0-4baa-9198-f451d1dfe07b")
+			(uuid "83097f82-d517-5b6e-aa05-863c27a22137")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "C1")
 					(unit 1)
 				)
@@ -5564,7 +5564,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2942cfe5-c253-4485-8074-3200f43ee5ad")
+		(uuid "ff9bb48a-efa3-5adb-bd22-b31b50d202ef")
 	)
 	(label "12V_PROT"
 		(at 124.46 41.91 90)
@@ -5575,7 +5575,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "152879c3-663b-4f58-9f17-419bc094198a")
+		(uuid "5ddf5ee7-64bc-5d91-8f5a-39611aa3c62c")
 	)
 	(wire
 		(pts
@@ -5585,7 +5585,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ba9ecd2a-dfed-4f02-87e8-c487246bfe4c")
+		(uuid "42c3087d-4886-5514-b3fd-254a5ca81c78")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -5595,7 +5595,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "96ea39c9-e42a-401d-b2bd-301233342c89")
+		(uuid "16ad971d-1174-52e7-8954-1608e2b1af4d")
 		(property "Reference" "#PWR005"
 			(at 124.46 54.61 0)
 			(effects
@@ -5641,11 +5641,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "0fae2172-65e6-4476-b4c3-090814390bb5")
+			(uuid "bcd9e2af-64a3-5ed1-a385-a3350ee17f22")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR005")
 					(unit 1)
 				)
@@ -5660,7 +5660,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e966d994-e999-4a46-b8ad-ffac5e34324c")
+		(uuid "5e4d4075-1946-5d36-8711-11b6e47db447")
 		(property "Reference" "C2"
 			(at 127 47.26 0)
 			(effects
@@ -5716,14 +5716,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "06e4bf61-6f02-468b-9415-26f426fbfcb2")
+			(uuid "6d0bbb8b-40e9-5ec4-b18b-a5b16b327378")
 		)
 		(pin "2"
-			(uuid "58e1aea4-af15-498b-bbe6-27ada5aa6862")
+			(uuid "06440062-8acf-5234-a82d-f6d38afd0e2d")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "C2")
 					(unit 1)
 				)
@@ -5738,7 +5738,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bd0b65c6-65bb-4b4a-8488-21777d07f1f0")
+		(uuid "336d1e61-da3e-5b41-90f6-c1d89bc24f4d")
 	)
 	(label "12V_PROT"
 		(at 137.16 41.91 90)
@@ -5749,7 +5749,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "39d315ab-cd7c-4ac2-aa6d-7e42b2fa8ee8")
+		(uuid "84f5054f-b25d-5d8c-b1d7-11df5e47441a")
 	)
 	(wire
 		(pts
@@ -5759,7 +5759,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f291eb31-cdd1-4582-96a8-9f98c7d09608")
+		(uuid "6f8b9f02-a6a9-58e1-a46c-56f86662c36b")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -5769,7 +5769,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "d8c8faf4-409d-42fc-b60a-8f4f00e26f72")
+		(uuid "41fb4b51-ddbb-5275-9ee0-03762ed920b4")
 		(property "Reference" "#PWR006"
 			(at 137.16 54.61 0)
 			(effects
@@ -5815,11 +5815,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "88484550-ef76-4d01-8443-9eeb0e7cb838")
+			(uuid "7d8c20c5-d7db-59cb-a999-2566353028ca")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR006")
 					(unit 1)
 				)
@@ -5834,7 +5834,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "76873d12-c721-4a2c-9919-8d6cf66a23d3")
+		(uuid "253752a2-10f9-5b2c-9570-075075d50e6c")
 		(property "Reference" "C3"
 			(at 139.7 47.26 0)
 			(effects
@@ -5890,14 +5890,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "2f65c9d6-01b5-41e4-b56d-204284d33149")
+			(uuid "c25628c3-fce8-534e-bdaa-d67f1d95b99e")
 		)
 		(pin "2"
-			(uuid "270d1f8a-5263-494f-a3de-fd423d1e98d6")
+			(uuid "e7c06b32-7a70-5c2d-8101-d6bbda2f1f86")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "C3")
 					(unit 1)
 				)
@@ -5912,7 +5912,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "97303c0f-ca42-4d19-9887-8a0d42aae717")
+		(uuid "8751964f-16f9-5f2f-81d7-5aa64b5e6526")
 	)
 	(label "12V_PROT"
 		(at 148.59 33.02 180)
@@ -5923,7 +5923,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "30698ab8-ad36-4813-ac56-bbc15d3d6535")
+		(uuid "3ebec4db-9da2-5eb5-940b-d5253c248bd2")
 	)
 	(wire
 		(pts
@@ -5933,7 +5933,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "de4e4f53-0df5-41be-b15d-719d0a5299fc")
+		(uuid "9b536300-c5a0-5520-ad06-8f3ae277ece0")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+12V")
@@ -5943,7 +5943,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "10b5ead9-18fb-4677-9799-59c94041d11e")
+		(uuid "39b54e63-c8f2-595e-b8b8-fb76ffc12285")
 		(property "Reference" "#PWR007"
 			(at 161.29 33.02 90)
 			(effects
@@ -5989,11 +5989,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "bc7e9441-275f-4d79-a26c-113ff1047730")
+			(uuid "c92f3c6f-9bd5-5d0c-a533-328df9908ede")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR007")
 					(unit 1)
 				)
@@ -6008,7 +6008,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d081be54-dfe3-495d-aef6-9031fd58a199")
+		(uuid "90a41c0c-7ea9-5a6e-81bf-40929c52ee25")
 		(property "Reference" "L1"
 			(at 154.94 31.02 90)
 			(effects
@@ -6062,14 +6062,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "1f68690b-d24a-4b00-878a-bebd0c898640")
+			(uuid "3a50bea4-3eea-541e-baac-fcc6a13908c7")
 		)
 		(pin "2"
-			(uuid "9f68b289-0f0b-47da-bb0c-5e416da85b9e")
+			(uuid "2948983c-8cc8-5cf1-af7e-381c2d800725")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "L1")
 					(unit 1)
 				)
@@ -6084,7 +6084,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a5d58423-28f4-4061-ba7d-5d876f426723")
+		(uuid "9394fcef-7020-5c3a-b297-438b2d1d1591")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+12V")
@@ -6094,7 +6094,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "2b4df632-0c3c-4488-8ac0-469f1ef100ab")
+		(uuid "8986b8da-dbdc-5b96-a83e-e70f44f14b16")
 		(property "Reference" "#PWR008"
 			(at 175.26 41.91 0)
 			(effects
@@ -6140,11 +6140,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "c1a82750-6dae-4a54-8c7d-11f9d6448d8d")
+			(uuid "d1dd7016-e217-58f9-a5ce-441c3d28dd9b")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR008")
 					(unit 1)
 				)
@@ -6159,7 +6159,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cf096f38-87e4-4eaa-9ce2-5274229ea1a4")
+		(uuid "4a6a23c6-6059-5795-81da-e1c8e1f95b8f")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -6169,7 +6169,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "78db7b5b-8faa-4139-8a15-a5966b747368")
+		(uuid "8303a61e-fb50-53e4-b373-46e24e342c76")
 		(property "Reference" "#PWR009"
 			(at 175.26 54.61 0)
 			(effects
@@ -6215,11 +6215,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "eea90307-c47e-4957-90c4-d8e32fce49f0")
+			(uuid "25978a32-118d-5db9-ba26-f060ff37d531")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR009")
 					(unit 1)
 				)
@@ -6234,7 +6234,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8426710f-fda4-448d-83f6-e949e7c99ed2")
+		(uuid "a5fb679f-70fe-5e45-ab77-5d061f7adc9e")
 		(property "Reference" "C4"
 			(at 177.8 47.26 0)
 			(effects
@@ -6253,7 +6253,7 @@
 			(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_8x10"
+		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x7.7"
 			(at 175.26 48.26 0)
 			(effects
 				(font
@@ -6290,14 +6290,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "ac5ae36b-f135-4e43-94c0-9451b3d828be")
+			(uuid "d170de1e-fef9-5064-83ea-fa17d8be02f0")
 		)
 		(pin "2"
-			(uuid "88febce6-37aa-472e-af8b-5df0e9e1f2e2")
+			(uuid "01133696-134f-51b2-b7a2-5e4e91c1b552")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "C4")
 					(unit 1)
 				)
@@ -6312,7 +6312,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "299a4503-7572-4ba4-95ca-864be968a02e")
+		(uuid "8bc049bd-1798-5a4b-a39f-3ac2bd322470")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+12V")
@@ -6322,7 +6322,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "5081fcce-3669-4318-9b3e-abb08a4d152f")
+		(uuid "7c09ec13-b07e-569a-ab1e-4464a1eddf1c")
 		(property "Reference" "#PWR010"
 			(at 187.96 41.91 0)
 			(effects
@@ -6368,11 +6368,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "9c344760-fb45-4cde-80ed-7ce9e0584df1")
+			(uuid "36e2b3e1-01e2-5f51-b40d-2c5353bf8e2e")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR010")
 					(unit 1)
 				)
@@ -6387,7 +6387,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "40e38c8c-c915-436a-bbe7-10295a9719af")
+		(uuid "b37b093c-d786-56b1-b0a1-21cf466b2343")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -6397,7 +6397,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "47288dab-4344-4252-974d-bb5a9a285840")
+		(uuid "6a7f841d-167b-5b54-b2f2-640730205612")
 		(property "Reference" "#PWR011"
 			(at 187.96 54.61 0)
 			(effects
@@ -6443,11 +6443,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "2123704d-9baf-4d93-8160-eeeee6460081")
+			(uuid "a1f61933-a4ff-5e7f-b684-2c9c4899491a")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR011")
 					(unit 1)
 				)
@@ -6462,7 +6462,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a284245d-4e41-4435-adfa-65dbd1b46f8f")
+		(uuid "c8fffe78-abf9-52c1-8f64-e1edd104e8ec")
 		(property "Reference" "C5"
 			(at 190.5 47.26 0)
 			(effects
@@ -6518,14 +6518,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "bac04b06-72f8-4e46-8422-55c94f121700")
+			(uuid "df6ccce8-94fb-52a0-98a6-7cd39fa149f9")
 		)
 		(pin "2"
-			(uuid "8299ad3b-4a21-43c0-a338-2a54557e0d6e")
+			(uuid "dc90343c-3a85-5e20-a616-ec353848601f")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "C5")
 					(unit 1)
 				)
@@ -6540,7 +6540,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fc496bc3-504e-4458-9beb-2a940d51e50b")
+		(uuid "c3a70377-bb3e-5bb0-be1a-de017a7b5cbb")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+12V")
@@ -6550,7 +6550,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "88ba1a70-bef4-4b3b-9829-03e72d26c36f")
+		(uuid "04d3b16b-d6ff-5253-9e8e-fcb82b674e87")
 		(property "Reference" "#PWR012"
 			(at 200.66 41.91 0)
 			(effects
@@ -6596,11 +6596,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "cb02647a-f3e3-4c0d-904a-fe9e8452aa71")
+			(uuid "1c3ef64e-1ac1-51d2-8897-4b7ed4185a55")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR012")
 					(unit 1)
 				)
@@ -6615,7 +6615,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0fcfc275-3ddb-48b0-88e3-58245378a9d5")
+		(uuid "6e6bad30-4284-56a6-82ea-060b1a1973ea")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -6625,7 +6625,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "07db7f7d-4b72-4936-96cc-73f7bbdf274a")
+		(uuid "9ef42cd4-c685-5ec7-b965-b9a65c685aa7")
 		(property "Reference" "#PWR013"
 			(at 200.66 54.61 0)
 			(effects
@@ -6671,11 +6671,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "837c17fe-3872-4857-b44b-178414acdada")
+			(uuid "1abd175e-9ccc-523e-b1b0-aea7ca9b8ccd")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR013")
 					(unit 1)
 				)
@@ -6690,7 +6690,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "237e428d-3c5b-4857-a012-619325f76afa")
+		(uuid "738a6461-c234-56e8-bf54-3c623a5a6783")
 		(property "Reference" "C6"
 			(at 203.2 47.26 0)
 			(effects
@@ -6746,14 +6746,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "246ab11e-f158-4fa2-ac8a-124e7222a900")
+			(uuid "da48ddea-753c-51db-82e3-7b5514e71e83")
 		)
 		(pin "2"
-			(uuid "5cd1a087-f11e-45a3-9a6d-cef6558d23ed")
+			(uuid "1e25070e-98e6-5e3e-81c6-07ed17389f40")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "C6")
 					(unit 1)
 				)
@@ -6768,7 +6768,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ab62f86a-f774-4ba3-9fdf-789262d4fa83")
+		(uuid "a98a3468-d7a3-53a7-acd7-8e2975bcd6cb")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+12V")
@@ -6778,7 +6778,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "e423a04a-f844-4920-9483-588a651db1d7")
+		(uuid "49f2566c-e91e-56a5-8d97-fa7e2eb58561")
 		(property "Reference" "#PWR014"
 			(at 218.44 35.56 90)
 			(effects
@@ -6824,11 +6824,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "8d7c1830-cee2-4275-8807-db6c77c8587f")
+			(uuid "e471b3fa-9580-5e19-8b30-2ef11341c84d")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR014")
 					(unit 1)
 				)
@@ -6843,7 +6843,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f3720659-db91-43e5-aa5c-db39cd042d6c")
+		(uuid "ce6747bc-c969-56c8-9c54-de5dce26e115")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -6853,7 +6853,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "9bd368ed-b76d-49bc-b791-849ae2e1fada")
+		(uuid "ef5a8b48-e040-595d-82b4-f1b52cec35c3")
 		(property "Reference" "#PWR015"
 			(at 228.6 45.72 0)
 			(effects
@@ -6899,11 +6899,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "51b940cf-7ece-4cfc-8ba2-84a0e486c78c")
+			(uuid "17339d40-74ea-5b00-9426-58cc67753c63")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR015")
 					(unit 1)
 				)
@@ -6918,7 +6918,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "085c48ed-4d2c-4f7b-b0d9-c241dd2b77c0")
+		(uuid "92184a8e-e100-5862-8938-0904f7b26562")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+5V")
@@ -6928,7 +6928,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "fed946fc-789e-4199-8a0c-34e325b46e89")
+		(uuid "4ee77a1d-2398-5f45-9856-61bf56bd9d8e")
 		(property "Reference" "#PWR016"
 			(at 238.76 35.56 90)
 			(effects
@@ -6974,11 +6974,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "c6425add-0386-409f-85de-0fdb9c229178")
+			(uuid "f3cd088c-5726-5013-b9fa-7604fa185c98")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR016")
 					(unit 1)
 				)
@@ -6993,7 +6993,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f1bc47db-48c9-421d-952d-9adc3e5f2649")
+		(uuid "b49be5a3-c915-5c42-a87f-a2f0098f428d")
 		(property "Reference" "U1"
 			(at 222.92 32.655 0)
 			(effects
@@ -7049,17 +7049,17 @@
 			)
 		)
 		(pin "3"
-			(uuid "0774f409-ec2c-4c24-93f6-bad7252a2cdc")
+			(uuid "16547493-07dc-5ef0-8748-ad369a19993f")
 		)
 		(pin "1"
-			(uuid "5b63e16e-cebd-49fa-81cb-06e5499c7676")
+			(uuid "3b8a5c47-4363-5a8d-a39f-f8f5bbf5d5de")
 		)
 		(pin "2"
-			(uuid "e8b1e6a5-5404-4d2f-8822-1be58b0820a5")
+			(uuid "682a9fcd-063d-571b-83e3-8ee2bb533483")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "U1")
 					(unit 1)
 				)
@@ -7074,7 +7074,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c7fcbdbb-26de-448e-905b-d37cd0f9facb")
+		(uuid "9e8ab245-1c51-5542-9822-aee2825e2b2a")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+5V")
@@ -7084,7 +7084,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "74dfd84b-0670-48da-a03f-68cb2bccaeb2")
+		(uuid "a9bbf2ef-da32-507f-b65e-7898155ba3f2")
 		(property "Reference" "#PWR017"
 			(at 256.54 41.91 0)
 			(effects
@@ -7130,11 +7130,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "852946b2-8838-4122-a6ce-b9eb84fe424b")
+			(uuid "1f3e72cd-344d-58e1-9c9e-2e88c480ea56")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR017")
 					(unit 1)
 				)
@@ -7149,7 +7149,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "da9d2867-c028-4341-adf9-47028ccd5d2f")
+		(uuid "da7445a4-2206-5081-832b-79d8f09572ce")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -7159,7 +7159,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "2e734a8e-b84c-4f0d-aadd-2cefd5e4f11d")
+		(uuid "c01af68f-69b8-5492-b58d-7cfe4fcddb5a")
 		(property "Reference" "#PWR018"
 			(at 256.54 54.61 0)
 			(effects
@@ -7205,11 +7205,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "0b1c2163-7bcd-44a2-b87f-6d2c29708eaf")
+			(uuid "55af40f5-a3b9-50d0-9a4b-f23ce2a84294")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR018")
 					(unit 1)
 				)
@@ -7224,7 +7224,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "aa8e46a8-d0ff-4755-b6e1-973091c80e62")
+		(uuid "7f5a905a-89a7-535a-84bd-f56c97863b51")
 		(property "Reference" "C7"
 			(at 259.08 47.26 0)
 			(effects
@@ -7280,14 +7280,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "49203200-c990-4c6b-8ae3-f48ed10d2dc4")
+			(uuid "45e420b8-b23f-557b-941f-bad01303b4ef")
 		)
 		(pin "2"
-			(uuid "e5021ea7-fe32-48fa-b363-cd7909ce8770")
+			(uuid "dd66ced3-9149-5d67-be8e-35889103f591")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "C7")
 					(unit 1)
 				)
@@ -7302,7 +7302,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1f4f63b6-f33e-4beb-8878-ec172e955b6e")
+		(uuid "63002e6a-775f-55d7-b256-bc40a024a652")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+5V")
@@ -7312,7 +7312,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "50e4fb44-b05a-4cd3-8b7b-0e86200574af")
+		(uuid "df4d147f-27aa-5720-a065-21d9d35d0cf8")
 		(property "Reference" "#PWR019"
 			(at 269.24 41.91 0)
 			(effects
@@ -7358,11 +7358,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "1ce5b558-8472-4bfb-b416-bcdcb55d3c03")
+			(uuid "03fa8c99-a019-52c9-b12a-9a55062f2842")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR019")
 					(unit 1)
 				)
@@ -7377,7 +7377,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "07d78016-bd95-4705-bf16-b4164ecfe40c")
+		(uuid "af7491d6-c2a2-5820-90e0-86b6e86a0033")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -7387,7 +7387,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "a54dfe04-f78b-4ced-86b7-c66b866493d3")
+		(uuid "2c84a3d2-d1e1-5e4a-8b6b-130aab3de675")
 		(property "Reference" "#PWR020"
 			(at 269.24 54.61 0)
 			(effects
@@ -7433,11 +7433,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "591029c9-90e7-4e8b-8019-66e982f87f92")
+			(uuid "abad0ff8-0979-5c63-9a0a-e4e76f6d15f6")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR020")
 					(unit 1)
 				)
@@ -7452,7 +7452,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e031c3f2-6fa3-4bee-9036-8cb63913f084")
+		(uuid "3c38c811-9968-5660-a9a1-76a63a668b0b")
 		(property "Reference" "C8"
 			(at 271.78 47.26 0)
 			(effects
@@ -7508,14 +7508,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "7d631c5c-ada2-4697-9960-f77b9c39e5bb")
+			(uuid "b43bda6c-9fcb-55f5-b410-f4d5bc746357")
 		)
 		(pin "2"
-			(uuid "1f5dcdbc-184e-4b3a-b5cf-57951382032e")
+			(uuid "e5b3ca38-9de9-5996-972d-89c6d2e7d777")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "C8")
 					(unit 1)
 				)
@@ -7530,7 +7530,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "90fef2fa-a2df-42a9-96b4-44315da23d05")
+		(uuid "b172cef4-058e-5398-a1ee-51d8d1d947a9")
 	)
 	(label "VIN_T32"
 		(at 250.19 73.66 0)
@@ -7541,7 +7541,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "bdd66f31-fba5-4e0d-8d4f-3ec774179b15")
+		(uuid "b173ddb6-20b5-5944-b47f-4ad6e176f047")
 	)
 	(wire
 		(pts
@@ -7551,7 +7551,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d05763aa-9e3f-49bb-8cc2-18ea1cc84d19")
+		(uuid "8a9cb383-db5e-50c4-bdd7-7bbdf26b38cc")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+5V")
@@ -7561,7 +7561,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "aeb0218e-d746-405b-aa9e-2948d60b2f07")
+		(uuid "70c0233d-a236-5759-a894-3ac93a6c75e5")
 		(property "Reference" "#PWR021"
 			(at 237.49 73.66 90)
 			(effects
@@ -7607,11 +7607,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "9a1f9a01-2b24-4ad0-97cd-49c339f706b8")
+			(uuid "2609bbb7-5650-5cff-bc42-2dea26f67491")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR021")
 					(unit 1)
 				)
@@ -7626,7 +7626,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "90e54112-56e1-4160-bec6-5e414bd742a4")
+		(uuid "ce989c7f-1bb0-5cf3-bd61-a0e65c13a095")
 		(property "Reference" "D3"
 			(at 243.84 71.12 0)
 			(effects
@@ -7680,14 +7680,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "a1ea8f21-d627-473a-b333-7c2c2783a875")
+			(uuid "12c4d6be-1c85-5b95-b8fa-192d37c8d891")
 		)
 		(pin "2"
-			(uuid "45bb3042-5cc7-4e41-b364-e15c4edd4563")
+			(uuid "8798d335-74f4-5876-b031-1033c7b6a97a")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "D3")
 					(unit 1)
 				)
@@ -7703,7 +7703,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "93c03ec8-1ecc-471b-9b4d-c748d19ca485")
+		(uuid "844c14cc-8a80-5731-a7b9-7755b8443e0b")
 	)
 	(rectangle
 		(start 304.8 15.24)
@@ -7715,7 +7715,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "5454ef94-332b-4f34-b64f-71a5497577eb")
+		(uuid "80f7ac4d-f7f8-5ead-8a76-288dd601f74a")
 	)
 	(text "5. Damper position (pot / LVDT, ratiometric)"
 		(exclude_from_sim no)
@@ -7727,7 +7727,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "762f71d2-913c-4998-87ab-5cc2c5ec2f10")
+		(uuid "3fdf68eb-8c4b-5fbf-9628-3405a0cfd2c4")
 	)
 	(wire
 		(pts
@@ -7737,7 +7737,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "18116de9-b445-41af-9e78-1859dbe9490e")
+		(uuid "f4e1fb7a-fc39-59c2-8c85-44e0b6cfba43")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+3.3VA")
@@ -7747,7 +7747,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "3c5b284d-130f-4658-b9ac-4c2886823acb")
+		(uuid "f58e797a-357a-5225-abaa-c9ca8c5aa226")
 		(property "Reference" "#PWR022"
 			(at 322.58 33.02 90)
 			(effects
@@ -7793,11 +7793,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "5b8f8875-33ce-4e59-b19c-2fdedfdfb85c")
+			(uuid "72455cd7-f9c9-5e41-aec8-0255008db51b")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR022")
 					(unit 1)
 				)
@@ -7812,7 +7812,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5c17ea13-5e61-44fd-afaf-2bf6a1d656ff")
+		(uuid "7064d6c6-1614-5fd1-86d4-c6dc607d23f5")
 	)
 	(label "DAMPER_WIPER"
 		(at 322.58 35.56 180)
@@ -7823,7 +7823,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "6cfd1ffd-cee3-41ca-a3a0-981e7c9c8aaa")
+		(uuid "e0271a59-8e56-5de7-8514-a13a6bdc9a30")
 	)
 	(wire
 		(pts
@@ -7833,7 +7833,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bc90c7e6-24a6-4d8c-921b-80d5f4031a1d")
+		(uuid "7034d2fd-ba7e-5625-9c35-cbc7cf171e28")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -7843,7 +7843,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "edd46d1b-8cd7-499b-97f7-1d6935abdb11")
+		(uuid "693a075e-27c7-5e63-8426-4802fb1e2409")
 		(property "Reference" "#PWR023"
 			(at 322.58 38.1 90)
 			(effects
@@ -7890,11 +7890,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "d8ce0f4a-4361-4874-98e7-15c7b65234cb")
+			(uuid "0aedba04-60e4-5dfe-92d8-b1d5007536b6")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR023")
 					(unit 1)
 				)
@@ -7909,7 +7909,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c5765a01-4a6a-47db-868d-eb0928f55d86")
+		(uuid "fb632b5f-d3f0-5fcd-a516-e7f99faade07")
 		(property "Reference" "J4"
 			(at 330.2 30.48 0)
 			(effects
@@ -7963,17 +7963,17 @@
 			)
 		)
 		(pin "1"
-			(uuid "034b847a-4ace-42d8-904d-8d7cfc22e06e")
+			(uuid "57614691-ccba-5520-a859-9b52c04dac19")
 		)
 		(pin "2"
-			(uuid "6325c447-0289-4472-993c-70ac995a5f3c")
+			(uuid "606f3347-6ff9-55f2-8a94-8ee0144120e1")
 		)
 		(pin "3"
-			(uuid "fb38a807-9150-4d99-a726-c63d4b92f402")
+			(uuid "ae169b05-1497-5363-a11b-a22708d15c80")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "J4")
 					(unit 1)
 				)
@@ -7988,7 +7988,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7f3a56f1-82a0-42c9-8d45-84c1a7c93968")
+		(uuid "95ba0c89-d914-5e3a-a194-5d6a50feee17")
 	)
 	(label "DAMPER_WIPER"
 		(at 349.25 35.56 180)
@@ -7999,7 +7999,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a4ba7de6-0414-47ba-8224-eea0a3da660e")
+		(uuid "f2255b0f-5f15-5c57-8391-a293c4acfa67")
 	)
 	(wire
 		(pts
@@ -8009,7 +8009,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "61615f7e-6dc6-48c8-9669-9faa99cb3413")
+		(uuid "5595ed6c-346e-55fa-906c-07da7fe4f648")
 	)
 	(label "DAMPER_ADC"
 		(at 361.95 35.56 0)
@@ -8020,7 +8020,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "dc0afb73-8845-4240-8b55-28ada71903cb")
+		(uuid "d1ad4e99-db2c-52ca-a3cd-d440578a66d0")
 	)
 	(symbol
 		(lib_id "DAQ_2026:R")
@@ -8030,7 +8030,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c4841c53-be59-442d-aa1a-6f349aa163f4")
+		(uuid "4db88c46-cc5e-52c8-8df3-c9ecb80c049f")
 		(property "Reference" "R1"
 			(at 355.6 33.56 90)
 			(effects
@@ -8084,14 +8084,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "fdc5a0d4-9c7b-445a-9c08-637baf7cc445")
+			(uuid "a8068cd3-5438-5d71-9bbf-d15f80feba6b")
 		)
 		(pin "2"
-			(uuid "cd572b65-5b2f-43b4-be55-b0dea2cc7fc4")
+			(uuid "a8e9ceab-7303-5a55-840f-0b7ca80d960a")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "R1")
 					(unit 1)
 				)
@@ -8106,7 +8106,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7856956b-6f42-4a45-bc90-f96d6dd05e7c")
+		(uuid "7c9e6b1b-cee4-5f8c-a606-ff05232e6949")
 	)
 	(label "DAMPER_ADC"
 		(at 375.92 39.37 90)
@@ -8117,7 +8117,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "79b696c7-57ac-4451-8799-a8e5e4f64fa1")
+		(uuid "64b49665-9040-5201-b884-287986e3b30f")
 	)
 	(wire
 		(pts
@@ -8127,7 +8127,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b16f0adf-699c-4189-b6ab-38c9983a69f3")
+		(uuid "a2eccbc2-f6c7-5852-8113-96ccc3e9de3c")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -8137,7 +8137,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "2c28ff7e-faf1-47e4-9d23-79e8acb3dd43")
+		(uuid "b71291d9-2e65-51f2-8f35-6fa729d0714b")
 		(property "Reference" "#PWR024"
 			(at 375.92 52.07 0)
 			(effects
@@ -8183,11 +8183,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "59368df9-8c1b-4a1c-beda-52cd4614fbb8")
+			(uuid "0a5bfeef-4a5e-526e-baa5-cae524f7b06d")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR024")
 					(unit 1)
 				)
@@ -8202,7 +8202,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9312f459-ba2a-4707-8a4e-83502b1bd047")
+		(uuid "0dde6ece-5145-5b52-9ede-73deb7415135")
 		(property "Reference" "C9"
 			(at 378.46 44.72 0)
 			(effects
@@ -8258,14 +8258,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "22eee542-c9c9-4036-82a5-cd77fb003cbb")
+			(uuid "4cf65e09-f0c3-50e0-8088-8b9d84418f49")
 		)
 		(pin "2"
-			(uuid "fa3ab0cd-3145-4936-8ad6-9792956935f9")
+			(uuid "aacad686-7062-5185-b0c4-1218ca9c4069")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "C9")
 					(unit 1)
 				)
@@ -8280,7 +8280,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a6e5bddb-ec69-431f-994c-8e2bdb5b428f")
+		(uuid "6142afe3-9a73-518e-9723-d8e7d4cf5dcf")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -8290,7 +8290,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "afc238fc-4b99-4be1-ac96-c3d8850a521c")
+		(uuid "5b35e04e-82fe-5604-9f61-a98869372fa2")
 		(property "Reference" "#PWR025"
 			(at 370.84 71.12 90)
 			(effects
@@ -8337,11 +8337,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "2bd2268c-92bf-4bef-a077-197eb179fab0")
+			(uuid "68c2d30c-bf50-5a48-b9c5-e56838396fb6")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR025")
 					(unit 1)
 				)
@@ -8356,7 +8356,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0afbf4ef-af48-4d92-9572-0159a41046b2")
+		(uuid "f6b4bd80-c70d-55ad-8e51-440e0bf4d488")
 	)
 	(label "DAMPER_ADC"
 		(at 381 78.74 270)
@@ -8367,7 +8367,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "b0e882a6-a468-49cd-a306-921c7618c7a6")
+		(uuid "46c61e1e-2dac-59b4-9502-b73abd264cec")
 	)
 	(wire
 		(pts
@@ -8377,7 +8377,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "59ea9218-0ee8-4c6f-8d10-6ed4dadfa0d2")
+		(uuid "eb369320-6c54-5c18-81d2-a2ba99ee30c4")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+3V3")
@@ -8387,7 +8387,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "b3b28f00-caec-4e18-a9cb-974612770ec4")
+		(uuid "f5249e9b-bf62-5a55-a8d6-32db96c8addc")
 		(property "Reference" "#PWR026"
 			(at 391.16 71.12 90)
 			(effects
@@ -8433,11 +8433,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "b4681488-3119-4360-92a9-d62b52a5e94e")
+			(uuid "a00d6cc9-d94a-5300-b080-3412be407c4e")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR026")
 					(unit 1)
 				)
@@ -8452,7 +8452,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f0824f02-45d9-4639-98f1-ee56f03c511b")
+		(uuid "9f7f945d-18ac-5867-93ac-2ba91b156f05")
 		(property "Reference" "D4"
 			(at 383.54 76.2 0)
 			(effects
@@ -8506,17 +8506,17 @@
 			)
 		)
 		(pin "1"
-			(uuid "b993307f-575b-400b-9e9c-e961068b2357")
+			(uuid "73f15240-0849-513a-9ef4-0ac5c880c5cb")
 		)
 		(pin "3"
-			(uuid "b67027f0-8bd1-415b-bcd5-96c834ed9618")
+			(uuid "38dadc16-740a-51dd-8876-e376fb3a283e")
 		)
 		(pin "2"
-			(uuid "b4b50740-7efe-4c53-b017-bf4f2f57977f")
+			(uuid "6f965bfc-a0ca-5bf3-9564-636b37694aca")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "D4")
 					(unit 1)
 				)
@@ -8531,7 +8531,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b049fb8c-c194-4222-9a76-a0fbd829da25")
+		(uuid "e2efee6b-95a4-5809-9473-30fb41e822ca")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+3V3")
@@ -8541,7 +8541,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "8cd89f8c-9182-4920-867b-6c2884c81a1f")
+		(uuid "c582b3a3-a61c-55e0-ae73-96fe5af9fee1")
 		(property "Reference" "#PWR027"
 			(at 323.85 68.58 90)
 			(effects
@@ -8587,11 +8587,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "cdc540c9-1e24-4a53-877c-12987200ae58")
+			(uuid "3e748f08-0521-503a-bf83-258b99bae512")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR027")
 					(unit 1)
 				)
@@ -8606,7 +8606,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0cf2fe25-7354-4556-81ce-9fd35eda18c3")
+		(uuid "18a21e3a-74ac-5c26-8f46-08a90f719023")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+3.3VA")
@@ -8616,7 +8616,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "ffdeac7c-95a2-4c1e-9b59-a917c252ef11")
+		(uuid "70c68046-daea-553e-be1c-d8965762701d")
 		(property "Reference" "#PWR028"
 			(at 336.55 68.58 90)
 			(effects
@@ -8662,11 +8662,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "cdced95c-0a59-46a9-b980-7479dc343020")
+			(uuid "d5598129-fc34-5634-966b-9896593fd9c8")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR028")
 					(unit 1)
 				)
@@ -8681,7 +8681,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f2eaf6b0-9420-4ba8-a9f7-05e623e4239d")
+		(uuid "e3925a59-4ae1-5a5d-8b26-eb2113d9dabf")
 		(property "Reference" "R2"
 			(at 330.2 66.58 90)
 			(effects
@@ -8735,14 +8735,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "5caea594-5da3-4678-96e0-c7175065db2e")
+			(uuid "f8af795f-7627-5c06-ad64-aa9f60c30832")
 		)
 		(pin "2"
-			(uuid "fea6b8c1-f1e5-4f0b-bef8-fa2322916f23")
+			(uuid "e6a480b9-9351-5b07-9573-1c629ee00a77")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "R2")
 					(unit 1)
 				)
@@ -8757,7 +8757,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "93dbb26e-cee1-4ec4-b228-68971b0dfb8c")
+		(uuid "a09ad17c-3b60-565c-8427-76061ec803a4")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+3.3VA")
@@ -8767,7 +8767,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "d795d457-a658-469a-bc14-fa600034f7d5")
+		(uuid "47fb5b7c-f542-5ca8-bd71-bb2b840ff090")
 		(property "Reference" "#PWR029"
 			(at 355.6 69.85 0)
 			(effects
@@ -8813,11 +8813,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "2d51e635-320b-4501-b4f3-54e7be12ab03")
+			(uuid "552ab7c7-0092-58fd-bad2-020fd798eef1")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR029")
 					(unit 1)
 				)
@@ -8832,7 +8832,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b298deb6-51dc-407b-b9f7-034523eb3d85")
+		(uuid "56822b98-0fda-5279-82e5-70641f23d597")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -8842,7 +8842,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "e57b1dae-6261-4310-a469-41c81bf068ac")
+		(uuid "2cdb9963-c756-5dab-893a-55c7ee5dd48a")
 		(property "Reference" "#PWR030"
 			(at 355.6 82.55 0)
 			(effects
@@ -8888,11 +8888,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "63680c6d-3f49-4a8a-8ff0-95178e50c171")
+			(uuid "31e2cd0b-cce3-5afd-ae45-434e3e2dd485")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR030")
 					(unit 1)
 				)
@@ -8907,7 +8907,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8619152c-8348-4635-a060-dbda8d30c0a7")
+		(uuid "d902afab-41b0-54f5-894f-1369af76a416")
 		(property "Reference" "C10"
 			(at 358.14 75.2 0)
 			(effects
@@ -8963,14 +8963,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "42e0d9f3-794c-485a-a5bd-8f824f04ac63")
+			(uuid "9260a118-f5a8-5548-be00-c5096b9e923d")
 		)
 		(pin "2"
-			(uuid "c81b6e19-ec86-4e83-8aaf-351e28746e02")
+			(uuid "dcf4a24d-9b2e-5bea-aa67-33e61433f965")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "C10")
 					(unit 1)
 				)
@@ -8986,7 +8986,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "7e18dd98-8e42-487a-9b4d-c9ede5956c2c")
+		(uuid "db5971e9-9d44-51af-97a5-391c7a790336")
 	)
 	(rectangle
 		(start 10.16 91.44)
@@ -8998,7 +8998,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "831e3272-4349-4b9a-9e3b-e4d13030daf3")
+		(uuid "ac98208f-529f-507f-a7cf-fab0734b49ec")
 	)
 	(text "2. CAN1 transceiver (3.3 V logic)"
 		(exclude_from_sim no)
@@ -9010,7 +9010,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "d66c345a-4b77-4a15-805b-3152417468cd")
+		(uuid "05097039-e54a-54f7-8dc9-9744381508a2")
 	)
 	(wire
 		(pts
@@ -9020,7 +9020,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "58162c7f-f6ff-41ab-832e-154c7097c89b")
+		(uuid "465794bc-b4ef-53db-8f41-900d688bdaa6")
 	)
 	(label "CAN_TXD"
 		(at 40.64 121.92 180)
@@ -9031,7 +9031,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "3baac6bc-327d-4f7b-bf98-4edbf0fbb64b")
+		(uuid "ae7f87e6-d2ef-5f00-8417-9b34710796e0")
 	)
 	(wire
 		(pts
@@ -9041,7 +9041,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "77295314-e441-4f53-bbc2-518b0109fd75")
+		(uuid "0739184e-d9ab-5889-8404-7e1997004024")
 	)
 	(label "CAN_RXD"
 		(at 40.64 124.46 180)
@@ -9052,7 +9052,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "23d16a81-16ae-4e7b-b0d3-b51a33e4cbe0")
+		(uuid "1daab24a-f90c-5cec-a280-6d88fd148bef")
 	)
 	(wire
 		(pts
@@ -9062,7 +9062,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "adbe603e-7591-4734-92f4-78e56e83c52c")
+		(uuid "ebe03a55-0cd1-52b8-92bc-06057898db2b")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+3V3")
@@ -9072,7 +9072,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "443fda40-47e8-4a63-afd2-12f6d11e30d3")
+		(uuid "fa996b80-7d33-55fe-b712-584bfb029234")
 		(property "Reference" "#PWR031"
 			(at 40.64 129.54 90)
 			(effects
@@ -9118,11 +9118,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "8c6715e1-3559-4ae6-a975-da01a350c5c6")
+			(uuid "d1e2d182-ecba-5390-9d71-ecd237a79d7b")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR031")
 					(unit 1)
 				)
@@ -9137,7 +9137,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "33b7fb08-0af9-4e96-89de-ef9f02d4af95")
+		(uuid "f30a947b-4f9b-5bad-b930-712f6314c6e8")
 	)
 	(label "CAN_STBY"
 		(at 40.64 132.08 180)
@@ -9148,7 +9148,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "60ce022e-fb43-41ef-a5c6-51afffd1cf40")
+		(uuid "3252aeda-6f6c-5551-8aa1-52f226d4cb21")
 	)
 	(wire
 		(pts
@@ -9158,7 +9158,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "790b097e-f9b9-47b5-80c1-f5e2631a3d4c")
+		(uuid "ede9b55b-345b-5a22-accb-98748c8fde9f")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+5V")
@@ -9168,7 +9168,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "9c50555f-2acb-4861-a408-a80a3c8c79d6")
+		(uuid "2dfdf40c-c602-5003-86c1-c6de282fda12")
 		(property "Reference" "#PWR032"
 			(at 55.88 114.3 0)
 			(effects
@@ -9214,11 +9214,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "b228ed86-932c-4b5d-9399-381b0def384b")
+			(uuid "e0e861e5-a032-5c5b-b345-53c1a29fa580")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR032")
 					(unit 1)
 				)
@@ -9233,7 +9233,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f99ec605-cce7-4554-a6c5-15f760b5c86f")
+		(uuid "59ca0c72-93ba-53ac-8f67-e13447856930")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -9243,7 +9243,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "52598292-c935-40ae-8d01-ab0daf5c1a81")
+		(uuid "6de21041-eb03-51b3-81a6-507fda2f067b")
 		(property "Reference" "#PWR033"
 			(at 55.88 139.7 0)
 			(effects
@@ -9289,11 +9289,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "a51d352f-2c4c-4f09-95d1-8335a13082e8")
+			(uuid "4327a2e2-f225-53e1-8708-e708e6ea6782")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR033")
 					(unit 1)
 				)
@@ -9308,7 +9308,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "212f2df3-46fb-48f2-a0fe-e29438dc5db6")
+		(uuid "f3ad076c-b71d-57fb-baaf-5ee08d3cd3ca")
 	)
 	(label "CAN_H"
 		(at 71.12 124.46 0)
@@ -9319,7 +9319,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b7f1b80f-297e-4d87-b1de-63f9bf2f879a")
+		(uuid "fc5ddac2-c653-5a8d-8180-78fa88673b29")
 	)
 	(wire
 		(pts
@@ -9329,7 +9329,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bddc6f48-e2e6-4e82-99e5-fbb2059e5387")
+		(uuid "61446611-fde0-5274-b9a2-1afe992a8a85")
 	)
 	(label "CAN_L"
 		(at 71.12 129.54 0)
@@ -9340,7 +9340,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "72721241-b983-4291-8c98-5eafbbd712d0")
+		(uuid "3dac8d6e-9716-5eea-892f-c0487d8c508a")
 	)
 	(symbol
 		(lib_id "DAQ_2026:MCP2562-E-SN")
@@ -9350,7 +9350,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8e553928-ac42-4ab7-8de7-d82008632395")
+		(uuid "798cd9b0-96eb-56cf-a87e-5d236eead68a")
 		(property "Reference" "U2"
 			(at 45.12 118.38 0)
 			(effects
@@ -9406,32 +9406,32 @@
 			)
 		)
 		(pin "1"
-			(uuid "661e7d75-0db5-49f4-871e-bd53fce29522")
+			(uuid "e5aba3e7-e56a-5bb4-85c9-d2394490e2ea")
 		)
 		(pin "4"
-			(uuid "3fccff4b-e7a4-4cfc-9c3d-9cd812864f42")
+			(uuid "76893e6a-170e-5c0d-8c46-02204beb5292")
 		)
 		(pin "5"
-			(uuid "a2b73fe3-5e27-4e00-93d9-48a396ea3e56")
+			(uuid "506066b8-4d9b-51c4-884c-d3b738e343cd")
 		)
 		(pin "8"
-			(uuid "0412a8a2-1c62-4bfb-a199-80580c6820ed")
+			(uuid "198f9602-0f17-57b7-bb7f-7d3a9f56b195")
 		)
 		(pin "3"
-			(uuid "1edffef9-2d2e-4dd3-a592-d3a1b0268ae5")
+			(uuid "fa30a0eb-d252-5533-a99b-5a32b90d8595")
 		)
 		(pin "2"
-			(uuid "96090be2-d6d1-4e6f-b281-f9c9b9877741")
+			(uuid "1037d30a-c8d3-5a71-bb48-0ec51660cb25")
 		)
 		(pin "7"
-			(uuid "eab83ec3-978e-4488-8d6b-62e6c39f81fb")
+			(uuid "6f5c4660-c479-582a-bccc-fe575e27313b")
 		)
 		(pin "6"
-			(uuid "d390fd01-e62b-49eb-9fa6-c1800ddaf8f0")
+			(uuid "ae786ca4-c792-5d51-a5a0-99e25875573e")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "U2")
 					(unit 1)
 				)
@@ -9446,7 +9446,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2cb7a007-875e-4115-b7b1-64ec56ecba38")
+		(uuid "e7be9a9c-a3a8-5d4c-8b68-56a67137bb3d")
 	)
 	(label "CAN_STBY"
 		(at 25.4 156.21 90)
@@ -9457,7 +9457,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "066af650-262a-4cfb-aa55-d46d6a296da6")
+		(uuid "a4e35545-3fc0-5937-88f9-73214201cfff")
 	)
 	(wire
 		(pts
@@ -9467,7 +9467,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2300f0e3-cba9-40c5-981e-537d32f22797")
+		(uuid "966550df-55b3-5fbe-8d8e-12bf35d22379")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -9477,7 +9477,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "182fa3c4-3177-49a7-b517-b8376f97b404")
+		(uuid "cab4800f-01ba-55c3-91ee-8ad340ed7533")
 		(property "Reference" "#PWR034"
 			(at 25.4 168.91 0)
 			(effects
@@ -9523,11 +9523,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "d1fea679-fca8-4bb3-9dc0-cd8f8ab7fa76")
+			(uuid "b2b3cc8b-68e1-5ed0-9dda-fcf6f01051c7")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR034")
 					(unit 1)
 				)
@@ -9542,7 +9542,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "dd3aedff-efc8-4c74-8101-20b47ff12e13")
+		(uuid "cda75cc7-6d15-59ef-9831-c0f552355afd")
 		(property "Reference" "R3"
 			(at 27.94 161.56 0)
 			(effects
@@ -9598,14 +9598,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "e1c771cf-9d00-4517-8bb4-f15fe3f4d74d")
+			(uuid "8bf96d3f-08c8-573c-80dc-cd98ac642407")
 		)
 		(pin "2"
-			(uuid "aba3593c-b05b-48ec-bcbd-3f434576a327")
+			(uuid "a1ed71dc-9bdb-5ed9-a8cd-776d820b71b9")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "R3")
 					(unit 1)
 				)
@@ -9620,7 +9620,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b2318ab0-aa67-4753-bb77-74ec020ad336")
+		(uuid "430a5e91-9270-597e-9605-20e24bb462ad")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+5V")
@@ -9630,7 +9630,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "56538334-f1c0-4ea7-92e0-796f125d3e50")
+		(uuid "54232c6d-e94f-5ca2-9fb1-ba20c7f24097")
 		(property "Reference" "#PWR035"
 			(at 76.2 156.21 0)
 			(effects
@@ -9676,11 +9676,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "3a4b8561-edb6-40c3-aaa5-53edeed83ac6")
+			(uuid "a387e3ee-7f0f-5c21-acb4-b00699353d31")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR035")
 					(unit 1)
 				)
@@ -9695,7 +9695,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5d23e2a0-9987-4baf-b26d-bf7587c90e1b")
+		(uuid "3bced15e-7013-5bd3-bd69-043ede375270")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -9705,7 +9705,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "b974f1aa-42cf-48f3-a3e3-ce51825dc409")
+		(uuid "8684a5bc-ab99-5fa9-9922-feb575699ae9")
 		(property "Reference" "#PWR036"
 			(at 76.2 168.91 0)
 			(effects
@@ -9751,11 +9751,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "f5bc9f5f-23b4-4dbf-b03e-0768e853b6a5")
+			(uuid "fe96f07c-7164-5522-befa-c5c68f48cc0e")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR036")
 					(unit 1)
 				)
@@ -9770,7 +9770,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ac5639c8-5d9f-42b8-817b-ecab4412b794")
+		(uuid "24362eef-1bbb-54a9-8946-39e54c73ee21")
 		(property "Reference" "C11"
 			(at 78.74 161.56 0)
 			(effects
@@ -9826,14 +9826,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "ecb5c76c-dae8-40a3-a33b-7abb89e15bae")
+			(uuid "ee872202-1ea4-5777-9099-73149b0cdca1")
 		)
 		(pin "2"
-			(uuid "30c09da4-beb3-474d-a1b8-73bbbb7a1a38")
+			(uuid "08c7cba4-8e78-5b83-bcab-e1556fd3d067")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "C11")
 					(unit 1)
 				)
@@ -9848,7 +9848,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0ae29021-b04d-4b99-b276-aec3a3e78df3")
+		(uuid "e19ad4ff-7f21-550a-a9b3-78eeae188b9c")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+3V3")
@@ -9858,7 +9858,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "12e928ff-a252-47c4-a66c-1b4b156687f8")
+		(uuid "f1e0b17a-cb52-5aa5-85af-36eecb325abb")
 		(property "Reference" "#PWR037"
 			(at 88.9 156.21 0)
 			(effects
@@ -9904,11 +9904,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "7d23c2e7-ba8b-4de3-b0c0-a012e1420ba0")
+			(uuid "83249f26-887d-5bdc-91d3-1741b46e22d5")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR037")
 					(unit 1)
 				)
@@ -9923,7 +9923,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "28778edc-c62a-4c46-8b8a-a87c3936eed1")
+		(uuid "73b1f050-9e45-5fb5-9e0d-eab7664b5174")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -9933,7 +9933,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "78222aeb-e398-4c89-9af5-a17023463cbe")
+		(uuid "e106bde6-71e7-5e82-ae49-caf144bf72e2")
 		(property "Reference" "#PWR038"
 			(at 88.9 168.91 0)
 			(effects
@@ -9979,11 +9979,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "a659d982-a418-4071-80ab-1f7fa7e920e9")
+			(uuid "16ef5c94-6bed-5e9d-8d3f-55f36f9979d1")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR038")
 					(unit 1)
 				)
@@ -9998,7 +9998,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "66a8649d-ae28-4c4f-be28-000376cec0d5")
+		(uuid "5651b8b3-e129-5c1d-89d8-b09154070512")
 		(property "Reference" "C12"
 			(at 91.44 161.56 0)
 			(effects
@@ -10054,14 +10054,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "5db57660-4091-444b-961f-936e6c6a5929")
+			(uuid "fe298479-ea13-5d08-a825-6bee3f49ef60")
 		)
 		(pin "2"
-			(uuid "6d19b76c-3a69-471a-aaa9-b9d869069d48")
+			(uuid "436cc5ed-2df1-585b-9345-f80308d916e7")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "C12")
 					(unit 1)
 				)
@@ -10076,7 +10076,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7a8a11a2-f114-4f66-8e51-b4ea97af7501")
+		(uuid "40ff67cf-a014-5be5-9994-194a86265128")
 	)
 	(label "CAN_H"
 		(at 105.41 116.84 180)
@@ -10087,7 +10087,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "32921224-1b87-48b3-9341-20601a92b48b")
+		(uuid "c2c88267-fc5f-5a92-958f-dae5b50a4ff0")
 	)
 	(wire
 		(pts
@@ -10097,7 +10097,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f6fdcb4a-1fc9-48fe-ba0e-4da8c2433986")
+		(uuid "64eca006-5bd8-5bc6-a301-8c00af3ecb9e")
 	)
 	(label "CAN_TERM"
 		(at 118.11 116.84 0)
@@ -10108,7 +10108,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7ee83e6c-41c9-4c0b-806b-2e52ee72267d")
+		(uuid "ce108367-1221-5b28-bde0-bfb1b7d4cf10")
 	)
 	(symbol
 		(lib_id "DAQ_2026:SolderJumper_2_Open")
@@ -10118,7 +10118,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "a2250834-2c69-49ef-96bd-9d7adcd26481")
+		(uuid "4555a9b3-b047-52b8-9f65-4ee02ab041c0")
 		(property "Reference" "JP1"
 			(at 111.76 114.808 0)
 			(effects
@@ -10172,14 +10172,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "4e0a4fe1-cb58-4351-9ea6-1bccd4c6c69e")
+			(uuid "6921deb8-5437-5407-8814-063aabe3de5e")
 		)
 		(pin "2"
-			(uuid "7b70f49f-2a67-42a7-8bb7-ce3f25d9ec0f")
+			(uuid "bf7077c2-0bfe-5d56-a0fb-b6d9644779bd")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "JP1")
 					(unit 1)
 				)
@@ -10194,7 +10194,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bdbf8677-d892-438b-84aa-7f8bc002108e")
+		(uuid "2c3c1a5b-436b-57b3-9cbe-f089f895cbeb")
 	)
 	(label "CAN_TERM"
 		(at 105.41 139.7 180)
@@ -10205,7 +10205,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "6f715529-14c5-4a69-b9e7-64c190c8dc7d")
+		(uuid "bb1ce099-ecc7-5d75-b3e0-422be972646d")
 	)
 	(wire
 		(pts
@@ -10215,7 +10215,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5eb8da9a-8f2c-459c-936c-14594b2cad45")
+		(uuid "4b20132a-eda6-54ae-90c3-b79b0d72fc5b")
 	)
 	(label "CAN_L"
 		(at 118.11 139.7 0)
@@ -10226,7 +10226,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d50e4801-5413-448a-bfb6-10ec5364573d")
+		(uuid "375127c7-d92c-5ebb-9a87-166e5d6f37d3")
 	)
 	(symbol
 		(lib_id "DAQ_2026:R")
@@ -10236,7 +10236,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a739274a-1915-42fe-bede-29333faf7ffa")
+		(uuid "54ed52d7-1e63-58da-b3ce-b33c86a8cb30")
 		(property "Reference" "R4"
 			(at 111.76 137.7 90)
 			(effects
@@ -10290,14 +10290,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "3086e0b2-7b2b-4ca4-9cce-09d9a7fb363c")
+			(uuid "232f6ec6-d808-506f-a931-e489e3951423")
 		)
 		(pin "2"
-			(uuid "95683792-52d9-4996-9607-47fab1283b58")
+			(uuid "6a9ab805-6e13-5b60-9348-cc0481266fd5")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "R4")
 					(unit 1)
 				)
@@ -10314,7 +10314,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "37535327-b6e6-42a4-ac05-c2bb6d01ea62")
+		(uuid "2e1430d5-8c66-5c63-b08c-85dbb9475250")
 	)
 	(text "3. Teensy 3.2"
 		(exclude_from_sim no)
@@ -10326,7 +10326,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "075c6efd-f8b4-4e92-9821-9d7946dd67ff")
+		(uuid "d61f407f-f4ff-55ba-af9a-6b83041fb06e")
 	)
 	(wire
 		(pts
@@ -10336,7 +10336,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b474cc16-2a9b-40ef-bf6f-92b5abd09874")
+		(uuid "b57208b8-fb5f-5acd-95b8-1401d66d6322")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -10346,7 +10346,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "120292d1-dab9-4f06-8af3-3ee83fd4db41")
+		(uuid "39795fb4-99d4-5f73-9db8-aadf24dc3bd5")
 		(property "Reference" "#PWR039"
 			(at 200.66 119.38 90)
 			(effects
@@ -10393,11 +10393,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "d220dd82-a0fa-44bc-90c4-ddb31bcf7a63")
+			(uuid "e47024a4-9ce5-58d3-a540-307efbed9146")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR039")
 					(unit 1)
 				)
@@ -10406,11 +10406,11 @@
 	)
 	(no_connect
 		(at 203.2 121.92)
-		(uuid "ba79d6f4-381a-4580-b5e6-10d61ead03db")
+		(uuid "23dceed8-016c-5c71-b439-060815b83f28")
 	)
 	(no_connect
 		(at 203.2 124.46)
-		(uuid "419d9d40-ef82-4711-9513-3e0e50c9962f")
+		(uuid "d36e2e92-8734-59e1-a951-309ad9231c75")
 	)
 	(wire
 		(pts
@@ -10420,7 +10420,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7d923a98-2014-4130-bf13-9bb96d0de26b")
+		(uuid "a344d540-98a7-54bb-9bd4-b198082cf877")
 	)
 	(label "WS_SIG"
 		(at 200.66 127 180)
@@ -10431,7 +10431,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "cbcb39cc-0ddd-4540-b4c2-2a7b428c2bc4")
+		(uuid "392099a1-aec2-563e-937b-073ecf800ac4")
 	)
 	(wire
 		(pts
@@ -10441,7 +10441,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b5e246f4-1718-4a43-9541-653313185ecc")
+		(uuid "f5c63aa3-fe1e-5871-a23c-045b107afca1")
 	)
 	(label "CAN_TXD"
 		(at 200.66 129.54 180)
@@ -10452,7 +10452,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "decdf516-b01b-4922-9c7d-663864b0ff03")
+		(uuid "8759ca83-bc9a-54e8-b036-3eef2fd1091a")
 	)
 	(wire
 		(pts
@@ -10462,7 +10462,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d60d9406-d317-42ad-b219-cc9a85d491f4")
+		(uuid "5a877ece-9e02-5c30-8ac7-ae567aaacd9a")
 	)
 	(label "CAN_RXD"
 		(at 200.66 132.08 180)
@@ -10473,7 +10473,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "268636a5-d3fa-4f64-842b-41110be1472f")
+		(uuid "57286251-c80e-5d68-8145-7cce2672f903")
 	)
 	(wire
 		(pts
@@ -10483,7 +10483,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dbd47c2a-894a-4263-94b3-ebb0595aa948")
+		(uuid "5bc16476-74f6-5e56-ba15-d59d3fa5941b")
 	)
 	(label "CAN_STBY"
 		(at 200.66 134.62 180)
@@ -10494,7 +10494,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "924b08cd-7162-4005-9999-43b41d9cc9f2")
+		(uuid "299dfaf1-6faa-5201-ba02-e47d8039561a")
 	)
 	(wire
 		(pts
@@ -10504,7 +10504,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "22fb4fbd-366d-424e-be93-9f10d7451739")
+		(uuid "e7d5e3d2-f39b-522c-a5d2-73337f34faf2")
 	)
 	(label "LED_STATUS"
 		(at 200.66 137.16 180)
@@ -10515,23 +10515,23 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "0dca56f6-e9ca-4dab-b886-34d3344c17c5")
+		(uuid "aae9c901-f1e2-561c-b993-92404ee8ec07")
 	)
 	(no_connect
 		(at 203.2 139.7)
-		(uuid "d1c34768-7fd5-4e39-b5db-4004a2e923e4")
+		(uuid "bd5a6a30-bf77-5b8a-9e04-dbdf40ca2995")
 	)
 	(no_connect
 		(at 203.2 142.24)
-		(uuid "38e1adbb-ad33-4b84-954b-a4ef3f66a97d")
+		(uuid "05f117bc-3503-5900-85bd-a8ebc226713a")
 	)
 	(no_connect
 		(at 203.2 144.78)
-		(uuid "67fa4ac3-0b84-44cf-9130-8cd9aaa9280c")
+		(uuid "7e45bb46-9788-595c-b718-f6db9ecaaef1")
 	)
 	(no_connect
 		(at 203.2 147.32)
-		(uuid "44ea6ff0-b29d-42eb-9ab1-a1932e4b0766")
+		(uuid "6fc2b679-d57f-55d0-814c-594f91d78e15")
 	)
 	(wire
 		(pts
@@ -10541,7 +10541,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "64b58103-b212-44ed-be2a-264f84c7760e")
+		(uuid "d8224a0b-9871-58b9-8471-e9dcc64a47ca")
 	)
 	(label "BOARD_ID0"
 		(at 200.66 149.86 180)
@@ -10552,7 +10552,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "12e7ff31-ecb1-4caa-b617-c70d8bb3f147")
+		(uuid "6422d7d6-865f-5230-8610-8addd4a0789a")
 	)
 	(wire
 		(pts
@@ -10562,7 +10562,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cb1a46b7-dfe0-4e47-b1ad-83bc4b2b1b39")
+		(uuid "cd2a1571-e7ab-55e7-89a4-1e45283b418e")
 	)
 	(label "BOARD_ID1"
 		(at 200.66 152.4 180)
@@ -10573,7 +10573,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ba120374-6f03-4156-bd7b-299548db8fe1")
+		(uuid "de5b78a9-1974-5395-aeaa-2ac57b580459")
 	)
 	(wire
 		(pts
@@ -10583,7 +10583,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8f5213ac-9d6d-4720-8970-6394eb88d0a5")
+		(uuid "40959df2-0aeb-5c39-912a-a9139b96a21a")
 	)
 	(label "VIN_T32"
 		(at 246.38 119.38 0)
@@ -10594,7 +10594,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e3147dac-383a-48d6-aa59-b83d36532e41")
+		(uuid "b065f7da-8c13-5832-bb6b-16977641f98d")
 	)
 	(wire
 		(pts
@@ -10604,7 +10604,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "de17c4b8-c867-42bb-bdc8-7a6c240c75fd")
+		(uuid "82cefee5-acd8-52e8-9aa8-7fc4261ac4d9")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -10614,7 +10614,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "dcfd5a79-190f-4934-b61a-d665a4416e23")
+		(uuid "bacc9c95-f2f5-5bed-a29d-0acf6baef070")
 		(property "Reference" "#PWR040"
 			(at 246.38 121.92 90)
 			(effects
@@ -10661,11 +10661,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "e9770086-7a20-4664-8de7-40c5102b5cb4")
+			(uuid "3d2a7330-e1ff-5b84-923e-09b28e8c28a2")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR040")
 					(unit 1)
 				)
@@ -10680,7 +10680,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0628d5a4-3512-42f5-8fed-d6ddda18a3c3")
+		(uuid "9868e49d-ffb7-5226-a0bc-6f070765a8f5")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+3V3")
@@ -10690,7 +10690,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "1aa9e0f2-2e73-4541-9618-d9a24d720e5c")
+		(uuid "527e7532-6d5f-5b7b-95ac-01b3d4e710e0")
 		(property "Reference" "#PWR041"
 			(at 246.38 124.46 90)
 			(effects
@@ -10736,11 +10736,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "cb488224-8971-47dc-bb6e-9db429cf85b2")
+			(uuid "29f13ed7-dfac-5492-a1f1-c5606d660b3e")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR041")
 					(unit 1)
 				)
@@ -10749,7 +10749,7 @@
 	)
 	(no_connect
 		(at 243.84 127)
-		(uuid "74431afb-4bfb-4b66-9f83-6d298f7b01ce")
+		(uuid "fc51fad6-6839-5711-a243-9cf9a62926f1")
 	)
 	(wire
 		(pts
@@ -10759,7 +10759,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f28cb056-b3d6-4130-a428-ec103f3e5413")
+		(uuid "7d0ecc27-35f9-5116-8a37-66c2672d1c7f")
 	)
 	(label "AMG_INT"
 		(at 246.38 129.54 0)
@@ -10770,7 +10770,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "30e9d59e-55aa-4a52-84b0-a1738ca47d8f")
+		(uuid "49c11284-ee6c-55cb-ae48-4b73bee22da2")
 	)
 	(wire
 		(pts
@@ -10780,7 +10780,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9c305dd4-e7e9-481a-b694-e112d89faf8f")
+		(uuid "1f83f726-89b3-56f8-96c8-7152b9956e7d")
 	)
 	(label "AUX_A7"
 		(at 246.38 132.08 0)
@@ -10791,7 +10791,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "15e6f7a0-908c-42fd-a7c3-7f936fca03f6")
+		(uuid "4e9b80cf-5597-5028-85e0-e59d0902cbae")
 	)
 	(wire
 		(pts
@@ -10801,7 +10801,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "11e19565-0d8d-444b-aac4-9360d0ccd21b")
+		(uuid "e4392db8-f9f6-5040-9eaf-5b7633be74d6")
 	)
 	(label "AUX_A6"
 		(at 246.38 134.62 0)
@@ -10812,7 +10812,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b61bbb27-58b0-4289-8a03-156f427a61ff")
+		(uuid "484ab65f-00af-55f0-bb21-64d2aa6ae9bb")
 	)
 	(wire
 		(pts
@@ -10822,7 +10822,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f9a37274-044a-466f-a8be-a6a3a24942d1")
+		(uuid "dbf3ce7f-462c-5c33-b975-502ec59fa4ff")
 	)
 	(label "I2C_SCL"
 		(at 246.38 137.16 0)
@@ -10833,7 +10833,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "530e96cf-9d24-45f8-8c92-5131fe9ebd6c")
+		(uuid "6dd87ba4-1869-5260-83dc-22863968188d")
 	)
 	(wire
 		(pts
@@ -10843,7 +10843,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6cc45a02-3d17-4c24-8e14-d7535a115fe1")
+		(uuid "f92a9c64-bfdc-5108-8119-859b8fb2e744")
 	)
 	(label "I2C_SDA"
 		(at 246.38 139.7 0)
@@ -10854,11 +10854,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "df2a9015-8bab-462f-a4ae-0a3fd1cd98dd")
+		(uuid "5fcafb41-084e-5832-a3c8-73aca85eb969")
 	)
 	(no_connect
 		(at 243.84 142.24)
-		(uuid "2d82111d-f851-4bb1-9a24-a8d52536397d")
+		(uuid "fb5d8ff8-41a0-51ff-b949-e4c56508acc6")
 	)
 	(wire
 		(pts
@@ -10868,7 +10868,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4ee4f69c-df86-4df2-b038-1f67e76b512f")
+		(uuid "6bbf5500-2ff8-57d4-b788-7acebf93d7b9")
 	)
 	(label "AUX_A2"
 		(at 246.38 144.78 0)
@@ -10879,7 +10879,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "80cd4634-bb7c-4c10-b82b-273eddbf78fb")
+		(uuid "846da5a2-afac-5d03-a8ca-d3115925b8c0")
 	)
 	(wire
 		(pts
@@ -10889,7 +10889,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2aa077b8-24aa-4de1-82eb-e17e9c63a3ea")
+		(uuid "b7f3a182-417e-512c-889d-61966a470bf5")
 	)
 	(label "AUX_A1"
 		(at 246.38 147.32 0)
@@ -10900,7 +10900,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "905fd12c-09d9-4780-b895-ac1ff42666e1")
+		(uuid "a1c5c9af-e1db-5595-bec2-9b4f32735b9e")
 	)
 	(wire
 		(pts
@@ -10910,7 +10910,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5bd6a153-f3af-4e2b-a172-5c3ccd1f4117")
+		(uuid "845dda16-2152-55ff-b365-55c6c30ba663")
 	)
 	(label "DAMPER_ADC"
 		(at 246.38 149.86 0)
@@ -10921,11 +10921,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5ee0ee99-3ed7-4876-9256-63b41b8a56fb")
+		(uuid "944902ca-284c-525b-85ed-910bfb369a42")
 	)
 	(no_connect
 		(at 243.84 152.4)
-		(uuid "88cd88d2-0eed-4791-8c1f-05ba65154aff")
+		(uuid "a817937b-a49e-58d2-a394-5245aba9ca8e")
 	)
 	(symbol
 		(lib_id "DAQ_2026:Teensy3.2")
@@ -10935,7 +10935,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e40b0678-8089-4685-a0eb-c9a20d7af3ee")
+		(uuid "2a44edd3-aa57-5e1a-b13b-dc7091f14fd0")
 		(property "Reference" "A1"
 			(at 223.52 115.57 0)
 			(effects
@@ -10989,92 +10989,92 @@
 			)
 		)
 		(pin "1"
-			(uuid "80af8239-5db1-43b6-9d30-f6169196c70f")
+			(uuid "4455f697-3ed2-50cc-bb10-d65542d5ee2d")
 		)
 		(pin "2"
-			(uuid "8b58d58c-845d-4fcf-afa0-bcc4543533e1")
+			(uuid "117f64f7-ccfa-5eba-b7ac-3d51859d09a2")
 		)
 		(pin "3"
-			(uuid "9caf12f4-5503-42af-9850-026acc6a94a0")
+			(uuid "42e80a4c-1d33-5b37-94cc-121132231b75")
 		)
 		(pin "4"
-			(uuid "a21eb910-ba90-4087-bc25-3cbdf022df5c")
+			(uuid "ec614c73-59e7-512e-806b-3f045917d3a5")
 		)
 		(pin "5"
-			(uuid "e905350d-d842-4715-92c1-bd6d9b64f812")
+			(uuid "1d97ba5f-0a31-5895-8271-4e7fe0853b8a")
 		)
 		(pin "6"
-			(uuid "2b753f7d-95e5-45cb-bb5d-45ca6ff2fe31")
+			(uuid "37e29d78-e02f-5bbe-8702-840e144ac307")
 		)
 		(pin "7"
-			(uuid "00279e1c-a8a4-4003-a6f7-d738a2e5f289")
+			(uuid "6339355f-9ebc-53d7-b400-f848a97f25e6")
 		)
 		(pin "8"
-			(uuid "694c0b69-1411-441a-ba33-3b025a0f902f")
+			(uuid "bb69c9ee-0128-5807-ae37-34f9a411da1f")
 		)
 		(pin "9"
-			(uuid "00f009ea-e0a7-4759-84d8-b87463b1aad5")
+			(uuid "d416c847-fd5e-586d-8d45-65b18ffba5a5")
 		)
 		(pin "10"
-			(uuid "561ebb5e-2886-46bb-905d-32feabf4080e")
+			(uuid "556e596d-bddf-555b-bf2e-c657542caf2c")
 		)
 		(pin "11"
-			(uuid "81deeead-5f9b-4eb1-88ee-ce8ff80bec9c")
+			(uuid "4be26f2d-c688-53a6-9039-743aaf81dff6")
 		)
 		(pin "12"
-			(uuid "135fe914-fd27-4c05-b512-4766bb17f5d5")
+			(uuid "02e7e071-dbfe-5614-b20a-e37c6240ea74")
 		)
 		(pin "13"
-			(uuid "6b8662f7-29e7-495b-a5b6-6916b9cb4a28")
+			(uuid "e89e32f5-84b7-589e-a670-610b69431270")
 		)
 		(pin "14"
-			(uuid "57d34c07-33a6-4246-8e4e-e6ecd8a5e46e")
+			(uuid "8c8bb62b-39a8-5cc3-b114-699950718115")
 		)
 		(pin "28"
-			(uuid "c4d631ae-2763-44b1-8611-71a527fda1ca")
+			(uuid "45dd22aa-4d7e-54e7-bf37-4956c8ce024a")
 		)
 		(pin "27"
-			(uuid "4d0148f3-2811-4e63-9d8c-2ba5ce06b3cc")
+			(uuid "60c3c1e1-4f76-5d72-86fe-71d3e1a8fb68")
 		)
 		(pin "26"
-			(uuid "1dc07385-d9b1-4739-ae9a-4a6ed2cac1f4")
+			(uuid "ee6666f6-a74f-56b9-b92e-c0f339646821")
 		)
 		(pin "25"
-			(uuid "fc875c0b-d51e-4d6f-9bcf-8c5a012236f3")
+			(uuid "a0eb1f7f-992f-5bd4-9b02-c684bf3ad7bd")
 		)
 		(pin "24"
-			(uuid "ea1c1729-832a-4af5-ab73-8ce569a56473")
+			(uuid "2d4aef12-e422-5b52-b128-9b130735a011")
 		)
 		(pin "23"
-			(uuid "ed296b9e-4d03-4856-a640-be8273b91fef")
+			(uuid "e90ae52e-14dd-5ede-a28c-169a9c43ca62")
 		)
 		(pin "22"
-			(uuid "22ddddb4-c4b6-4313-b1d3-fbf95fc435a5")
+			(uuid "b66270aa-febd-5926-9452-e4181a5b9b76")
 		)
 		(pin "21"
-			(uuid "29074c94-5381-4266-95c4-ac19a103327f")
+			(uuid "00fcc941-e83b-5ea0-9dc8-089a5fd0d85d")
 		)
 		(pin "20"
-			(uuid "13b81207-a1ac-4db4-8ea6-2ccd98e17675")
+			(uuid "2741eb07-b81c-5f1c-b03d-1924a236344c")
 		)
 		(pin "19"
-			(uuid "abe4d182-8eac-42b9-96ee-c557ef8593c4")
+			(uuid "c564ffaa-3ff2-5046-8005-299ace374c32")
 		)
 		(pin "18"
-			(uuid "4b23bc55-bec3-48db-98e0-90d2f7458ca4")
+			(uuid "c18bf46a-b657-5194-9e86-f48d383aa450")
 		)
 		(pin "17"
-			(uuid "2cb80682-f144-4a5c-9e54-75dfc86646ad")
+			(uuid "d942f452-bebd-5ead-bd81-ddc182588a1e")
 		)
 		(pin "16"
-			(uuid "64f61a03-5f83-4cc8-b48d-bde4f1a4aab1")
+			(uuid "2718016b-e239-531e-9d77-f16f2ea6b1e3")
 		)
 		(pin "15"
-			(uuid "4486c0ab-42ba-4723-b008-47165ba40f72")
+			(uuid "e002273e-4642-5bab-bcd1-6fb9e2631a32")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "A1")
 					(unit 1)
 				)
@@ -11090,7 +11090,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "109aca5f-8d9b-41e0-9fd2-06cf236a3323")
+		(uuid "7da6c712-ed39-50ff-b62c-713790331176")
 	)
 	(rectangle
 		(start 304.8 91.44)
@@ -11102,7 +11102,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "57743fea-64c8-41f4-86f9-d8a974a5268b")
+		(uuid "4ff437bc-237f-5aaf-99a7-763ea51180fe")
 	)
 	(text "6. I2C: AMG8833 tyre camera + brake-disc IR"
 		(exclude_from_sim no)
@@ -11114,7 +11114,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "9750f003-d102-4a62-80fb-84f227d0868c")
+		(uuid "a7a4657e-c2a7-5620-833f-5994363f1cd2")
 	)
 	(wire
 		(pts
@@ -11124,7 +11124,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e8eb7568-9853-46dd-8f5e-adeccd5a9872")
+		(uuid "f3f37362-00f8-5d28-85b6-5efc8ba448d4")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+3V3")
@@ -11134,7 +11134,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "52f228fd-69c4-41dc-a271-ebedf5274c6f")
+		(uuid "2975f6e2-5fc2-5fc6-b1ba-edaefcaecbaa")
 		(property "Reference" "#PWR042"
 			(at 318.77 106.68 90)
 			(effects
@@ -11180,11 +11180,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "df98e9f1-3418-4375-8425-5f0b40f935d8")
+			(uuid "1467c2a3-7c53-568f-9f4f-6125c674f184")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR042")
 					(unit 1)
 				)
@@ -11199,7 +11199,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "90b222c5-cd05-4521-8512-cf9eb563d98d")
+		(uuid "0efa5a47-0d32-5c93-a3e1-4aa7f2812c5f")
 	)
 	(label "I2C_SDA"
 		(at 331.47 106.68 0)
@@ -11210,7 +11210,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f6984360-8cd2-4033-82c9-8b8d27199662")
+		(uuid "13f48fd6-a971-5a05-8125-308f3e0c2abb")
 	)
 	(symbol
 		(lib_id "DAQ_2026:R")
@@ -11220,7 +11220,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2a0fbf14-e578-4447-a4f2-fe6d5aadd03d")
+		(uuid "525f5f93-cdc2-5f1d-9289-24bf54edab5b")
 		(property "Reference" "R5"
 			(at 325.12 104.68 90)
 			(effects
@@ -11274,14 +11274,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "5bc3a069-2f6e-4cd3-b2e6-df47966fd8af")
+			(uuid "147bcf5c-91be-541e-8419-b4b409471f88")
 		)
 		(pin "2"
-			(uuid "e493f3ba-e3a0-40c2-9848-3881c9533233")
+			(uuid "7b6575b1-d2b0-5fbd-a0db-bb71c036d361")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "R5")
 					(unit 1)
 				)
@@ -11296,7 +11296,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "919c5634-210c-4c9e-aaca-2fd8ed3ba761")
+		(uuid "ed18bf44-ca42-539c-8f99-35f75af2ab5a")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+3V3")
@@ -11306,7 +11306,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "1c2f432c-e7bc-4ec2-a52a-672eb5e6f2c7")
+		(uuid "f75e8ba2-e1ce-50bc-8230-67c7373b869d")
 		(property "Reference" "#PWR043"
 			(at 318.77 116.84 90)
 			(effects
@@ -11352,11 +11352,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "00bcfc83-ac1a-4953-b04c-ca617de99e32")
+			(uuid "6bc944e1-2018-5ab6-8718-117bf57f14c9")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR043")
 					(unit 1)
 				)
@@ -11371,7 +11371,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "eac216ea-a1dc-4063-b7ab-848ecc2ce663")
+		(uuid "77d0510f-c59a-575b-970a-e1e52f6f3e09")
 	)
 	(label "I2C_SCL"
 		(at 331.47 116.84 0)
@@ -11382,7 +11382,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ad27b2d7-401e-403d-a39a-202a7c437d5c")
+		(uuid "f9df59a5-413f-53eb-b652-16e802bd4680")
 	)
 	(symbol
 		(lib_id "DAQ_2026:R")
@@ -11392,7 +11392,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0c8c627d-e6ee-44c7-9b08-957f2c82f025")
+		(uuid "14d9b449-63f3-52a4-beb6-4bd7022bc992")
 		(property "Reference" "R6"
 			(at 325.12 114.84 90)
 			(effects
@@ -11446,14 +11446,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "330ad39a-d29b-4002-8f95-6900bac16b4b")
+			(uuid "603f390a-5ec1-5b3b-ae71-3cf36829b9e0")
 		)
 		(pin "2"
-			(uuid "5e5ee66e-91a6-4add-9a83-a7e4f14b6edf")
+			(uuid "6a516bf1-86b6-5959-96e4-da5b163a23a8")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "R6")
 					(unit 1)
 				)
@@ -11468,7 +11468,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "08f3db5b-7ea1-417d-9753-f0b64a71c9a1")
+		(uuid "4c024f9c-b7de-5d4d-993f-b004db46f735")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+3V3")
@@ -11478,7 +11478,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "b7694378-b7b7-4bb1-89e3-7d6bd23b1b45")
+		(uuid "3a4b0b19-b9ae-5741-8919-257d7ed03072")
 		(property "Reference" "#PWR044"
 			(at 318.77 127 90)
 			(effects
@@ -11524,11 +11524,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "83b2235e-8e5f-4166-ab0d-08ce9d5abb0e")
+			(uuid "16f9a2b7-0846-5e00-8716-e0ec7dedfc71")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR044")
 					(unit 1)
 				)
@@ -11543,7 +11543,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "36b67fb8-0662-47a1-b267-607bc24fc0e7")
+		(uuid "523e93fa-09c5-54e2-8115-5332ea37f2d4")
 	)
 	(label "AMG_INT"
 		(at 331.47 127 0)
@@ -11554,7 +11554,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fba1aee4-cc3f-4f5b-b5d8-f3fb3403397c")
+		(uuid "376c2c1f-cb68-5bd7-9cf1-b0f2ccc84825")
 	)
 	(symbol
 		(lib_id "DAQ_2026:R")
@@ -11564,7 +11564,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d999e5d5-2d80-47b0-ab5c-4285f263501e")
+		(uuid "72be1726-3c10-5eba-973a-9b0de0679906")
 		(property "Reference" "R7"
 			(at 325.12 125 90)
 			(effects
@@ -11618,14 +11618,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "89be056b-24a1-46dd-a22a-a04b2eacc3e1")
+			(uuid "34f59f20-b073-5241-82fa-f855774e602f")
 		)
 		(pin "2"
-			(uuid "d0fd6c29-7805-4e4b-a66e-ce8b0ca57876")
+			(uuid "73e4b7c8-955b-5a5c-96d8-a5eaa83e9c49")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "R7")
 					(unit 1)
 				)
@@ -11640,7 +11640,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "db5ad9df-23a3-445d-990e-56e4827e0156")
+		(uuid "663be4fa-48a2-5eca-939f-e505b09c03dd")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+3V3")
@@ -11650,7 +11650,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "b386c0f5-1d46-4019-873f-35c6a46ad0a1")
+		(uuid "8f8b6f7e-38b2-5e3c-847a-bbe91a97d1d5")
 		(property "Reference" "#PWR045"
 			(at 373.38 111.76 90)
 			(effects
@@ -11696,11 +11696,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "6317ebbb-b0b9-4230-86a1-3afd245293e3")
+			(uuid "8be08c64-2b1f-5d34-9ca9-11fcd905715d")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR045")
 					(unit 1)
 				)
@@ -11715,7 +11715,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d253352b-87e8-4ec5-89d2-0293b5d2b7eb")
+		(uuid "3475d1c4-71b1-5602-8e8f-ca74cf6488cc")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -11725,7 +11725,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "81365c69-fb24-439d-b922-f3338482c998")
+		(uuid "9aac0c87-412e-5432-a97c-540d916f0654")
 		(property "Reference" "#PWR046"
 			(at 373.38 114.3 90)
 			(effects
@@ -11772,11 +11772,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "5965ccae-190e-4b2f-8adf-04005a13a1fc")
+			(uuid "95164e51-6925-529c-addb-d3d3d2f42b49")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR046")
 					(unit 1)
 				)
@@ -11791,7 +11791,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "19425d2d-8b25-43b3-9dc5-341a432e3592")
+		(uuid "a63ba5a7-47f7-5717-9a44-a7c6a5626c80")
 	)
 	(label "I2C_SDA"
 		(at 373.38 116.84 180)
@@ -11802,7 +11802,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "cdcff428-d68e-46ed-a995-6cd2d9d3659f")
+		(uuid "7d899892-83cc-57b0-aef5-24ca21fc61b0")
 	)
 	(wire
 		(pts
@@ -11812,7 +11812,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1c6a16dd-6afb-49cd-9403-0dbf6ffd7b7f")
+		(uuid "8b250882-1774-5362-a62a-c517bd97b39d")
 	)
 	(label "I2C_SCL"
 		(at 373.38 119.38 180)
@@ -11823,7 +11823,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "3e93b273-e61c-42f9-8be2-c6dca7dde747")
+		(uuid "c915c220-a533-51c8-b17c-d6ea848c3f7a")
 	)
 	(wire
 		(pts
@@ -11833,7 +11833,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cd9a7b2f-212e-465c-93b5-15446be712f8")
+		(uuid "ee0ad1c2-04d8-5575-a127-9cf99979947f")
 	)
 	(label "AMG_INT"
 		(at 373.38 121.92 180)
@@ -11844,7 +11844,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "4fe4313c-4211-4c32-982c-09b4ae9c8b4f")
+		(uuid "c1e1ab75-13a0-5c21-a1cf-6f69f2176b2e")
 	)
 	(symbol
 		(lib_id "DAQ_2026:Conn_01x05")
@@ -11854,7 +11854,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "68a8044f-eb83-4d87-9474-b323a39f410a")
+		(uuid "123293a2-f632-517f-bfb6-dbafd3f07d36")
 		(property "Reference" "J5"
 			(at 381 109.22 0)
 			(effects
@@ -11908,23 +11908,23 @@
 			)
 		)
 		(pin "1"
-			(uuid "18d74978-b039-4053-8565-5129be13f90d")
+			(uuid "3c57fe7b-586a-558d-8d5b-c9bf69502eee")
 		)
 		(pin "2"
-			(uuid "82c057e1-e522-4168-b0e5-0ab90f49a2f4")
+			(uuid "2c4b313d-478b-5826-aea1-43a41194c35a")
 		)
 		(pin "3"
-			(uuid "132f392c-77c1-4f83-9af1-cab452e66dce")
+			(uuid "fe090239-11ec-5bd7-9f21-5bec1e41f737")
 		)
 		(pin "4"
-			(uuid "8d7a2ee6-27ac-45c8-b5b4-63328c341bfd")
+			(uuid "1c1d111d-2204-5872-8629-4ceb3e60809c")
 		)
 		(pin "5"
-			(uuid "3c0bc005-0986-48dc-9f8f-63b409e345ad")
+			(uuid "89fe57d6-f830-5b7d-aa8e-924862c7ac8e")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "J5")
 					(unit 1)
 				)
@@ -11939,7 +11939,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c58b127c-2797-472a-9f7d-6a683dccc11d")
+		(uuid "992cef79-a4ff-52c5-bba3-ef76ea25f338")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+3V3")
@@ -11949,7 +11949,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "6bf93dab-7839-44c3-8014-56fa41cfad91")
+		(uuid "9c0b0d58-1d94-5744-a4b2-9fffa7fa5de7")
 		(property "Reference" "#PWR047"
 			(at 373.38 157.48 90)
 			(effects
@@ -11995,11 +11995,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "29c8fc6e-a5cf-4ee6-946e-36d92bc2579b")
+			(uuid "c7a2fbc0-491c-5781-9516-47f2f4e89088")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR047")
 					(unit 1)
 				)
@@ -12014,7 +12014,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cb81f65d-2164-4181-8273-2a5dcc7d6eff")
+		(uuid "a5b45ac7-156a-5a98-89d7-494d01d14375")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -12024,7 +12024,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "d8614f25-f78a-424a-a6b2-32ab725ac33c")
+		(uuid "41ea1143-74fd-5b6d-bbcc-7d2258fc8976")
 		(property "Reference" "#PWR048"
 			(at 373.38 160.02 90)
 			(effects
@@ -12071,11 +12071,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "4f8ee78b-9afb-416a-8a5c-86a7b96b35a3")
+			(uuid "257a9ccb-d1a1-5be6-ab22-ace897e848b4")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR048")
 					(unit 1)
 				)
@@ -12090,7 +12090,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "20aa53f2-a6ee-4568-8a50-8d0bd8640a88")
+		(uuid "1baa7e91-e26a-5bb0-9c23-4462c115b914")
 	)
 	(label "I2C_SDA"
 		(at 373.38 162.56 180)
@@ -12101,7 +12101,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "008dc782-7766-44f7-b798-c64a67c69423")
+		(uuid "9b12e381-31e6-59f2-ac75-fa258796ef53")
 	)
 	(wire
 		(pts
@@ -12111,7 +12111,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "418dc2d4-93a8-4975-9350-bfaf98b07229")
+		(uuid "d317977f-2b75-568d-bd38-6634589fe36c")
 	)
 	(label "I2C_SCL"
 		(at 373.38 165.1 180)
@@ -12122,7 +12122,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "805c75ea-8fea-4532-bc8d-70522c797dc5")
+		(uuid "397428db-377a-51b1-afcc-38006f921809")
 	)
 	(symbol
 		(lib_id "DAQ_2026:Conn_01x04")
@@ -12132,7 +12132,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4b13f6e9-45af-42c9-af6e-b350158802f7")
+		(uuid "0de63e32-c7f6-528f-968b-90ab28b044b2")
 		(property "Reference" "J6"
 			(at 381 154.94 0)
 			(effects
@@ -12186,20 +12186,20 @@
 			)
 		)
 		(pin "1"
-			(uuid "e1d309d7-7b63-4aa2-8bfc-6b38eba254ce")
+			(uuid "b4c5ba83-7feb-58a9-bab5-684aca9e1d1f")
 		)
 		(pin "2"
-			(uuid "1acbb81f-cf19-496c-8933-75f611ad9088")
+			(uuid "e1201148-1b31-554f-b9e3-29698a752211")
 		)
 		(pin "3"
-			(uuid "53734577-e8ff-4fae-8d01-1a4aceaf8f67")
+			(uuid "6e8164ec-9ac2-5dea-b7bb-a93e3bf57663")
 		)
 		(pin "4"
-			(uuid "282aec8b-07c7-4ab4-9adc-d392d9a00af1")
+			(uuid "b9b9babe-9b7b-5ae5-bf60-27e252ec19b8")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "J6")
 					(unit 1)
 				)
@@ -12215,7 +12215,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "1f36af93-2ef3-442b-a896-296ef04a595f")
+		(uuid "06c8940f-fce5-5817-936f-b654d6c40577")
 	)
 	(rectangle
 		(start 10.16 182.88)
@@ -12227,7 +12227,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "23d248d7-6f00-4530-a740-36c8a85070c8")
+		(uuid "09d6e946-4407-5856-8059-ebcc9704ffdf")
 	)
 	(text "4. Wheel speed: Cherry GS101201 Hall (open collector)"
 		(exclude_from_sim no)
@@ -12239,7 +12239,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "370bce91-9e8e-4dd2-8849-e52c52162001")
+		(uuid "418204b0-9da1-5ae9-9a19-d8fee6f4b938")
 	)
 	(wire
 		(pts
@@ -12249,7 +12249,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "166eee88-fd2b-456a-972b-f0cc4218fc0e")
+		(uuid "eb8067b3-8f9b-5aa4-b703-c42614ae826e")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+5V")
@@ -12259,7 +12259,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "44203dfc-0409-4109-90a5-0dad218e6396")
+		(uuid "d1f2685d-2308-5d74-9e8d-0566a052321b")
 		(property "Reference" "#PWR049"
 			(at 22.86 215.9 90)
 			(effects
@@ -12305,11 +12305,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "1c1d5180-1229-440a-975c-fa7b1c8ffe96")
+			(uuid "9c10cd4d-ac85-5741-be97-c906a6f7c67c")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR049")
 					(unit 1)
 				)
@@ -12324,7 +12324,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fccdd0f4-c403-421c-bbc6-a517ca2d1dde")
+		(uuid "29ca7afe-aac8-5f1f-b7b4-77d3675bca54")
 	)
 	(label "WS_IN"
 		(at 22.86 218.44 180)
@@ -12335,7 +12335,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "4b206d33-0ce7-48f3-9976-7dc2b24ccafd")
+		(uuid "df416465-8888-5325-a0de-58c99bddfa97")
 	)
 	(wire
 		(pts
@@ -12345,7 +12345,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ea6c4b36-0d27-401c-8306-c74683b311c3")
+		(uuid "f49c21fb-4e35-5e5e-8524-957ae341aa1b")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -12355,7 +12355,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "920636b9-8f09-4abe-8d04-b7162dd35122")
+		(uuid "2b02208e-2d00-5be4-9ed8-64ff668c2a26")
 		(property "Reference" "#PWR050"
 			(at 22.86 220.98 90)
 			(effects
@@ -12402,11 +12402,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "ceba539f-e105-472d-ac95-8a2d4352e0a6")
+			(uuid "ec5a72cf-a3df-5dcc-8725-795c19e6d820")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR050")
 					(unit 1)
 				)
@@ -12421,7 +12421,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "71580eb9-d703-4690-886d-387072fd9b8f")
+		(uuid "b0e4df6c-8c2f-5294-a446-09da1af3edd6")
 		(property "Reference" "J3"
 			(at 30.48 213.36 0)
 			(effects
@@ -12475,17 +12475,17 @@
 			)
 		)
 		(pin "1"
-			(uuid "4be8cb7d-aefc-4834-a5be-48b79fa9ad24")
+			(uuid "cf198cfe-2c75-52c1-8846-204cb7c70699")
 		)
 		(pin "2"
-			(uuid "b4906a06-466e-4bff-a326-7a3441f58ad3")
+			(uuid "5069fdb3-584e-5027-8d7f-1a887c294d6d")
 		)
 		(pin "3"
-			(uuid "36d03161-74de-4cc2-aaed-e14e49262457")
+			(uuid "5e2bcdd4-cb09-52c9-8ea8-01227a34c5c1")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "J3")
 					(unit 1)
 				)
@@ -12500,7 +12500,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5a595956-8923-42e2-b02b-2ddeadf10dd0")
+		(uuid "04ab6fbf-0c89-58c1-aed5-74c922b5a338")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+5V")
@@ -12510,7 +12510,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "ccdcbc52-5d3c-446b-b3f5-41b304467e55")
+		(uuid "6216fb78-0ca1-5d78-bd39-142ceffb393c")
 		(property "Reference" "#PWR051"
 			(at 55.88 199.39 0)
 			(effects
@@ -12556,11 +12556,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "8ad4687e-2d6a-4265-beb0-427d528e2fc2")
+			(uuid "ca7b5179-d55a-561a-938c-5895f440a9aa")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR051")
 					(unit 1)
 				)
@@ -12575,7 +12575,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0df77408-2446-49db-86ed-dc73f16584e3")
+		(uuid "e514e0bb-8757-5a20-a6e5-f5def985c0a0")
 	)
 	(label "WS_IN"
 		(at 55.88 212.09 270)
@@ -12586,7 +12586,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ae93136a-e3d3-41d3-a870-01aa4ed964da")
+		(uuid "b79e3509-80c3-5581-b4c3-c413f966ebfe")
 	)
 	(symbol
 		(lib_id "DAQ_2026:R")
@@ -12596,7 +12596,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "84a70b5d-d19e-4c5b-a1b5-a944149d7a39")
+		(uuid "e4c54466-d5c5-5ad6-8426-c31b1df5e94c")
 		(property "Reference" "R8"
 			(at 58.42 204.74 0)
 			(effects
@@ -12652,14 +12652,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "6e397688-45cb-415f-af16-8b33db0e1778")
+			(uuid "e4c43b9d-3934-5e26-a7fc-92dd40e64530")
 		)
 		(pin "2"
-			(uuid "9ea992fa-9d30-437b-942a-02dbbe323a59")
+			(uuid "f6cf173e-a50b-5ea8-971a-78b6ddbfe22b")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "R8")
 					(unit 1)
 				)
@@ -12674,7 +12674,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bb1bba34-0048-4101-abb5-2df83ce1b07a")
+		(uuid "77f44d13-6ee4-5945-bce0-b44607e94f4c")
 	)
 	(label "WS_IN"
 		(at 64.77 220.98 180)
@@ -12685,7 +12685,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ab1c51ea-6b9f-4174-9f4a-d1d66e6ceff3")
+		(uuid "4d1ba0d7-919f-515b-86e9-f549225203cd")
 	)
 	(wire
 		(pts
@@ -12695,7 +12695,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dbcdfb9d-75a8-48d8-963b-b6d6d4d77444")
+		(uuid "739a918f-6bc3-580b-af0f-644ad046b32c")
 	)
 	(label "WS_FILT"
 		(at 77.47 220.98 0)
@@ -12706,7 +12706,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "be61f634-0128-4565-ae9b-d5656d7ba3c1")
+		(uuid "e92eac31-43f6-5e59-b2ac-c05a730dd12f")
 	)
 	(symbol
 		(lib_id "DAQ_2026:R")
@@ -12716,7 +12716,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "cbc2a016-078e-4669-a5fd-002bfa989521")
+		(uuid "c3b4e7cd-0184-5460-a279-c959bd755047")
 		(property "Reference" "R9"
 			(at 71.12 218.98 90)
 			(effects
@@ -12770,14 +12770,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "6ac352f0-0286-4951-bdbe-284d05305735")
+			(uuid "f87c5c7f-4b05-5157-a8fd-8c901dc2c364")
 		)
 		(pin "2"
-			(uuid "9528f183-6e50-4976-bc4b-ce764c23fd0c")
+			(uuid "fcf9f334-30d5-5b65-8403-7ee747c92fa6")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "R9")
 					(unit 1)
 				)
@@ -12792,7 +12792,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "39eb7d3d-b3cd-4cc3-a8c0-73025189a8cb")
+		(uuid "8f231772-fe3d-5884-8185-01e2dd678f0a")
 	)
 	(label "WS_FILT"
 		(at 86.36 227.33 90)
@@ -12803,7 +12803,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "35418c25-1d52-447a-9561-0bb81c1e3b73")
+		(uuid "b618b4b9-2ef6-577c-91eb-ea817d171408")
 	)
 	(wire
 		(pts
@@ -12813,7 +12813,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5ffc168b-ebaa-4944-a53d-4f05645923ca")
+		(uuid "3f2297b0-09e0-5a90-b801-fc3ea80f9421")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -12823,7 +12823,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "b1524229-84c5-4ed8-b898-1efe09e47a57")
+		(uuid "a6129ed5-3054-5a1d-b953-2162f025d23b")
 		(property "Reference" "#PWR052"
 			(at 86.36 240.03 0)
 			(effects
@@ -12869,11 +12869,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "c4dcffa8-344d-4bff-a149-2cd240454ece")
+			(uuid "0005e33a-047a-5586-91c2-79e5f16f1a60")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR052")
 					(unit 1)
 				)
@@ -12888,7 +12888,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a0019734-547e-4a96-ad0b-34360d4f2f9b")
+		(uuid "5738bdfa-bf83-5d53-bcfd-96e0339d9723")
 		(property "Reference" "C13"
 			(at 88.9 232.68 0)
 			(effects
@@ -12944,14 +12944,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "80283a5a-757f-41c4-92ff-6a5fc1e94b30")
+			(uuid "20b713dc-cfd9-50e8-b369-e7122e0b688f")
 		)
 		(pin "2"
-			(uuid "4d5fc0d2-bf67-4e5a-93ea-3797d8fc4410")
+			(uuid "06def5ab-b84b-5f3f-b2e0-d5d571cc81e0")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "C13")
 					(unit 1)
 				)
@@ -12966,7 +12966,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cd04b98b-145a-4893-9306-5d8c6e04d759")
+		(uuid "d4698ccb-97ab-516c-9f86-e03d0844aeec")
 	)
 	(label "WS_FILT"
 		(at 99.06 220.98 180)
@@ -12977,7 +12977,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a8003d72-1a79-445c-a1ae-df650fc0bbca")
+		(uuid "1a967001-b202-5790-9d70-405eaa086430")
 	)
 	(wire
 		(pts
@@ -12987,7 +12987,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "48a0bfcc-800b-473d-be88-f3cc4e61f5fd")
+		(uuid "928831dd-2a88-5746-8e61-ba5ee4d300f6")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+3V3")
@@ -12997,7 +12997,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "aed84e41-78d7-4282-b2ce-46b048ecde09")
+		(uuid "3d9c4401-6b9d-5284-9387-2ebdc393c12a")
 		(property "Reference" "#PWR053"
 			(at 109.22 208.28 0)
 			(effects
@@ -13043,11 +13043,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "9bfd8f54-050f-4103-86fc-cc45824eb51b")
+			(uuid "d42bd014-4d1a-55ea-9ea5-c1710ab114a2")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR053")
 					(unit 1)
 				)
@@ -13062,7 +13062,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3dc85886-c531-414c-9be3-f11b437157e6")
+		(uuid "62e0e0ab-7fae-5f8c-b994-3815cfaf66e1")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -13072,7 +13072,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "1d2e405b-9f7e-4045-8c05-981d2909b00b")
+		(uuid "1464d75d-05ba-54e2-9ba7-f54f785d4bfd")
 		(property "Reference" "#PWR054"
 			(at 109.22 233.68 0)
 			(effects
@@ -13118,11 +13118,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "699c1e13-963e-4fa8-a693-131e4f34f2fe")
+			(uuid "7dcf64a8-838b-5dc8-8efa-cc0d191418ba")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR054")
 					(unit 1)
 				)
@@ -13137,7 +13137,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f6384799-7961-49f8-8845-c70503552662")
+		(uuid "32995dec-79f3-54d4-b422-c460104fbdab")
 	)
 	(label "WS_SIG"
 		(at 127 220.98 0)
@@ -13148,7 +13148,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0cb76759-7b4b-47bb-aebd-ad7d4517dee0")
+		(uuid "639361d5-79e8-52a2-9c84-66a5c76fa4c8")
 	)
 	(symbol
 		(lib_id "DAQ_2026:74LVC1G17")
@@ -13158,7 +13158,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "515a9c90-dc99-4248-adce-ee0a64b7772f")
+		(uuid "42daef24-e28e-55d6-baa6-4b680802bc11")
 		(property "Reference" "U3"
 			(at 114.3 214.63 0)
 			(effects
@@ -13212,23 +13212,23 @@
 			)
 		)
 		(pin "2"
-			(uuid "8d799163-a0b6-4416-a06f-62d7111d215d")
+			(uuid "2bd86c77-4e5c-578e-9bc4-e80d8ffd3f89")
 		)
 		(pin "1"
-			(uuid "f3fce2cc-a4b6-4655-8c3b-729fd34a56cf")
+			(uuid "4db4d1df-1e32-5dc9-99b9-e2feb1749496")
 		)
 		(pin "5"
-			(uuid "dc32b4a1-e24a-46a5-a9e0-d14e1029815a")
+			(uuid "afdb0000-0e55-5450-a875-92146c776f92")
 		)
 		(pin "3"
-			(uuid "ab6b129a-209f-42a2-8d4e-26a1b97f4217")
+			(uuid "c7a789dc-493f-5b08-9357-38ab51c5ae4b")
 		)
 		(pin "4"
-			(uuid "41ad9a17-ce4d-48c0-8632-a672641c1752")
+			(uuid "72a7b526-1c14-5b54-b603-3809b7a6b79e")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "U3")
 					(unit 1)
 				)
@@ -13243,7 +13243,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c6824d92-4ef3-4c57-8d0f-8bf9cbd1e352")
+		(uuid "34e02288-9511-5c61-9220-49dc4a342bd8")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+3V3")
@@ -13253,7 +13253,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "c1c48fe6-91f5-425f-9452-cbd626da1fcf")
+		(uuid "0fb93472-37c7-5441-b736-7958929294ba")
 		(property "Reference" "#PWR055"
 			(at 132.08 232.41 0)
 			(effects
@@ -13299,11 +13299,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "8c04c461-74cc-4358-90fa-b7f26b5ee9f0")
+			(uuid "6f3deab0-392a-562e-ad6f-620520b8d049")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR055")
 					(unit 1)
 				)
@@ -13318,7 +13318,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "43fa44b4-994a-4510-ba2d-55093ec23c8b")
+		(uuid "d41b95df-7055-5f6e-9c2d-a78cdb7da490")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -13328,7 +13328,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "11188df2-de21-4397-980d-8365a66f7bbb")
+		(uuid "c5a9f8b2-164a-55c1-840e-9045c64dac8d")
 		(property "Reference" "#PWR056"
 			(at 132.08 245.11 0)
 			(effects
@@ -13374,11 +13374,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "0d10284f-4fb0-4b23-bd0c-c63ccada80a2")
+			(uuid "dbc802e3-adac-58b4-8630-d60f89cd258d")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR056")
 					(unit 1)
 				)
@@ -13393,7 +13393,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4f9e17be-fea7-4521-b8ec-c90a6e71ff75")
+		(uuid "15179261-188f-54d5-91b2-5b647709935f")
 		(property "Reference" "C14"
 			(at 134.62 237.76 0)
 			(effects
@@ -13449,14 +13449,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "ed1fb8a4-5066-4c1e-8dcc-e93d9620e22a")
+			(uuid "1118eeec-ebad-5616-a0eb-445d359905af")
 		)
 		(pin "2"
-			(uuid "3ef54e18-c681-46a2-a7f5-44b3a077dd83")
+			(uuid "57d314b6-1b38-5b4e-a4d7-4a8b67cbefcf")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "C14")
 					(unit 1)
 				)
@@ -13472,7 +13472,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "f7da5ed5-45dd-4079-bb30-2d523bd4e651")
+		(uuid "583539ab-4d4a-5375-b2e8-1b3d9965b27d")
 	)
 	(rectangle
 		(start 147.32 198.12)
@@ -13484,7 +13484,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "bffc4f61-4831-4a68-b862-8d650306a95d")
+		(uuid "a25bb1b8-243a-5921-a52f-46bcd26d5996")
 	)
 	(text "7. Aux analog, board ID, LEDs, mounting"
 		(exclude_from_sim no)
@@ -13496,7 +13496,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "79d30e9e-f06c-486b-b6a5-c144135dffc6")
+		(uuid "c20ed5a1-137a-5163-874d-9af387b97d79")
 	)
 	(wire
 		(pts
@@ -13506,7 +13506,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b62aeaf3-9636-49e1-8e89-825fa3f292c9")
+		(uuid "aaaab474-5a39-5f30-9cf7-a12ad9995fb5")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+3.3VA")
@@ -13516,7 +13516,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "722699e1-9fcd-4e60-8e40-49c945552580")
+		(uuid "d29b9948-eb17-5539-b8b4-65062ba75344")
 		(property "Reference" "#PWR057"
 			(at 165.1 213.36 90)
 			(effects
@@ -13562,11 +13562,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "30d89f71-1e45-4db2-839f-4c04362b13ef")
+			(uuid "5d238b70-e97c-5322-8634-621d7b089e76")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR057")
 					(unit 1)
 				)
@@ -13581,7 +13581,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "42981729-c439-497a-b920-070218840ce5")
+		(uuid "b8c64ae5-5183-56c4-8e54-ba54edef94e4")
 	)
 	(label "AUX_A1"
 		(at 165.1 215.9 180)
@@ -13592,7 +13592,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ea18d963-6845-45af-82b0-78d64880edba")
+		(uuid "d0eefa1d-13ff-5a17-bd57-c9fd4b3cdde0")
 	)
 	(wire
 		(pts
@@ -13602,7 +13602,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "acfe3008-ceea-47b8-854d-eb322355d823")
+		(uuid "e372d551-394c-5fde-8bdc-2972236a0431")
 	)
 	(label "AUX_A2"
 		(at 165.1 218.44 180)
@@ -13613,7 +13613,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "c42611fa-4be6-47bd-8d5e-25817fa82cf3")
+		(uuid "6f2ce08a-e35c-5104-a78c-231078184f45")
 	)
 	(wire
 		(pts
@@ -13623,7 +13623,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cdc12dad-6894-4fa4-954f-dbea34368e4f")
+		(uuid "27d08223-192b-549c-b4c7-70c64e447d3e")
 	)
 	(label "AUX_A6"
 		(at 165.1 220.98 180)
@@ -13634,7 +13634,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "c67c2b13-a9b0-4d9f-8c41-0fc05b6a88d7")
+		(uuid "fd74aee0-801d-55b0-99e8-4b36a1ce52a0")
 	)
 	(wire
 		(pts
@@ -13644,7 +13644,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ecf4347e-d875-4411-8bd8-bc83ddf26b5f")
+		(uuid "e0cd9087-9b47-59fa-920a-9acd47752766")
 	)
 	(label "AUX_A7"
 		(at 165.1 223.52 180)
@@ -13655,7 +13655,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "c8aacde9-d148-45be-a5ef-d0bd83f89a65")
+		(uuid "428c067e-2f72-52da-b909-71f67bd13f23")
 	)
 	(wire
 		(pts
@@ -13665,7 +13665,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c23f6175-9dc1-4201-b97f-f84084cf2ae5")
+		(uuid "5dde7b4f-ac3a-56b3-9dfb-b6f35d7326b4")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -13675,7 +13675,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "50b15238-8389-45b6-af1a-dc49b5954583")
+		(uuid "5a44d63a-6888-56bf-9cce-99a6bf193ed4")
 		(property "Reference" "#PWR058"
 			(at 165.1 226.06 90)
 			(effects
@@ -13722,11 +13722,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "a2b959a7-3b98-44ab-8863-36bff90339f6")
+			(uuid "2737ecc3-61b4-570b-95a8-734c1856f7a2")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR058")
 					(unit 1)
 				)
@@ -13741,7 +13741,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d0061342-1af7-4d2c-92da-a3ccdb3f5658")
+		(uuid "b6737cdf-b18b-5bd9-88c0-7281239237f6")
 		(property "Reference" "J7"
 			(at 172.72 210.82 0)
 			(effects
@@ -13795,26 +13795,26 @@
 			)
 		)
 		(pin "1"
-			(uuid "42b854a9-35ab-42f4-b9c6-ed3e25c1aa4b")
+			(uuid "bc859b25-9497-577f-87a3-35606aa163d3")
 		)
 		(pin "2"
-			(uuid "a12943dc-ae6e-47ae-bf38-1e48ea290d47")
+			(uuid "a5a73be2-cf95-54f8-9450-a3a42534e2b4")
 		)
 		(pin "3"
-			(uuid "e056dc45-82d2-4911-aacd-549ebb89bf48")
+			(uuid "f09dfb2f-694b-54f4-8ea4-dca54a45a1cc")
 		)
 		(pin "4"
-			(uuid "bec1954c-8b86-4f02-aded-8ef1d7302f29")
+			(uuid "b5b514f0-f80a-5d35-b078-ffbaf343770d")
 		)
 		(pin "5"
-			(uuid "5619dc0d-67db-423c-b992-09cdd61f3b99")
+			(uuid "4d428cd6-01b3-5e2f-bc98-860cb21cbbb4")
 		)
 		(pin "6"
-			(uuid "b400671b-c45b-4383-adae-383930517500")
+			(uuid "31523a5b-49f1-5a5f-8606-924c3e3f5600")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "J7")
 					(unit 1)
 				)
@@ -13829,7 +13829,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "13958947-7ed1-4e9f-8fbd-c45985f26503")
+		(uuid "688f43e0-186f-5e5f-a086-59b56c20d7c6")
 	)
 	(label "BOARD_ID0"
 		(at 207.01 210.82 180)
@@ -13840,7 +13840,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "d60cb24c-8638-4e0f-859f-db762a5e64e5")
+		(uuid "1f9f7f36-710c-586b-a1b8-e67f4d090b12")
 	)
 	(wire
 		(pts
@@ -13850,7 +13850,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fa3167b2-43c1-436d-a85b-22d3ee9bdaa1")
+		(uuid "01ee9f40-bb0a-50f3-be62-f47447fb26d0")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -13860,7 +13860,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "215b12a1-fed8-4581-8ce1-5480886ecc1f")
+		(uuid "17ac8243-a6ff-5b62-8a09-2d937b796405")
 		(property "Reference" "#PWR059"
 			(at 219.71 210.82 90)
 			(effects
@@ -13907,11 +13907,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "632d6206-aaf6-495a-accd-7e742443f7f1")
+			(uuid "748713a5-f1b9-5992-9715-2770bddbd3d3")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR059")
 					(unit 1)
 				)
@@ -13926,7 +13926,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "27714fdd-3d48-4c2a-a9fd-f914c54cede4")
+		(uuid "805a83f7-ac3d-55c8-b6d6-a9460425fcfe")
 		(property "Reference" "JP2"
 			(at 213.36 208.788 0)
 			(effects
@@ -13971,14 +13971,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "cf431ce0-9a6f-4a08-8fe9-3c31e3e8eb0a")
+			(uuid "fc8d598f-220b-55bf-96cb-46aecaed9080")
 		)
 		(pin "2"
-			(uuid "66c069fb-8a6e-4de8-b83e-6f1d2585b66a")
+			(uuid "70d0ff4f-e9ab-5dc8-8f48-a53f3be5a8e3")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "JP2")
 					(unit 1)
 				)
@@ -13993,7 +13993,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "709aced6-390e-462e-ab99-373b1b18072e")
+		(uuid "b8500923-31b5-533c-b773-9bf906ce56fd")
 	)
 	(label "BOARD_ID1"
 		(at 207.01 226.06 180)
@@ -14004,7 +14004,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "68619164-c113-4b0d-a488-308aedf82968")
+		(uuid "fd26581b-6e8c-5072-859c-1c0929c0a213")
 	)
 	(wire
 		(pts
@@ -14014,7 +14014,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "536dfecc-f8ea-4290-9bc8-2334c618e646")
+		(uuid "352a55c1-89f2-5c2d-acc3-373d91e4b502")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -14024,7 +14024,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "e2ceef25-080f-4b8b-bd81-927a808f3b3e")
+		(uuid "d625f2f0-82eb-5637-952e-2b96b84d7439")
 		(property "Reference" "#PWR060"
 			(at 219.71 226.06 90)
 			(effects
@@ -14071,11 +14071,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "7b626573-7ae1-4f07-9545-e4634be31c19")
+			(uuid "b51808fe-b238-5a46-8c69-350a133cd63d")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR060")
 					(unit 1)
 				)
@@ -14090,7 +14090,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "3bd781da-b37e-4036-bff3-8f1dcb304da2")
+		(uuid "aa60e478-9212-51c4-81f6-b8fac8c8ab7a")
 		(property "Reference" "JP3"
 			(at 213.36 224.028 0)
 			(effects
@@ -14135,14 +14135,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "330d8f65-1193-4c22-91ff-2743428eda48")
+			(uuid "e4dd7011-a1e8-507e-bda2-10d42ec6e5a4")
 		)
 		(pin "2"
-			(uuid "a8ccc417-adfd-4daa-a4a9-63ca32bf2e76")
+			(uuid "924a336c-9c2c-5f24-8816-726c0ef07946")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "JP3")
 					(unit 1)
 				)
@@ -14157,7 +14157,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "175c73ba-2fb1-4840-9c75-fe6e4a870345")
+		(uuid "31f27b0d-57be-50a0-82c9-fbf89e46fab3")
 	)
 	(label "LED_STATUS"
 		(at 247.65 210.82 180)
@@ -14168,7 +14168,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "fe0dbf1d-1a80-4d98-92e3-3562264ac616")
+		(uuid "25bc2142-3b18-5a60-811b-3b25f87aeadd")
 	)
 	(wire
 		(pts
@@ -14178,7 +14178,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cb0289c9-fa31-4fd5-b915-fcbc953b8717")
+		(uuid "70e178fa-6a51-5167-84eb-ab7278c03e00")
 	)
 	(symbol
 		(lib_id "DAQ_2026:R")
@@ -14188,7 +14188,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e2b9649c-cf14-471d-a260-62d3af62c6d9")
+		(uuid "53eeac78-f80e-524b-997c-73c1e3d003b5")
 		(property "Reference" "R10"
 			(at 254 208.82 90)
 			(effects
@@ -14242,14 +14242,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "2f0b822f-e204-49b5-9bdf-3b1f6569fe57")
+			(uuid "336f8c0c-185b-5b2e-b322-307d0d28cbd3")
 		)
 		(pin "2"
-			(uuid "93d2605f-2bdf-4377-be0a-151c5db1931c")
+			(uuid "ac6f74a1-0428-5b6e-87c5-423d0b7a4ac9")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "R10")
 					(unit 1)
 				)
@@ -14264,7 +14264,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a31d2f58-8fa4-4dbe-b661-f4cfb825c5a4")
+		(uuid "0f894753-4c04-53ae-8f32-e306e8a3f4fc")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -14274,7 +14274,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "2803a11b-f27f-4706-bc2e-c96c579a2e7c")
+		(uuid "46f4e3b2-8e0c-5b68-bb06-e86c29814d8c")
 		(property "Reference" "#PWR061"
 			(at 273.05 210.82 90)
 			(effects
@@ -14321,11 +14321,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "c698bcd7-86f4-430e-a23d-c7a175e4cf1c")
+			(uuid "fd5431c2-2cb9-5de8-a09d-8def97c885c9")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR061")
 					(unit 1)
 				)
@@ -14340,7 +14340,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c802a7e3-3c54-4aad-8f4d-43bc42124c5d")
+		(uuid "b2b77ef4-e2e1-5da1-82a9-aa0640ee0333")
 	)
 	(symbol
 		(lib_id "DAQ_2026:LED")
@@ -14350,7 +14350,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c2899001-76ea-4bf4-80f3-c0c910faedcd")
+		(uuid "d3431abb-3565-591f-9a77-872e1b6f53cf")
 		(property "Reference" "D5"
 			(at 266.7 208.28 0)
 			(effects
@@ -14404,14 +14404,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "b16eaf9b-13ab-4a0a-af37-8761e15e33bf")
+			(uuid "ac5f6605-3039-57d6-b8d5-6b095aa34fe2")
 		)
 		(pin "2"
-			(uuid "aaf8251d-af05-4059-9514-7ce828222c76")
+			(uuid "965f5136-c3af-5b4a-98dc-4f380f202b9b")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "D5")
 					(unit 1)
 				)
@@ -14426,7 +14426,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c594529d-f00d-43a2-8215-982bfaa19101")
+		(uuid "629cbab2-fe53-57c0-8285-41c66460929b")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+3V3")
@@ -14436,7 +14436,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "165f9dfd-524b-4065-985a-2f24bca750eb")
+		(uuid "68c9512a-f5dd-526b-a4c9-47bce9945b18")
 		(property "Reference" "#PWR062"
 			(at 247.65 226.06 90)
 			(effects
@@ -14482,11 +14482,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "2501336c-044b-4e40-ae5d-e1c81feb3a26")
+			(uuid "ab03af6d-339b-59e2-9e12-620f821e4199")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR062")
 					(unit 1)
 				)
@@ -14501,7 +14501,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b9caca3c-b4db-462c-830b-ce069398ab98")
+		(uuid "2b54c929-26e6-532e-9cd0-600db2ecd93e")
 	)
 	(symbol
 		(lib_id "DAQ_2026:R")
@@ -14511,7 +14511,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "92d2f98e-b053-4d3b-9ef4-2e3ceea80c92")
+		(uuid "2d53d162-8d4e-5df2-a4e6-8d04d4f50046")
 		(property "Reference" "R11"
 			(at 254 224.06 90)
 			(effects
@@ -14565,14 +14565,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "3bdc1d8f-27c3-4e78-b0fa-5eafbc18ff0b")
+			(uuid "130ebcd2-1738-5745-9351-922795da38c6")
 		)
 		(pin "2"
-			(uuid "5595a274-31c2-4ce1-b8de-259e570109fc")
+			(uuid "d7db58a0-7b27-5d30-b880-5d503d39141c")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "R11")
 					(unit 1)
 				)
@@ -14587,7 +14587,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fa4987a4-361d-4ab1-8e45-4f3fca411839")
+		(uuid "9b46b852-5b5b-5ca2-a13c-7f3a7a11e4b0")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -14597,7 +14597,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "02393a9f-218a-4bf7-90a5-b2f417f1818a")
+		(uuid "8c75e23e-15f4-574b-856d-205753242549")
 		(property "Reference" "#PWR063"
 			(at 273.05 226.06 90)
 			(effects
@@ -14644,11 +14644,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "ac270c46-a340-4ad7-99f4-36678c3ce865")
+			(uuid "4eb4bc4a-d169-5726-a5cc-9f312acfe108")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR063")
 					(unit 1)
 				)
@@ -14663,7 +14663,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "189832ba-9449-4cc7-922c-859debc4fcbf")
+		(uuid "d7f00c1e-1cca-5022-9797-d8552f2f7bc5")
 	)
 	(symbol
 		(lib_id "DAQ_2026:LED")
@@ -14673,7 +14673,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c28ea504-ec8a-458e-9b5f-9ef93a1f99d7")
+		(uuid "4bb87d31-7419-547e-bf55-44fa3785c85e")
 		(property "Reference" "D6"
 			(at 266.7 223.52 0)
 			(effects
@@ -14727,14 +14727,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "f1a24ff7-fb7e-4151-89c8-c8c9210d3537")
+			(uuid "0709d075-5b74-5d90-ba8d-1f8cf84ecd5a")
 		)
 		(pin "2"
-			(uuid "cb4540e2-69b8-4814-b694-61ef7a4542d2")
+			(uuid "aea54184-2361-521a-8573-d140c9c14eca")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "D6")
 					(unit 1)
 				)
@@ -14749,7 +14749,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "24fe0bbb-d2f5-41fa-a996-7b173efcb741")
+		(uuid "bf84fb85-e341-5c20-a1a5-b1fd14a8ba0a")
 		(property "Reference" "H1"
 			(at 248.92 236.22 0)
 			(effects
@@ -14804,7 +14804,7 @@
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "H1")
 					(unit 1)
 				)
@@ -14819,7 +14819,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "895fd1e7-1323-4d9c-b53e-52f4eead082e")
+		(uuid "d6c34fae-0d52-5094-b824-df334ff4ec86")
 		(property "Reference" "H2"
 			(at 261.62 236.22 0)
 			(effects
@@ -14874,8 +14874,148 @@
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "H2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DAQ_2026:MountingHole")
+		(at 274.32 241.3 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "1986adc5-23ce-51f3-a150-6e8b8044ebb1")
+		(property "Reference" "H3"
+			(at 274.32 236.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3"
+			(at 274.32 238.125 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 274.32 241.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 274.32 241.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 274.32 241.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			(hide yes)
+			)
+		)
+		(property "Provenance" "2026"
+			(at 274.32 241.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			(hide yes)
+			)
+		)
+		(instances
+			(project "wheel-sensor-board"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
+					(reference "H3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DAQ_2026:MountingHole")
+		(at 287.02 241.3 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "20b954c7-b7c6-56a6-8996-82a0185bbda8")
+		(property "Reference" "H4"
+			(at 287.02 236.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3"
+			(at 287.02 238.125 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 287.02 241.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 287.02 241.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 287.02 241.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			(hide yes)
+			)
+		)
+		(property "Provenance" "2026"
+			(at 287.02 241.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			(hide yes)
+			)
+		)
+		(instances
+			(project "wheel-sensor-board"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
+					(reference "H4")
 					(unit 1)
 				)
 			)
@@ -14890,7 +15030,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "4fb90e95-56f1-4e53-9dac-c097235bf523")
+		(uuid "b94be660-8059-5a03-98b0-2c2a6384c70e")
 	)
 	(rectangle
 		(start 304.8 198.12)
@@ -14902,7 +15042,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "20149ee6-59fa-45b4-b92d-a1dd150c8251")
+		(uuid "96250049-a65a-50ee-ae1a-342bf815ebe6")
 	)
 	(text "Power flags (ERC)"
 		(exclude_from_sim no)
@@ -14914,7 +15054,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "1312d3b2-52dd-4e24-821c-7fe041917e3e")
+		(uuid "a6495db5-d1be-5ba7-a7ae-f07b954807bf")
 	)
 	(symbol
 		(lib_id "DAQ_2026:PWR_FLAG")
@@ -14924,7 +15064,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "c323968a-6b20-4151-addd-1ccbd3423ae7")
+		(uuid "4c221871-cee6-591d-82d1-75ac5c6f781c")
 		(property "Reference" "#FLG064"
 			(at 320.04 213.36 0)
 			(effects
@@ -14971,11 +15111,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "7c7237ec-8af8-41b5-97fa-c376a010b492")
+			(uuid "a4170e03-9aa2-557a-85cb-ac2c3fe1f560")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#FLG064")
 					(unit 1)
 				)
@@ -14990,7 +15130,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a2bd30b6-4106-44f8-abff-827d54b726dd")
+		(uuid "9a7018c9-e9e0-5faf-a500-258473e04a46")
 	)
 	(symbol
 		(lib_id "DAQ_2026:GND")
@@ -15000,7 +15140,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "1ea082c2-916a-4e38-a2e2-17627e765a30")
+		(uuid "0aa7ab24-cd04-5cf9-99e3-b5e3f731ec8c")
 		(property "Reference" "#PWR065"
 			(at 320.04 215.9 0)
 			(effects
@@ -15046,11 +15186,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "03a74020-fa3a-4e40-892e-3c4cce5a5dcc")
+			(uuid "e53d2711-547f-5ecc-b70e-6e55cf928e52")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR065")
 					(unit 1)
 				)
@@ -15065,7 +15205,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "f8e98ac8-786b-47fc-a8a4-0aec33928b3a")
+		(uuid "b7187bee-ef24-5275-8554-b180aa478633")
 		(property "Reference" "#FLG066"
 			(at 340.36 213.36 0)
 			(effects
@@ -15112,11 +15252,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "fb76089c-79e4-4b68-8ff6-bcc5a6471272")
+			(uuid "259c2d70-2b9e-5834-96a7-b48e9621287c")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#FLG066")
 					(unit 1)
 				)
@@ -15131,7 +15271,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "13ee8bcf-7bfc-4a41-9113-259cca0982be")
+		(uuid "ac597f36-f039-5c4a-930d-9add7c163971")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+12V")
@@ -15141,7 +15281,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "78b3948f-98b1-434e-856a-d6d3cede0094")
+		(uuid "66d36eaa-e238-5ba0-8c04-74e334e3adc9")
 		(property "Reference" "#PWR067"
 			(at 340.36 215.9 90)
 			(effects
@@ -15187,11 +15327,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "97dd6d81-ee38-4514-965a-b76d1dc2f173")
+			(uuid "15064efc-0094-5989-94f4-8dfb62685f20")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR067")
 					(unit 1)
 				)
@@ -15206,7 +15346,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "4e723dfa-3d99-410e-9bad-4a7e83e29f08")
+		(uuid "52dffa27-e3d5-5e5d-83b2-30780969bb7f")
 		(property "Reference" "#FLG068"
 			(at 360.68 213.36 0)
 			(effects
@@ -15253,11 +15393,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "b85aabf9-1a5b-4564-9ae4-31ec63d3f5f9")
+			(uuid "dca8a291-3cad-5373-bf73-78090fba6baa")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#FLG068")
 					(unit 1)
 				)
@@ -15272,7 +15412,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fc4d8ac6-e1a1-422d-83bf-64e1a2bbb36b")
+		(uuid "3c3ce433-b7c3-5a69-9bd8-f2396d952c47")
 	)
 	(symbol
 		(lib_id "DAQ_2026:+3.3VA")
@@ -15282,7 +15422,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "2ff26154-d06d-47b7-b55b-9dd6b840fc8d")
+		(uuid "44a81347-ea18-5453-a868-899021ada704")
 		(property "Reference" "#PWR069"
 			(at 360.68 215.9 90)
 			(effects
@@ -15328,11 +15468,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "cfbe2801-7f23-439a-8e7d-5aae7ec90e62")
+			(uuid "3fc70fd4-01f8-5b46-bf1d-65cdefc2615f")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#PWR069")
 					(unit 1)
 				)
@@ -15347,7 +15487,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "051fc36e-9a30-4d3a-b1ae-a27586dc2977")
+		(uuid "1c2da95f-a567-556f-bf50-8a10e2843cc6")
 		(property "Reference" "#FLG070"
 			(at 381 213.36 0)
 			(effects
@@ -15394,11 +15534,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "306b9fe0-a126-43e8-8556-c8677bcc7418")
+			(uuid "a0f09fc1-2513-5284-b09d-2bb3396b8fbb")
 		)
 		(instances
 			(project "wheel-sensor-board"
-				(path "/df2453a1-eb5d-46af-8b49-c8ecc678db5f"
+				(path "/b73b530b-98bb-5abf-bb16-a2ffde92ed56"
 					(reference "#FLG070")
 					(unit 1)
 				)
@@ -15413,7 +15553,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fe2b9523-119d-43ac-8a15-f559719d51c3")
+		(uuid "7b815cdd-8c4e-5de9-93dc-94faafffee95")
 	)
 	(label "VIN_T32"
 		(at 381 215.9 0)
@@ -15424,7 +15564,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "de39591a-6222-46ac-a5de-57c52730f08d")
+		(uuid "8a6a6ea4-76fb-5ffb-bd91-2bfa81b5a140")
 	)
 	(sheet_instances
 		(path "/"

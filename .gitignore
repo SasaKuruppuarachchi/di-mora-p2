@@ -40,3 +40,6 @@ GUI_BUILDER_DATA/
 
 # Unzipped whole-car STL (ship the .zip only)
 cad/mesh/Chassis_ColumnMount.stl
+
+# Unzipped Gerbers (the zip next to them is the deliverable)
+hardware/dashboard/exports/gerbers/

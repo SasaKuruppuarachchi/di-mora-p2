@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "ETC_2026")(type "KiCad")(uri "${KIPRJMOD}/ETC_2026.kicad_sym")(options "")(descr "DI-MORA P2 ETC/BSPD rev 2026 symbols"))
+)

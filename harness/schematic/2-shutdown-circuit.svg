@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="760" viewBox="0 0 1700 760"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs><rect width="100%" height="100%" fill="white"/><text x="20" y="32" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#000">2. Shutdown circuit (FS), brake light and start interlock</text>
+<text x="20" y="54" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#555">All devices in series. Any open device drops K1 -&gt; ignition, injectors, fuel pump, wideband, start circuit and the throttle-motor bridge (K5) lose power</text>
+<text x="1680" y="748" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="end" font-weight="normal" fill="#a00">DI-MORA P2 (Team SHARK Racing, FSUK 2018). 2026 RECONSTRUCTION - the 2018 harness drawings are lost. Not built or tested.</text>
+<polyline points="20,200 90,200" fill="none" stroke="#c62828" stroke-width="2"/>
+<text x="20" y="190" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="start" font-weight="normal" fill="#c62828">B+MAIN</text>
+<rect x="90" y="168" width="145" height="64" rx="4" fill="#fffdf0" stroke="#333" stroke-width="1.2"/>
+<text x="162.5" y="197.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">F06 3 A</text>
+<text x="162.5" y="210.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">fuse box</text>
+<polyline points="235,200 280,200" fill="none" stroke="#1565c0" stroke-width="3"/>
+<rect x="241.5" y="185" width="31" height="12" fill="white" opacity="0.85"/>
+<text x="257" y="194" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="normal" fill="#1565c0">SDC_1</text>
+<rect x="280" y="168" width="145" height="64" rx="4" fill="#ffebee" stroke="#333" stroke-width="1.2"/>
+<text x="352.5" y="197.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">Side shutdown</text>
+<text x="352.5" y="210.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">button (NC)</text>
+<polyline points="425,200 470,200" fill="none" stroke="#1565c0" stroke-width="3"/>
+<rect x="431.5" y="185" width="31" height="12" fill="white" opacity="0.85"/>
+<text x="447" y="194" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="normal" fill="#1565c0">SDC_2</text>
+<rect x="470" y="168" width="145" height="64" rx="4" fill="#ffebee" stroke="#333" stroke-width="1.2"/>
+<text x="542.5" y="197.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">Inertia</text>
+<text x="542.5" y="210.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">switch (NC)</text>
+<polyline points="615,200 660,200" fill="none" stroke="#1565c0" stroke-width="3"/>
+<rect x="621.5" y="185" width="31" height="12" fill="white" opacity="0.85"/>
+<text x="637" y="194" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="normal" fill="#1565c0">SDC_3</text>
+<rect x="660" y="168" width="145" height="64" rx="4" fill="#ffebee" stroke="#333" stroke-width="1.2"/>
+<text x="732.5" y="197.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">Cockpit E-stop</text>
+<text x="732.5" y="210.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">dash (NC)</text>
+<polyline points="805,200 850,200" fill="none" stroke="#1565c0" stroke-width="3"/>
+<rect x="811.5" y="185" width="31" height="12" fill="white" opacity="0.85"/>
+<text x="827" y="194" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="normal" fill="#1565c0">SDC_4</text>
+<rect x="850" y="168" width="145" height="64" rx="4" fill="#ffebee" stroke="#333" stroke-width="1.2"/>
+<text x="922.5" y="197.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">BOTS</text>
+<text x="922.5" y="210.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">pedal box (NC)</text>
+<polyline points="995,200 1040,200" fill="none" stroke="#1565c0" stroke-width="3"/>
+<rect x="1001.5" y="185" width="31" height="12" fill="white" opacity="0.85"/>
+<text x="1017" y="194" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="normal" fill="#1565c0">SDC_5</text>
+<rect x="1040" y="168" width="175" height="64" rx="4" fill="#e8f4fd" stroke="#333" stroke-width="1.2"/>
+<text x="1127.5" y="197.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">ETC J6: BSPD relay</text>
+<text x="1127.5" y="210.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">+ ETC-MCU relay</text>
+<polyline points="1215,200 1260,200" fill="none" stroke="#1565c0" stroke-width="3"/>
+<rect x="1221.5" y="185" width="31" height="12" fill="white" opacity="0.85"/>
+<text x="1237" y="194" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="normal" fill="#1565c0">SDC_6</text>
+<rect x="1260" y="168" width="145" height="64" rx="4" fill="#fff3e0" stroke="#333" stroke-width="1.2"/>
+<text x="1332.5" y="197.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">K1 coil</text>
+<text x="1332.5" y="210.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">main relay</text>
+<polyline points="1405,200 1435,200" fill="none" stroke="#212121" stroke-width="2"/>
+<polyline points="1435,200 1435,208" fill="none" stroke="#212121" stroke-width="1.6"/>
+<polyline points="1428,208 1442,208" fill="none" stroke="#212121" stroke-width="1.4"/>
+<polyline points="1430.5,211.5 1439.5,211.5" fill="none" stroke="#212121" stroke-width="1.4"/>
+<polyline points="1433,215 1437,215" fill="none" stroke="#212121" stroke-width="1.4"/>
+<text x="40" y="120" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#000">Harness: SDC_1-SDC_3 in 'main' (FB-B8 &gt; side button &gt; inertia switch &gt; FB-B9); SDC_3-SDC_6 in 'chassis-front' (FB-C1 &gt; E-stop &gt; BOTS &gt; ETC J6 &gt; FB-C2). 20 AWG blue, loop current ~0.3 A.</text>
+<polyline points="810,200 835,200 835,320" fill="none" stroke="#1565c0" stroke-width="1.4" stroke-dasharray="6,4"/>
+<rect x="775" y="320" width="150" height="50" rx="4" fill="#e8f4fd" stroke="#333" stroke-width="1.2"/>
+<text x="850" y="342.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">Dash J4 SDC_SENSE</text>
+<text x="850" y="354.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">via 0.5 A in-line fuse</text>
+<text x="935" y="350" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="start" font-weight="normal" fill="#000" font-style="italic">read-only display of the loop state</text>
+<text x="1040" y="260" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="start" font-weight="normal" fill="#000">BSPD latch (non-programmable)</text>
+<text x="1040" y="274" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="start" font-weight="normal" fill="#000">and ETC MCU plausibility, two</text>
+<text x="1040" y="288" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="start" font-weight="normal" fill="#000">G5Q relays in series on the ETC</text>
+<text x="1040" y="302" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="start" font-weight="normal" fill="#000">board (hardware/etc-bspd/rev-2026)</text>
+<text x="40" y="430" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="bold" fill="#000">Brake light</text>
+<rect x="40" y="442" width="170" height="56" rx="4" fill="#fffdf0" stroke="#333" stroke-width="1.2"/>
+<text x="125" y="467.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">F05 5 A</text>
+<text x="125" y="480.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">fuse box</text>
+<polyline points="210,470 250,470" fill="none" stroke="#c62828" stroke-width="2.4"/>
+<rect x="250" y="442" width="170" height="56" rx="4" fill="#ffebee" stroke="#333" stroke-width="1.2"/>
+<text x="335" y="467.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">FB-C9 &gt; pressure</text>
+<text x="335" y="480.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">switch (NO, pedal box)</text>
+<polyline points="420,470 460,470" fill="none" stroke="#c62828" stroke-width="2.4"/>
+<rect x="460" y="442" width="170" height="56" rx="4" fill="#fffdf0" stroke="#333" stroke-width="1.2"/>
+<text x="545" y="467.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">FB-C10 &gt; link</text>
+<text x="545" y="480.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">&gt; FB-B5</text>
+<polyline points="630,470 670,470" fill="none" stroke="#c62828" stroke-width="2.4"/>
+<rect x="670" y="442" width="170" height="56" rx="4" fill="#fffdf0" stroke="#333" stroke-width="1.2"/>
+<text x="755" y="467.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">Brake light</text>
+<text x="755" y="480.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">LED, red, centreline</text>
+<polyline points="840,470 870,470" fill="none" stroke="#212121" stroke-width="2"/>
+<polyline points="870,470 870,478" fill="none" stroke="#212121" stroke-width="1.6"/>
+<polyline points="863,478 877,478" fill="none" stroke="#212121" stroke-width="1.4"/>
+<polyline points="865.5,481.5 874.5,481.5" fill="none" stroke="#212121" stroke-width="1.4"/>
+<polyline points="868,485 872,485" fill="none" stroke="#212121" stroke-width="1.4"/>
+<text x="900" y="474" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">On B+MAIN, not on the shutdown circuit: it works with the engine off.</text>
+<text x="40" y="580" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="bold" fill="#000">Start interlock</text>
+<rect x="40" y="592" width="170" height="56" rx="4" fill="#fde7ef" stroke="#333" stroke-width="1.2"/>
+<text x="125" y="617.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">ENG_RUN &gt; F16</text>
+<text x="125" y="630.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">only when SDC closed</text>
+<polyline points="210,620 250,620" fill="none" stroke="#d81b60" stroke-width="2.4"/>
+<rect x="250" y="592" width="170" height="56" rx="4" fill="#fffdf0" stroke="#333" stroke-width="1.2"/>
+<text x="335" y="617.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">Start button</text>
+<text x="335" y="630.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">dash panel (NO)</text>
+<polyline points="420,620 460,620" fill="none" stroke="#d81b60" stroke-width="2.4"/>
+<rect x="460" y="592" width="170" height="56" rx="4" fill="#fffdf0" stroke="#333" stroke-width="1.2"/>
+<text x="545" y="617.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">K4 coil</text>
+<text x="545" y="630.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">fuse box</text>
+<polyline points="630,620 670,620" fill="none" stroke="#d81b60" stroke-width="2.4"/>
+<rect x="670" y="592" width="170" height="56" rx="4" fill="#fffdf0" stroke="#333" stroke-width="1.2"/>
+<text x="755" y="617.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">K4 contact</text>
+<text x="755" y="630.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">&gt; FB-B7</text>
+<polyline points="840,620 880,620" fill="none" stroke="#d81b60" stroke-width="2.4"/>
+<rect x="880" y="592" width="170" height="56" rx="4" fill="#fffdf0" stroke="#333" stroke-width="1.2"/>
+<text x="965" y="617.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">Starter relay coil</text>
+<text x="965" y="630.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">MT-07 OEM</text>
+<text x="40" y="680" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">The starter cannot crank with the shutdown circuit open; LVMS off removes everything including the alternator path (rectifier output is on the switched side).</text></svg>

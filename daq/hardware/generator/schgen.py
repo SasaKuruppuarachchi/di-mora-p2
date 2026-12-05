@@ -89,8 +89,21 @@ def esc(s):
     return s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
 
 
+_UID = {"ns": None, "n": 0}
+
+
+def uid_seed(name):
+    """Make UUIDs deterministic per project, so regenerating gives identical files
+    and the PCB keeps its schematic links."""
+    _UID["ns"] = _uuid.uuid5(_uuid.NAMESPACE_URL, "di-mora-p2/daq/" + name)
+    _UID["n"] = 0
+
+
 def uid():
-    return str(_uuid.uuid4())
+    if _UID["ns"] is None:
+        return str(_uuid.uuid4())
+    _UID["n"] += 1
+    return str(_uuid.uuid5(_UID["ns"], str(_UID["n"])))
 
 
 def fmt(v):
@@ -236,6 +249,7 @@ class Sheet:
         self.paper = paper
         self.rev = rev
         self.comments = list(comments)
+        uid_seed(project)
         self.root = uid()
         self.libsyms = {}     # name -> flattened tree
         self.items = []       # strings

@@ -1,0 +1,28 @@
+Id	Description	Qty	Unit	Designators	MPN
+1	Cable, 2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES), 4 x 22 AWG	2.2	m	R10, R11, R13	
+2	Cable, 2 wires, 2 x 20 AWG	0.15	m	R05	
+3	Cable, 2 wires, twisted, 2 x 12 AWG	1.25	m	R01	
+4	Cable, 2 wires, twisted, 2 x 14 AWG	1.35	m	R04	
+5	Cable, 2 wires, twisted, 2 x 16 AWG	0.35	m	R02	
+6	Cable, 4 wires, twisted in pairs (48V+UP, 48V+DN), 4 x 16 AWG	0.55	m	R03	
+7	Cable, 4-core screened, 4 x 22 AWG shielded	1	m	R06	
+8	Cable, 6-core screened, 6 x 22 AWG shielded	0.5	m	R08	
+9	Cable, twisted pair (stub), 2 x 22 AWG	0.15	m	R12	
+10	Cable, twisted pair, 2 x 22 AWG	0.8	m	R07	
+11	Connector, Backbone tee, 4 splices under one adhesive heat-shrink boot, 4 pins	1		T_GCU	
+12	Connector, Boost module input, screw terminals, ferrules, 2 pins	1		BST_IN	
+13	Connector, Boost module output, screw terminals, ferrules, 2 pins	1		BST_OUT	
+14	Connector, Deutsch DT, DT06-4S, 4 pins	1		GA	
+15	Connector, Deutsch DTM, DTM04-12PA (firewall bulkhead, left), 12 pins	1		XFW1	
+16	Connector, Deutsch DTM, DTM04-2P, 2 pins	1		XEG	
+17	Connector, Deutsch DTM, DTM06-08SA (chassis side), 8 pins	2		XRL, XRR	
+18	Connector, Deutsch DTP, DTP06-4S (plug), 4 pins	1		FB-D	DTP06-4S + WP-4S + 0462-203-12141
+19	Connector, Gear position sensor, OEM coupler, 3 pins	1		GPOS	
+20	Connector, Molex Micro-Fit 3.0, 43645-0200, 2 pins	1		GCU_J4	43645-0200 + 43030-0001
+21	Connector, Molex Micro-Fit 3.0, 43645-0400, 4 pins	2		GCU_J1, GCU_J3	43645-0400 + 43030-0001
+22	Connector, Molex Micro-Fit 3.0, 43645-0600, 6 pins	1		GCU_J2	43645-0600 + 43030-0001
+23	Connector, Molex Mini-Fit Jr, 5557-04R + 5556 crimps (16 AWG), 4 pins	1		GCU_J6	5557-04R
+24	Connector, Neutral switch, OEM single-pin, 1 pins	1		NSWC	
+25	Connector, Splice GCU_12V, ultrasonic splice + adhesive heat-shrink	1			
+26	Connector, Splice GND, ultrasonic splice + adhesive heat-shrink	1			
+27	Connector, XT30, XT30U-M, 2 pins	1		GCU_J5	AMASS XT30U-M

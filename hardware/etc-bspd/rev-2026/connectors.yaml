@@ -1,0 +1,94 @@
+# DI-MORA P2 ETC + BSPD board, rev 2026 -- harness connector contract
+#
+# 2026 REVISION / RECONSTRUCTION. The 2018 "TSR_ETCcontrol" design files and firmware are lost;
+# this board is a new design that keeps the 2018 architecture (Teensy 3.2, external IBT-2 motor
+# driver as on the April-2018 board, separate non-programmable BSPD) and fixes the errata in
+# ../docs/design-review.md. Generated schematic: etc-bspd-2026.kicad_sch.
+#
+# All board connectors are Molex Micro-Fit 3.0, vertical, through-hole (3.00 mm pitch,
+# 5 A per contact with 18 AWG crimps). "current" is the design current per pin.
+# Pin numbers are Molex pin numbers (as printed on the housing and the PCB silk).
+#
+# src: 2018 = pin order taken from the 2018 board (P1..P5 in ../hardware/kicad);
+#      2026 = defined in 2026.
+#
+# Change log (newest first):
+#   v1  2026-12-05  initial version.
+
+version: 1
+board: etc-bspd-2026
+bus: CAN1 (500 kbit/s, see daq/spec/pinmap.yaml)
+
+connectors:
+
+  J1:
+    name: "CAN1 + 12 V supply"
+    part: "Molex Micro-Fit 3.0 43650-0415 (1x4 vertical); mate 43645-0400"
+    src: "2026: car-wide CAN node pinout (daq/spec/pinmap.yaml can_connector_pinout). 2018 P4 was 1 CANL, 2 CANH, 3 +12V, 4 GND"
+    pins:
+      1: {signal: CAN_L, current_a: 0.05}
+      2: {signal: CAN_H, current_a: 0.05}
+      3: {signal: GND, current_a: 0.4}
+      4: {signal: "+12V_IN (switched LV battery, fused 1 A in the harness)", current_a: 0.4,
+          note: "board logic + both relay coils + sensor supplies; max ~0.25 A. Motor current does NOT pass through this board"}
+
+  J2:
+    name: "APPS (pedal box, two independent sensors)"
+    part: "Molex Micro-Fit 3.0 43650-0615 (1x6 vertical)"
+    src: "2018 P1 pin order (1 sup, 2 APPS1, 3 GND, 4 sup, 5 APPS2, 6 GND); 2026 gives each sensor its own 5 V supply"
+    pins:
+      1: {signal: "+5V_SA (APPS1 supply, 78L05 #A)", current_a: 0.02}
+      2: {signal: APPS1, current_a: 0.001, note: "0.5-4.5 V typ; 470k pull-down on board -> open wire reads 0 V = fault"}
+      3: {signal: GND (APPS1 sensor ground), current_a: 0.02}
+      4: {signal: "+5V_SB (APPS2 supply, 78L05 #B)", current_a: 0.02}
+      5: {signal: APPS2, current_a: 0.001, note: "470k pull-down"}
+      6: {signal: GND (APPS2 sensor ground), current_a: 0.02}
+
+  J3:
+    name: "BSE (brake pressure sensor)"
+    part: "Molex Micro-Fit 3.0 43650-0315 (1x3 vertical)"
+    src: "2018 P2 pin order"
+    pins:
+      1: {signal: "+5V_SA", current_a: 0.02}
+      2: {signal: BSE, current_a: 0.001, note: "0.5-4.5 V typ; 470k pull-UP -> open wire reads 5 V = 'hard braking' in the BSPD (fail toward trip) and out of range in the MCU"}
+      3: {signal: GND, current_a: 0.02}
+
+  J4:
+    name: "Throttle body position sensors (Bosch DV-E5 TPS1/TPS2)"
+    part: "Molex Micro-Fit 3.0 43650-0415 (1x4 vertical)"
+    src: "2026 (2018 P3 also carried the motor; the motor now goes IBT-2 -> DV-E5 directly)"
+    pins:
+      1: {signal: "+5V_SB (throttle-body sensor supply)", current_a: 0.03}
+      2: {signal: TPS1, current_a: 0.001, note: "rising with opening; 470k pull-UP -> open wire = 'throttle open' in the BSPD"}
+      3: {signal: TPS2, current_a: 0.001, note: "falling with opening; 470k pull-DOWN -> open wire = 'throttle open' in the BSPD"}
+      4: {signal: GND (sensor ground), current_a: 0.03}
+    harness_note: >
+      DV-E5 6-pin connector: motor +/- go to the IBT-2 module's M+/M- screw terminals, sensor pins to J4.
+      Verify the DV-E5 pin numbering against the Bosch drawing for the exact part number before crimping.
+
+  J5:
+    name: "IBT-2 (BTS7960) H-bridge module, logic header"
+    part: "Molex Micro-Fit 3.0 43045-0812 (2x4 vertical); module side: 8-way 2.54 mm Dupont housing"
+    src: "2018 board photo: header 'IBT2in' (2x4). Pin n here = IBT-2 header pin n"
+    pins:
+      1: {signal: RPWM, current_a: 0.005, note: "5 V push-pull (74AHCT1G08), gated by IBT_EN in hardware; 20 kHz"}
+      2: {signal: LPWM, current_a: 0.005, note: "as RPWM"}
+      3: {signal: "R_EN (= IBT_EN)", current_a: 0.005, note: "IBT_EN = MCU_EN AND BSPD_OK, 10k pull-down: MCU in reset or BSPD tripped -> bridge off, spring closes throttle"}
+      4: {signal: "L_EN (= IBT_EN)", current_a: 0.005}
+      5: {signal: R_IS, current_a: 0.001, note: "BTS7960 current sense (k ~ 8500, 1k on module) -> 10k/20k divider -> A7"}
+      6: {signal: L_IS, current_a: 0.001, note: "-> A8"}
+      7: {signal: "+5V (module logic VCC)", current_a: 0.03}
+      8: {signal: GND, current_a: 0.03}
+    harness_note: >
+      IBT-2 power (B+/B-) comes from its own fused 12 V feed (10 A fuse, switched by the shutdown circuit /
+      ETC relay as the car's LV design dictates), not from this board. DV-E5 motor stall current is a few A
+      (check the Bosch data for the exact part); use 1.0 mm^2 (18 AWG) for B+/B-/M+/M-.
+
+  J6:
+    name: "Shutdown circuit (SDC) series contacts"
+    part: "Molex Micro-Fit 3.0 43650-0215 (1x2 vertical)"
+    src: "2018 P5 'Shutdown' (was a diode-OR logic output); 2026: two relay contacts in series (BSPD K1, ETC MCU K2)"
+    pins:
+      1: {signal: SDC_IN, current_a: 5.0, note: "Omron G5Q-1 NO contacts (10 A rated); design limit 5 A per Micro-Fit pin"}
+      2: {signal: SDC_OUT, current_a: 5.0}
+    note: "Closed only while BOTH the BSPD latch is OK (K1) and the ETC MCU reports OK (K2). Either coil unpowered -> open."

@@ -16,9 +16,9 @@ b.add_custom(lt3501())
 
 # ------------------------------------------------------------- inputs + current sense
 b.box(g(4), g(6), g(78), g(48), "1. Battery / alternator inputs, ACS713 current sensing (30 A path)")
-b.add("Connector_Generic:Conn_01x02", "J1", "BATTERY (XT60)", g(12), g(14), {"1": "VBAT_RAW", "2": "GND"},
+b.add("Connector_Generic:Conn_01x02", "J1", "BATTERY (XT60)", g(12), g(14), {"1": "GND", "2": "VBAT_RAW"},
       fp=FP["XT60"], src=S2018 + " P1 BatINPUT")
-b.add("Connector_Generic:Conn_01x02", "J2", "ALTERNATOR (XT60)", g(12), g(32), {"1": "ALT_IN", "2": "GND"},
+b.add("Connector_Generic:Conn_01x02", "J2", "ALTERNATOR (XT60)", g(12), g(32), {"1": "GND", "2": "ALT_IN"},
       fp=FP["XT60"], src=S2018 + " P3 Alternator")
 b.add("Sensor_Current:ACS713xLCTR-30A", "U1", "ACS713ELCTR-30A-T", g(34), g(16), {
     1: "ALT_IN", 2: "ALT_IN", 3: "VBAT_RAW", 4: "VBAT_RAW", 8: "+5VA", 5: "GND", 7: "ALT_CURRENT", 6: "ALT_FILT"},
@@ -38,7 +38,7 @@ b.text("ALT_IN -> U1 -> battery node -> U2 -> VLOAD (all loads)", g(48), g(30))
 b.box(g(80), g(6), g(162), g(26), "2. Fused outputs, power LEDs, ERC flags")
 b.add("Device:Fuse", "F1", "15A ATO", g(94), g(12), {"1": "VLOAD", "2": "ECU_12V"}, r=90, fp=FP["ATO"],
       src="2026 (2018 'ECUout' P2 was unfused)")
-b.add("Connector_Generic:Conn_01x02", "J3", "ECU OUT (XT30)", g(112), g(12), {"1": "ECU_12V", "2": "GND"},
+b.add("Connector_Generic:Conn_01x02", "J3", "ECU OUT (XT30)", g(112), g(12), {"1": "GND", "2": "ECU_12V"},
       fp=FP["XT30"], src=S2018 + " P2 ECUout")
 b.add("Device:Fuse", "F2", "3A mini", g(94), g(22), {"1": "VLOAD", "2": "VFUSED"}, r=90, fp=FP["MINI"],
       src="2026 electronics branch fuse")
@@ -49,7 +49,8 @@ b.box(g(80), g(28), g(162), g(52), "3. Reverse-polarity P-FET, TVS, 12 V LC filt
 b.add("Transistor_FET:AO3401A", "Q1", "AO3401A", g(92), g(40), {"D": "VFUSED", "S": "VPROT", "G": "Q1_G"},
       r=0, src="2026 reverse-polarity ideal diode")
 b.Rv("100k", g(84), g(44), "Q1_G", "GND")
-b.D("Device:D_Zener", "BZX84C10", g(98), g(43), "VPROT", "Q1_G", r=270, fp=FP["SOT23"], src="2026 Vgs clamp")
+b.add("Diode:BZX84Cxx", b.ref("D"), "BZX84C10", g(98), g(43), {"3": "VPROT", "1": "Q1_G", "2": None}, r=270,
+      fp=FP["SOT23"], src="2026 Vgs clamp (SOT-23: 1 A, 3 K)")
 b.D("Device:D_TVS", "SMBJ16CA", g(105), g(43), "VPROT", "GND", r=270, fp=FP["SMB"], src="2026")
 b.Cv("100u 25V", g(111), g(43), "VPROT", pol=True, src=S2018 + " C1")
 b.Cv("10u 25V", g(116), g(43), "VPROT", fp=FP["C1206"], src=S2018 + " C2")
@@ -123,5 +124,7 @@ b.LED(g(124), g(22), "+3V3", "3V3", "green")
 for i in range(4):
     b.hole(g(52 + 5 * i), g(44))
 b.flags(["GND", "+12V"], g(146), g(15), dx=g(7))
+b.Cv("10u 25V", g(156), g(43), "+12V", fp=FP["C1206"],
+     src="2026 (layout: local LT3501 input cap, one 10u at each VIN pin; C9 serves VIN1)")
 
 b.write(OUT)
