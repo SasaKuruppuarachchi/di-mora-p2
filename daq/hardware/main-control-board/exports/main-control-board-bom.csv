@@ -4,7 +4,7 @@
 "C2,C3","10u","Capacitor_SMD:C_1206_3216Metric","2","Unpolarized capacitor","2026"
 "C4,C5","10u 25V","Capacitor_SMD:C_1206_3216Metric","2","Unpolarized capacitor","2026"
 "C6,C7,C9-C12","100n","Capacitor_SMD:C_0805_2012Metric","6","Unpolarized capacitor","2026"
-"C8","220u 10V","Capacitor_SMD:CP_Elec_8x10","1","Polarized capacitor","2026"
+"C8","220u 10V","Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D","1","Polarized capacitor","2026 (polymer tantalum, e.g. KEMET T520D227M010ATE015: 3.1 mm tall, fits under the XTend)"
 "D1","MBR0520","Diode_SMD:D_SOD-123","1","20V 0.5A Schottky Power Rectifier Diode, SOD-123","2026 (VIN/VUSB isolation)"
 "D2","CAN0 (green)","LED_SMD:LED_0805_2012Metric","1","Light emitting diode","2026"
 "D3","CAN1 (green)","LED_SMD:LED_0805_2012Metric","1","Light emitting diode","2026"

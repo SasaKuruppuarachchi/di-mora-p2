@@ -1,0 +1,15 @@
+Id	Description	Qty	Unit	Designators	MPN
+1	Cable, 2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES), 4 x 22 AWG	0.65	m	K1	
+2	Cable, 3-core screened, 3 x 22 AWG shielded	0.2	m	K3	
+3	Cable, 3-core, 3 x 22 AWG	1.1	m	K4	
+4	Cable, 4-core screened, 4 x 24 AWG shielded	0.3	m	K6	
+5	Cable, 5-core screened, 5 x 24 AWG shielded	0.55	m	K5	
+6	Connector, AMG8833 Grid-EYE pod, DTM06-6S (pin 6 empty), 5 pins	1		TT_RR	
+7	Connector, Brake-disc IR sensor (TMP007 / MLX90614), DTM06-4S, 4 pins	1		IR_RR	
+8	Connector, Damper position pot, DTM06-3S, 3 pins	1		DMP_RR	
+9	Connector, Deutsch DTM, DTM04-08PA (corner side), 8 pins	1		XRR	
+10	Connector, JST PH, PHR-4, 4 pins	1		WB_J6	PHR-4 + SPH-002T-P0.5S
+11	Connector, JST PH, PHR-5, 5 pins	1		WB_J5	PHR-5 + SPH-002T-P0.5S
+12	Connector, Molex Micro-Fit 3.0, 43645-0300, 3 pins	2		WB_J3, WB_J4	43645-0300 + 43030-0001
+13	Connector, Molex Micro-Fit 3.0, 43645-0400, 4 pins	1		WB_J1	43645-0400 + 43030-0001
+14	Connector, Wheel speed sensor Cherry GS101201, DTM06-3S on the sensor lead, 3 pins	1		WS_RR	

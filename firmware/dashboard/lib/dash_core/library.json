@@ -1,0 +1,8 @@
+{
+  "name": "dash_core",
+  "version": "0.1.0",
+  "description": "DI-MORA P2 dashboard logic (2026 reconstruction): CAN RX model, shift lights, warning priority, input debounce, pages, brightness, CAN TX frames. No Arduino dependency; host-tested with g++.",
+  "license": "MIT",
+  "frameworks": "*",
+  "platforms": "*"
+}

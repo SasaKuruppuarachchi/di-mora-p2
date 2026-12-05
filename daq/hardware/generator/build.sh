@@ -1,6 +1,8 @@
 #!/bin/bash
-# Regenerate the three DAQ schematics and their exports.
+# Regenerate the three DAQ schematics, PCBs and their exports.
 # Needs python3 and either a local kicad-cli 9.x or docker image kicad/kicad:9.0.
+# The PCB steps need docker: kicad/kicad:9.0 (pcbnew Python API) and
+# ghcr.io/freerouting/freerouting:latest (Freerouting 2.x autorouter). SKIP_PCB=1 skips them.
 # KICAD_SYMBOL_DIR must point at the stock KiCad 9 symbol libraries
 # (default /usr/share/kicad/symbols; copy them out of the docker image if needed).
 set -u
@@ -32,4 +34,45 @@ for b in wheel-sensor-board main-control-board power-management-board; do
      --group-by 'Value,Footprint,Provenance' $b.kicad_sch
   pdftoppm -r 150 -png -singlefile "$d/exports/$b-schematic.pdf" "$d/exports/$b-schematic"
   grep "ERC messages" "$d/exports/$b-erc.rpt"
+done
+
+# ---------------------------------------------------------------------------- PCBs
+[ "${SKIP_PCB:-0}" = 1 ] && exit 0
+U="$(id -u):$(id -g)"
+kd() {  # kd <board> <cmd...>: run inside kicad/kicad:9.0 with the stock library tables
+  local b=$1; shift
+  docker run --rm --user "$U" -e HOME=/tmp -v "$HW":/hw -w /hw/$b kicad/kicad:9.0 /hw/generator/kenv.sh "$@"
+}
+for b in wheel-sensor-board main-control-board power-management-board; do
+  d=$HW/$b
+  echo "== $b PCB"
+  kd $b python3 /hw/generator/pcbgen.py place /hw/$b || exit 1
+  # single thread: Freerouting is then deterministic for a given DSN
+  docker run --rm --user "$U" -e HOME=/tmp -v "$d/exports/route":/w ghcr.io/freerouting/freerouting:latest \
+    java -jar /app/freerouting-executable.jar -de /w/$b.dsn -do /w/$b.ses -mp 30 -mt 1 --gui.enabled=false \
+    > "$d/exports/route/freerouting.log" 2>&1
+  grep -E "Auto-routing stage completed" "$d/exports/route/freerouting.log" | sed 's/.*\] //' | cut -c1-120
+  kd $b python3 /hw/generator/pcbgen.py finish /hw/$b || exit 1
+  rm -f "$d/exports/route/$b-placed.kicad_pcb" "$d/exports/route/$b-placed.kicad_pro" "$d/exports/route/$b-placed.kicad_prl"
+  kd $b kicad-cli pcb drc --schematic-parity --severity-all -o exports/$b-drc.rpt $b.kicad_pcb | grep -E "Found"
+  grep -E "^\[" "$d/exports/$b-drc.rpt" | sort | uniq -c
+  rm -rf "$d/exports/fab"; mkdir -p "$d/exports/fab/gerber"
+  kd $b kicad-cli pcb export gerbers -l F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts \
+    --subtract-soldermask --use-drill-file-origin -o exports/fab/gerber/ $b.kicad_pcb >/dev/null
+  kd $b kicad-cli pcb export drill --format excellon --excellon-separate-th --drill-origin plot -u mm \
+    --generate-map --map-format gerberx2 -o exports/fab/gerber/ $b.kicad_pcb >/dev/null
+  python3 -I "$G/fabzip.py" "$d/exports/fab/gerber" "$d/exports/fab/$b-gerbers-drill.zip" && rm -rf "$d/exports/fab/gerber"
+  kd $b kicad-cli pcb export pos --format csv --units mm --side both --use-drill-file-origin \
+    -o exports/fab/$b-pos.csv $b.kicad_pcb >/dev/null
+  kd $b kicad-cli pcb export pdf --mode-multipage --include-border-title \
+    -l F.Cu,B.Cu,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,F.Fab,B.Fab --common-layers Edge.Cuts \
+    -o exports/pdf/ $b.kicad_pcb >/dev/null
+  rm -rf "$d/exports/$b-pcb.pdf"; mv "$d/exports/pdf/$b.pdf" "$d/exports/$b-pcb.pdf"; rmdir "$d/exports/pdf"
+  for v in "top::" "bottom::" "top:-40,0,30:--perspective"; do
+    IFS=: read -r side rot persp <<< "$v"
+    name=$side; [ -n "$rot" ] && name=iso
+    kd $b kicad-cli pcb render --side $side ${rot:+--rotate $rot} $persp --quality high -w 1200 -h 860 \
+      --background opaque --zoom 0.95 -o exports/$b-3d-$name.png $b.kicad_pcb >/dev/null
+  done
+  python3 -I "$G/connectors.py" "$d"
 done

@@ -21,11 +21,11 @@ b.add("Connector_Generic:Conn_01x04", "J2", "CAN1 + 12V daisy-chain out", g(14),
       {"1": "CAN_L", "2": "CAN_H", "3": "GND", "4": "+12V_IN"}, fp=FP["MF4"], src="2026")
 b.D("Diode:SS14", "SS14", g(30), g(13), "12V_PROT", "+12V_IN", fp=FP["SMA"], src="2026 reverse polarity")
 b.D("Device:D_TVS", "SMBJ16CA", g(38), g(19), "12V_PROT", "GND", r=270, fp=FP["SMB"], src="2026")
-b.Cv("100u 25V", g(44), g(19), "12V_PROT", pol=True, src=S2018 + " C6")
+b.Cv("100u 25V", g(44), g(19), "12V_PROT", pol=True, fp=FP["CP63"], src=S2018 + " C6")
 b.Cv("10u 25V", g(49), g(19), "12V_PROT", fp=FP["C1206"], src=S2018 + " C5")
 b.Cv("100p", g(54), g(19), "12V_PROT", src=S2018 + " C4")
 b.Lh("10uH", g(61), g(13), "12V_PROT", "+12V", src=S2018 + " L1", fp=FP["L47"])
-b.Cv("100u 25V", g(69), g(19), "+12V", pol=True, src=S2018 + " C1")
+b.Cv("100u 25V", g(69), g(19), "+12V", pol=True, fp=FP["CP63"], src=S2018 + " C1")
 b.Cv("10u 25V", g(74), g(19), "+12V", fp=FP["C1206"], src=S2018 + " C2")
 b.Cv("10u 25V", g(79), g(19), "+12V", fp=FP["C1206"], src=S2018 + " C3")
 b.add("Regulator_Linear:LT1084-5.0", "U1", "LT1084CT-5", g(90), g(14), {"3": "+12V", "2": "+5V", "1": "GND"},
@@ -106,6 +106,8 @@ b.LED(g(100), g(83), "LED_STATUS", "STATUS", "green")
 b.LED(g(100), g(89), "+3V3", "PWR", "red")
 b.hole(g(98), g(95))
 b.hole(g(103), g(95))
+b.hole(g(108), g(95))
+b.hole(g(113), g(95))
 b.text("ID jumpers: none = FL, ID0 = FR, ID1 = RL, both = RR", g(60), g(97))
 
 # ------------------------------------------------------------- flags
