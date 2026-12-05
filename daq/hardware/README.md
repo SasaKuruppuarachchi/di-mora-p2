@@ -6,7 +6,8 @@
 > handwritten OneNote pages and photos. Every design decision is listed in the
 > [Provenance](#provenance) table as either taken from a 2018 source or a 2026 assumption.
 > Where the 2018 drawings contain an obvious mistake, the reconstruction corrects it and
-> says so. Nothing here has been built or tested.
+> says so. The PCB layouts are entirely 2026 work (no 2018 layout files survive). Nothing here
+> has been built or tested.
 
 Original design: K.A.S. (Sasanka) Kuruppuarachchi, Chief Electrical & Systems Engineer,
 Team SHARK Racing, Formula Student UK 2018 (car DI-MORA P2).
@@ -113,7 +114,8 @@ flowchart LR
   J4 -- ALT_CUT --> Q2[AO3400A] --> RLY[J5 external alternator relay coil]
 ```
 
-The 30 A path through the ACS713s needs wide copper pours or bus bar. Lay it out by hand.
+The 30 A path through the ACS713s is drawn by hand as copper pours on both layers (see
+[PCB layout](#pcb-layout-2026)).
 
 ## Interconnect: J4 (power board) to J3 "J_PWR" (main board), 2x5 IDC
 
@@ -125,22 +127,129 @@ The 30 A path through the ACS713s needs wide copper pours or bus bar. Lay it out
 | 7 | GND | 8 | ALT_CURRENT (ACS713 out, 0.5-4.5 V) |
 | 9 | TOT_CURRENT (ACS713 out, 0.5-4.5 V) | 10 | ALT_CUT (3.3 V logic, high = open relay) |
 
-## Verification status
+## PCB layout (2026)
 
-| Check | Main | Wheel | Power |
+All three boards are laid out, routed and checked. **The layout is entirely a 2026 design**:
+no 2018 PCB file survives, and the only 2018 layout reference is the photo of the wheel board
+PCB (TSR Fig.20), which the wheel layout follows loosely (Teensy in the middle, sensor headers on
+top, CAN at the bottom, M3 hole in each corner).
+
+| | Wheel sensor board | Main control board | Power management board |
 |---|---|---|---|
-| `kicad-cli sch erc --severity-all` (KiCad 9.0.9) | 0 errors, 0 warnings | 0 errors, 0 warnings | 0 errors, 0 warnings |
-| Schematic PDF + PNG, netlist, BOM CSV | yes | yes | yes |
-| PCB layout | not done | not done | not done |
+| Size | 60 x 45 mm | 100 x 80 mm | 100 x 70 mm |
+| Layers | 2 (1.6 mm FR-4) | 2 | 2 (2 oz copper recommended) |
+| Track segments / total length | 449 / 1.4 m | 490 / 2.9 m | 463 / 1.6 m |
+| Vias: total = routed + stitching / pour arrays | 55 = 31 + 24 | 170 = 56 + 114 | 286 = 45 + 241 (147 in the 30 A pours, 8 under the LT3501, 86 GND stitching) |
+| Hand-routed copper | none | none | 30 A pours, LT3501 power pins, EP thermal vias |
+| `kicad-cli pcb drc --schematic-parity --severity-all` | 0 violations, 0 unconnected, 0 parity issues | same | same |
+| `kicad-cli sch erc --severity-all` | 0 errors, 0 warnings | same | same |
 
-The ERC reports are in each `exports/` folder. The PCB was not finished. Footprints are
-assigned, so the netlist can go straight into Pcbnew, but nothing has been placed or routed
-in this repo. The 2018 wheel board PCB (TSR Fig.20, "TSR_V3_WheelBoard") is a useful layout
-reference: Teensy in the middle, sensor header along the top, AI/O and CAN headers along the
-bottom, an M3 hole in each corner.
+![Wheel board](wheel-sensor-board/exports/wheel-sensor-board-3d-iso.png)
+![Main board](main-control-board/exports/main-control-board-3d-top.png)
+![Power board](power-management-board/exports/power-management-board-3d-iso.png)
 
-Exports per board: `exports/<board>-schematic.pdf`, `-schematic.png`, `<board>.net`
-(KiCad S-expression netlist), `-bom.csv` (grouped, with a `Provenance` column) and `-erc.rpt`.
+The renders show the bare boards (pads, silkscreen, copper): the `kicad/kicad:9.0` image has no
+3D models. Top, bottom and iso views of each board are in its `exports/` folder.
+
+### How it is made
+
+`generator/pcbgen.py` (pcbnew Python API in the `kicad/kicad:9.0` image) builds each board from
+the exported netlist and the placement data in `generator/layouts.py`: outline with 2 mm corner
+radii, four M3 holes, footprints placed by courtyard centre, net classes, hand-drawn power copper
+and edge keep-outs. It exports a Specctra DSN, Freerouting 2.6 (`ghcr.io/freerouting/freerouting`,
+single thread, so the result is repeatable) routes every other net, and `pcbgen.py finish` reads
+the session back, pours GND on both layers, adds stitching vias and checks connectivity.
+Footprints keep their schematic links (UUIDs are now deterministic), so `--schematic-parity`
+compares the board against the schematic.
+
+* **Wheel board.** Sensor connectors (Hall J3, damper J4, AMG8833 J5) on the top edge, I2C/AIO
+  (J6, J7) on the right edge, the CAN daisy chain J1/J2 on the bottom edge. The 12 V protection,
+  LC filter and LT1084 are in a column on the left, next to J1 pin 4. The Teensy 3.2 sits in the
+  middle with its USB end towards the regulator. Low SMD parts (MCP2562, Hall conditioning,
+  damper RC, ID jumpers) sit between the two socket rows, under the module. The Teensy footprint
+  courtyard covers only the socket rows to allow this. The ID jumpers must be set before the
+  Teensy is plugged in. The board fits a 60 x 45 mm upright box.
+* **Main board.** The plug-in modules decide the layout. Their bodies are drawn on F.Fab and do
+  not overlap: XTend (70.7 x 35.6 mm) top left, Adafruit GPS (antenna up, nothing above it)
+  bottom left, BNO055 bottom middle, Teensy 3.6 on the right. The Teensy 3.6 has USB at the top
+  edge and its microSD slot at the bottom end, with 10 mm free in front of it so the log card can
+  be pulled. CAN connectors are on the top edge, with each SN65HVD230 and its termination
+  jumper straight below, under the XTend. J_PWR is on the bottom edge. The 220 uF XTend bulk cap
+  is now a 3.1 mm polymer tantalum, so it fits under the radio.
+* **Power board.** The 30 A section is on the left. The XT60/XT30 ground pins face the edge and
+  are joined by a ground pour on both layers. ALT_IN, VBAT_RAW, VLOAD and ECU_12V are
+  hand-drawn pours on both layers, tied together by 0.8/0.4 mm via arrays. Both ACS713s are in
+  one column, so the current goes J2 -> U1 -> J1 / U2 -> F1 (ECU) and F2 (electronics). Their
+  signal pins face away from the current path. The 12 V branch (Q1, TVS, LC filter) runs along
+  the bottom edge. The LT3501 is turned so that all its power pins face the inductors and
+  J_PWR. Its power pins are hand-routed: 0.4 mm necks out of the 0.65 mm-pitch pins, then
+  0.8 mm. Each VIN pin has its own 10 uF cap, and there are 8 thermal vias in the exposed pad.
+  The LDOs and the analog-rail header are on the top edge, and the relay driver is next to J5.
+
+### Net classes and trace widths
+
+IPC-2221 external layer, 10 degC rise (`layouts.ipc2221()`). Widths are for 1 oz (35 um) unless
+noted.
+
+| Board | Class | Nets | Design current | IPC-2221 min | Used |
+|---|---|---|---|---|---|
+| all | Default | signals | < 0.1 A | 0.01 mm | 0.25 mm |
+| all | CAN (diff pair) | CAN_H/L | 0.1 A | - | 0.3 mm, 0.25 mm gap |
+| wheel | PWR | +12V_IN (daisy chain), 12V_PROT, +12V, +5V, VIN_T32 | 1.1 A (main-board PTC) | 0.34 mm | 0.6 mm |
+| wheel, main | P3V3 | +3V3, +3.3VA | 0.1 A | 0.02 mm | 0.4 mm |
+| main | PWR | +12V, 12V_NODES, +5V, VIN_T36 | 1.1 A / 0.9 A (XTend TX) | 0.34 mm | 0.6 mm |
+| power | P12 | VFUSED, VPROT, +12V | 3 A (fuse F2) | 1.37 mm | 1.4 mm |
+| power | P5 | +5V, +3V3 (LT3501 out) | 1.5 A per channel | 0.53 mm | 0.8 mm; 0.6 mm between the inductors |
+| power | BUCK | SW1/2, IND1/2 | 1.5 A | 0.53 mm | 0.8 mm hand-routed, 0.4 mm necks < 3 mm long at the pins |
+| power | PA | +5VA, +3.3VA, RELAY_K | < 0.3 A | 0.06 mm | 0.5 mm |
+| power | HC (pours) | ALT_IN, VBAT_RAW | 30 A | 32.7 mm (1 oz), 16.4 mm (2 oz) | 2 x 11.5 mm (ALT), 2 x 15 mm (VBAT) |
+| power | HC (pours) | VLOAD, ECU_12V | 18 A / 15 A (fuses) | 16.2 / 12.6 mm | 2 x 7.3 mm / 2 x 7.9 mm |
+| all | GND | ground | | | 0.4-0.5 mm tracks + pours both layers |
+
+The LT3501 can deliver 3 A per channel. The DAQ needs less than 1 A at 5 V and less than 0.2 A
+at 3.3 V, so the buck copper is sized for 1.5 A per channel. With 1 oz copper the narrowest
+30 A pour (ALT_IN, 23 mm in total) carries 23 A for a 10 degC rise, or 30 A for about 19 degC.
+**Order the power board with 2 oz copper.** Then ALT_IN carries 30 A at about 6 degC rise and
+every other pour stays below 4 degC. The wheel and main boards are fine with 1 oz.
+
+### Fabrication notes
+
+* Exports per board: `exports/<board>-schematic.pdf` / `.png`, `<board>.net` (KiCad netlist),
+  `-bom.csv` (grouped, with Footprint and Provenance columns), `-erc.rpt`, `-drc.rpt`,
+  `-pcb.pdf`, `-3d-top/bottom/iso.png` and `fab/`.
+* Rules are JLCPCB standard 2-layer with margin: 0.15 mm track and gap minimum, 0.2 mm default
+  clearance, 0.6/0.3 mm vias (0.8/0.4 mm in the power pours), 0.4 mm copper to edge, 0.5 mm hole
+  to hole. Silkscreen text is at least 0.8 mm.
+* `exports/fab/<board>-gerbers-drill.zip`: Gerber X2 (Protel extensions), Excellon PTH and NPTH,
+  drill maps, job file. The origin is the bottom-left board corner.
+* `exports/fab/<board>-pos.csv`: pick-and-place, mm, same origin. All parts are on the top side.
+  For JLCPCB, rename the columns to Designator / Mid X / Mid Y / Rotation / Layer, and check the
+  rotations of the polarised parts in their preview.
+* `exports/<board>-pcb.pdf`: one page per layer (F/B copper, silk, mask, fab) with the outline.
+* `exports/<board>-drc.rpt`: the DRC report, including the schematic parity check.
+* Through-hole parts are hand-soldered. GND pads connect to the pours solidly (no thermal
+  spokes), so use a hot iron on the connector ground pins, especially the XT60s.
+* Fit 2 mm 2x10 sockets in U3 (XTend), 1x9 / 1x10 2.54 mm sockets in U4 / U5 (GPS / IMU), and
+  2.54 mm sockets for both Teensys. Their footprints are the header hole patterns.
+* `exports/route/`: Freerouting input (`.dsn`), output (`.ses`) and log, kept so the routing can
+  be traced.
+
+### Layout open issues
+
+1. **LT3501 pinout.** The layout follows the 2018 Altium symbol (VIN, SW, IND and VOUT on pins
+   1-4 and 7-10), which is still unverified. If the datasheet pinout differs, the U3 area of the
+   power board has to be re-placed and re-routed. Do not order the power board before this is
+   checked.
+2. **Module outlines.** The XTend, GPS and BNO055 body sizes and their header positions come from
+   vendor drawings as remembered in 2026. Check them against the real modules before ordering the
+   main board.
+3. **XT60/XT30 polarity.** Pin 1 is negative, as the KiCad AMASS footprints mark it (silk "-",
+   chamfered outline). Check against a real housing.
+4. **J_PWR ribbon.** The two IDC ground conductors carry about 1 A each, which is the rating of
+   28 AWG ribbon. For a vibrating car, a 2x5 Micro-Fit would be more robust. That needs a
+   pinmap change, so it is not done here.
+5. **Autorouted.** Freerouting routes are DRC-clean but not tidy. The CAN pairs are short
+   (< 25 mm) and are not length-matched, which does not matter at 1 Mbit/s.
 
 ## Provenance
 
@@ -227,6 +336,20 @@ there was no evidence and the reconstruction made the choice.
 | Alternator relay driver (AO3400A low-side switch, external relay) | 2026 | Implements the intent in TSR p.43 |
 | Separate board linked by the J4/J_PWR harness | 2026 | In 2018 this was a sheet of the main board |
 
+### PCB layout and layout-driven schematic changes (all 2026)
+
+| Decision | Status | Reason |
+|---|---|---|
+| Board sizes, placement, routing, net classes, pours | 2026 | No 2018 layout survives. The wheel board loosely follows the TSR Fig.20 photo |
+| Wheel board: 4 M3 holes (H3, H4 added), 100 uF 25 V caps in 6.3 x 7.7 mm cans | 2026 | Fit 60 x 45 mm with a hole in each corner |
+| Main board: C8 220 uF as a low-profile polymer tantalum (7343-31) | 2026 | It sits under the XTend module |
+| Power board: XT60 male on the board for battery and alternator | 2026 | The live harness side keeps the shrouded female |
+| Power board: XT60/XT30 pin 1 = ground | 2026 | Matches the polarity marking of the KiCad AMASS footprints |
+| Power board: C27, a second 10 uF at LT3501 VIN | 2026 | One local input cap per VIN pin |
+| Power board: BZX84C10 uses the SOT-23 zener symbol (1 A, 3 K) | 2026, fix | The generic 2-pin zener symbol mapped K/A onto the wrong SOT-23 pads |
+| Power board: J6 analog rails limited to 0.1 A each | 2026 | TO-220 LDOs without heatsinks, dropping from 12 V |
+| Teensy footprints: courtyard on the socket rows only | 2026 | Lets low SMD parts sit under the socketed module |
+
 ## Problems found in the 2018 drawings
 
 These are corrected in the reconstruction and listed above. They are collected here because
@@ -256,5 +379,19 @@ KICAD_SYMBOL_DIR=/usr/share/kicad/symbols daq/hardware/generator/build.sh
 ```
 
 The script needs `python3`, `pdftoppm`, and `kicad-cli` 9.x (or the docker image
-`kicad/kicad:9.0`). Edit the board scripts, not the generated `.kicad_sch` files. Changes made
-in Eeschema are lost the next time the script runs.
+`kicad/kicad:9.0`). The PCB stage needs docker with `kicad/kicad:9.0` and
+`ghcr.io/freerouting/freerouting:latest`. It takes about 2 minutes, and `SKIP_PCB=1` skips it.
+Edit the board scripts and `generator/layouts.py`, not the generated `.kicad_sch` /
+`.kicad_pcb` files. Changes made in Eeschema or Pcbnew are lost the next time the script runs.
+
+| Script | Does |
+|---|---|
+| `wheel_board.py`, `main_board.py`, `power_board.py` (+ `parts.py`, `schgen.py`) | schematics |
+| `footprints.py` | Teensy module footprints |
+| `layouts.py` | PCB outline, placement, net classes, hand-routed copper |
+| `pcbgen.py` | builds the board, exports the DSN, imports the Freerouting session, pours, stitching |
+| `connectors.py` | writes `<board>/connectors.yaml` (harness pinout, part numbers, currents) from the netlist |
+| `kinet.py`, `kenv.sh`, `fabzip.py` | netlist reader, docker library-table setup, Gerber zip |
+
+Each board folder has a `connectors.yaml` with the harness connector pinouts for the wiring
+harness design.

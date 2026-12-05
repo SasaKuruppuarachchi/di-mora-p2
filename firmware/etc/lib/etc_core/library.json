@@ -1,0 +1,8 @@
+{
+  "name": "etc_core",
+  "version": "0.1.0",
+  "description": "DI-MORA P2 ETC firmware core (2026 reconstruction): plausibility, throttle maps, PID with spring feed-forward, shift blip/cut, state machine, calibration, CAN frame packing. No Arduino dependency; host-tested.",
+  "license": "MIT",
+  "frameworks": "*",
+  "platforms": "*"
+}

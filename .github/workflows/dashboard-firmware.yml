@@ -1,0 +1,42 @@
+# DI-MORA P2 dashboard (2026 reconstruction): build the Teensy 3.5 firmware and run the host-side unit tests
+# of dash_core (CAN RX/TX through the generated dimora_can code, shift lights, warnings, inputs, brightness).
+name: dashboard-firmware
+
+on:
+  push:
+    paths: ["firmware/dashboard/**", "daq/firmware/lib/**", ".github/workflows/dashboard-firmware.yml"]
+  pull_request:
+    paths: ["firmware/dashboard/**", "daq/firmware/lib/**", ".github/workflows/dashboard-firmware.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-dash-${{ runner.os }}-${{ hashFiles('firmware/dashboard/platformio.ini') }}
+      - name: Install PlatformIO
+        run: pip install platformio
+      - name: Build dashboard
+        working-directory: firmware/dashboard
+        run: pio run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-firmware
+          path: firmware/dashboard/.pio/build/*/firmware.hex
+
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests (g++, -Werror, ASan/UBSan)
+        run: make -C firmware/dashboard/test

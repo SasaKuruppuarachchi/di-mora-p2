@@ -1,0 +1,108 @@
+# DI-MORA P2 gear-shift controller (GCU), 2026 RECONSTRUCTION: board connector pinout.
+#
+# Contract for the wiring-harness drawings. Board = hardware/gear-shift-controller (KiCad 9,
+# generated). Refdes, pin numbers and net names match the schematic and the PCB.
+#
+# current_a: worst case the pin must carry (pulse = during a solenoid shift pulse, a few tens of
+# ms; rms = averaged over a hard shifting sequence). Wire gauges are recommendations.
+#
+# Provenance: the 2018 GCU driver files are lost. The 2018 driver schematic image (Shift UP/DN ->
+# 330R -> 4N35 -> IRFZ44N, 500 W 12->48 V boost, flyback diodes) and the 2018 blog post fix the
+# topology (48 V common to both coils, each coil switched to ground). Connector types and pin
+# orders are 2026 choices.
+board: gear-shift-controller
+revision: R1-2026
+status: "2026 reconstruction, not built or tested"
+
+conventions:
+  can_harness: "Same 4-pin CAN pinout as every DI-MORA P2 node: 1 CANL, 2 CANH, 3 GND, 4 +12V (TSR Fig.17 P4/P5)"
+  switch_inputs: "Normally-open contact to GND. Board pulls up to +5V_SENS through 2.2k (about 2.3 mA wetting current)."
+  high_voltage: "Coil connectors carry 48 V. With fast decay fitted the coil return pins swing to about 80 V at turn-off."
+
+connectors:
+  J1:
+    function: "CAN1 + 12 V logic supply (from the main-board CAN1 harness / power board)"
+    part: "Molex Micro-Fit 3.0 43650-0415, 1x4 vertical"
+    mate: "Molex 43645-0400 + 43030 crimps"
+    pins:
+      1: {net: CAN_L, signal: "CAN1 low", current_a: 0.07, wire: "twisted pair with pin 2, 0.35 mm2"}
+      2: {net: CAN_H, signal: "CAN1 high", current_a: 0.07, wire: "twisted pair with pin 1, 0.35 mm2"}
+      3: {net: GND, signal: "logic ground (chassis star)", current_a: 0.5, wire: "0.5 mm2"}
+      4: {net: +12V_IN, signal: "+12 V switched (ignition), logic + gate drivers", current_a: 0.5, wire: "0.5 mm2, 2 A fuse at the power board"}
+    notes: "120R termination by solder jumper JP1 (only if this node is the far end of CAN1)."
+
+  J2:
+    function: "Steering-wheel paddles, neutral button, hand-clutch paddle (through the steering-wheel quick-release connector)"
+    part: "Molex Micro-Fit 3.0 43650-0615, 1x6 vertical"
+    mate: "Molex 43645-0600 + 43030 crimps"
+    pins:
+      1: {net: PAD_UP, signal: "Upshift paddle micro-switch, NO to GND", current_a: 0.003, wire: "0.35 mm2"}
+      2: {net: PAD_DN, signal: "Downshift paddle micro-switch, NO to GND", current_a: 0.003, wire: "0.35 mm2"}
+      3: {net: NBTN, signal: "Neutral button, NO to GND", current_a: 0.003, wire: "0.35 mm2"}
+      4: {net: CLUTCH_PAD, signal: "Hand-clutch paddle pot wiper, 0-5 V (only used with the clutch solenoid fitted)", current_a: 0.001, wire: "0.35 mm2, screened"}
+      5: {net: +5V_SENS, signal: "Pot supply 5 V (100 mA PTC)", current_a: 0.01, wire: "0.35 mm2"}
+      6: {net: GND, signal: "Switch and pot return", current_a: 0.02, wire: "0.35 mm2"}
+    notes: >
+      Paddles are wired DIRECTLY to the GCU (2018 blog: "each one presses a micro-switch, which signals the
+      gear controller"; 2018 driver schematic inputs "Shift UP" / "Shift DN"). The dash's CAN GEAR_REQ (0x0A0)
+      is accepted as a second, redundant request path.
+
+  J3:
+    function: "MT-07 gear position sensor + neutral switch"
+    part: "Molex Micro-Fit 3.0 43650-0415, 1x4 vertical"
+    mate: "Molex 43645-0400 + 43030 crimps"
+    pins:
+      1: {net: +5V_SENS, signal: "Gear-position sensor supply 5 V", current_a: 0.02, wire: "0.35 mm2"}
+      2: {net: GEAR_POS, signal: "Gear-position sensor output, 0-5 V analog (ASSUMED voltage-output; resistive ladder supported by fitting R_PU)", current_a: 0.001, wire: "0.35 mm2, screened"}
+      3: {net: GND, signal: "Sensor ground", current_a: 0.02, wire: "0.35 mm2"}
+      4: {net: NSW, signal: "Neutral switch, closes to engine ground in neutral", current_a: 0.003, wire: "0.35 mm2"}
+    notes: >
+      ASSUMPTION: the MT-07 gearbox sensor gives one voltage plateau per gear when powered at 5 V; values
+      are calibrated in firmware (gear_core/config.h). If the line is shared with the Haltech or the
+      original dash, do not power it from J3.1 (leave unconnected) and keep the grounds common.
+      If the neutral line is shared with a 12 V neutral lamp, remove R_PU_NSW (the lamp pulls it up).
+
+  J4:
+    function: "Hard-wired ignition-cut output to the Haltech Elite 1500 (backup to the CAN cut/blip request)"
+    part: "Molex Micro-Fit 3.0 43650-0215, 1x2 vertical"
+    mate: "Molex 43645-0200 + 43030 crimps"
+    pins:
+      1: {net: IGNCUT_C, signal: "Opto-transistor collector -> Haltech DPI input (configure: Flat-shift / gear-cut, active low, ECU pull-up)", current_a: 0.05, wire: "0.35 mm2"}
+      2: {net: IGNCUT_E, signal: "Opto-transistor emitter -> Haltech signal ground", current_a: 0.05, wire: "0.35 mm2"}
+    notes: "Galvanically isolated (TLP291, 80 V CE). Conducts (pulls the DPI low) while an upshift cut is active."
+
+  J5:
+    function: "48 V solenoid supply from the external 500 W 12->48 V boost module (2018: '500W Boost 48V @ 10A')"
+    part: "AMASS XT30U-F, vertical, 2-pin"
+    mate: "AMASS XT30U-M (cable side)"
+    pins:
+      1: {net: +48V_IN, signal: "Boost module Out+", current_a: {pulse: 12, rms: 4}, wire: "1.5 mm2 (16 AWG), < 0.5 m"}
+      2: {net: PGND, signal: "Boost module Out- (power ground)", current_a: {pulse: 12, rms: 4}, wire: "1.5 mm2 (16 AWG), < 0.5 m"}
+    notes: "15 A 58 V-rated MINI blade fuse F1 on board. Reverse polarity blows F1 through D (TVS) SMCJ51A."
+
+  J6:
+    function: "Gear actuator (double-acting solenoid on the MT-07 shift shaft): common 48 V + UP coil + DOWN coil"
+    part: "Molex Mini-Fit Jr 5566-04A2, 2x2 vertical"
+    mate: "Molex 5557-04R + 5556 crimps (16 AWG)"
+    pins:
+      1: {net: +48V, signal: "Coil common (+48 V, fused)", current_a: {pulse: 12, rms: 3}, wire: "1.5 mm2 (16 AWG)"}
+      2: {net: COIL_UP, signal: "UP coil return (switched to PGND by Q1)", current_a: {pulse: 12, rms: 3}, wire: "1.5 mm2 (16 AWG)"}
+      3: {net: +48V, signal: "Coil common (+48 V, fused), second pin", current_a: {pulse: 12, rms: 3}, wire: "1.5 mm2 (16 AWG)"}
+      4: {net: COIL_DN, signal: "DOWN coil return (switched to PGND by Q2)", current_a: {pulse: 12, rms: 3}, wire: "1.5 mm2 (16 AWG)"}
+    notes: >
+      Aluminium coil (2026 estimate from the 2018 hand calculation): 6.27 ohm, 78.7 mH, tau 12.5 ms,
+      7.7 A at 48 V (cold). Copper coil would draw 12.5 A. Pins rated 9 A continuous (16 AWG), pulse OK.
+
+  J7:
+    function: "OPTIONAL (DNP): clutch solenoid (single-acting) + auxiliary channel"
+    part: "Molex Mini-Fit Jr 5566-04A2, 2x2 vertical"
+    mate: "Molex 5557-04R + 5556 crimps (16 AWG)"
+    fitted: false
+    pins:
+      1: {net: +48V, signal: "Clutch coil common (+48 V, fused)", current_a: {pulse: 12, rms: 5}, wire: "1.5 mm2 (16 AWG)"}
+      2: {net: COIL_CLU, signal: "Clutch coil return (PWM, Q3)", current_a: {pulse: 12, rms: 5}, wire: "1.5 mm2 (16 AWG)"}
+      3: {net: +48V, signal: "Aux coil common (+48 V, fused)", current_a: {pulse: 12, rms: 3}, wire: "1.5 mm2 (16 AWG)"}
+      4: {net: COIL_AUX, signal: "Aux coil return (Q4), spare", current_a: {pulse: 12, rms: 3}, wire: "1.5 mm2 (16 AWG)"}
+    notes: >
+      The 2018 clutch solenoid (1258 g, 'linear control of the clutch inbuilt', TSR p.42) existed as a design;
+      whether it ran on the car is not recorded. Channels 3-4 are populated only when it is used.

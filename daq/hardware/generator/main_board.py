@@ -70,7 +70,8 @@ b.add("XTend_900_OEM", "U3", "XTend 900 MHz 1 W", g(136), g(58), {
     3: None, 4: None, 10: None, 11: None}, custom=True, fp=FP["XTEND"], src=S2018 + " U3 XTend900")
 b.divider(g(119), g(68), "XTEND_DO", "XTEND_DO_3V3", "1k", "1.8k")
 b.R("10k", g(138), g(68), "+3V3", "XTEND_SHDN")
-b.Cv("220u 10V", g(150), g(72), "+5V", pol=True, fp=FP["CP8"])
+b.Cv("220u 10V", g(150), g(72), "+5V", pol=True, fp="Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D",
+     src="2026 (polymer tantalum, e.g. KEMET T520D227M010ATE015: 3.1 mm tall, fits under the XTend)")
 b.Cv("100n", g(156), g(72), "+5V")
 
 # ------------------------------------------------------------- GPS + IMU
