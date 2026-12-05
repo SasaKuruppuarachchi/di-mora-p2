@@ -1,12 +1,11 @@
 // CAN1 receive side: decodes the frames the dash shows into one state struct, with per-frame timestamps.
-// Uses the cantools-generated code in daq/firmware/lib/dimora_can, except ETC_STATUS (0x0B0), which is
-// not in the DBC yet: it is decoded by hand per daq/spec/dbc_change_requests/etc.md (see dashboard.md).
+// Uses the cantools-generated code in daq/firmware/lib/dimora_can for every frame.
 #pragma once
 #include <stdint.h>
 
 namespace dash {
 
-constexpr uint32_t ETC_STATUS_ID = 0x0B0;  // proposed (etc.md / gear.md), not yet in gen_dbc.py
+constexpr uint32_t ETC_STATUS_ID = 0x0B0;  // = DI_MORA_P2_CAN1_ETC_STATUS_FRAME_ID
 constexpr uint8_t GEAR_UNKNOWN = 15;
 
 struct DashState {
@@ -20,7 +19,7 @@ struct DashState {
   // GEAR_STATUS 0x0A1 (GCU, 50 Hz)
   uint32_t gs_ms = 0; bool gs_seen = false;
   uint8_t gs_gear = GEAR_UNKNOWN, gs_shift_state = 0, gs_faults = 0;
-  // ETC_STATUS 0x0B0 (proposed)
+  // ETC_STATUS 0x0B0 (ETC, 50 Hz)
   uint32_t etc_ms = 0; bool etc_seen = false;
   bool bspd_ok = true; uint8_t etc_state = 0; uint8_t etc_map = 0; uint16_t etc_faults = 0;
   // any frame at all (CAN LED, bus-silent detection)

@@ -1,0 +1,29 @@
+name: can-conformance
+
+on:
+  push:
+    paths:
+      - "daq/spec/can_dbc/**"
+      - "daq/firmware/lib/dimora_can/**"
+      - "daq/software/src/dimora_daq/codegen.py"
+      - "firmware/**"
+      - ".github/workflows/can-conformance.yml"
+  pull_request:
+    paths:
+      - "daq/spec/can_dbc/**"
+      - "daq/firmware/lib/dimora_can/**"
+      - "firmware/**"
+  workflow_dispatch:
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: DBC files are up to date with gen_dbc.py
+        run: python3 daq/spec/can_dbc/gen_dbc.py --check
+      - name: Hand-written ETC / gear-controller codecs match the generated code
+        run: make -C firmware/can_conformance

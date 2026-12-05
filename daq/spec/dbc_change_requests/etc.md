@@ -1,6 +1,6 @@
 # DBC change request: electronic throttle control (ETC)
 
-Requested by: `firmware/etc` (2026 reconstruction; the 2018 ETC firmware is lost). Status: **open**.
+Requested by: `firmware/etc` (2026 reconstruction; the 2018 ETC firmware is lost). Status: **merged into `gen_dbc.py` on 2026-12-05** (kept for the rationale).
 The firmware implements the frames below by hand in `firmware/etc/lib/etc_core/src/etc_can.{h,cpp}`
 (unit-tested in `firmware/etc/host_test`). Once `gen_dbc.py` carries them, switch the firmware to the
 cantools-generated functions in `dimora_can`.

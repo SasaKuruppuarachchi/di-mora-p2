@@ -29,4 +29,5 @@ CI: `.github/workflows/dashboard-firmware.yml`.
 All numbers are 2026 assumptions, aligned with the main control board: shift lights 8000-9800 rpm, limiter
 10000 rpm, coolant 105 degC, oil 1 bar above 3000 rpm, battery 12 V.
 
-Missing on the bus: an ETC/BSPD status message. See `daq/spec/dbc_change_requests/dashboard.md`.
+The ETC/BSPD warning comes from `ETC_STATUS` 0x0B0, decoded with the generated code (added to the DBC from
+`daq/spec/dbc_change_requests/dashboard.md` and `etc.md`).

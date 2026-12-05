@@ -32,16 +32,16 @@ lowest, then the main board's state, then the wheel nodes, power, dash, and diag
 
 | Range (CAN1) | Use |
 |---|---|
-| 0x0A0-0x0AF | Gear control (paddle request, GCU status) |
-| 0x0B0-0x0BF | Reserved for the ETC controller (not defined here; the main board only counts it as alive) |
+| 0x0A0-0x0AF | Gear control (paddle request, GCU status, torque request, GCU diagnostics, fast engine speed) |
+| 0x0B0-0x0BF | ETC controller (status, sensors, diagnostics, commands) |
 | 0x100-0x13F | Main board: heartbeat, IMU, GPS, EKF state |
 | 0x200-0x22F | Wheel nodes, base + corner (0 FL, 1 FR, 2 RL, 3 RR) |
 | 0x300-0x30F | Power management |
-| 0x400-0x41F | Dashboard (main board -> dash, dash inputs) |
+| 0x400-0x41F | Dashboard (main board -> dash, dash inputs, dash heartbeat) |
 | 0x7F0-0x7FF | Diagnostics / log markers |
 
-**Estimated bus load** (from the DBC cycle times, 8-byte worst-case bit stuffing): CAN1 about 1010 frames/s,
-133 kbit/s = **27 %** of 500 kbit/s. CAN0 (the Haltech subset below) about 205 frames/s, 2.8 % of 1 Mbit/s; the
+**Estimated bus load** (from the DBC cycle times, 8-byte worst-case bit stuffing): CAN1 about 1330 frames/s,
+168 kbit/s = **34 %** of 500 kbit/s (GEAR_TORQUE_REQ counted at its 100 Hz shift rate; it drops to 10 Hz between shifts). CAN0 (the Haltech subset below) about 205 frames/s, 2.8 % of 1 Mbit/s; the
 real ECU stream will be larger if more Haltech frames are enabled.
 
 ## 2. CAN1 messages
@@ -54,7 +54,14 @@ frame, so receivers can detect drops.
 | ID | Message | Sender | Rate | DLC | Signals: name [start bit\|length, factor, offset, unit] |
 |---|---|---|---|---|---|
 | 0x0A0 | GEAR_REQ | DASH | 50 Hz | 4 | GearRequest [0\|4, 1, 0]<br>LaunchArm [4\|1, 1, 0]<br>ClutchPaddle [8\|8, 0.5, 0, %]<br>Counter [16\|8, 1, 0] |
-| 0x0A1 | GEAR_STATUS | GCU | 20 Hz | 8 | Gear [0\|4, 1, 0]<br>ShiftState [4\|4, 1, 0]<br>ClutchPosition [8\|8, 0.5, 0, %]<br>SolenoidCurrent [16\|8, 0.1, 0, A]<br>SupplyVoltage [24\|8, 0.1, 0, V]<br>FaultFlags [32\|8, 1, 0]<br>Counter [40\|8, 1, 0]<br>IgnitionCutRequest [48\|1, 1, 0] |
+| 0x0A1 | GEAR_STATUS | GCU | 20 Hz | 8 | Gear [0\|4, 1, 0]<br>ShiftState [4\|4, 1, 0]<br>ClutchPosition [8\|8, 0.5, 0, %]<br>SolenoidCurrent [16\|8, 0.1, 0, A]<br>SupplyVoltage [24\|8, 0.25, 0, V]<br>FaultFlags [32\|8, 1, 0]<br>Counter [40\|8, 1, 0]<br>IgnitionCutRequest [48\|1, 1, 0] |
+| 0x0A2 | GEAR_TORQUE_REQ | GCU | 100 Hz | 4 | Request [0\|2, 1, 0]<br>IgnCutHw [2\|1, 1, 0]<br>ShiftId [4\|4, 1, 0]<br>BlipTarget [8\|8, 0.5, 0, %]<br>BlipDuration [16\|8, 2, 0, ms]<br>Counter [24\|8, 1, 0] |
+| 0x0A3 | GCU_DIAG | GCU | 10 Hz | 8 | CoilCurrentUp [0\|8, 0.1, 0, A]<br>CoilCurrentDn [8\|8, 0.1, 0, A]<br>CoilTempUp [16\|8, 1, -40, degC]<br>CoilTempDn [24\|8, 1, -40, degC]<br>SupplyVoltage48 [32\|8, 0.25, 0, V]<br>LastShiftTime [40\|8, 2, 0, ms]<br>LastReject [48\|4, 1, 0]<br>CoilsDisabled [52\|4, 1, 0]<br>Counter [56\|8, 1, 0] |
+| 0x0A4 | ENGINE_FAST | MCB | 100 Hz | 4 | EngineSpeed [0\|16, 1, 0, rpm]<br>ThrottlePosition [16\|8, 0.5, 0, %]<br>Counter [24\|8, 1, 0] |
+| 0x0B0 | ETC_STATUS | ETC | 50 Hz | 8 | TorqueIntervention [0\|2, 1, 0]<br>BspdOk [2\|1, 1, 0]<br>BrakeActive [3\|1, 1, 0]<br>MotorEnabled [4\|1, 1, 0]<br>SdcClosed [5\|1, 1, 0]<br>ThrottleActual [8\|8, 0.5, 0, %]<br>ThrottleTarget [16\|8, 0.5, 0, %]<br>Counter [24\|8, 1, 0]<br>PedalPosition [32\|8, 0.5, 0, %]<br>State [40\|4, 1, 0]<br>Map [44\|4, 1, 0]<br>FaultFlags [48\|16, 1, 0] |
+| 0x0B1 | ETC_SENSORS | ETC | 50 Hz | 8 | Apps1Voltage [0\|12, 0.002, 0, V]<br>Apps2Voltage [12\|12, 0.002, 0, V]<br>Tps1Voltage [24\|12, 0.002, 0, V]<br>Tps2Voltage [36\|12, 0.002, 0, V]<br>MotorDuty [48\|8s, 1, 0, %]<br>Counter [56\|8, 1, 0] |
+| 0x0B2 | ETC_DIAG | ETC | 10 Hz | 8 | BseVoltage [0\|12, 0.002, 0, V]<br>MotorCurrent [12\|12, 0.01, 0, A]<br>SupplyA [24\|8, 0.025, 0, V]<br>SupplyB [32\|8, 0.025, 0, V]<br>BatteryVoltage [40\|8, 0.1, 0, V]<br>CalStep [48\|4, 1, 0]<br>Counter [56\|8, 1, 0] |
+| 0x0B8 | ETC_CMD | DASH | event | 4 | MapSelect [0\|4, 1, 0]<br>CalCommand [4\|4, 1, 0]<br>CalKey [8\|16, 1, 0]<br>Counter [24\|8, 1, 0] |
 | 0x100 | MCB_STATUS | MCB | 10 Hz | 8 | Uptime [0\|32, 0.001, 0, s]<br>LogState [32\|2, 1, 0]<br>EkfStatus [34\|2, 1, 0]<br>TelemetryOn [36\|1, 1, 0]<br>GpsFixQuality [40\|4, 1, 0]<br>NodesAlive [48\|8, 1, 0]<br>Counter [56\|8, 1, 0] |
 | 0x110 | IMU_ACCEL | MCB | 100 Hz | 8 | AccelX [0\|16s, 0.01, 0, m/s^2]<br>AccelY [16\|16s, 0.01, 0, m/s^2]<br>AccelZ [32\|16s, 0.01, 0, m/s^2]<br>Counter [48\|8, 1, 0]<br>CalibStatus [56\|8, 1, 0] |
 | 0x111 | IMU_GYRO | MCB | 100 Hz | 8 | GyroX [0\|16s, 0.001, 0, rad/s]<br>GyroY [16\|16s, 0.001, 0, rad/s]<br>GyroZ [32\|16s, 0.001, 0, rad/s]<br>Counter [48\|8, 1, 0] |
@@ -72,6 +79,7 @@ frame, so receivers can detect drops.
 | 0x400 | DASH_DISPLAY | MCB | 20 Hz | 8 | EngineSpeed [0\|16, 1, 0, rpm]<br>Gear [16\|4, 1, 0]<br>ShiftLights [20\|4, 1, 0]<br>CoolantTemp [24\|8, 1, -40, degC]<br>OilPressure [32\|8, 0.05, 0, bar]<br>BatteryVoltage [40\|8, 0.1, 0, V]<br>WarningFlags [48\|8, 1, 0]<br>Counter [56\|8, 1, 0] |
 | 0x401 | DASH_DISPLAY2 | MCB | 10 Hz | 8 | VehicleSpeed [0\|16, 0.1, 0, km/h]<br>Lambda [16\|8, 0.01, 0, lambda]<br>ThrottlePosition [24\|8, 0.5, 0, %]<br>AirTemp [32\|8, 1, -40, degC]<br>OilTemp [40\|8, 1, -40, degC]<br>TyreTempMax [48\|8, 1, -40, degC]<br>Counter [56\|8, 1, 0] |
 | 0x410 | DASH_INPUTS | DASH | 20 Hz | 4 | Buttons [0\|8, 1, 0]<br>RotarySwitch [8\|4, 1, 0]<br>DisplayPage [12\|4, 1, 0]<br>LogMarkerRequest [16\|1, 1, 0]<br>Counter [24\|8, 1, 0] |
+| 0x411 | DASH_STATUS | DASH | 2 Hz | 4 | ShownWarning [0\|4, 1, 0]<br>BrightnessMode [4\|2, 1, 0]<br>Brightness [8\|8, 1, 0]<br>DashSupply [16\|8, 0.1, 0, V]<br>Counter [24\|8, 1, 0] |
 | 0x7F0 | LOG_MARKER | MCB | event | 4 | MarkerCount [0\|16, 1, 0]<br>Source [16\|8, 1, 0] |
 
 Bitfields and enumerations (also in the DBC as `VAL_` tables and comments):
@@ -89,6 +97,16 @@ Bitfields and enumerations (also in the DBC as `VAL_` tables and comments):
   `WarningFlags`: bit0 coolant hot, bit1 oil pressure low, bit2 battery low, bit3 not logging, bit4 a wheel node is
   missing, bit5 no GPS fix, bit6 ECU silent, bit7 gear fault.
 * `LOG_MARKER.Source`: 0 driver button, 1 ground station, 2 power-up, 3 GPS time sync (reserved).
+* `GEAR_STATUS.FaultFlags` bits 4-7: coil thermal/duty limit, engine-speed data stale, coil current with the
+  driver off, 48 V supply outside 36-56 V. `GEAR_TORQUE_REQ.Request` and `ETC_STATUS.TorqueIntervention`: 0 none,
+  1 cut, 2 blip. `GCU_DIAG.LastReject`: see the DBC value table.
+* `ETC_STATUS.State`: 0 init, 1 run, 2 motor off, 3 SDC open (latched), 4 calibration, 5 BSPD tripped. `Map`: 0 linear,
+  1 progressive, 2 aggressive, 3 wet. `FaultFlags` (16 bits): see the DBC comment.
+* `DASH_INPUTS.Buttons`: bit0 wheel L, bit1 wheel R, bit2-4 panel pushes 1-3, bit5 green button, bit6 wet-map
+  switch, bit7 shutdown circuit closed.
+* The ETC, GCU and dashboard messages (0x0A2-0x0A4, 0x0B0-0x0B8, 0x411) came from the change requests in
+  `dbc_change_requests/`, merged on 2026-12-05. `firmware/can_conformance` checks the firmware's hand-written codecs
+  for them against the code generated from the DBC.
 
 ### Coordinate frames
 

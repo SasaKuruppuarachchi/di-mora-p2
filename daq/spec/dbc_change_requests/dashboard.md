@@ -1,6 +1,6 @@
 # DBC change request: dashboard (DASH)
 
-Requested by: `firmware/dashboard` (2026 reconstruction; the 2018 dash firmware is lost). Status: **open**.
+Requested by: `firmware/dashboard` (2026 reconstruction; the 2018 dash firmware is lost). Status: **merged into `gen_dbc.py` on 2026-12-05** (kept for the rationale).
 Conventions as `protocol.md`: CAN1, 500 kbit/s, 11-bit IDs, Intel byte order. Notation
 `Name [start|length, factor, offset, unit]`.
 

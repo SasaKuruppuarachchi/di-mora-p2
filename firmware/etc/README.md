@@ -101,8 +101,9 @@ released). Engine off, IBT-2 powered. Then press CAL (or send the command) for e
 | 0x0B2 | ETC_DIAG | ETC -> MCB | 10 Hz |
 | 0x0B8 | ETC_CMD | DASH/MCB -> ETC | event |
 
-None of the ETC frames is in the DBC yet: see the change request
-[`daq/spec/dbc_change_requests/etc.md`](../../daq/spec/dbc_change_requests/etc.md).
+These frames are in the DBC (merged from
+[`daq/spec/dbc_change_requests/etc.md`](../../daq/spec/dbc_change_requests/etc.md)). The firmware keeps its
+hand-written codecs in `etc_can.cpp`; `firmware/can_conformance` checks them against the generated code in CI.
 
 ## Open points
 

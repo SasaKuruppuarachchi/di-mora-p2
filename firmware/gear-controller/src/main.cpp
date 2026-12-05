@@ -161,9 +161,8 @@ static void sendGearStatus() {
   s.shift_state = out.shift_state;
   s.clutch_position = di_mora_p2_can1_gear_status_clutch_position_encode(100.0f * out.duty[COIL_CLU]);
   s.solenoid_current = di_mora_p2_can1_gear_status_solenoid_current_encode(min(maxCoilCurrent(), 25.5f));
-  // DBC scaling (0.1 V x 8 bit) saturates at 25.5 V: the 48 V rail always reads 25.5 here.
-  // Change request: daq/spec/dbc_change_requests/gear.md. Full value is in GCU_DIAG.
-  s.supply_voltage = di_mora_p2_can1_gear_status_supply_voltage_encode(min(in.v48, 25.5f));
+  // 0.25 V x 8 bit: 0..63.75 V covers the 48 V solenoid rail.
+  s.supply_voltage = di_mora_p2_can1_gear_status_supply_voltage_encode(min(in.v48, 63.75f));
   s.fault_flags = out.faults;
   s.counter = txCounter++;
   s.ignition_cut_request = out.ign_cut ? 1 : 0;

@@ -18,7 +18,21 @@ K=$HW/kicad
 E=$HW/exports
 N=gear-shift-controller
 STAGE=${1:-all}
-export KICAD_SYMBOL_DIR=${KICAD_SYMBOL_DIR:-/usr/share/kicad/symbols}
+# The schematic generator runs on the host and reads the stock KiCad 9 symbol libraries. Use
+# KICAD_SYMBOL_DIR if set, else /usr/share/kicad/symbols if present, else copy them once from the image.
+if [ -z "${KICAD_SYMBOL_DIR:-}" ]; then
+  if [ -f /usr/share/kicad/symbols/Device.kicad_sym ]; then
+    KICAD_SYMBOL_DIR=/usr/share/kicad/symbols
+  else
+    KICAD_SYMBOL_DIR=${XDG_CACHE_HOME:-$HOME/.cache}/di-mora-p2/kicad9-symbols
+    if [ ! -f "$KICAD_SYMBOL_DIR/Device.kicad_sym" ]; then
+      mkdir -p "$KICAD_SYMBOL_DIR"
+      docker run --rm --user "$(id -u):$(id -g)" -v "$KICAD_SYMBOL_DIR":/o kicad/kicad:9.0 \
+        sh -c 'cp -r /usr/share/kicad/symbols/. /o/'
+    fi
+  fi
+fi
+export KICAD_SYMBOL_DIR
 FILTER='Fontconfig|couldn.t be created|library table|Preferences menu|CvPcb|footprint libraries not|^See the|^You must'
 dk() {  # run a command in the KiCad container with the board folder mounted at the same path
   docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$HW":"$HW" -w "$K" kicad/kicad:9.0 "$@" 2>&1 \
@@ -36,6 +50,7 @@ dk kicad-cli sch erc --severity-all -o "$E/schematic/$N-erc.rpt" "$N.kicad_sch"
 grep "ERC messages" "$E/schematic/$N-erc.rpt"
 dk kicad-cli sch export pdf -o "$E/schematic/$N-schematic.pdf" "$N.kicad_sch"
 dk kicad-cli sch export netlist --format kicadsexpr -o "$K/gcu.net" "$N.kicad_sch"
+sed -i "s#$HW/##g" "$K/gcu.net"   # keep machine-specific absolute paths out of the repo
 dk kicad-cli sch export bom -o "$E/bom/$N-bom.csv" \
    --fields 'Reference,Value,Footprint,${QUANTITY},${DNP},MPN,Provenance' \
    --labels 'Refs,Value,Footprint,Qty,DNP,MPN,Provenance' \

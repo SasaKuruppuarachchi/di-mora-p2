@@ -169,7 +169,8 @@ page are the only record of those boards.
 [`hardware/dashboard/`](../hardware/dashboard/) + [`firmware/dashboard/`](../firmware/dashboard/),
 [`hardware/gear-shift-controller/`](../hardware/gear-shift-controller/) + [`firmware/gear-controller/`](../firmware/gear-controller/),
 [`hardware/etc-bspd/rev-2026/`](../hardware/etc-bspd/rev-2026/) + [`firmware/etc/`](../firmware/etc/), and the wiring
-and harness in [`harness/`](../harness/). Proposed CAN additions are in
+and harness in [`harness/`](../harness/). Their CAN messages are in the DBC
+([`daq/spec/protocol.md`](../daq/spec/protocol.md)); the reasoning behind them is in
 [`daq/spec/dbc_change_requests/`](../daq/spec/dbc_change_requests/).
 
 *Figures: Team SHARK Racing, University of Moratuwa (2017-18 report, slides and notebook). CC-BY-4.0.*

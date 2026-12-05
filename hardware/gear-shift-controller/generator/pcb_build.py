@@ -150,17 +150,38 @@ def write_project(kdir, name, layout):
 
 
 def set_stackup(board, layout):
-    ds = board.GetDesignSettings()
-    ds.SetCopperLayerCount(2)
+    board.GetDesignSettings().SetCopperLayerCount(2)
+
+
+def write_stackup(path, layout):
+    """Write a 2-layer stackup with the layout's copper weight into the saved .kicad_pcb.
+
+    The pcbnew Python API does not expose the stackup layer thickness, so the (stackup ...) block is
+    written into the file's (setup ...) section directly. KiCad keeps it on later load/save cycles, and the
+    Gerber job file and fab drawings take the copper weight from it. 1.6 mm total. Idempotent.
+    """
     oz = layout.get("copper_oz", 2)
-    try:
-        st = ds.GetStackupDescriptor()
-        for item in st.GetList():
-            if item.GetType() == pcbnew.BS_ITEM_TYPE_COPPER:
-                item.SetThickness(mm(0.035 * oz))
-        ds.m_HasStackup = True
-    except Exception as e:   # pragma: no cover - API differences
-        print("stackup not set:", e)
+    cu = 0.035 * oz
+    core = round(1.6 - 2 * cu - 2 * 0.01, 4)
+    txt = open(path).read()
+    if "(stackup" in txt:
+        return
+    block = (
+        "\t(setup\n\t\t(stackup\n"
+        '\t\t\t(layer "F.SilkS" (type "Top Silk Screen"))\n'
+        '\t\t\t(layer "F.Paste" (type "Top Solder Paste"))\n'
+        '\t\t\t(layer "F.Mask" (type "Top Solder Mask") (thickness 0.01))\n'
+        f'\t\t\t(layer "F.Cu" (type "copper") (thickness {cu:g}))\n'
+        f'\t\t\t(layer "dielectric 1" (type "core") (thickness {core:g}) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))\n'
+        f'\t\t\t(layer "B.Cu" (type "copper") (thickness {cu:g}))\n'
+        '\t\t\t(layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.01))\n'
+        '\t\t\t(layer "B.Paste" (type "Bottom Solder Paste"))\n'
+        '\t\t\t(layer "B.SilkS" (type "Bottom Silk Screen"))\n'
+        '\t\t\t(copper_finish "HAL lead-free")\n'
+        "\t\t\t(dielectric_constraints no)\n"
+        "\t\t)\n")
+    assert txt.count("\t(setup\n") == 1, "unexpected .kicad_pcb layout"
+    open(path, "w").write(txt.replace("\t(setup\n", block, 1))
 
 
 # ------------------------------------------------------------ stages
@@ -268,6 +289,7 @@ def stage_place(kdir, name, layout):
         board.Add(tx)
     set_stackup(board, layout)
     board.Save(os.path.join(kdir, name + ".kicad_pcb"))
+    write_stackup(os.path.join(kdir, name + ".kicad_pcb"), layout)
     write_project(kdir, name, layout)
     print("placed", len(placed), "footprints")
 

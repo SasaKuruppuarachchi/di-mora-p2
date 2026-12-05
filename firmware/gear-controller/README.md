@@ -98,8 +98,10 @@ gantt
   coil. MK20 watchdog: 100 ms.
 
 `GEAR_STATUS.FaultFlags`: bit0 timeout, bit1 open circuit, bit2 over-current, bit3 gear sensor (DBC); bit4
-thermal, bit5 rpm stale, bit6 stuck-on, bit7 supply (**proposed**,
-[`daq/spec/dbc_change_requests/gear.md`](../../daq/spec/dbc_change_requests/gear.md)).
+thermal, bit5 rpm stale, bit6 stuck-on, bit7 supply (added from
+[`daq/spec/dbc_change_requests/gear.md`](../../daq/spec/dbc_change_requests/gear.md); `SupplyVoltage` is now
+0.25 V/bit, so the 48 V rail is reported in full). The GCU's own frames (0x0A2-0x0A4) use the hand-written codecs in
+`can_proposed.h`, checked against the generated code by `firmware/can_conformance`.
 
 ## Inputs and CAN
 
