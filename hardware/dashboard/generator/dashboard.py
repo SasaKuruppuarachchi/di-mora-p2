@@ -71,8 +71,8 @@ b.box(*P(0, 0), *P(128, 56), "1. 12 V input protection and 5 V / 3 A buck (sized
 b.add("Connector_Generic:Conn_01x04", "J1", "CAN1 + 12V (Micro-Fit 1x4)", *P(8, 14),
       {"1": "CAN_L", "2": "CAN_H", "3": "GND", "4": "+12V_IN"}, fp=FP["MF4"],
       src="2018 CAN node pinout 1 CANL 2 CANH 3 GND 4 +12V (TSR Fig.17 P4/P5); Micro-Fit 2026")
-b.add("Device:Polyfuse", "F1", "2A hold 16V 1812 PTC", *P(22, 10), {"1": "+12V_IN", "2": "12V_F"}, r=90, fp=FP["PTC"],
-      src="2026 (Littelfuse 1812L datasheet: 2.0 A hold, 3.5 A trip, 16 V, 100 A)", mpn="Littelfuse 1812L200/16DR")
+b.add("Device:Polyfuse", "F1", "2.6A hold 16V 1812 PTC", *P(22, 10), {"1": "+12V_IN", "2": "12V_F"}, r=90, fp=FP["PTC"],
+      src="2026 (Littelfuse 1812L260/16 product page, Active: 2.6 A hold, 5 A trip, 16 V, 100 A)", mpn="Littelfuse 1812L260/16DR")
 b.Q("Transistor_FET:Si2319CDS", "Si2319CDS", *P(34, 11), "Q1_G", "12V_F", "+12V",
     src="2026 reverse-polarity P-FET (-40 V)")
 b.D("Device:D_Zener", "BZT52C15", *P(42, 20), "+12V", "Q1_G", r=270, fp=FP["SOD123"], src="2026 Vgs clamp")

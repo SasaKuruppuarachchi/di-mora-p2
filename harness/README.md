@@ -321,7 +321,9 @@ A13 from the ECU feed (splice S_EPWR at the ECU), as the Haltech diagram require
 pinout was checked. The wideband CAN connector WBC uses Haltech's DTM-4 CAN pinout (1 +12 V, 2 ground, 3 CAN H,
 4 CAN L, from the CAN Communications sheet and the main-harness CAN connector on the Elite 1500 diagram); the WB1
 quick start guide has no pin table of its own. The igniter model is not recorded, so its pins stay "verify" (the
-note on IGNR gives the Haltech HPI4 pinout in case it is one).
+note on IGNR gives the Haltech HPI4 pinout in case it is one). The 2018 CAD part `HaltechIgnighter` is only a
+placeholder box (80 x 45 x 25 mm) and does not match the HPI4 (104 x 55 x 40 mm, retailer listing of Haltech's
+specification), so the CAD cannot identify the model either.
 
 The MT-07 OEM couplers (injectors, coils, crank and cam sensors, coolant temperature, stator, regulator/rectifier,
 gear position, neutral, starter relay) still use function names: their pin orders are marked "verify against

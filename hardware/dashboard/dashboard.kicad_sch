@@ -9221,7 +9221,7 @@
 				)
 			)
 		)
-		(property "Value" "2A hold 16V 1812 PTC"
+		(property "Value" "2.6A hold 16V 1812 PTC"
 			(at 66.04 38.76 90)
 			(effects
 				(font
@@ -9256,7 +9256,7 @@
 			(hide yes)
 			)
 		)
-		(property "MPN" "Littelfuse 1812L200/16DR"
+		(property "MPN" "Littelfuse 1812L260/16DR"
 			(at 66.04 35.56 90)
 			(effects
 				(font
@@ -9265,7 +9265,7 @@
 			(hide yes)
 			)
 		)
-		(property "Provenance" "2026 (Littelfuse 1812L datasheet: 2.0 A hold, 3.5 A trip, 16 V, 100 A)"
+		(property "Provenance" "2026 (Littelfuse 1812L260/16 product page, Active: 2.6 A hold, 5 A trip, 16 V, 100 A)"
 			(at 66.04 35.56 90)
 			(effects
 				(font

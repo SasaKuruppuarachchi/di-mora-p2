@@ -128,7 +128,9 @@ and rates all match that document. Two independent open-source implementations a
 rusEFI's Haltech dash emulation (`firmware/controllers/can/can_dash_haltech.cpp`) and the ColoradoStateFSAE
 `haltech-can` DBC. The check changed two things: `ThrottlePosition` is **unsigned** (it had been entered as
 signed), and `IgnAngleTrailing` (0x362 bytes 6-7) was **removed** because V2.35.0 does not define those bytes.
-The document gives neither the DLC (8 assumed) nor exact transmit periods (its Hz column is used).
+The document gives neither the DLC (8 assumed) nor exact transmit periods (its Hz column is used). Haltech's
+"Haltech CAN Protocol Specification" knowledge-base article (https://support.haltech.com/portal/en/kb/articles/haltech-can-protocol-specification,
+checked Dec 2026) confirms 1 Mbit/s, 11-bit IDs, big-endian data and inclusive byte ranges, but also gives no DLC.
 The data is big-endian (Motorola), so the DBC start bit is the MSB in sawtooth numbering. Pressures with offset
 -101.3 are gauge; `ManifoldPressure` and `BarometricPressure` are absolute; temperatures are sent in 0.1 K. The main board uses only `EngineSpeed`, `ThrottlePosition`,
 `OilPressure`, `Wideband1`, `BatteryVoltage` and the temperatures; everything on CAN0 is logged raw regardless,
