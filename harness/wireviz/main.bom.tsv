@@ -1,15 +1,15 @@
 Id	Description	Qty	Unit	Designators	MPN
-1	Cable, 2 wires, 2 x 20 AWG	0.9	m	W13	
-2	Cable, 2 wires, twisted, 2 x 12 AWG	2.2	m	W10, W11, W14	
-3	Cable, 2 wires, twisted, 2 x 14 AWG	0.9	m	W12	
-4	Cable, 2 wires, twisted, 2 x 16 AWG	2.2	m	W16, W17	
+1	Cable, 2 wires, 2 x 20 AWG	1.05	m	W13	
+2	Cable, 2 wires, twisted, 2 x 12 AWG	2.5	m	W10, W11, W14	
+3	Cable, 2 wires, twisted, 2 x 14 AWG	1.05	m	W12	
+4	Cable, 2 wires, twisted, 2 x 16 AWG	2.3	m	W16, W17	
 5	Cable, 2 wires, twisted, 2 x 18 AWG	0.9	m	W19	
 6	Cable, 2 wires, twisted, 2 x 20 AWG	1.25	m	W18	
-7	Cable, 3 wires, 3 x 14 AWG	1.05	m	W15	
-8	Cable, single wire, 1 x 10 AWG	0.35	m	W08	
+7	Cable, 3 wires, 3 x 14 AWG	1.1	m	W15	
+8	Cable, single wire, 1 x 10 AWG	0.45	m	W08	
 9	Cable, single wire, 1 x 20 AWG	3.05	m	W20, W21, W22	
 10	Cable, single wire, 1 x 6 AWG	3.7	m	W01, W02, W03, W04	
-11	Cable, single wire, 1 x 8 AWG	1.55	m	W05, W06, W07	
+11	Cable, single wire, 1 x 8 AWG	1.5	m	W05, W06, W07	
 12	Connector, Battery terminals, M6 ring lugs, 2 pins	1		BAT	Antigravity AG-801 (8-cell Li)
 13	Connector, Chassis bond, M6 welded tab on a floor tube, 1 pins	1		CHGND	
 14	Connector, Deutsch DT, DT06-12SB (plug, harness side), 12 pins	1		FB-B	DT06-12SB + W12S + 0462-201-16141

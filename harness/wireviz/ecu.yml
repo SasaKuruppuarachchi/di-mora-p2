@@ -46,7 +46,7 @@ metadata:
     OILT: OILT
     OILP: OILP
     XEA: EB
-    XEG: FW_C
+    XEG: FWX
     S_SGND: ENG
     S_5V: ENG
     S_IGN: IGN
@@ -114,7 +114,7 @@ metadata:
       route:
       - FB
       - EB
-      route_m: 0.095
+      route_m: 0.126
       fixed_length: false
       current_a: 2
       circuit: FB-A GND
@@ -123,7 +123,7 @@ metadata:
       - EB
       - IGN
       - WBC
-      route_m: 0.312
+      route_m: 0.367
       fixed_length: false
       current_a: 2
       circuit: FB-A GND
@@ -132,7 +132,7 @@ metadata:
       - FB
       - EB
       - WBC
-      route_m: 0.217
+      route_m: 0.303
       fixed_length: false
       current_a: 2.5
       circuit: F15 5 A
@@ -141,7 +141,7 @@ metadata:
       - FB
       - EB
       - IGN
-      route_m: 0.308
+      route_m: 0.394
       fixed_length: false
       current_a: 4
       circuit: F13 10 A
@@ -162,10 +162,10 @@ metadata:
       route:
       - IGN
       - EB
-      - FW_C
+      - FW
       - ENG_TOP
       - COIL1
-      route_m: 1.315
+      route_m: 1.445
       fixed_length: false
       current_a: 4
       circuit: F13 10 A
@@ -181,9 +181,9 @@ metadata:
       route:
       - FB
       - EB
-      - FW_C
+      - FW
       - ENG_TOP
-      route_m: 1.066
+      route_m: 1.122
       fixed_length: false
       current_a: 2
       circuit: F14 5 A
@@ -199,18 +199,18 @@ metadata:
       route:
       - ECU
       - EB
-      - FW_C
+      - FW
       - ENG
       - CRANK
-      route_m: 1.407
+      route_m: 1.437
       fixed_length: false
     E13:
       route:
       - ECU
       - EB
-      - FW_C
+      - FW
       - ENG
-      route_m: 0.928
+      route_m: 0.958
       fixed_length: false
     E14:
       route:
@@ -246,21 +246,22 @@ metadata:
       route:
       - EB
       - ECU
-      route_m: 0.167
+      route_m: 0.222
       fixed_length: false
     E20:
       route:
-      - FW_C
+      - FWX
+      - FW
       - EB
       - ECU
-      route_m: 0.544
+      route_m: 0.678
       fixed_length: false
     E21:
       route:
       - MCB
       - RF_R
       - EB
-      route_m: 0.593
+      route_m: 0.734
       fixed_length: false
     E22:
       route:
@@ -272,7 +273,7 @@ metadata:
       route:
       - EB
       - WBC
-      route_m: 0.122
+      route_m: 0.177
       fixed_length: false
     E24:
       route:
@@ -289,9 +290,9 @@ metadata:
       route:
       - WBC
       - EB
-      - FW_C
+      - FW
       - LAMBDA
-      route_m: 0.583
+      route_m: 0.693
       fixed_length: false
       current_a: 2.5
       circuit: F15 5 A (heater)
@@ -771,7 +772,7 @@ cables:
   E04:
     gauge: 18 AWG
     show_equiv: true
-    length: 0.45
+    length: 0.55
     colors:
     - BK
     - BK
@@ -782,7 +783,7 @@ cables:
   E28:
     gauge: 20 AWG
     show_equiv: true
-    length: 0.35
+    length: 0.45
     colors:
     - PK
     type: single wire
@@ -791,7 +792,7 @@ cables:
   E05:
     gauge: 18 AWG
     show_equiv: true
-    length: 0.45
+    length: 0.55
     colors:
     - PK
     type: single wire
@@ -820,7 +821,7 @@ cables:
   E07:
     gauge: 18 AWG
     show_equiv: true
-    length: 1.55
+    length: 1.7
     colors:
     - PK
     - WHRD
@@ -843,7 +844,7 @@ cables:
   E09:
     gauge: 20 AWG
     show_equiv: true
-    length: 1.3
+    length: 1.35
     colors:
     - PK
     - WHBU
@@ -865,7 +866,7 @@ cables:
   E11:
     gauge: 22 AWG
     show_equiv: true
-    length: 1.65
+    length: 1.7
     colors:
     - WH
     - BK
@@ -878,7 +879,7 @@ cables:
   E13:
     gauge: 22 AWG
     show_equiv: true
-    length: 1.15
+    length: 1.2
     colors:
     - VT
     - BN
@@ -959,7 +960,7 @@ cables:
   E19:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.3
+    length: 0.35
     colors:
     - WHTQ
     type: single wire
@@ -968,7 +969,7 @@ cables:
   E20:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.7
+    length: 0.85
     colors:
     - TQ
     - BN
@@ -979,7 +980,7 @@ cables:
   E21:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.8
+    length: 0.95
     colors:
     - GN
     - YE
@@ -1003,7 +1004,7 @@ cables:
   E23:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.25
+    length: 0.3
     colors:
     - GN
     - YE
@@ -1036,7 +1037,7 @@ cables:
   E26:
     gauge: 20 AWG
     show_equiv: true
-    length: 0.75
+    length: 0.9
     colors:
     - RD
     - YE

@@ -104,9 +104,9 @@ m.cable("W01", 6, ["RD"], ["BAT", "EB", "LVMS"], current=150, circuit="starter (
 m.wire("BAT", ["+"], "W01", "LVMS", ["IN"])
 m.cable("W02", 6, ["RD"], ["LVMS", "STR"], current=150, circuit="starter")
 m.wire("LVMS", ["OUT"], "W02", "STR", ["B"])
-m.cable("W03", 6, ["RD"], ["STR", "MH_R", "FW_R", "STARTER"], current=150, circuit="starter")
+m.cable("W03", 6, ["RD"], ["STR", "MH_R", "FW", "STARTER"], current=150, circuit="starter")
 m.wire("STR", ["M"], "W03", "STM", ["+"])
-m.cable("W04", 6, ["BK"], ["BAT", "EB", "FW_C", "ENG_GND"], current=150, circuit="starter return",
+m.cable("W04", 6, ["BK"], ["BAT", "EB", "FW", "ENG_GND"], current=150, circuit="starter return",
         notes="battery - to engine block: starter return")
 m.wire("BAT", ["-"], "W04", "ENG_GND", ["1"])
 m.cable("W05", 8, ["RD"], ["LVMS", "MF1"], current=40, circuit="MF1 50 A")
@@ -115,7 +115,7 @@ m.cable("W06", 8, ["RD"], ["MF1", "FB"], current=40, circuit="MF1 50 A")
 m.wire("MF1", ["OUT"], "W06", "FB_BPLUS", ["1"])
 m.cable("W07", 8, ["BK"], ["BAT", "FB"], current=40, circuit="MF1 50 A", notes="battery - to the star ground stud")
 m.wire("BAT", ["-"], "W07", "FB_GND", ["1"])
-m.cable("W08", 10, ["BK"], ["FB", "CHGND"], current=0, circuit="bond", notes="frame bond (no load current)")
+m.cable("W08", 10, ["BK"], ["FB", "EB", "CHGND"], current=0, circuit="bond", notes="frame bond (no load current)")
 m.wire("FB_GND", ["1"], "W08", "CHGND", ["1"])
 # power board
 m.cable("W10", 12, ["RD", "BK"], ["FB", "EB", "RF_R", "MCB"], current=25, circuit="F01 30 A",
@@ -137,15 +137,15 @@ m.connect(("PB_J5", [1, 2]), ("W13", [1, 2]), ("FB-B", [10, 11]))
 m.cable("W14", 12, ["RD", "BK"], ["REC", "FB"], current=25, circuit="F_ALT 30 A", type="2 wires, twisted")
 m.connect(("REC_DC", ["B+"]), ("W14", [1]), ("FB_ALTIN", ["1"]))
 m.connect(("REC_DC", ["B-"]), ("W14", [2]), ("FB_GND", ["1"]))
-m.cable("W15", 14, ["YE", "YE", "YE"], ["STATOR", "FW_C", "EB", "REC"], current=17, circuit="stator (unfused AC)",
+m.cable("W15", 14, ["YE", "YE", "YE"], ["STATOR", "FW", "EB", "REC"], current=17, circuit="stator (unfused AC)",
         notes="3-phase stator AC, ~30 A peak DC equivalent shared over 3 phases")
 m.wire("STATOR", ["U", "V", "W"], "W15", "REC_AC", ["U", "V", "W"])
 # engine-bay loads from FB-B
-m.cable("W16", 16, ["RD", "BK"], ["FB", "EB", "FW_C", "FPUMP"], current=5, circuit="F12 10 A", type="2 wires, twisted")
+m.cable("W16", 16, ["RD", "BK"], ["FB", "EB", "FW", "FPUMP"], current=5, circuit="F12 10 A", type="2 wires, twisted")
 m.connect(("FB-B", [1, 2]), ("W16", [1, 2]), ("FP", [1, 2]))
-m.cable("W17", 16, ["RD", "BK"], ["FB", "EB", "FW_R", "MH_R", "FAN"], current=8, circuit="F02 10 A", type="2 wires, twisted")
+m.cable("W17", 16, ["RD", "BK"], ["FB", "EB", "FW", "FAN"], current=8, circuit="F02 10 A", type="2 wires, twisted")
 m.connect(("FB-B", [3, 4]), ("W17", [1, 2]), ("FAN", [1, 2]))
-m.cable("W18", 20, ["RD", "BK"], ["FB", "EB", "FW_C", "BL"], current=0.5, circuit="F05 5 A", type="2 wires, twisted")
+m.cable("W18", 20, ["RD", "BK"], ["FB", "EB", "FW", "BL"], current=0.5, circuit="F05 5 A", type="2 wires, twisted")
 m.connect(("FB-B", [5, 6]), ("W18", [1, 2]), ("BL", [1, 2]))
 m.cable("W19", 18, ["PK", "BK"], ["FB", "EB", "STR"], current=3, circuit="F16 5 A", type="2 wires, twisted",
         notes="starter relay coil, switched by K4 (dash start button)")
@@ -238,7 +238,7 @@ e.conn("OILT", "Oil temperature (NTC)", [1, 2], ["OILT_SIG", "SENS_GND"], "OILT"
 e.conn("OILP", "Oil pressure 0-10 bar, 0.5-4.5 V", [1, 2, 3], ["SENS_5V", "OILP_SIG", "SENS_GND"], "OILP", subtype="DTM06-3S")
 e.conn("XEA", DTM, [1, 2], ["TPS1", "SPARE"], "EB", subtype="DTM04-2P (receptacle in chassis-front)",
        notes="TPS1 tap from the ETC throttle-body lead (ECU AVI pull-up OFF)")
-e.conn("XEG", DTM, [1, 2], ["IGNCUT", "SENS_GND"], "FW_C", subtype="DTM06-2S (receptacle in rear-gear)",
+e.conn("XEG", DTM, [1, 2], ["IGNCUT", "SENS_GND"], "FWX", subtype="DTM06-2S (receptacle in rear-gear)",
        notes="GCU J4 opto output: collector to the ECU flat-shift input (SPI4, B7), emitter to sensor ground")
 for s, lab, loc in [("S_SGND", "SENS_GND", "ENG"), ("S_5V", "SENS_5V", "ENG"), ("S_IGN", "IGN_12V", "IGN"), ("S_C0H", "CAN0_H", "EB"), ("S_C0L", "CAN0_L", "EB"),
                     ("S_C0H2", "CAN0_H", "WBC"), ("S_C0L2", "CAN0_L", "WBC"), ("S_GNDE", "GND", "EB")]:
@@ -279,7 +279,7 @@ e.cable("E29", 18, ["PK"], ["IGN"], fixed=0.15, labels=["IGN_12V"], current=0.5,
 e.connect(("S_IGN", [1]), ("E29", [1]), ("IGNR", ["+12V"]))
 e.cable("E06", 22, ["WHRD", "WHGN"], ["ECU", "IGN"], labels=["IGN1_TRIG", "IGN2_TRIG"])
 e.connect(("ECU", [EP["IGN1"], EP["IGN2"]]), ("E06", [1, 2]), ("IGNR", ["IN1", "IN2"]))
-e.cable("E07", 18, ["PK", "WHRD", "WHGN"], ["IGN", "EB", "FW_C", "ENG_TOP", "COIL1"], current=4, circuit="F13 10 A",
+e.cable("E07", 18, ["PK", "WHRD", "WHGN"], ["IGN", "EB", "FW", "ENG_TOP", "COIL1"], current=4, circuit="F13 10 A",
         labels=["IGN_12V", "COIL1_NEG", "COIL2_NEG"], notes="coil primaries; keep 100 mm away from sensor leads")
 e.connect(("S_IGN", [1]), ("E07", [1]), ("COIL1", ["+"]))
 e.connect(("IGNR", ["OUT1"]), ("E07", [2]), ("COIL1", ["-"]))
@@ -287,7 +287,7 @@ e.connect(("IGNR", ["OUT2"]), ("E07", [3]), ("COIL2", ["-"]))
 e.cable("E08", 18, ["PK"], ["COIL1", "COIL2"], fixed=0.25, labels=["IGN_12V"], current=2, circuit="F13 10 A")
 e.connect(("COIL1", ["+"]), ("E08", [1]), ("COIL2", ["+"]))
 # injectors
-e.cable("E09", 20, ["PK", "WHBU", "WHVT"], ["FB", "EB", "FW_C", "ENG_TOP"], labels=["INJ_12V", "INJ1", "INJ2"],
+e.cable("E09", 20, ["PK", "WHBU", "WHVT"], ["FB", "EB", "FW", "ENG_TOP"], labels=["INJ_12V", "INJ1", "INJ2"],
         current=2, circuit="F14 5 A")
 e.connect(("S_INJP", [1]), ("E09", [1]), ("INJ1", [1]))
 e.connect(("ECU", [EP["INJ1"]]), ("E09", [2]), ("INJ1", [2]))
@@ -295,14 +295,14 @@ e.connect(("ECU", [EP["INJ2"]]), ("E09", [3]), ("INJ2", [2]))
 e.cable("E10", 20, ["PK"], ["INJ1", "INJ2"], fixed=0.2, labels=["INJ_12V"], current=1, circuit="F14 5 A")
 e.connect(("INJ1", [1]), ("E10", [1]), ("INJ2", [1]))
 # triggers (shielded, shield to SGND at the ECU end only)
-e.cable("E11", 22, ["WH", "BK"], ["ECU", "EB", "FW_C", "ENG", "CRANK"], shield=True, twisted=True,
+e.cable("E11", 22, ["WH", "BK"], ["ECU", "EB", "FW", "ENG", "CRANK"], shield=True, twisted=True,
         type="2-core twisted, screened", labels=["CRANK_SIG", "CRANK_NEG"], notes="screen grounded at the ECU end only")
 e.connect(("ECU", [EP["TRIG"], EP["TRIG_NEG"]]), ("E11", [1, 2]), ("CRANK", [1, 2]))
 e.connect(("ECU", [EP["SGND_CRANK"]]), ("E11", ["s"]))
 # The MT-07 has no cam / cylinder identification sensor (the 2014 service manual lists none): the Haltech
 # home input B2 is unused and the tune runs crank-only (wasted spark, batch or semi-sequential injection).
 # analogue sensors via splices at the engine
-e.cable("E13", 22, ["VT", "BN", "WHOG", "WHYE", "WHBN", "WHGY", "WHPK"], ["ECU", "EB", "FW_C", "ENG"],
+e.cable("E13", 22, ["VT", "BN", "WHOG", "WHYE", "WHBN", "WHGY", "WHPK"], ["ECU", "EB", "FW", "ENG"],
         labels=["SENS_5V", "SENS_GND", "MAP_SIG", "OILP_SIG", "CLT_SIG", "IAT_SIG", "OILT_SIG"],
         notes="engine sensor trunk to the splice point at the front of the engine")
 e.connect(("ECU", [EP["5V_REF"]]), ("E13", [1]), ("S_5V", [1]))
@@ -328,7 +328,7 @@ for w13, ecu_pin, cab, wc, dest, dpin in [(3, "AVI_MAP", "E14", 2, "MAP", 2), (4
 # TPS tap and ignition cut
 e.cable("E19", 22, ["WHTQ"], ["EB", "ECU"], labels=["TPS1"])
 e.connect(("XEA", [1]), ("E19", [1]), ("ECU", [EP["AVI_TPS"]]))
-e.cable("E20", 22, ["TQ", "BN"], ["FW_C", "EB", "ECU"], labels=["IGNCUT", "SENS_GND"], twisted=True)
+e.cable("E20", 22, ["TQ", "BN"], ["FWX", "FW", "EB", "ECU"], labels=["IGNCUT", "SENS_GND"], twisted=True)
 e.connect(("XEG", [1, 2]), ("E20", [1, 2]), ("ECU", [EP["SPI_FLATSHIFT"], EP["SGND"]]))
 # CAN0: MB J1 -> ECU tap -> wideband tap -> terminator
 e.cable("E21", 22, ["GN", "YE"], ["MCB", "RF_R", "EB"], labels=["CAN0_L", "CAN0_H"], twisted=True,
@@ -350,7 +350,7 @@ e.connect(("S_C0L2", [1]), ("E25", [1]), ("TERM0", [2]))
 e.connect(("S_C0H2", [1]), ("E25", [2]), ("TERM0", [1]))
 e.terminations += [("CAN0", "main-control-board JP1"), ("CAN0", "TERM0")]
 # wideband sensor lead
-e.cable("E26", 20, ["RD", "YE", "WH", "GY", "GN", "BK"], ["WBC", "EB", "FW_C", "LAMBDA"], shield=True,
+e.cable("E26", 20, ["RD", "YE", "WH", "GY", "GN", "BK"], ["WBC", "EB", "FW", "LAMBDA"], shield=True,
         type="6-core screened (sensor extension)", labels=["LSU_IP", "LSU_VM", "LSU_H-", "LSU_H+", "LSU_IA", "LSU_UN"],
         current=2.5, circuit="F15 5 A (heater)", notes="screen to controller ground only. Keep away from coil leads")
 e.wire("WBC_S", ["IP", "VM", "H-", "H+", "IA", "UN"], "E26", "LSU", [1, 2, 3, 4, 5, 6])
@@ -432,7 +432,7 @@ c.conn("FSDF", "In-line fuse holder", ["IN", "OUT"], ["SDC_4", "SDC_SENSE"], "DA
        notes="protects the SDC sense tap (dash J4)")
 c.conn("XEA", DTM, [1, 2], ["TPS1", "SPARE"], "EB", subtype="DTM06-2S", notes="to the ECU harness (TPS tap)")
 XFW1 = ["CAN1_L", "CAN1_H", "GND", "12V_NODES", "PAD_UP", "PAD_DN", "NBTN", "CLUTCH_PAD", "+5V_SENS", "GND", "SHIELD", "SPARE"]
-c.conn("XFW1", DTM, list(range(1, 13)), XFW1, "FW_L", subtype="DTM06-12SA (firewall bulkhead, left)",
+c.conn("XFW1", DTM, list(range(1, 13)), XFW1, "FWX", subtype="DTM06-12SA (inline, engine side of the firewall grommet)",
        notes="CAN1 backbone + GCU paddle lines to the rear harness")
 CORNER = ["CAN1_L", "CAN1_H", "GND", "12V_NODES", "CAN1_L", "CAN1_H", "GND", "12V_NODES"]
 c.conn("XFL", DTM, list(range(1, 9)), CORNER, "XFL", subtype="DTM06-08SA (chassis side)",
@@ -454,7 +454,7 @@ c.cable("C12", route=["XFR", "XFL"], current=0.4, circuit="MB PTC 1.1 A", **CAN4
 c.wire("XFR", [5, 6, 7, 8], "C12", "XFL", [1, 2, 3, 4])
 c.cable("C13", route=["XFL", "RF_L"], current=0.3, circuit="MB PTC 1.1 A", **CAN4)
 c.wire("XFL", [5, 6, 7, 8], "C13", "T_ETC", [1, 2, 3, 4])
-c.cable("C14", route=["RF_L", "FW_L"], current=0.3, circuit="MB PTC 1.1 A", **CAN4)
+c.cable("C14", route=["RF_L", "BB_L", "FW", "FWX"], current=0.3, circuit="MB PTC 1.1 A", **CAN4)
 c.wire("T_ETC", [1, 2, 3, 4], "C14", "XFW1", [1, 2, 3, 4])
 # stubs (<= 0.3 m)
 c.cable("C15", 22, ["GN", "YE"], ["DASH_T", "DASH"], labels=["CAN1_L", "CAN1_H"], twisted=True, type="twisted pair (stub)",
@@ -477,27 +477,27 @@ c.cable("C20", 24, ["WH", "WHBK", "TQ", "TQ", "WHBU", "WHBN", "VT", "BK"], ["ETC
         labels=["RPWM", "LPWM", "R_EN", "L_EN", "R_IS", "L_IS", "+5V", "GND"], type="8-way flat/round, inside the ETC enclosure")
 c.wire("ETC_J5", list(range(1, 9)), "C20", "IBT_LOGIC", list(range(1, 9)))
 # throttle body: motor pair + sensor cable, through the firewall grommet
-c.cable("C21", 16, ["RD", "BK"], ["IBT", "RF_L", "FW_L", "ENG_TOP", "TB"], labels=["TB_MOTOR_P", "TB_MOTOR_N"], twisted=True,
+c.cable("C21", 16, ["RD", "BK"], ["IBT", "RF_L", "BB_L", "FW", "ENG_TOP", "TB"], labels=["TB_MOTOR_P", "TB_MOTOR_N"], twisted=True,
         current=4, circuit="F03 10 A", type="twisted pair 16 AWG", notes="DV-E5 motor; 4 A = holding against the spring near WOT (estimate)")
 c.connect(("IBT_PWR", ["M+", "M-"]), ("C21", [1, 2]), ("DVE5", [4, 1]))
 c.cable("C22", 22, ["VT", "WH", "WHBK", "BK"], ["ETC", "RF_L", "EB"], shield=True, type="4-core screened",
         labels=["+5V_SB", "TPS1", "TPS2", "GND"], notes="ETC J4 to the TPS tap tee; screen to ETC GND at the ETC end")
 c.wire("ETC_J4", [1, 2, 3, 4], "C22", "T_TPS", [1, 2, 3, 4])
 c.connect(("ETC_J4", [4]), ("C22", ["s"]))
-c.cable("C23", 22, ["VT", "WH", "WHBK", "BK"], ["EB", "FW_C", "ENG_TOP", "TB"], shield=True, type="4-core screened",
+c.cable("C23", 22, ["VT", "WH", "WHBK", "BK"], ["EB", "FW", "ENG_TOP", "TB"], shield=True, type="4-core screened",
         labels=["+5V_SB", "TPS1", "TPS2", "GND"], notes="tee to the DV-E5; screen to the tee GND, open at the throttle body")
 c.wire("T_TPS", [1, 2, 3, 4], "C23", "DVE5", [3, 5, 6, 2])
 c.connect(("T_TPS", [4]), ("C23", ["s"]))
 c.cable("C24", 22, ["WHTQ"], ["EB"], fixed=0.15, labels=["TPS1"])
 c.wire("T_TPS", [2], "C24", "XEA", [1])
 # pedal box
-c.cable("C25", 22, ["VT", "WH", "BK", "VT", "WHBK", "BK"], ["ETC", "RF_L", "PEDAL", "APPS"],
+c.cable("C25", 22, ["VT", "WH", "BK", "VT", "WHBK", "BK"], ["ETC", "RF_L", "FH_L", "PED_L", "PEDAL", "APPS"],
         labels=["+5V_SA", "APPS1", "GND", "+5V_SB", "APPS2", "GND"], shield=True, type="6-core screened",
         notes="two independent sensors: separate supplies and grounds (ETC J2)")
 c.connect(("ETC_J2", [1, 2, 3]), ("C25", [1, 2, 3]), ("APPS1", [1, 2, 3]))
 c.connect(("ETC_J2", [4, 5, 6]), ("C25", [4, 5, 6]), ("APPS2", [1, 2, 3]))
 c.connect(("ETC_J2", [3]), ("C25", ["s"]))
-c.cable("C26", 22, ["VT", "WHGN", "BK"], ["ETC", "RF_L", "PEDAL", "BSE"], labels=["+5V_SA", "BSE", "GND"], shield=True,
+c.cable("C26", 22, ["VT", "WHGN", "BK"], ["ETC", "RF_L", "FH_L", "PED_L", "PEDAL", "BSE"], labels=["+5V_SA", "BSE", "GND"], shield=True,
         type="3-core screened")
 c.connect(("ETC_J3", [1, 2, 3]), ("C26", [1, 2, 3]), ("BSE", [1, 2, 3]))
 c.connect(("ETC_J3", [3]), ("C26", ["s"]))
@@ -508,9 +508,9 @@ c.cable("C27", colors=["BU", "BUWH"], route=["FB", "EB", "RF_R", "FH_R", "FH_RU"
 c.connect(("FB-C", [1]), ("C27", [1]), ("ESTOP", ["11"]))
 c.cable("C28", colors=["BUWH"], route=["ESTOP", "DASH"], labels=["SDC_4"], **SDC)
 c.connect(("ESTOP", ["12"]), ("C28", [1]), ("S_SDC4", [1]))
-c.cable("C29", colors=["BUWH"], route=["DASH", "FH_RU", "FH_R", "PEDAL", "BOTS"], labels=["SDC_4"], **SDC)
+c.cable("C29", colors=["BUWH"], route=["DASH", "FH_RU", "FH_R", "PED_R", "PEDAL", "BOTS"], labels=["SDC_4"], **SDC)
 c.connect(("S_SDC4", [1]), ("C29", [1]), ("BOTS", [1]))
-c.cable("C30", colors=["BUWH"], route=["BOTS", "PEDAL", "RF_L", "ETC"], labels=["SDC_5"], **SDC)
+c.cable("C30", colors=["BUWH"], route=["BOTS", "PEDAL", "PED_L", "FH_L", "RF_L", "ETC"], labels=["SDC_5"], **SDC)
 c.connect(("BOTS", [2]), ("C30", [1]), ("ETC_J6", [1]))
 c.cable("C31", colors=["BUWH"], route=["ETC", "RF_L", "RF_R", "EB", "FB"], labels=["SDC_6"], **SDC)
 c.connect(("ETC_J6", [2]), ("C31", [1]), ("FB-C", [2]))
@@ -519,7 +519,7 @@ c.connect(("S_SDC4", [1]), ("C32", [1]), ("FSDF", ["IN"]))
 c.cable("C33", 22, ["TQ"], ["DASH"], fixed=0.15, labels=["SDC_SENSE"], notes="read-only tap; dash J4.2 (GND) not wired, the board grounds through J1")
 c.connect(("FSDF", ["OUT"]), ("C33", [1]), ("DASH_J4", [1]))
 # brake light switch and start button
-c.cable("C34", 20, ["RD", "RDWH"], ["FB", "EB", "RF_L", "PEDAL", "BLSW"], labels=["BL_FEED", "BL_RET"], current=0.5,
+c.cable("C34", 20, ["RD", "RDWH"], ["FB", "EB", "RF_L", "FH_L", "PED_L", "PEDAL", "BLSW"], labels=["BL_FEED", "BL_RET"], current=0.5,
         circuit="F05 5 A", type="2 wires, twisted")
 c.connect(("FB-C", [9, 10]), ("C34", [1, 2]), ("BLSW", [1, 2]))
 c.cable("C35", 20, ["PK", "PKWH"], ["FB", "EB", "RF_R", "FH_R", "FH_RU", "DASH"], labels=["START_FEED", "START_RET"],
@@ -530,7 +530,7 @@ c.cable("C36", 22, ["TQ", "TQ", "TQ", "WH", "VT", "BK", "TQ", "TQ", "TQ", "BK"],
         type="10-core screened", labels=["PAD_UP", "PAD_DN", "NBTN", "CLUTCH_PAD", "+5V_SENS", "GND", "WBTN_L", "WBTN_R", "WLED", "GND"])
 c.wire("XSW", list(range(1, 11)), "C36", "DASH_J2", list(range(1, 11)))
 c.connect(("XSW", [11]), ("C36", ["s"]))
-c.cable("C37", 22, ["TQ", "TQ", "TQ", "WH", "VT", "BK"], ["DASH", "FH_RU", "FH_R", "RF_R", "RF_L", "FW_L"], shield=True,
+c.cable("C37", 22, ["TQ", "TQ", "TQ", "WH", "VT", "BK"], ["DASH", "FH_RU", "FH_R", "RF_R", "RF_L", "BB_L", "FW", "FWX"], shield=True,
         type="6-core screened", labels=["PAD_UP", "PAD_DN", "NBTN", "CLUTCH_PAD", "+5V_SENS", "GND"],
         notes="dash J3 to the GCU (via XFW1), straight 1:1; screen to XFW1 pin 11, open at the dash")
 c.wire("DASH_J3", [1, 2, 3, 4, 5, 6], "C37", "XFW1", [5, 6, 7, 8, 9, 10])
@@ -591,7 +591,7 @@ r = Harness("rear-gear", "Rear DAQ / gear-shift harness",
 H["rear-gear"] = r
 r.conn("FB-D", "Deutsch DTP", [1, 2, 3, 4], ["BOOST_12V", "GND", "GCU_12V", "GND"], "FB",
        subtype="DTP06-4S (plug)", mpn="DTP06-4S + WP-4S + 0462-203-12141", board="fuse-relay-box", ref="FB-D")
-r.conn("XFW1", DTM, list(range(1, 13)), XFW1, "FW_L", subtype="DTM04-12PA (firewall bulkhead, left)")
+r.conn("XFW1", DTM, list(range(1, 13)), XFW1, "FWX", subtype="DTM04-12PA (inline, engine side of the firewall grommet)")
 r.conn("GCU_J1", MF, [1, 2, 3, 4], ["CAN_L", "CAN_H", "GND", "+12V_IN"], "GCU", subtype="43645-0400",
        mpn="43645-0400 + 43030-0001", board="gear-shift-controller", ref="J1")
 r.conn("GCU_J2", MF, [1, 2, 3, 4, 5, 6], ["PAD_UP", "PAD_DN", "NBTN", "CLUTCH_PAD", "+5V_SENS", "GND"], "GCU",
@@ -619,14 +619,14 @@ r.conn("GPLAD", "Gear position resistor ladder", ["1", "2", "3", "4", "5", "6", 
        notes="one 1 % 0.25 W resistor from each gear wire to GEAR_POS: 1st 649R, 2nd 1k54, 3rd 2k87, 4th 4k99, 5th 9k09, "
              "6th 19k6. With the GCU's 4k7 pull-up fitted and its 32k input divider, GEAR_POS/+5V_SENS reads 0.119, 0.238, "
              "0.359, 0.479, 0.601, 0.721 in gears 1-6 and 0.872 (open) in neutral and between gears")
-r.conn("XEG", DTM, [1, 2], ["IGNCUT", "SENS_GND"], "FW_C", subtype="DTM04-2P", notes="to the ECU harness")
+r.conn("XEG", DTM, [1, 2], ["IGNCUT", "SENS_GND"], "FWX", subtype="DTM04-2P", notes="to the ECU harness")
 r.conn("XRL", DTM, list(range(1, 9)), CORNER, "XRL", subtype="DTM06-08SA (chassis side)")
 r.conn("XRR", DTM, list(range(1, 9)), CORNER, "XRR", subtype="DTM06-08SA (chassis side)",
        notes="end of CAN1: pins 5-8 not populated (sealing plugs), RR wheel board JP fitted")
 tee(r, "T_GCU", "GCU")
 r.splice("S_GCU12", "GCU_12V", "GCU")
 r.splice("S_GCUG", "GND", "GCU")
-r.cable("R01", 12, ["RD", "BK"], ["FB", "EB", "FW_L", "BOOST"], labels=["BOOST_12V", "GND"], current=18, circuit="F04 25 A",
+r.cable("R01", 12, ["RD", "BK"], ["FB", "EB", "FW", "BOOST"], labels=["BOOST_12V", "GND"], current=18, circuit="F04 25 A",
         type="2 wires, twisted", notes="18 A rms during a hard shifting sequence (48 V x 4 A / 12 V / 0.9)")
 r.connect(("FB-D", [1, 2]), ("R01", [1, 2]), ("BST_IN", ["IN+", "IN-"]))
 r.cable("R02", 16, ["RDBK", "BK"], ["BOOST", "GCU"], labels=["+48V_IN", "PGND"], current=4, circuit="GCU F1 15 A",
@@ -636,14 +636,14 @@ r.cable("R03", 16, ["RDBK", "WHBK", "RDBK", "WHBK"], ["GCU", "GA"], labels=["+48
         current=3, circuit="GCU F1 15 A", type="4 wires, twisted in pairs (48V+UP, 48V+DN)",
         notes="12 A pulses; route away from CAN and sensor leads")
 r.wire("GCU_J6", [1, 2, 3, 4], "R03", "GA", [1, 2, 3, 4])
-r.cable("R04", 14, ["OG", "BK"], ["FB", "EB", "FW_L", "GCU"], labels=["GCU_12V", "GND"], current=0.5, circuit="F09 2 A",
+r.cable("R04", 14, ["OG", "BK"], ["FB", "EB", "FW", "GCU"], labels=["GCU_12V", "GND"], current=0.5, circuit="F09 2 A",
         type="2 wires, twisted", notes="14 AWG only because the DTP contact needs it; reduced to 20 AWG at the splices")
 r.connect(("FB-D", [3]), ("R04", [1]), ("S_GCU12", [1]))
 r.connect(("FB-D", [4]), ("R04", [2]), ("S_GCUG", [1]))
 r.cable("R05", 20, ["OG", "BK"], ["GCU"], fixed=0.15, labels=["GCU_12V", "GND"], current=0.5, circuit="F09 2 A")
 r.connect(("S_GCU12", [1]), ("R05", [1]), ("GCU_J1", [4]))
 r.connect(("S_GCUG", [1]), ("R05", [2]), ("GCU_J1", [3]))
-r.cable("R06", 22, ["WH", "TQ"], ["GCU", "FW_L", "GPOS"], shield=True, type="2-core screened",
+r.cable("R06", 22, ["WH", "TQ"], ["GCU", "GPOS"], shield=True, type="2-core screened",
         labels=["GEAR_POS", "NSW"], notes="GCU J3.1 (+5V_SENS) is not used: the switch grounds through the engine")
 r.connect(("GCU_J3", [2]), ("R06", [1]), ("GPLAD", ["OUT"]))
 r.connect(("GCU_J3", [4]), ("R06", [2]), ("GPOS", [1]))
@@ -651,16 +651,16 @@ r.connect(("GCU_J3", [3]), ("R06", ["s"]))
 r.cable("R06A", 22, ["PK", "WH", "GY", "OG", "WHRD", "YEWH"], ["GPOS"], fixed=0.1, type="6 x 22 AWG",
         labels=["GP1", "GP2", "GP3", "GP4", "GP5", "GP6"], notes="OEM switch coupler to the ladder")
 r.connect(("GPOS", [2, 3, 4, 5, 6, 7]), ("R06A", [1, 2, 3, 4, 5, 6]), ("GPLAD", ["1", "2", "3", "4", "5", "6"]))
-r.cable("R07", 22, ["TQ", "BN"], ["GCU", "FW_L", "FW_C"], labels=["IGNCUT", "SENS_GND"], twisted=True)
+r.cable("R07", 22, ["TQ", "BN"], ["GCU", "FWX"], labels=["IGNCUT", "SENS_GND"], twisted=True)
 r.connect(("GCU_J4", [1, 2]), ("R07", [1, 2]), ("XEG", [1, 2]))
-r.cable("R08", 22, ["TQ", "TQ", "TQ", "WH", "VT", "BK"], ["FW_L", "GCU"], shield=True, type="6-core screened",
+r.cable("R08", 22, ["TQ", "TQ", "TQ", "WH", "VT", "BK"], ["FWX", "GCU"], shield=True, type="6-core screened",
         labels=["PAD_UP", "PAD_DN", "NBTN", "CLUTCH_PAD", "+5V_SENS", "GND"])
 r.wire("XFW1", [5, 6, 7, 8, 9, 10], "R08", "GCU_J2", [1, 2, 3, 4, 5, 6])
 r.connect(("XFW1", [11]), ("R08", ["s"]))
 # CAN1 rear: XFW1 -> GCU tee -> RL -> RR (end)
-r.cable("R10", route=["FW_L", "GCU"], current=0.2, circuit="MB PTC 1.1 A", **CAN4)
+r.cable("R10", route=["FWX", "GCU"], current=0.2, circuit="MB PTC 1.1 A", **CAN4)
 r.wire("XFW1", [1, 2, 3, 4], "R10", "T_GCU", [1, 2, 3, 4])
-r.cable("R11", route=["GCU", "FW_L", "XRL"], current=0.2, circuit="MB PTC 1.1 A", **CAN4)
+r.cable("R11", route=["GCU", "XRL"], current=0.2, circuit="MB PTC 1.1 A", **CAN4)
 r.wire("T_GCU", [1, 2, 3, 4], "R11", "XRL", [1, 2, 3, 4])
 r.cable("R12", 22, ["GN", "YE"], ["GCU"], fixed=0.15, labels=["CAN1_L", "CAN1_H"], twisted=True, type="twisted pair (stub)")
 r.wire("T_GCU", [1, 2], "R12", "GCU_J1", [1, 2])

@@ -18,6 +18,7 @@ Racing, 2018.
 | System diagrams (SVG, PDF, PNG) | [`schematic/1-power-distribution`](schematic/1-power-distribution.svg), [`2-shutdown-circuit`](schematic/2-shutdown-circuit.svg), [`3-can-topology`](schematic/3-can-topology.svg) |
 | Harness drawings + per-harness BOM (WireViz 0.4.1) | [`wireviz/`](wireviz/): `<harness>.yml` (input), `.svg`/`.png` (drawing), `.bom.tsv`, `.html` |
 | Routing on the car (top + side view) | [`img/harness-routing.svg`](img/harness-routing.svg) |
+| 3D model in the car CAD (SolidCraft design, STEP, GLB) | [`../cad/harness/`](../cad/harness/), see [3D model](#3d-model) |
 | Consolidated BOM | [`bom/harness-bom.tsv`](bom/harness-bom.tsv) |
 | Wire gauge calculation, branch lengths | [`calc/wire-gauge.tsv`](calc/wire-gauge.tsv), [`calc/branch-lengths.tsv`](calc/branch-lengths.tsv) |
 | Fuse/relay box as a "board" | [`fuse-relay-box/connectors.yaml`](fuse-relay-box/connectors.yaml) |
@@ -39,11 +40,11 @@ shared stud.
 
 | Harness | Location | Connectors | Cables | Wires | Wire length m |
 |---|---|---|---|---|---|
-| [`main`](wireviz/main.svg) | electronics bay (under the seat) and engine bay | 26 | 21 | 32 | 28.5 |
-| [`ecu`](wireviz/ecu.svg) | electronics bay, through the firewall grommet at the main hoop, engine bay | 35 | 29 | 66 | 47.9 |
-| [`chassis-front`](wireviz/chassis-front.svg) | cockpit floor, front-hoop side tube, pedal box, dash | 34 | 29 | 96 | 90.2 |
+| [`main`](wireviz/main.svg) | electronics bay (under the seat) and engine bay | 26 | 21 | 32 | 30.1 |
+| [`ecu`](wireviz/ecu.svg) | electronics bay, through the firewall grommet at the main hoop, engine bay | 36 | 31 | 66 | 45.1 |
+| [`chassis-front`](wireviz/chassis-front.svg) | cockpit floor, front-hoop side tube, pedal box, dash | 34 | 29 | 96 | 91.6 |
 | [`steering-wheel`](wireviz/steering-wheel.svg) | steering wheel and column | 10 | 3 | 18 | 7.2 |
-| [`rear-gear`](wireviz/rear-gear.svg) | engine bay left side, main-hoop bracing, rear suspension box | 19 | 12 | 38 | 26.1 |
+| [`rear-gear`](wireviz/rear-gear.svg) | engine bay left side, main-hoop bracing, rear suspension box | 19 | 13 | 42 | 26.4 |
 | [`corner-fl`](wireviz/corner-fl.svg) | FL upright and wishbones | 11 | 6 | 23 | 13.1 |
 | [`corner-fr`](wireviz/corner-fr.svg) | FR upright and wishbones | 11 | 6 | 23 | 13.1 |
 | [`corner-rl`](wireviz/corner-rl.svg) | RL upright and wishbones | 11 | 6 | 23 | 13.1 |
@@ -56,11 +57,18 @@ shared stud.
 | FB-C | DT04-12PC / DT06-12SC | fuse box - `chassis-front` | shutdown circuit (front part), ETC logic, IBT-2 power, dash power, brake-light switch, start button |
 | FB-D | DTP04-4P / DTP06-4S | fuse box - `rear-gear` | 12->48 V boost input (25 A), GCU logic 12 V |
 | S1-S6 | M5/M6 studs | fuse box - `main`, `ecu` | B+MAIN, star ground, power board J1/J2/J3, rectifier |
-| XFW1 | DTM 12, firewall bulkhead (left) | `chassis-front` - `rear-gear` | CAN1 backbone (4 wires), GCU paddle lines (dash J3 -> GCU J2), screen |
+| XFW1 | DTM 12, inline just behind the firewall grommet (engine side) | `chassis-front` - `rear-gear` | CAN1 backbone (4 wires), GCU paddle lines (dash J3 -> GCU J2), screen |
 | XFL, XFR, XRL, XRR | DTM 8 | chassis harness - `corner-xx` | CAN1 in (1-4) and back out (5-8) through the wheel board |
 | XSW | DTM 12 at the column | `chassis-front` - `steering-wheel` | wheel lines = dash J2 pinout, pin 11 screen |
 | XEA | DTM 2 | `chassis-front` - `ecu` | TPS1 tap for the ECU |
-| XEG | DTM 2 | `rear-gear` - `ecu` | GCU ignition-cut opto (collector, emitter) |
+| XEG | DTM 2, inline just behind the firewall grommet (engine side) | `rear-gear` - `ecu` | GCU ignition-cut opto (collector, emitter) |
+
+**One hole in the firewall.** Every cable between the driver cell and the engine bay (18 cables in four looms:
+`main`, `ecu`, `chassis-front`, `rear-gear`) passes through a single rubber grommet in the firewall on the car's
+centreline just above the floor tube (route node `FW`). The grommet's bore is sized to the four looms packed 2 x 2
+(about 35 mm, so a 37 mm hole in the panel and a 45 mm grommet flange). The two inline connectors that cross from the
+cockpit side to the engine side (XFW1, XEG) sit just behind the grommet (`FWX`), so no connector has to pass
+through the panel and the panel has no bulkhead cut-outs.
 
 ## Power distribution
 
@@ -168,7 +176,7 @@ edition you build to):
   stub. If the ECU or the wideband has termination switched on, remove TERM0 (measure 60 R between CANH and CANL
   with power off).
 * **CAN1** (500 kbit/s): one linear backbone of 2 twisted pairs (CAN_L/CAN_H and GND/12V_NODES): main board J2
-  (end, 120 R on JP2) -> dash tee -> FR -> FL -> ETC tee -> firewall XFW1 -> GCU tee -> RL -> RR (end, 120 R jumper
+  (end, 120 R on JP2) -> dash tee -> FR -> FL -> ETC tee -> XFW1 (through the firewall grommet) -> GCU tee -> RL -> RR (end, 120 R jumper
   on the RR wheel board). The wheel boards are daisy-chained through their J1/J2 (the bus goes out to the upright
   and back through the DTM-8 corner connector), so they add no stubs. Stubs: dash 0.30 m, ETC 0.25 m, GCU 0.15 m.
   Total backbone about 10 m including the corner loops.
@@ -359,12 +367,70 @@ CAD (suspension, sensors, fuel tank, radiator, switches, boost module) are place
 [`tools/geometry.py`](tools/geometry.py)); the uprights use a 1525 mm wheelbase (front axle at the front
 suspension box, rear axle at the differential) and 1200/1160 mm track.
 
-Each cable has a route through these points and through route nodes on the frame tubes (floor rails, front-hoop
-side tube, firewall at the main hoop). Cut length = **1.10 x sum of Manhattan segment lengths + 0.10 m**, rounded
+Each cable has a route through these points and through route nodes along the frame (the electronics bay over
+the boxes, the floor rails, the front-hoop side tube, past the pedal-tray crossmember, and the one firewall grommet
+at the main hoop). The route nodes were checked in 3D against the car (see [3D model](#3d-model)) and moved where a
+straight run would have passed through a part. Cut length = **1.10 x sum of Manhattan segment lengths + 0.10 m**, rounded
 up to 50 mm: Manhattan because harnesses follow the orthogonal frame tubes, +10 % for bends and service loops,
 +2 x 50 mm for breakouts. A few lengths are fixed (stubs, jumpers inside enclosures, the coiled steering-wheel
 lead). Expect +-15 %; check on the car with a string before cutting. Total copper: about 250 m of wire in 120
 cables.
+
+## 3D model
+
+![Harness in the car CAD](../cad/renders/harness_iso.png)
+
+| Firewall from the engine side, sectioned just behind it: one grommet, four looms | Side view through the main hoop |
+|---|---|
+| ![Firewall grommet](../cad/renders/harness_firewall_grommet.png) | ![Firewall side view](../cad/renders/harness_firewall_side.png) |
+
+The harness is modelled in SolidCraft in the frame of the car's STEP (`cad/step`), from the same routes the cut
+lengths come from. [`tools/harness3d.py`](tools/harness3d.py) writes one SolidCraft batch per harness, plus one for
+the firewall, to [`../cad/harness/batch/`](../cad/harness/batch/). Each harness becomes a component with:
+
+* a **3D sketch** (`Route <harness>`) holding one fixed 3D line per bundle segment (0 degrees of freedom);
+* a **pipe** along each line, its diameter the bundle OD of every cable on that segment;
+* a sphere at every junction and bend, and a **box per connector**. Connectors that plug into a part (battery,
+  fuse box, ECU, MCB, ETC, igniter, wideband, rectifier, coils, gear controller, dash, gear actuator) sit on that
+  part's face with the cable leaving along the face normal. The others sit at their location, turned along their
+  cable. A short breakout pipe joins each connector that is offset from its bundle's end.
+
+The firewall component is a 1 mm aluminium panel on the engine side of the main hoop. It runs from the floor tube up
+to Z 1055, under the gear controller (on the hoop) and the seat back (which crosses the hoop plane higher up). It has
+one hole and the grommet. Outputs:
+
+| File | What |
+|---|---|
+| [`../cad/harness/DI-MORA_P2_harness.sc`](../cad/harness/DI-MORA_P2_harness.sc) | SolidCraft design: firewall + nine harness components with their route sketches and features |
+| [`../cad/step/DI-MORA_P2_harness.step`](../cad/step/DI-MORA_P2_harness.step) | the same solids as STEP AP242, mm, car frame (427 bodies) |
+| [`../cad/mesh/DI-MORA_P2_harness.glb`](../cad/mesh/DI-MORA_P2_harness.glb), [`DI-MORA_P2_exact_with_harness.glb`](../cad/mesh/DI-MORA_P2_exact_with_harness.glb) | light meshes for the web viewer, the second with the car ([`../cad/scripts/harness_glb.py`](../cad/scripts/harness_glb.py)) |
+| [`calc/harness-3d.tsv`](calc/harness-3d.tsv) | per cable: 3D path length, Manhattan length, cut length; every cut length covers 1.1 x the 3D path + 0.1 m |
+
+To put the harness into the car in SolidCraft: open `cad/step/DI-MORA_P2_Chassis_ColumnMount.step` (unzipped), then
+either insert `DI-MORA_P2_harness.sc` (`component.insert_design`) or run the batch files in order
+(`00-firewall.json` first). Regenerate the batches with `python3 -I harness/tools/harness3d.py` after any change to
+`defs.py` or `geometry.py`.
+
+**Checked in SolidCraft** (car + harness, `inspect.interference`, every harness body against every car body):
+
+* All 427 bodies present and closed, and each one's volume equals the value computed from the batch (total 1 897 270
+  mm³). Every route sketch solves to 0 degrees of freedom.
+* The firewall touches nothing but the hoop tubes it is fixed to (edge contact, under 40 mm³). The four looms pass
+  through the grommet bore without touching the panel.
+* No bundle passes through the battery box, fuse box, MCB, ETC, ECU, igniter, wideband, rectifier or gear
+  controller. Their connector bodies overlap the part they plug into, which is intended.
+* What is left is expected or harmless. Connectors and leads sit inside the pedal box (the APPS, BSE, BOTS and
+  brake-light switch are mounted there) and inside the steering wheel (its harness runs inside the wheel). The column
+  lead C36 passes through the dash mounting plate and its outer shell, which needs a grommeted hole. Bundles touch
+  frame tubes and the seat shell at a few points (each under 500 mm³). On the car they are clipped to those tubes or
+  run under the seat. The largest such contacts are R03 (gear actuator -> GCU) against the left main-hoop brace, and
+  W01 (battery -> LVMS) against the right side tube. Both need a P-clip standoff, decided at the fit check.
+
+**Assumptions** (the 2018 team never modelled the harness): segments are straight between route points; looms of
+different harnesses that share route points are drawn side by side (offset per harness, the order of the top view);
+wire ODs are SAE J1128 TXL (GXL 8 AWG, SGX 6 AWG); jacketed and screened cables, loom OD = 1.2 x sqrt(sum OD²) +
+0.6 mm heat-shrink; connector bodies are generic boxes sized from the pin count, not the real housings. The sensor,
+upright and fuel-pump positions are the same estimates as the lengths use (`EST` in `tools/geometry.py`).
 
 ## Bill of materials
 
@@ -467,6 +533,8 @@ These are resolved in the harness as stated, but differ from wording in another 
 | Wire gauges, colours, ampacity table | 2026 | `tools/build.py` |
 | Haltech Elite 1500 pin numbers | 2026, from Haltech documents | Haltech "Elite 1500 Wiring Diagram" rev 3 (2015); user-definable I/O allocation is a 2026 choice |
 | Wideband CAN connector pins (DTM-4: 1 +12 V, 2 GND, 3 CAN H, 4 CAN L) | 2026, from Haltech documents | Haltech DTM-4 CAN port pinout (Elite CAN Communications sheet v1.0); WB1 model itself assumed |
+| One firewall pass-through (grommet on the centreline above the floor tube), firewall panel outline and height | 2026 | design; the 2018 CAD has no firewall panel |
+| 3D harness model: straight runs between route points, bundle ODs, generic connector bodies | 2026 | `tools/harness3d.py` |
 | Igniter pin numbers | **not given** | igniter model unknown (the CAD part is a placeholder box) |
 | MT-07 crank sensor, gear position switch, injectors, coils, coolant sensor, stator, regulator, starter relay | OEM, checked 2026 | Yamaha MT07A 2014 service manual, chapter 8 (pp. 8-1, 8-7, 8-13, 8-33, 8-134 to 8-141) |
 | LSU 4.9, DV-E5, IBT-2 pin orders | 2026, to verify | Bosch data / 2018 ETC P3 order / IBT-2 module header |

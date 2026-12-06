@@ -37,7 +37,7 @@ metadata:
     - wheel-sensor-board RR JP
   connector_locations:
     FB-D: FB
-    XFW1: FW_L
+    XFW1: FWX
     GCU_J1: GCU
     GCU_J2: GCU
     GCU_J3: GCU
@@ -49,7 +49,7 @@ metadata:
     GA: GA
     GPOS: GPOS
     GPLAD: GPOS
-    XEG: FW_C
+    XEG: FWX
     XRL: XRL
     XRR: XRR
     T_GCU: GCU
@@ -60,9 +60,9 @@ metadata:
       route:
       - FB
       - EB
-      - FW_L
+      - FW
       - BOOST
-      route_m: 1.027
+      route_m: 1.041
       fixed_length: false
       current_a: 18
       circuit: F04 25 A
@@ -70,7 +70,7 @@ metadata:
       route:
       - BOOST
       - GCU
-      route_m: 0.187
+      route_m: 0.139
       fixed_length: false
       current_a: 4
       circuit: GCU F1 15 A
@@ -86,9 +86,9 @@ metadata:
       route:
       - FB
       - EB
-      - FW_L
+      - FW
       - GCU
-      route_m: 1.102
+      route_m: 1.108
       fixed_length: false
       current_a: 0.5
       circuit: F09 2 A
@@ -102,9 +102,8 @@ metadata:
     R06:
       route:
       - GCU
-      - FW_L
       - GPOS
-      route_m: 0.815
+      route_m: 0.599
       fixed_length: false
     R06A:
       route:
@@ -114,30 +113,28 @@ metadata:
     R07:
       route:
       - GCU
-      - FW_L
-      - FW_C
-      route_m: 0.63
+      - FWX
+      route_m: 0.558
       fixed_length: false
     R08:
       route:
-      - FW_L
+      - FWX
       - GCU
-      route_m: 0.351
+      route_m: 0.558
       fixed_length: false
     R10:
       route:
-      - FW_L
+      - FWX
       - GCU
-      route_m: 0.351
+      route_m: 0.558
       fixed_length: false
       current_a: 0.2
       circuit: MB PTC 1.1 A
     R11:
       route:
       - GCU
-      - FW_L
       - XRL
-      route_m: 0.907
+      route_m: 0.851
       fixed_length: false
       current_a: 0.2
       circuit: MB PTC 1.1 A
@@ -206,7 +203,7 @@ connectors:
     - GND
     - SHIELD
     - SPARE
-    subtype: "DTM04-12PA (firewall bulkhead, left)"
+    subtype: "DTM04-12PA (inline, engine side of the firewall grommet)"
   GCU_J1:
     type: Molex Micro-Fit 3.0
     pins:
@@ -455,7 +452,7 @@ cables:
   R02:
     gauge: 16 AWG
     show_equiv: true
-    length: 0.35
+    length: 0.3
     colors:
     - RDBK
     - BK
@@ -506,7 +503,7 @@ cables:
   R06:
     gauge: 22 AWG
     show_equiv: true
-    length: 1.0
+    length: 0.8
     colors:
     - WH
     - TQ
@@ -539,7 +536,7 @@ cables:
   R07:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.8
+    length: 0.75
     colors:
     - TQ
     - BN
@@ -550,7 +547,7 @@ cables:
   R08:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.5
+    length: 0.75
     colors:
     - TQ
     - TQ
@@ -570,7 +567,7 @@ cables:
   R10:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.5
+    length: 0.75
     colors:
     - GN
     - YE
@@ -585,7 +582,7 @@ cables:
   R11:
     gauge: 22 AWG
     show_equiv: true
-    length: 1.1
+    length: 1.05
     colors:
     - GN
     - YE
