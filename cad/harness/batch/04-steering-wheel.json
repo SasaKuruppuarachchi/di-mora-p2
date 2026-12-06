@@ -1,0 +1,520 @@
+{
+ "commands": [
+  {
+   "command": "component.activate",
+   "params": {
+    "component": 0
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Harness steering-wheel",
+    "activate": true
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Route steering-wheel"
+   }
+  },
+  {
+   "command": "sketch.options",
+   "params": {
+    "sketch_3d": true,
+    "show_points": false
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      231.5,
+      -2251.0,
+      1159
+     ],
+     [
+      380,
+      -2251,
+      1159
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      264.5,
+      -2251.0,
+      1159
+     ],
+     [
+      380,
+      -2251,
+      1159
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      297.5,
+      -2251.0,
+      1159
+     ],
+     [
+      380,
+      -2251,
+      1159
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      330.5,
+      -2251.0,
+      1159
+     ],
+     [
+      380,
+      -2251,
+      1159
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      363.5,
+      -2251.0,
+      1159
+     ],
+     [
+      380,
+      -2251,
+      1159
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      396.5,
+      -2251.0,
+      1159
+     ],
+     [
+      380,
+      -2251,
+      1159
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      429.5,
+      -2251.0,
+      1159
+     ],
+     [
+      380,
+      -2251,
+      1159
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      462.5,
+      -2251.0,
+      1159
+     ],
+     [
+      380,
+      -2251,
+      1159
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      495.5,
+      -2251.0,
+      1159
+     ],
+     [
+      380,
+      -2251,
+      1159
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      528.5,
+      -2251.0,
+      1159
+     ],
+     [
+      380,
+      -2251,
+      1159
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "w1",
+     "w2",
+     "w3",
+     "w4",
+     "w5",
+     "w6",
+     "w7",
+     "w8",
+     "w9",
+     "w10"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route steering-wheel",
+    "path": [
+     "w1"
+    ],
+    "diameter": 8.49,
+    "name": "Bundle steering-wheel CLP breakout",
+    "body_name": "steering-wheel CLP breakout OD8.5"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route steering-wheel",
+    "path": [
+     "w2"
+    ],
+    "diameter": 8.29,
+    "name": "Bundle steering-wheel NB breakout",
+    "body_name": "steering-wheel NB breakout OD8.3"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route steering-wheel",
+    "path": [
+     "w3"
+    ],
+    "diameter": 8.29,
+    "name": "Bundle steering-wheel PADD breakout",
+    "body_name": "steering-wheel PADD breakout OD8.3"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route steering-wheel",
+    "path": [
+     "w4"
+    ],
+    "diameter": 8.29,
+    "name": "Bundle steering-wheel PADU breakout",
+    "body_name": "steering-wheel PADU breakout OD8.3"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route steering-wheel",
+    "path": [
+     "w5"
+    ],
+    "diameter": 7.87,
+    "name": "Bundle steering-wheel S_SW5V breakout",
+    "body_name": "steering-wheel S_SW5V breakout OD7.9"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route steering-wheel",
+    "path": [
+     "w6"
+    ],
+    "diameter": 8.29,
+    "name": "Bundle steering-wheel S_SWGND breakout",
+    "body_name": "steering-wheel S_SWGND breakout OD8.3"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route steering-wheel",
+    "path": [
+     "w7"
+    ],
+    "diameter": 8.29,
+    "name": "Bundle steering-wheel WBL breakout",
+    "body_name": "steering-wheel WBL breakout OD8.3"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route steering-wheel",
+    "path": [
+     "w8"
+    ],
+    "diameter": 8.29,
+    "name": "Bundle steering-wheel WBR breakout",
+    "body_name": "steering-wheel WBR breakout OD8.3"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route steering-wheel",
+    "path": [
+     "w9"
+    ],
+    "diameter": 7.87,
+    "name": "Bundle steering-wheel WLD breakout",
+    "body_name": "steering-wheel WLD breakout OD7.9"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route steering-wheel",
+    "path": [
+     "w10"
+    ],
+    "diameter": 5.37,
+    "name": "Bundle steering-wheel XSW breakout",
+    "body_name": "steering-wheel XSW breakout OD5.4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 18,
+    "width": 11.0,
+    "height": 22.0,
+    "center": [
+     231.5,
+     -2251.0,
+     1159
+    ],
+    "name": "Connector steering-wheel CLP",
+    "body_name": "steering-wheel CLP Hand-clutch paddle pot (3 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 11.0,
+    "height": 22.0,
+    "center": [
+     264.5,
+     -2251.0,
+     1159
+    ],
+    "name": "Connector steering-wheel NB",
+    "body_name": "steering-wheel NB Neutral button (PB-2P-MPBS) (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 11.0,
+    "height": 22.0,
+    "center": [
+     297.5,
+     -2251.0,
+     1159
+    ],
+    "name": "Connector steering-wheel PADD",
+    "body_name": "steering-wheel PADD Downshift paddle micro-switch (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 11.0,
+    "height": 22.0,
+    "center": [
+     330.5,
+     -2251.0,
+     1159
+    ],
+    "name": "Connector steering-wheel PADU",
+    "body_name": "steering-wheel PADU Upshift paddle micro-switch (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 10.87,
+    "width": 10.87,
+    "height": 30.0,
+    "center": [
+     363.5,
+     -2251.0,
+     1159
+    ],
+    "name": "Connector steering-wheel S_SW5V",
+    "body_name": "steering-wheel S_SW5V Splice (1 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 11.29,
+    "width": 11.29,
+    "height": 30.0,
+    "center": [
+     396.5,
+     -2251.0,
+     1159
+    ],
+    "name": "Connector steering-wheel S_SWGND",
+    "body_name": "steering-wheel S_SWGND Splice (1 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 11.0,
+    "height": 22.0,
+    "center": [
+     429.5,
+     -2251.0,
+     1159
+    ],
+    "name": "Connector steering-wheel WBL",
+    "body_name": "steering-wheel WBL Wheel button left (PB-2P-MPBS) (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 11.0,
+    "height": 22.0,
+    "center": [
+     462.5,
+     -2251.0,
+     1159
+    ],
+    "name": "Connector steering-wheel WBR",
+    "body_name": "steering-wheel WBR Wheel button right (IC184) (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 11.0,
+    "height": 22.0,
+    "center": [
+     495.5,
+     -2251.0,
+     1159
+    ],
+    "name": "Connector steering-wheel WLD",
+    "body_name": "steering-wheel WLD Wheel indicator LED + resistor (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 30,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     528.5,
+     -2251.0,
+     1159
+    ],
+    "name": "Connector steering-wheel XSW",
+    "body_name": "steering-wheel XSW Deutsch DTM (12 pins)"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "components": [
+     "Harness steering-wheel"
+    ],
+    "color": "#9467bd"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "steering-wheel CLP Hand-clutch paddle pot (3 pins)",
+     "steering-wheel NB Neutral button (PB-2P-MPBS) (2 pins)",
+     "steering-wheel PADD Downshift paddle micro-switch (2 pins)",
+     "steering-wheel PADU Upshift paddle micro-switch (2 pins)",
+     "steering-wheel S_SW5V Splice (1 pins)",
+     "steering-wheel S_SWGND Splice (1 pins)",
+     "steering-wheel WBL Wheel button left (PB-2P-MPBS) (2 pins)",
+     "steering-wheel WBR Wheel button right (IC184) (2 pins)",
+     "steering-wheel WLD Wheel indicator LED + resistor (2 pins)",
+     "steering-wheel XSW Deutsch DTM (12 pins)"
+    ],
+    "color": "#2b2b2b"
+   }
+  }
+ ]
+}

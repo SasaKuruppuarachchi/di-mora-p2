@@ -62,9 +62,9 @@ EST = {
     "BL": (381, -1500, 1300),       # brake light on the main-hoop bracing, centreline
     "LVMS": (50, -1560, 950), "SDB_SIDE": (50, -1560, 1100),   # right side of the main hoop
     "STR": (90, -1600, 900),        # starter relay next to the master switch
-    "MF1": (200, -1800, 760),       # main fuse on the fuse box side
+    "MF1": (200, -1795, 800),       # main fuse on a bracket behind the fuse box, above its top
     "INERTIA": (200, -1950, 740),
-    "BOOST": (640, -1580, 1000),    # 12->48 V boost module next to the GCU
+    "BOOST": (640, -1460, 1000),    # 12->48 V boost module next to the GCU (engine side of the firewall)
     "IBT": (536, -2110, 790),       # IBT-2 module beside the ETC box
     "CHGND": (330, -1900, 711),     # chassis bond point on the floor tube under the fuse box
     "TERM0": (300, -1930, 760),
@@ -86,15 +86,25 @@ for c in ("FL", "FR", "RL", "RR"):
 
 # --- route nodes (harness runs along these frame tubes) -----------------------------------
 NODES = {
-    "EB": (330, -1850, 760),        # electronics bay (under the seat, ahead of the main hoop)
-    "RF_R": (175, -2168, 760), "RF_L": (590, -2187, 760),   # floor rails at the MCB / ETC
-    "FH_R": (150, -2330, 800), "FH_RU": (150, -2330, 1160), # front-hoop side tube, right
+    # electronics bay (under the seat, ahead of the main hoop); the harness runs over the boxes
+    # (tops Z 736-803, battery 831) on standoffs at Z 815, clear of every box in the 3D model
+    "EB": (330, -1850, 815),
+    "RF_R": (175, -2245, 815), "RF_L": (590, -2245, 815),   # floor rails, crossing just ahead of the MCB / ETC
+    "BB_L": (600, -1650, 815),      # left floor rail behind the battery box, on the way to the firewall grommet
+    "FH_R": (205, -2320, 845), "FH_RU": (205, -2320, 1160), # inboard of the front-hoop side tube, right,
+    # above the hoop's bottom cross tube (top Z 818)
+    # to the pedal box: over the front-hoop bottom tube (left) and ahead of the pedal-tray crossmember
+    # (Z 793-838) on either side of the steering rack (X 269-494, Z 803-875)
+    "FH_L": (560, -2343, 840), "PED_L": (560, -2700, 850), "PED_R": (200, -2700, 850),
     "COL": (381, -2290, 1120),      # column bracket under the dash
     "DASH_T": (300, -2320, 1170),   # CAN1 tee behind the dash
-    "PEDAL": (380, -2800, 800),
-    "FW_R": (160, -1524, 820), "FW_L": (600, -1524, 820), "FW_C": (381, -1524, 760),  # main-hoop firewall
+    "PEDAL": (380, -2800, 870),     # over the pedal-tray crossmember (top Z 838)
+    # the firewall (main-hoop plane, Y -1524) has ONE pass-through: a grommet on the centreline just
+    # above the floor tubes. Every cable between the driver cell and the engine bay goes through it.
+    "FW": (381, -1524, 800),
+    "FWX": (381, -1480, 820),       # inline DTM connectors (XFW1, XEG) on the engine side of the grommet
     "MH_R": (60, -1540, 900),
-    "ENG": (381, -1380, 1000), "ENG_TOP": (381, -1350, 1180),
+    "ENG": (381, -1380, 1000), "ENG_TOP": (381, -1300, 1180),  # behind the coils
 }
 for k, p in NODES.items():
     _add(k, p, "route node")

@@ -26,7 +26,9 @@
   <h1>DI-MORA P2: recovered CAD</h1>
   <label>Model
     <select id="pick">
+      <option value="mesh/DI-MORA_P2_exact_with_harness.glb">Whole car with the wiring harness (2026 model)</option>
       <option value="mesh/DI-MORA_P2_exact.glb">Whole car, from STEP (exact geometry, simplified)</option>
+      <option value="mesh/DI-MORA_P2_harness.glb">Wiring harness and firewall only</option>
       <option value="mesh/Chassis_ColumnMount.glb">Whole car (includes low-fidelity vendor models)</option>
       <option value="mesh/subassemblies/frame.glb">Space frame</option>
       <option value="mesh/subassemblies/dash.glb">Dash panel</option>
@@ -36,7 +38,7 @@
     </select>
   </label>
 </header>
-<model-viewer id="mv" src="mesh/Chassis_ColumnMount.glb" camera-controls auto-rotate shadow-intensity="1"
+<model-viewer id="mv" src="mesh/DI-MORA_P2_exact_with_harness.glb" camera-controls auto-rotate shadow-intensity="1"
               exposure="1.0" alt="Recovered 3D mesh of the DI-MORA P2 Formula Student car"></model-viewer>
 <p>Display meshes recovered from the SolidWorks tessellation cache (not exact geometry; fasteners and the E-stop are
 missing; colours approximate). Team SHARK Racing, University of Moratuwa. See README.md.</p>

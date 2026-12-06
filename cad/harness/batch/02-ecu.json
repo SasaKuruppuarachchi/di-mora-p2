@@ -1,0 +1,2137 @@
+{
+ "commands": [
+  {
+   "command": "component.activate",
+   "params": {
+    "component": 0
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Harness ecu",
+    "activate": true
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Route ecu"
+   }
+  },
+  {
+   "command": "sketch.options",
+   "params": {
+    "sketch_3d": true,
+    "show_points": false
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      400,
+      -1380,
+      1100
+     ],
+     [
+      375.0,
+      -1380,
+      994.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      456,
+      -1377,
+      1231.0
+     ],
+     [
+      369,
+      -1377,
+      1231.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      456,
+      -1377,
+      1231.0
+     ],
+     [
+      375.0,
+      -1300,
+      1174.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      590,
+      -1250,
+      860
+     ],
+     [
+      375.0,
+      -1380,
+      994.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      324.0,
+      -1850,
+      809.0
+     ],
+     [
+      259,
+      -1763,
+      773.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      324.0,
+      -1850,
+      809.0
+     ],
+     [
+      249,
+      -1848,
+      794.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      324.0,
+      -1850,
+      809.0
+     ],
+     [
+      388.4,
+      -1540.5,
+      792.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      324.0,
+      -1850,
+      809.0
+     ],
+     [
+      473,
+      -1896,
+      758.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      324.0,
+      -1850,
+      809.0
+     ],
+     [
+      169.0,
+      -2245,
+      809.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      324.0,
+      -1850,
+      809.0
+     ],
+     [
+      383,
+      -1900,
+      763.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      259,
+      -1763,
+      773.0
+     ],
+     [
+      249,
+      -1848,
+      794.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      259,
+      -1763,
+      773.0
+     ],
+     [
+      473,
+      -1896,
+      758.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      375.0,
+      -1380,
+      994.0
+     ],
+     [
+      388.4,
+      -1480.5,
+      792.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      375.0,
+      -1380,
+      994.0
+     ],
+     [
+      565,
+      -1300,
+      1250
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      375.0,
+      -1380,
+      994.0
+     ],
+     [
+      500,
+      -1320,
+      1250
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      375.0,
+      -1380,
+      994.0
+     ],
+     [
+      260,
+      -1150,
+      860
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      375.0,
+      -1380,
+      994.0
+     ],
+     [
+      245,
+      -1140,
+      840
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      375.0,
+      -1300,
+      1174.0
+     ],
+     [
+      388.4,
+      -1480.5,
+      792.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      388.4,
+      -1480.5,
+      792.6
+     ],
+     [
+      388.4,
+      -1540.5,
+      792.6
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      388.4,
+      -1480.5,
+      792.6
+     ],
+     [
+      381,
+      -1480,
+      820
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      388.4,
+      -1480.5,
+      792.6
+     ],
+     [
+      381,
+      -1480,
+      720
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      473,
+      -1896,
+      758.0
+     ],
+     [
+      383,
+      -1900,
+      763.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      456,
+      -1330,
+      1120
+     ],
+     [
+      369,
+      -1330,
+      1120
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      261,
+      -2168,
+      816.0
+     ],
+     [
+      169.0,
+      -2245,
+      809.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      300,
+      -1930,
+      760
+     ],
+     [
+      383,
+      -1900,
+      763.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      228.5,
+      -1763.0,
+      773.0
+     ],
+     [
+      259,
+      -1763,
+      773.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      199.5,
+      -1867.0,
+      794.0
+     ],
+     [
+      249,
+      -1848,
+      794.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      216.0,
+      -1829.0,
+      794.0
+     ],
+     [
+      249,
+      -1848,
+      794.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      462.5,
+      -1896.0,
+      758.0
+     ],
+     [
+      473,
+      -1896,
+      758.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      203.0,
+      -2177.5,
+      816.0
+     ],
+     [
+      261,
+      -2168,
+      816.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      348.0,
+      -1380.0,
+      994.0
+     ],
+     [
+      375.0,
+      -1380,
+      994.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      290.0,
+      -1850,
+      809.0
+     ],
+     [
+      324.0,
+      -1850,
+      809.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      351.5,
+      -1900.0,
+      771.0
+     ],
+     [
+      383,
+      -1900,
+      763.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      307.0,
+      -1850,
+      809.0
+     ],
+     [
+      324.0,
+      -1850,
+      809.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      372.5,
+      -1900.0,
+      771.0
+     ],
+     [
+      383,
+      -1900,
+      763.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      357.0,
+      -1380.0,
+      994.0
+     ],
+     [
+      375.0,
+      -1380,
+      994.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      289.5,
+      -1763.0,
+      781.0
+     ],
+     [
+      259,
+      -1763,
+      773.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      366.0,
+      -1380.0,
+      994.0
+     ],
+     [
+      375.0,
+      -1380,
+      994.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      483.5,
+      -1896.0,
+      766.0
+     ],
+     [
+      473,
+      -1896,
+      758.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      282.0,
+      -1829.0,
+      802.0
+     ],
+     [
+      249,
+      -1848,
+      794.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      384.0,
+      -1380.0,
+      994.0
+     ],
+     [
+      375.0,
+      -1380,
+      994.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      393.0,
+      -1380.0,
+      994.0
+     ],
+     [
+      375.0,
+      -1380,
+      994.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      402.0,
+      -1380.0,
+      994.0
+     ],
+     [
+      375.0,
+      -1380,
+      994.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      393.5,
+      -1900.0,
+      763.0
+     ],
+     [
+      383,
+      -1900,
+      763.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      414.5,
+      -1900.0,
+      763.0
+     ],
+     [
+      383,
+      -1900,
+      763.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      358.0,
+      -1850,
+      809.0
+     ],
+     [
+      324.0,
+      -1850,
+      809.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      364.5,
+      -1480.0,
+      820
+     ],
+     [
+      381,
+      -1480,
+      820
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "w1",
+     "w2",
+     "w3",
+     "w4",
+     "w5",
+     "w6",
+     "w7",
+     "w8",
+     "w9",
+     "w10",
+     "w11",
+     "w12",
+     "w13",
+     "w14",
+     "w15",
+     "w16",
+     "w17",
+     "w18",
+     "w19",
+     "w20",
+     "w21",
+     "w22",
+     "w23",
+     "w24",
+     "w25",
+     "w26",
+     "w27",
+     "w28",
+     "w29",
+     "w30",
+     "w31",
+     "w32",
+     "w33",
+     "w34",
+     "w35",
+     "w36",
+     "w37",
+     "w38",
+     "w39",
+     "w40",
+     "w41",
+     "w42",
+     "w43",
+     "w44",
+     "w45",
+     "w46",
+     "w47"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w1"
+    ],
+    "diameter": 3.32,
+    "name": "Bundle ecu CLT-ENG",
+    "body_name": "ecu CLT-ENG OD3.3 (E16)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w2"
+    ],
+    "diameter": 3.0,
+    "name": "Bundle ecu COIL1-COIL2",
+    "body_name": "ecu COIL1-COIL2 OD3.0 (E08)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w3"
+    ],
+    "diameter": 4.53,
+    "name": "Bundle ecu COIL1-ENG_TOP",
+    "body_name": "ecu COIL1-ENG_TOP OD4.5 (E07)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w4"
+    ],
+    "diameter": 3.7,
+    "name": "Bundle ecu CRANK-ENG",
+    "body_name": "ecu CRANK-ENG OD3.7 (E11)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w5"
+    ],
+    "diameter": 8.03,
+    "name": "Bundle ecu EB-ECU",
+    "body_name": "ecu EB-ECU OD8.0 (E11 E13 E19 E20 E22)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w6"
+    ],
+    "diameter": 5.93,
+    "name": "Bundle ecu EB-FB",
+    "body_name": "ecu EB-FB OD5.9 (E03 E05 E09 E28)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w7"
+    ],
+    "diameter": 11.21,
+    "name": "Bundle ecu EB-FW-",
+    "body_name": "ecu EB-FW- OD11.2 (E07 E09 E11 E13 E20 E26)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w8"
+    ],
+    "diameter": 5.9,
+    "name": "Bundle ecu EB-IGN",
+    "body_name": "ecu EB-IGN OD5.9 (E04 E05 E07)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w9"
+    ],
+    "diameter": 3.32,
+    "name": "Bundle ecu EB-RF_R",
+    "body_name": "ecu EB-RF_R OD3.3 (E21)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w10"
+    ],
+    "diameter": 8.13,
+    "name": "Bundle ecu EB-WBC",
+    "body_name": "ecu EB-WBC OD8.1 (E23 E26 E28)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w11"
+    ],
+    "diameter": 5.77,
+    "name": "Bundle ecu ECU-FB",
+    "body_name": "ecu ECU-FB OD5.8 (E01 E02 E27 E32)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w12"
+    ],
+    "diameter": 3.32,
+    "name": "Bundle ecu ECU-IGN",
+    "body_name": "ecu ECU-IGN OD3.3 (E06)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w13"
+    ],
+    "diameter": 7.16,
+    "name": "Bundle ecu ENG-FW+",
+    "body_name": "ecu ENG-FW+ OD7.2 (E11 E13)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w14"
+    ],
+    "diameter": 3.32,
+    "name": "Bundle ecu ENG-IAT",
+    "body_name": "ecu ENG-IAT OD3.3 (E17)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w15"
+    ],
+    "diameter": 3.8,
+    "name": "Bundle ecu ENG-MAP",
+    "body_name": "ecu ENG-MAP OD3.8 (E14)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w16"
+    ],
+    "diameter": 3.8,
+    "name": "Bundle ecu ENG-OILP",
+    "body_name": "ecu ENG-OILP OD3.8 (E15)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w17"
+    ],
+    "diameter": 3.32,
+    "name": "Bundle ecu ENG-OILT",
+    "body_name": "ecu ENG-OILT OD3.3 (E18)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w18"
+    ],
+    "diameter": 5.62,
+    "name": "Bundle ecu ENG_TOP-FW+",
+    "body_name": "ecu ENG_TOP-FW+ OD5.6 (E07 E09)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w19"
+    ],
+    "diameter": 11.21,
+    "name": "Bundle ecu FW+-FW-",
+    "body_name": "ecu FW+-FW- OD11.2 (E07 E09 E11 E13 E20 E26)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w20"
+    ],
+    "diameter": 3.32,
+    "name": "Bundle ecu FW+-FWX",
+    "body_name": "ecu FW+-FWX OD3.3 (E20)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w21"
+    ],
+    "diameter": 5.32,
+    "name": "Bundle ecu FW+-LAMBDA",
+    "body_name": "ecu FW+-LAMBDA OD5.3 (E26)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w22"
+    ],
+    "diameter": 3.92,
+    "name": "Bundle ecu IGN-WBC",
+    "body_name": "ecu IGN-WBC OD3.9 (E04)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w23"
+    ],
+    "diameter": 3.0,
+    "name": "Bundle ecu INJ1-INJ2",
+    "body_name": "ecu INJ1-INJ2 OD3.0 (E10)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w24"
+    ],
+    "diameter": 3.32,
+    "name": "Bundle ecu MCB-RF_R",
+    "body_name": "ecu MCB-RF_R OD3.3 (E21)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w25"
+    ],
+    "diameter": 3.32,
+    "name": "Bundle ecu TERM0-WBC",
+    "body_name": "ecu TERM0-WBC OD3.3 (E25)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w26"
+    ],
+    "diameter": 10.28,
+    "name": "Bundle ecu ECU breakout",
+    "body_name": "ecu ECU breakout OD10.3"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w27"
+    ],
+    "diameter": 6.19,
+    "name": "Bundle ecu FB-A breakout",
+    "body_name": "ecu FB-A breakout OD6.2"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w28"
+    ],
+    "diameter": 4.34,
+    "name": "Bundle ecu FB_GND breakout",
+    "body_name": "ecu FB_GND breakout OD4.3"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w29"
+    ],
+    "diameter": 6.36,
+    "name": "Bundle ecu IGNR breakout",
+    "body_name": "ecu IGNR breakout OD6.4"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w30"
+    ],
+    "diameter": 3.32,
+    "name": "Bundle ecu MB_J1 breakout",
+    "body_name": "ecu MB_J1 breakout OD3.3"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w31"
+    ],
+    "diameter": 6.61,
+    "name": "Bundle ecu S_5V breakout",
+    "body_name": "ecu S_5V breakout OD6.6"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w32"
+    ],
+    "diameter": 4.87,
+    "name": "Bundle ecu S_C0H breakout",
+    "body_name": "ecu S_C0H breakout OD4.9"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w33"
+    ],
+    "diameter": 4.87,
+    "name": "Bundle ecu S_C0H2 breakout",
+    "body_name": "ecu S_C0H2 breakout OD4.9"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w34"
+    ],
+    "diameter": 4.87,
+    "name": "Bundle ecu S_C0L breakout",
+    "body_name": "ecu S_C0L breakout OD4.9"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w35"
+    ],
+    "diameter": 4.87,
+    "name": "Bundle ecu S_C0L2 breakout",
+    "body_name": "ecu S_C0L2 breakout OD4.9"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w36"
+    ],
+    "diameter": 5.7,
+    "name": "Bundle ecu S_CLT breakout",
+    "body_name": "ecu S_CLT breakout OD5.7"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w37"
+    ],
+    "diameter": 4.25,
+    "name": "Bundle ecu S_EPWR breakout",
+    "body_name": "ecu S_EPWR breakout OD4.3"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w38"
+    ],
+    "diameter": 5.7,
+    "name": "Bundle ecu S_IAT breakout",
+    "body_name": "ecu S_IAT breakout OD5.7"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w39"
+    ],
+    "diameter": 5.49,
+    "name": "Bundle ecu S_IGN breakout",
+    "body_name": "ecu S_IGN breakout OD5.5"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w40"
+    ],
+    "diameter": 4.96,
+    "name": "Bundle ecu S_INJP breakout",
+    "body_name": "ecu S_INJP breakout OD5.0"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w41"
+    ],
+    "diameter": 5.94,
+    "name": "Bundle ecu S_OILP breakout",
+    "body_name": "ecu S_OILP breakout OD5.9"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w42"
+    ],
+    "diameter": 5.7,
+    "name": "Bundle ecu S_OILT breakout",
+    "body_name": "ecu S_OILT breakout OD5.7"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w43"
+    ],
+    "diameter": 7.74,
+    "name": "Bundle ecu S_SGND breakout",
+    "body_name": "ecu S_SGND breakout OD7.7"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w44"
+    ],
+    "diameter": 5.03,
+    "name": "Bundle ecu WBC breakout",
+    "body_name": "ecu WBC breakout OD5.0"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w45"
+    ],
+    "diameter": 5.32,
+    "name": "Bundle ecu WBC_S breakout",
+    "body_name": "ecu WBC_S breakout OD5.3"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w46"
+    ],
+    "diameter": 3.0,
+    "name": "Bundle ecu XEA breakout",
+    "body_name": "ecu XEA breakout OD3.0"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route ecu",
+    "path": [
+     "w47"
+    ],
+    "diameter": 3.32,
+    "name": "Bundle ecu XEG breakout",
+    "body_name": "ecu XEG breakout OD3.3"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 5.6,
+    "center": [
+     324.0,
+     -1850,
+     809.0
+    ],
+    "name": "Node ecu EB",
+    "body_name": "ecu node EB"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 3.58,
+    "center": [
+     375.0,
+     -1380,
+     994.0
+    ],
+    "name": "Node ecu ENG",
+    "body_name": "ecu node ENG"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 2.81,
+    "center": [
+     375.0,
+     -1300,
+     1174.0
+    ],
+    "name": "Node ecu ENG_TOP",
+    "body_name": "ecu node ENG_TOP"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 5.6,
+    "center": [
+     388.4,
+     -1480.5,
+     792.6
+    ],
+    "name": "Node ecu FW+",
+    "body_name": "ecu node FW+"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 5.6,
+    "center": [
+     388.4,
+     -1540.5,
+     792.6
+    ],
+    "name": "Node ecu FW-",
+    "body_name": "ecu node FW-"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 1.66,
+    "center": [
+     381,
+     -1480,
+     820
+    ],
+    "name": "Node ecu FWX",
+    "body_name": "ecu node FWX"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 1.66,
+    "center": [
+     169.0,
+     -2245,
+     809.0
+    ],
+    "name": "Node ecu RF_R",
+    "body_name": "ecu node RF_R"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 11.0,
+    "height": 22.0,
+    "center": [
+     400.0,
+     -1380.0,
+     1100
+    ],
+    "name": "Connector ecu CLT",
+    "body_name": "ecu CLT Coolant temperature (NTC) (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 11.0,
+    "width": 14,
+    "height": 22.0,
+    "center": [
+     456.0,
+     -1377.0,
+     1220.0
+    ],
+    "name": "Connector ecu COIL1",
+    "body_name": "ecu COIL1 Ignition coil cyl. 1 (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 11.0,
+    "width": 14,
+    "height": 22.0,
+    "center": [
+     369.0,
+     -1377.0,
+     1220.0
+    ],
+    "name": "Connector ecu COIL2",
+    "body_name": "ecu COIL2 Ignition coil cyl. 2 (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 22.0,
+    "width": 14,
+    "height": 11.0,
+    "center": [
+     590,
+     -1250.0,
+     860.0
+    ],
+    "name": "Connector ecu CRANK",
+    "body_name": "ecu CRANK Crank position sensor (VR pickup) (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 58,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     228.5,
+     -1763.0,
+     762.0
+    ],
+    "name": "Connector ecu ECU",
+    "body_name": "ecu ECU Haltech Elite 1500 (34-pin A + 26-pin B) (25 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 22,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     199.5,
+     -1867.0,
+     783.0
+    ],
+    "name": "Connector ecu FB-A",
+    "body_name": "ecu FB-A Deutsch DT (8 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 10.0,
+    "width": 11.0,
+    "height": 22.0,
+    "center": [
+     216.0,
+     -1829.0,
+     783.0
+    ],
+    "name": "Connector ecu FB_GND",
+    "body_name": "ecu FB_GND Fuse box ground stud (star point) (1 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 11.0,
+    "height": 22.0,
+    "center": [
+     565.0,
+     -1300.0,
+     1250
+    ],
+    "name": "Connector ecu IAT",
+    "body_name": "ecu IAT Intake air temperature (NTC) (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 18,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     462.5,
+     -1896.0,
+     747.0
+    ],
+    "name": "Connector ecu IGNR",
+    "body_name": "ecu IGNR Haltech igniter (CAD 'HaltechIgnighter') (6 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 22.0,
+    "width": 14,
+    "height": 11.0,
+    "center": [
+     456,
+     -1330.0,
+     1120.0
+    ],
+    "name": "Connector ecu INJ1",
+    "body_name": "ecu INJ1 Injector cyl. 1 (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 22.0,
+    "width": 14,
+    "height": 11.0,
+    "center": [
+     369,
+     -1330.0,
+     1120.0
+    ],
+    "name": "Connector ecu INJ2",
+    "body_name": "ecu INJ2 Injector cyl. 2 (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 18,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     381.0,
+     -1480.0,
+     720
+    ],
+    "name": "Connector ecu LSU",
+    "body_name": "ecu LSU Bosch LSU 4.9 lambda sensor (6 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 18,
+    "width": 11.0,
+    "height": 22.0,
+    "center": [
+     500.0,
+     -1320.0,
+     1250
+    ],
+    "name": "Connector ecu MAP",
+    "body_name": "ecu MAP MAP sensor 0-5 V (3 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     203.0,
+     -2177.5,
+     805.0
+    ],
+    "name": "Connector ecu MB_J1",
+    "body_name": "ecu MB_J1 Molex Micro-Fit 3.0 (4 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 18,
+    "width": 22.0,
+    "height": 11.0,
+    "center": [
+     260.0,
+     -1150,
+     860.0
+    ],
+    "name": "Connector ecu OILP",
+    "body_name": "ecu OILP Oil pressure 0-10 bar, 0.5-4.5 V (3 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 22.0,
+    "height": 11.0,
+    "center": [
+     245.0,
+     -1140,
+     840.0
+    ],
+    "name": "Connector ecu OILT",
+    "body_name": "ecu OILT Oil temperature (NTC) (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 9.61,
+    "width": 9.61,
+    "height": 30.0,
+    "center": [
+     348.0,
+     -1380.0,
+     994.0
+    ],
+    "name": "Connector ecu S_5V",
+    "body_name": "ecu S_5V Splice (1 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 7.87,
+    "width": 30.0,
+    "height": 7.87,
+    "center": [
+     290.0,
+     -1850,
+     809.0
+    ],
+    "name": "Connector ecu S_C0H",
+    "body_name": "ecu S_C0H Splice (1 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 7.87,
+    "width": 7.87,
+    "height": 30.0,
+    "center": [
+     351.5,
+     -1900.0,
+     756.0
+    ],
+    "name": "Connector ecu S_C0H2",
+    "body_name": "ecu S_C0H2 Splice (1 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 7.87,
+    "width": 30.0,
+    "height": 7.87,
+    "center": [
+     307.0,
+     -1850,
+     809.0
+    ],
+    "name": "Connector ecu S_C0L",
+    "body_name": "ecu S_C0L Splice (1 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 7.87,
+    "width": 7.87,
+    "height": 30.0,
+    "center": [
+     372.5,
+     -1900.0,
+     756.0
+    ],
+    "name": "Connector ecu S_C0L2",
+    "body_name": "ecu S_C0L2 Splice (1 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 8.7,
+    "width": 8.7,
+    "height": 30.0,
+    "center": [
+     357.0,
+     -1380.0,
+     994.0
+    ],
+    "name": "Connector ecu S_CLT",
+    "body_name": "ecu S_CLT Splice (1 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 7.25,
+    "width": 7.25,
+    "height": 30.0,
+    "center": [
+     289.5,
+     -1763.0,
+     766.0
+    ],
+    "name": "Connector ecu S_EPWR",
+    "body_name": "ecu S_EPWR Splice (1 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 30.0,
+    "width": 8.04,
+    "height": 8.04,
+    "center": [
+     324.0,
+     -1850.0,
+     809.0
+    ],
+    "name": "Connector ecu S_GNDE",
+    "body_name": "ecu S_GNDE Splice (1 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 8.7,
+    "width": 8.7,
+    "height": 30.0,
+    "center": [
+     366.0,
+     -1380.0,
+     994.0
+    ],
+    "name": "Connector ecu S_IAT",
+    "body_name": "ecu S_IAT Splice (1 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 8.49,
+    "width": 8.49,
+    "height": 30.0,
+    "center": [
+     483.5,
+     -1896.0,
+     751.0
+    ],
+    "name": "Connector ecu S_IGN",
+    "body_name": "ecu S_IGN Splice (1 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 7.96,
+    "width": 7.96,
+    "height": 30.0,
+    "center": [
+     282.0,
+     -1829.0,
+     787.0
+    ],
+    "name": "Connector ecu S_INJP",
+    "body_name": "ecu S_INJP Splice (1 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 8.94,
+    "width": 8.94,
+    "height": 30.0,
+    "center": [
+     375.0,
+     -1380.0,
+     994.0
+    ],
+    "name": "Connector ecu S_MAP",
+    "body_name": "ecu S_MAP Splice (1 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 8.94,
+    "width": 8.94,
+    "height": 30.0,
+    "center": [
+     384.0,
+     -1380.0,
+     994.0
+    ],
+    "name": "Connector ecu S_OILP",
+    "body_name": "ecu S_OILP Splice (1 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 8.7,
+    "width": 8.7,
+    "height": 30.0,
+    "center": [
+     393.0,
+     -1380.0,
+     994.0
+    ],
+    "name": "Connector ecu S_OILT",
+    "body_name": "ecu S_OILT Splice (1 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 10.74,
+    "width": 10.74,
+    "height": 30.0,
+    "center": [
+     402.0,
+     -1380.0,
+     994.0
+    ],
+    "name": "Connector ecu S_SGND",
+    "body_name": "ecu S_SGND Splice (1 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 22.0,
+    "width": 14,
+    "height": 11.0,
+    "center": [
+     300,
+     -1930.0,
+     760.0
+    ],
+    "name": "Connector ecu TERM0",
+    "body_name": "ecu TERM0 CAN0 terminator (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     393.5,
+     -1900.0,
+     752.0
+    ],
+    "name": "Connector ecu WBC",
+    "body_name": "ecu WBC Wideband controller CAN connector (CAD 'HaltechWB') (4 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 18,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     414.5,
+     -1900.0,
+     752.0
+    ],
+    "name": "Connector ecu WBC_S",
+    "body_name": "ecu WBC_S Wideband controller sensor connector (6 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 22.0,
+    "height": 11.0,
+    "center": [
+     358.0,
+     -1850,
+     809.0
+    ],
+    "name": "Connector ecu XEA",
+    "body_name": "ecu XEA Deutsch DTM (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 11.0,
+    "height": 22.0,
+    "center": [
+     364.5,
+     -1480.0,
+     820
+    ],
+    "name": "Connector ecu XEG",
+    "body_name": "ecu XEG Deutsch DTM (2 pins)"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "components": [
+     "Harness ecu"
+    ],
+    "color": "#1f77b4"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "ecu CLT Coolant temperature (NTC) (2 pins)",
+     "ecu COIL1 Ignition coil cyl. 1 (2 pins)",
+     "ecu COIL2 Ignition coil cyl. 2 (2 pins)",
+     "ecu CRANK Crank position sensor (VR pickup) (2 pins)",
+     "ecu ECU Haltech Elite 1500 (34-pin A + 26-pin B) (25 pins)",
+     "ecu FB-A Deutsch DT (8 pins)",
+     "ecu FB_GND Fuse box ground stud (star point) (1 pins)",
+     "ecu IAT Intake air temperature (NTC) (2 pins)",
+     "ecu IGNR Haltech igniter (CAD 'HaltechIgnighter') (6 pins)",
+     "ecu INJ1 Injector cyl. 1 (2 pins)",
+     "ecu INJ2 Injector cyl. 2 (2 pins)",
+     "ecu LSU Bosch LSU 4.9 lambda sensor (6 pins)",
+     "ecu MAP MAP sensor 0-5 V (3 pins)",
+     "ecu MB_J1 Molex Micro-Fit 3.0 (4 pins)",
+     "ecu OILP Oil pressure 0-10 bar, 0.5-4.5 V (3 pins)",
+     "ecu OILT Oil temperature (NTC) (2 pins)",
+     "ecu S_5V Splice (1 pins)",
+     "ecu S_C0H Splice (1 pins)",
+     "ecu S_C0H2 Splice (1 pins)",
+     "ecu S_C0L Splice (1 pins)",
+     "ecu S_C0L2 Splice (1 pins)",
+     "ecu S_CLT Splice (1 pins)",
+     "ecu S_EPWR Splice (1 pins)",
+     "ecu S_GNDE Splice (1 pins)",
+     "ecu S_IAT Splice (1 pins)",
+     "ecu S_IGN Splice (1 pins)",
+     "ecu S_INJP Splice (1 pins)",
+     "ecu S_MAP Splice (1 pins)",
+     "ecu S_OILP Splice (1 pins)",
+     "ecu S_OILT Splice (1 pins)",
+     "ecu S_SGND Splice (1 pins)",
+     "ecu TERM0 CAN0 terminator (2 pins)",
+     "ecu WBC Wideband controller CAN connector (CAD 'HaltechWB') (4 pins)",
+     "ecu WBC_S Wideband controller sensor connector (6 pins)",
+     "ecu XEA Deutsch DTM (2 pins)",
+     "ecu XEG Deutsch DTM (2 pins)"
+    ],
+    "color": "#2b2b2b"
+   }
+  }
+ ]
+}

@@ -95,7 +95,7 @@ def main():
            "GCU": "GCU", "DASH": "dash", "LVMS": "LVMS +\nside SD btn", "XFL": "XFL", "XFR": "XFR", "XRL": "XRL", "XRR": "XRR",
            "UFL": "FL board", "UFR": "FR board", "URL": "RL board", "URR": "RR board", "APPS": "pedal box",
            "TB": "DV-E5", "WBC": "wideband", "IGN": "igniter", "REC": "rectifier", "BOOST": "48 V boost", "FAN": "fan",
-           "FW_L": "firewall XFW1", "BL": "brake light", "INERTIA": "inertia sw", "FPUMP": "fuel pump", "GA": "gear actuator"}
+           "FW": "firewall grommet", "FWX": "XFW1/XEG", "BL": "brake light", "INERTIA": "inertia sw", "FPUMP": "fuel pump", "GA": "gear actuator"}
     for k, t in lab.items():
         x, y = top(LOC[k][0])
         a1.annotate(t, (x, y), xytext=(4, 4), textcoords="offset points", fontsize=7.5, zorder=5)

@@ -2,47 +2,47 @@ Id	Description	MPN	Qty	Unit	Used in
 1	Cable, 10-core screened coiled lead (0.25 m retracted), 10 x 24 AWG shielded		0.6	m	steering-wheel
 2	Cable, 10-core screened, 10 x 22 AWG shielded		0.35	m	chassis-front
 3	Cable, 10-way 1.27 mm flat ribbon, 10 x 28 AWG		0.1	m	chassis-front
-4	Cable, 2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES), 4 x 22 AWG		10.75	m	chassis-front, corner-fl, corner-fr, corner-rl, corner-rr, rear-gear
+4	Cable, 2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES), 4 x 22 AWG		10.9	m	chassis-front, corner-fl, corner-fr, corner-rl, corner-rr, rear-gear
 5	Cable, 2 wires, 2 x 16 AWG		0.25	m	ecu
-6	Cable, 2 wires, 2 x 18 AWG		0.7	m	ecu
-7	Cable, 2 wires, 2 x 20 AWG		2.9	m	chassis-front, ecu, main, rear-gear
+6	Cable, 2 wires, 2 x 18 AWG		0.8	m	ecu
+7	Cable, 2 wires, 2 x 20 AWG		2.95	m	chassis-front, ecu, main, rear-gear
 8	Cable, 2 wires, 2 x 22 AWG		2.4	m	ecu
-9	Cable, 2 wires, twisted, 2 x 12 AWG		3.45	m	main, rear-gear
-10	Cable, 2 wires, twisted, 2 x 14 AWG		2.25	m	main, rear-gear
-11	Cable, 2 wires, twisted, 2 x 16 AWG		2.55	m	main, rear-gear
-12	Cable, 2 wires, twisted, 2 x 18 AWG		3.7	m	chassis-front, main
-13	Cable, 2 wires, twisted, 2 x 20 AWG		6.1	m	chassis-front, main
+9	Cable, 2 wires, twisted, 2 x 12 AWG		3.75	m	main, rear-gear
+10	Cable, 2 wires, twisted, 2 x 14 AWG		2.4	m	main, rear-gear
+11	Cable, 2 wires, twisted, 2 x 16 AWG		2.6	m	main, rear-gear
+12	Cable, 2 wires, twisted, 2 x 18 AWG		3.75	m	chassis-front, main
+13	Cable, 2 wires, twisted, 2 x 20 AWG		6.25	m	chassis-front, main
 14	Cable, 2 x 26 AWG, 2 x 26 AWG		0.15	m	steering-wheel
-15	Cable, 2-core screened, 2 x 22 AWG shielded		1	m	rear-gear
-16	Cable, 2-core twisted, screened, 2 x 22 AWG shielded		1.65	m	ecu
-17	Cable, 3 wires, 3 x 14 AWG		1.05	m	main
-18	Cable, 3 wires, 3 x 18 AWG		1.55	m	ecu
-19	Cable, 3 wires, 3 x 20 AWG		1.3	m	ecu
+15	Cable, 2-core screened, 2 x 22 AWG shielded		0.8	m	rear-gear
+16	Cable, 2-core twisted, screened, 2 x 22 AWG shielded		1.7	m	ecu
+17	Cable, 3 wires, 3 x 14 AWG		1.1	m	main
+18	Cable, 3 wires, 3 x 18 AWG		1.7	m	ecu
+19	Cable, 3 wires, 3 x 20 AWG		1.35	m	ecu
 20	Cable, 3 wires, 3 x 22 AWG		1.25	m	ecu
-21	Cable, 3-core screened, 3 x 22 AWG shielded		2.2	m	chassis-front, corner-fl, corner-fr, corner-rl, corner-rr
+21	Cable, 3-core screened, 3 x 22 AWG shielded		2.3	m	chassis-front, corner-fl, corner-fr, corner-rl, corner-rr
 22	Cable, 3-core, 3 x 22 AWG		4.7	m	corner-fl, corner-fr, corner-rl, corner-rr
 23	Cable, 4 wires, twisted in pairs (48V+UP, 48V+DN), 4 x 16 AWG		0.55	m	rear-gear
-24	Cable, 4-core screened, 4 x 22 AWG shielded		2.5	m	chassis-front
+24	Cable, 4-core screened, 4 x 22 AWG shielded		2.65	m	chassis-front
 25	Cable, 4-core screened, 4 x 24 AWG shielded		1.2	m	corner-fl, corner-fr, corner-rl, corner-rr
 26	Cable, 5-core screened, 5 x 24 AWG shielded		2.2	m	corner-fl, corner-fr, corner-rl, corner-rr
 27	Cable, 6 x 22 AWG, 6 x 22 AWG		0.1	m	rear-gear
 28	Cable, 6 x 26 AWG ground jumpers inside the wheel, 6 x 26 AWG		0.15	m	steering-wheel
-29	Cable, 6-core screened (sensor extension), 6 x 20 AWG shielded		0.75	m	ecu
-30	Cable, 6-core screened, 6 x 22 AWG shielded		4.35	m	chassis-front, rear-gear
-31	Cable, 7 wires, 7 x 22 AWG		1.15	m	ecu
+29	Cable, 6-core screened (sensor extension), 6 x 20 AWG shielded		0.9	m	ecu
+30	Cable, 6-core screened, 6 x 22 AWG shielded		4.65	m	chassis-front, rear-gear
+31	Cable, 7 wires, 7 x 22 AWG		1.2	m	ecu
 32	Cable, 8-way flat/round, inside the ETC enclosure, 8 x 24 AWG		0.2	m	chassis-front
-33	Cable, single wire, 1 x 10 AWG		0.35	m	main
-34	Cable, single wire, 1 x 18 AWG		1.1	m	ecu
-35	Cable, single wire, 1 x 20 AWG		9	m	chassis-front, ecu, main
-36	Cable, single wire, 1 x 22 AWG		0.8	m	chassis-front, ecu
+33	Cable, single wire, 1 x 10 AWG		0.45	m	main
+34	Cable, single wire, 1 x 18 AWG		1.2	m	ecu
+35	Cable, single wire, 1 x 20 AWG		8.9	m	chassis-front, ecu, main
+36	Cable, single wire, 1 x 22 AWG		0.85	m	chassis-front, ecu
 37	Cable, single wire, 1 x 6 AWG		3.7	m	main
-38	Cable, single wire, 1 x 8 AWG		1.55	m	main
+38	Cable, single wire, 1 x 8 AWG		1.5	m	main
 39	Cable, twisted pair (stub), 2 x 22 AWG		1	m	chassis-front, ecu, rear-gear
-40	Cable, twisted pair 16 AWG, 2 x 16 AWG		2.35	m	chassis-front
-41	Cable, twisted pair, 2 x 22 AWG		1.5	m	ecu, rear-gear
-42	Cable, twisted pair, 22 AWG, 40 twists/m, 2 x 22 AWG		0.8	m	ecu
+40	Cable, twisted pair 16 AWG, 2 x 16 AWG		2.55	m	chassis-front
+41	Cable, twisted pair, 2 x 22 AWG		1.6	m	ecu, rear-gear
+42	Cable, twisted pair, 22 AWG, 40 twists/m, 2 x 22 AWG		0.95	m	ecu
 43	Cable, twisted pair, backbone end, 2 x 22 AWG		0.25	m	ecu
-44	Cable, twisted pair, backbone, 2 x 22 AWG		0.25	m	ecu
+44	Cable, twisted pair, backbone, 2 x 22 AWG		0.3	m	ecu
 45	Connector, AMG8833 Grid-EYE pod, DTM06-6S (pin 6 empty), 5 pins		4		corner-fl, corner-fr, corner-rl, corner-rr
 46	Connector, APPS 1 (Bosch 0 280 122 001-type), Bosch 3-way, 3 pins		1		chassis-front
 47	Connector, APPS 2 (Bosch 0 280 122 001-type), Bosch 3-way, 3 pins		1		chassis-front
@@ -69,12 +69,12 @@ Id	Description	MPN	Qty	Unit	Used in
 68	Connector, Deutsch DT, DT06-4S, 4 pins		1		rear-gear
 69	Connector, Deutsch DTM, DTM04-08PA (corner side), 8 pins		4		corner-fl, corner-fr, corner-rl, corner-rr
 70	Connector, Deutsch DTM, DTM04-12PA (column bracket), 12 pins		1		chassis-front
-71	Connector, Deutsch DTM, DTM04-12PA (firewall bulkhead, left), 12 pins		1		rear-gear
+71	Connector, Deutsch DTM, DTM04-12PA (inline, engine side of the firewall grommet), 12 pins		1		rear-gear
 72	Connector, Deutsch DTM, DTM04-2P (receptacle in chassis-front), 2 pins		1		ecu
 73	Connector, Deutsch DTM, DTM04-2P, 2 pins		1		rear-gear
 74	Connector, Deutsch DTM, DTM06-08SA (chassis side), 8 pins		4		chassis-front, rear-gear
 75	Connector, Deutsch DTM, DTM06-12SA (coiled lead), 12 pins		1		steering-wheel
-76	Connector, Deutsch DTM, DTM06-12SA (firewall bulkhead, left), 12 pins		1		chassis-front
+76	Connector, Deutsch DTM, DTM06-12SA (inline, engine side of the firewall grommet), 12 pins		1		chassis-front
 77	Connector, Deutsch DTM, DTM06-2S (receptacle in rear-gear), 2 pins		1		ecu
 78	Connector, Deutsch DTM, DTM06-2S, 2 pins		1		chassis-front
 79	Connector, Deutsch DTP, DTP06-4S (plug), 4 pins	DTP06-4S + WP-4S + 0462-203-12141	1		rear-gear

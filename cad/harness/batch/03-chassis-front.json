@@ -1,0 +1,2612 @@
+{
+ "commands": [
+  {
+   "command": "component.activate",
+   "params": {
+    "component": 0
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Harness chassis-front",
+    "activate": true
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Route chassis-front"
+   }
+  },
+  {
+   "command": "sketch.options",
+   "params": {
+    "sketch_3d": true,
+    "show_points": false
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      318,
+      -2935,
+      830
+     ],
+     [
+      386.0,
+      -2800,
+      876.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      606.0,
+      -1650,
+      821.0
+     ],
+     [
+      373.6,
+      -1540.5,
+      807.4
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      606.0,
+      -1650,
+      821.0
+     ],
+     [
+      596.0,
+      -2245,
+      821.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      430,
+      -2950,
+      760
+     ],
+     [
+      386.0,
+      -2800,
+      876.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      480,
+      -2880,
+      860
+     ],
+     [
+      386.0,
+      -2800,
+      876.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      448,
+      -2930,
+      780
+     ],
+     [
+      386.0,
+      -2800,
+      876.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      387.0,
+      -2290,
+      1126.0
+     ],
+     [
+      382,
+      -2359.0,
+      1236
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      387.0,
+      -2290,
+      1126.0
+     ],
+     [
+      380,
+      -2251,
+      1159
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      382,
+      -2359.0,
+      1236
+     ],
+     [
+      306.0,
+      -2320,
+      1176.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      382,
+      -2359.0,
+      1236
+     ],
+     [
+      263,
+      -2381,
+      1267
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      382,
+      -2359.0,
+      1236
+     ],
+     [
+      211.0,
+      -2320,
+      1166.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      306.0,
+      -2320,
+      1176.0
+     ],
+     [
+      211.0,
+      -2320,
+      1166.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      336.0,
+      -1850,
+      821.0
+     ],
+     [
+      249,
+      -1848,
+      794.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      336.0,
+      -1850,
+      821.0
+     ],
+     [
+      373.6,
+      -1540.5,
+      807.4
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      336.0,
+      -1850,
+      821.0
+     ],
+     [
+      596.0,
+      -2245,
+      821.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      336.0,
+      -1850,
+      821.0
+     ],
+     [
+      181.0,
+      -2245,
+      821.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      387.0,
+      -1300,
+      1186.0
+     ],
+     [
+      373.6,
+      -1480.5,
+      807.4
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      387.0,
+      -1300,
+      1186.0
+     ],
+     [
+      650,
+      -1420,
+      1200
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      263,
+      -2381,
+      1267
+     ],
+     [
+      211.0,
+      -2320,
+      1166.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      536,
+      -2187,
+      825.0
+     ],
+     [
+      536,
+      -2110,
+      790
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      536,
+      -2187,
+      825.0
+     ],
+     [
+      596.0,
+      -2245,
+      821.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      566.0,
+      -2343,
+      846.0
+     ],
+     [
+      566.0,
+      -2700,
+      856.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      566.0,
+      -2343,
+      846.0
+     ],
+     [
+      596.0,
+      -2245,
+      821.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      211.0,
+      -2320,
+      851.0
+     ],
+     [
+      211.0,
+      -2320,
+      1166.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      211.0,
+      -2320,
+      851.0
+     ],
+     [
+      206.0,
+      -2700,
+      856.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      211.0,
+      -2320,
+      851.0
+     ],
+     [
+      181.0,
+      -2245,
+      821.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      211.0,
+      -2320,
+      851.0
+     ],
+     [
+      150,
+      -2500,
+      830
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      373.6,
+      -1480.5,
+      807.4
+     ],
+     [
+      373.6,
+      -1540.5,
+      807.4
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      373.6,
+      -1480.5,
+      807.4
+     ],
+     [
+      381,
+      -1480,
+      820
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      536,
+      -2110,
+      790
+     ],
+     [
+      596.0,
+      -2245,
+      821.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      261,
+      -2168,
+      816.0
+     ],
+     [
+      181.0,
+      -2245,
+      821.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      386.0,
+      -2800,
+      876.0
+     ],
+     [
+      566.0,
+      -2700,
+      856.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      386.0,
+      -2800,
+      876.0
+     ],
+     [
+      206.0,
+      -2700,
+      856.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      596.0,
+      -2245,
+      821.0
+     ],
+     [
+      181.0,
+      -2245,
+      821.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      596.0,
+      -2245,
+      821.0
+     ],
+     [
+      613,
+      -2500,
+      830
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      613,
+      -2500,
+      830
+     ],
+     [
+      150,
+      -2500,
+      830
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      307.5,
+      -2935,
+      830.0
+     ],
+     [
+      318,
+      -2935,
+      830
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      328.5,
+      -2935,
+      830.0
+     ],
+     [
+      318,
+      -2935,
+      830
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      295.0,
+      -2359.0,
+      1236.0
+     ],
+     [
+      382,
+      -2359.0,
+      1236
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      324.0,
+      -2359.0,
+      1236.0
+     ],
+     [
+      382,
+      -2359.0,
+      1236
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      353.0,
+      -2359.0,
+      1236.0
+     ],
+     [
+      382,
+      -2359.0,
+      1236
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      511.0,
+      -2196.5,
+      825.0
+     ],
+     [
+      536,
+      -2187,
+      825.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      536.0,
+      -2196.5,
+      825.0
+     ],
+     [
+      536,
+      -2187,
+      825.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      561.0,
+      -2196.5,
+      825.0
+     ],
+     [
+      536,
+      -2187,
+      825.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      511.0,
+      -2177.5,
+      825.0
+     ],
+     [
+      536,
+      -2187,
+      825.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      536.0,
+      -2177.5,
+      825.0
+     ],
+     [
+      536,
+      -2187,
+      825.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      561.0,
+      -2177.5,
+      825.0
+     ],
+     [
+      536,
+      -2187,
+      825.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      265.5,
+      -1867.0,
+      794.0
+     ],
+     [
+      249,
+      -1848,
+      794.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      411.0,
+      -2359.0,
+      1236.0
+     ],
+     [
+      382,
+      -2359.0,
+      1236
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      523.5,
+      -2110,
+      790.0
+     ],
+     [
+      536,
+      -2110,
+      790
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      548.5,
+      -2110,
+      790.0
+     ],
+     [
+      536,
+      -2110,
+      790
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      232.0,
+      -2177.5,
+      816.0
+     ],
+     [
+      261,
+      -2168,
+      816.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      261.0,
+      -2177.5,
+      816.0
+     ],
+     [
+      261,
+      -2168,
+      816.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      261.0,
+      -2158.5,
+      816.0
+     ],
+     [
+      261,
+      -2168,
+      816.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      440.0,
+      -2359.0,
+      1236.0
+     ],
+     [
+      382,
+      -2359.0,
+      1236
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      469.0,
+      -2367.0,
+      1236.0
+     ],
+     [
+      382,
+      -2359.0,
+      1236
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      353.0,
+      -1850,
+      821.0
+     ],
+     [
+      336.0,
+      -1850,
+      821.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      370.0,
+      -1850.0,
+      821.0
+     ],
+     [
+      336.0,
+      -1850,
+      821.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      397.5,
+      -1480.0,
+      820
+     ],
+     [
+      381,
+      -1480,
+      820
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      528.5,
+      -2251,
+      1159.0
+     ],
+     [
+      380,
+      -2251,
+      1159
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "w1",
+     "w2",
+     "w3",
+     "w4",
+     "w5",
+     "w6",
+     "w7",
+     "w8",
+     "w9",
+     "w10",
+     "w11",
+     "w12",
+     "w13",
+     "w14",
+     "w15",
+     "w16",
+     "w17",
+     "w18",
+     "w19",
+     "w20",
+     "w21",
+     "w22",
+     "w23",
+     "w24",
+     "w25",
+     "w26",
+     "w27",
+     "w28",
+     "w29",
+     "w30",
+     "w31",
+     "w32",
+     "w33",
+     "w34",
+     "w35",
+     "w36",
+     "w37",
+     "w38",
+     "w39",
+     "w40",
+     "w41",
+     "w42",
+     "w43",
+     "w44",
+     "w45",
+     "w46",
+     "w47",
+     "w48",
+     "w49",
+     "w50",
+     "w51",
+     "w52",
+     "w53",
+     "w54",
+     "w55",
+     "w56",
+     "w57",
+     "w58",
+     "w59",
+     "w60"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w1"
+    ],
+    "diameter": 4.87,
+    "name": "Bundle chassis-front APPS-PEDAL",
+    "body_name": "chassis-front APPS-PEDAL OD4.9 (C25)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w2"
+    ],
+    "diameter": 9.39,
+    "name": "Bundle chassis-front BB_L-FW-",
+    "body_name": "chassis-front BB_L-FW- OD9.4 (C14 C21 C37)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w3"
+    ],
+    "diameter": 9.39,
+    "name": "Bundle chassis-front BB_L-RF_L",
+    "body_name": "chassis-front BB_L-RF_L OD9.4 (C14 C21 C37)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w4"
+    ],
+    "diameter": 3.58,
+    "name": "Bundle chassis-front BLSW-PEDAL",
+    "body_name": "chassis-front BLSW-PEDAL OD3.6 (C34)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w5"
+    ],
+    "diameter": 3.58,
+    "name": "Bundle chassis-front BOTS-PEDAL",
+    "body_name": "chassis-front BOTS-PEDAL OD3.6 (C29 C30)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w6"
+    ],
+    "diameter": 3.8,
+    "name": "Bundle chassis-front BSE-PEDAL",
+    "body_name": "chassis-front BSE-PEDAL OD3.8 (C26)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w7"
+    ],
+    "diameter": 5.94,
+    "name": "Bundle chassis-front COL-DASH",
+    "body_name": "chassis-front COL-DASH OD5.9 (C36)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w8"
+    ],
+    "diameter": 5.94,
+    "name": "Bundle chassis-front COL-SWQR",
+    "body_name": "chassis-front COL-SWQR OD5.9 (C36)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w9"
+    ],
+    "diameter": 3.32,
+    "name": "Bundle chassis-front DASH-DASH_T",
+    "body_name": "chassis-front DASH-DASH_T OD3.3 (C15)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w10"
+    ],
+    "diameter": 3.0,
+    "name": "Bundle chassis-front DASH-ESTOP",
+    "body_name": "chassis-front DASH-ESTOP OD3.0 (C28)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w11"
+    ],
+    "diameter": 8.27,
+    "name": "Bundle chassis-front DASH-FH_RU",
+    "body_name": "chassis-front DASH-FH_RU OD8.3 (C18 C29 C35 C37)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w12"
+    ],
+    "diameter": 7.99,
+    "name": "Bundle chassis-front DASH_T-FH_RU",
+    "body_name": "chassis-front DASH_T-FH_RU OD8.0 (C10 C11)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w13"
+    ],
+    "diameter": 7.54,
+    "name": "Bundle chassis-front EB-FB",
+    "body_name": "chassis-front EB-FB OD7.5 (C17 C18 C19 C27 C31 C34 C35)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w14"
+    ],
+    "diameter": 4.2,
+    "name": "Bundle chassis-front EB-FW-",
+    "body_name": "chassis-front EB-FW- OD4.2 (C23)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w15"
+    ],
+    "diameter": 7.84,
+    "name": "Bundle chassis-front EB-RF_L",
+    "body_name": "chassis-front EB-RF_L OD7.8 (C17 C19 C22 C34)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w16"
+    ],
+    "diameter": 5.84,
+    "name": "Bundle chassis-front EB-RF_R",
+    "body_name": "chassis-front EB-RF_R OD5.8 (C18 C27 C31 C35)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w17"
+    ],
+    "diameter": 7.14,
+    "name": "Bundle chassis-front ENG_TOP-FW+",
+    "body_name": "chassis-front ENG_TOP-FW+ OD7.1 (C21 C23)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w18"
+    ],
+    "diameter": 7.14,
+    "name": "Bundle chassis-front ENG_TOP-TB",
+    "body_name": "chassis-front ENG_TOP-TB OD7.1 (C21 C23)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w19"
+    ],
+    "diameter": 3.58,
+    "name": "Bundle chassis-front ESTOP-FH_RU",
+    "body_name": "chassis-front ESTOP-FH_RU OD3.6 (C27)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w20"
+    ],
+    "diameter": 4.93,
+    "name": "Bundle chassis-front ETC-IBT",
+    "body_name": "chassis-front ETC-IBT OD4.9 (C20)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w21"
+    ],
+    "diameter": 11.01,
+    "name": "Bundle chassis-front ETC-RF_L",
+    "body_name": "chassis-front ETC-RF_L OD11.0 (C16 C17 C22 C25 C26 C30 C31)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w22"
+    ],
+    "diameter": 9.17,
+    "name": "Bundle chassis-front FH_L-PED_L",
+    "body_name": "chassis-front FH_L-PED_L OD9.2 (C25 C26 C30 C34)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w23"
+    ],
+    "diameter": 9.17,
+    "name": "Bundle chassis-front FH_L-RF_L",
+    "body_name": "chassis-front FH_L-RF_L OD9.2 (C25 C26 C30 C34)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w24"
+    ],
+    "diameter": 11.29,
+    "name": "Bundle chassis-front FH_R-FH_RU",
+    "body_name": "chassis-front FH_R-FH_RU OD11.3 (C10 C11 C18 C27 C29 C35 C37)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w25"
+    ],
+    "diameter": 3.0,
+    "name": "Bundle chassis-front FH_R-PED_R",
+    "body_name": "chassis-front FH_R-PED_R OD3.0 (C29)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w26"
+    ],
+    "diameter": 9.91,
+    "name": "Bundle chassis-front FH_R-RF_R",
+    "body_name": "chassis-front FH_R-RF_R OD9.9 (C10 C18 C27 C35 C37)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w27"
+    ],
+    "diameter": 4.0,
+    "name": "Bundle chassis-front FH_R-XFR",
+    "body_name": "chassis-front FH_R-XFR OD4.0 (C11)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w28"
+    ],
+    "diameter": 10.82,
+    "name": "Bundle chassis-front FW+-FW-",
+    "body_name": "chassis-front FW+-FW- OD10.8 (C14 C21 C23 C37)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w29"
+    ],
+    "diameter": 8.77,
+    "name": "Bundle chassis-front FW+-FWX",
+    "body_name": "chassis-front FW+-FWX OD8.8 (C14 C37)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w30"
+    ],
+    "diameter": 5.35,
+    "name": "Bundle chassis-front IBT-RF_L",
+    "body_name": "chassis-front IBT-RF_L OD5.4 (C19 C21)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w31"
+    ],
+    "diameter": 4.0,
+    "name": "Bundle chassis-front MCB-RF_R",
+    "body_name": "chassis-front MCB-RF_R OD4.0 (C10)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w32"
+    ],
+    "diameter": 9.17,
+    "name": "Bundle chassis-front PEDAL-PED_L",
+    "body_name": "chassis-front PEDAL-PED_L OD9.2 (C25 C26 C30 C34)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w33"
+    ],
+    "diameter": 3.0,
+    "name": "Bundle chassis-front PEDAL-PED_R",
+    "body_name": "chassis-front PEDAL-PED_R OD3.0 (C29)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w34"
+    ],
+    "diameter": 7.29,
+    "name": "Bundle chassis-front RF_L-RF_R",
+    "body_name": "chassis-front RF_L-RF_R OD7.3 (C31 C37)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w35"
+    ],
+    "diameter": 4.0,
+    "name": "Bundle chassis-front RF_L-XFL",
+    "body_name": "chassis-front RF_L-XFL OD4.0 (C13)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w36"
+    ],
+    "diameter": 4.0,
+    "name": "Bundle chassis-front XFL-XFR",
+    "body_name": "chassis-front XFL-XFR OD4.0 (C12)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w37"
+    ],
+    "diameter": 4.87,
+    "name": "Bundle chassis-front APPS1 breakout",
+    "body_name": "chassis-front APPS1 breakout OD4.9"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w38"
+    ],
+    "diameter": 4.87,
+    "name": "Bundle chassis-front APPS2 breakout",
+    "body_name": "chassis-front APPS2 breakout OD4.9"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w39"
+    ],
+    "diameter": 4.65,
+    "name": "Bundle chassis-front DASH_J1 breakout",
+    "body_name": "chassis-front DASH_J1 breakout OD4.6"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w40"
+    ],
+    "diameter": 5.94,
+    "name": "Bundle chassis-front DASH_J2 breakout",
+    "body_name": "chassis-front DASH_J2 breakout OD5.9"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w41"
+    ],
+    "diameter": 4.87,
+    "name": "Bundle chassis-front DASH_J3 breakout",
+    "body_name": "chassis-front DASH_J3 breakout OD4.9"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w42"
+    ],
+    "diameter": 4.39,
+    "name": "Bundle chassis-front ETC_J1 breakout",
+    "body_name": "chassis-front ETC_J1 breakout OD4.4"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w43"
+    ],
+    "diameter": 4.87,
+    "name": "Bundle chassis-front ETC_J2 breakout",
+    "body_name": "chassis-front ETC_J2 breakout OD4.9"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w44"
+    ],
+    "diameter": 3.8,
+    "name": "Bundle chassis-front ETC_J3 breakout",
+    "body_name": "chassis-front ETC_J3 breakout OD3.8"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w45"
+    ],
+    "diameter": 4.2,
+    "name": "Bundle chassis-front ETC_J4 breakout",
+    "body_name": "chassis-front ETC_J4 breakout OD4.2"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w46"
+    ],
+    "diameter": 4.93,
+    "name": "Bundle chassis-front ETC_J5 breakout",
+    "body_name": "chassis-front ETC_J5 breakout OD4.9"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w47"
+    ],
+    "diameter": 3.58,
+    "name": "Bundle chassis-front ETC_J6 breakout",
+    "body_name": "chassis-front ETC_J6 breakout OD3.6"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w48"
+    ],
+    "diameter": 7.54,
+    "name": "Bundle chassis-front FB-C breakout",
+    "body_name": "chassis-front FB-C breakout OD7.5"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w49"
+    ],
+    "diameter": 3.32,
+    "name": "Bundle chassis-front FSDF breakout",
+    "body_name": "chassis-front FSDF breakout OD3.3"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w50"
+    ],
+    "diameter": 4.93,
+    "name": "Bundle chassis-front IBT_LOGIC breakout",
+    "body_name": "chassis-front IBT_LOGIC breakout OD4.9"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w51"
+    ],
+    "diameter": 5.35,
+    "name": "Bundle chassis-front IBT_PWR breakout",
+    "body_name": "chassis-front IBT_PWR breakout OD5.4"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w52"
+    ],
+    "diameter": 4.0,
+    "name": "Bundle chassis-front MB_J2 breakout",
+    "body_name": "chassis-front MB_J2 breakout OD4.0"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w53"
+    ],
+    "diameter": 4.62,
+    "name": "Bundle chassis-front MB_J3 breakout",
+    "body_name": "chassis-front MB_J3 breakout OD4.6"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w54"
+    ],
+    "diameter": 4.62,
+    "name": "Bundle chassis-front PB_J4 breakout",
+    "body_name": "chassis-front PB_J4 breakout OD4.6"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w55"
+    ],
+    "diameter": 3.58,
+    "name": "Bundle chassis-front STARTB breakout",
+    "body_name": "chassis-front STARTB breakout OD3.6"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w56"
+    ],
+    "diameter": 4.01,
+    "name": "Bundle chassis-front S_SDC4 breakout",
+    "body_name": "chassis-front S_SDC4 breakout OD4.0"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w57"
+    ],
+    "diameter": 8.48,
+    "name": "Bundle chassis-front T_TPS breakout",
+    "body_name": "chassis-front T_TPS breakout OD8.5"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w58"
+    ],
+    "diameter": 3.0,
+    "name": "Bundle chassis-front XEA breakout",
+    "body_name": "chassis-front XEA breakout OD3.0"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w59"
+    ],
+    "diameter": 8.77,
+    "name": "Bundle chassis-front XFW1 breakout",
+    "body_name": "chassis-front XFW1 breakout OD8.8"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route chassis-front",
+    "path": [
+     "w60"
+    ],
+    "diameter": 5.94,
+    "name": "Bundle chassis-front XSW breakout",
+    "body_name": "chassis-front XSW breakout OD5.9"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 4.7,
+    "center": [
+     606.0,
+     -1650,
+     821.0
+    ],
+    "name": "Node chassis-front BB_L",
+    "body_name": "chassis-front node BB_L"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 2.97,
+    "center": [
+     387.0,
+     -2290,
+     1126.0
+    ],
+    "name": "Node chassis-front COL",
+    "body_name": "chassis-front node COL"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 3.99,
+    "center": [
+     306.0,
+     -2320,
+     1176.0
+    ],
+    "name": "Node chassis-front DASH_T",
+    "body_name": "chassis-front node DASH_T"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 3.92,
+    "center": [
+     336.0,
+     -1850,
+     821.0
+    ],
+    "name": "Node chassis-front EB",
+    "body_name": "chassis-front node EB"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 3.57,
+    "center": [
+     387.0,
+     -1300,
+     1186.0
+    ],
+    "name": "Node chassis-front ENG_TOP",
+    "body_name": "chassis-front node ENG_TOP"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 4.58,
+    "center": [
+     566.0,
+     -2343,
+     846.0
+    ],
+    "name": "Node chassis-front FH_L",
+    "body_name": "chassis-front node FH_L"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 5.64,
+    "center": [
+     211.0,
+     -2320,
+     851.0
+    ],
+    "name": "Node chassis-front FH_R",
+    "body_name": "chassis-front node FH_R"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 5.64,
+    "center": [
+     211.0,
+     -2320,
+     1166.0
+    ],
+    "name": "Node chassis-front FH_RU",
+    "body_name": "chassis-front node FH_RU"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 5.41,
+    "center": [
+     373.6,
+     -1480.5,
+     807.4
+    ],
+    "name": "Node chassis-front FW+",
+    "body_name": "chassis-front node FW+"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 5.41,
+    "center": [
+     373.6,
+     -1540.5,
+     807.4
+    ],
+    "name": "Node chassis-front FW-",
+    "body_name": "chassis-front node FW-"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 4.38,
+    "center": [
+     381,
+     -1480,
+     820
+    ],
+    "name": "Node chassis-front FWX",
+    "body_name": "chassis-front node FWX"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 4.58,
+    "center": [
+     386.0,
+     -2800,
+     876.0
+    ],
+    "name": "Node chassis-front PEDAL",
+    "body_name": "chassis-front node PEDAL"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 4.58,
+    "center": [
+     566.0,
+     -2700,
+     856.0
+    ],
+    "name": "Node chassis-front PED_L",
+    "body_name": "chassis-front node PED_L"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 1.5,
+    "center": [
+     206.0,
+     -2700,
+     856.0
+    ],
+    "name": "Node chassis-front PED_R",
+    "body_name": "chassis-front node PED_R"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 5.5,
+    "center": [
+     596.0,
+     -2245,
+     821.0
+    ],
+    "name": "Node chassis-front RF_L",
+    "body_name": "chassis-front node RF_L"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 4.96,
+    "center": [
+     181.0,
+     -2245,
+     821.0
+    ],
+    "name": "Node chassis-front RF_R",
+    "body_name": "chassis-front node RF_R"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 18,
+    "width": 22.0,
+    "height": 11.0,
+    "center": [
+     307.5,
+     -2935,
+     830.0
+    ],
+    "name": "Connector chassis-front APPS1",
+    "body_name": "chassis-front APPS1 APPS 1 (Bosch 0 280 122 001-type) (3 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 18,
+    "width": 22.0,
+    "height": 11.0,
+    "center": [
+     328.5,
+     -2935,
+     830.0
+    ],
+    "name": "Connector chassis-front APPS2",
+    "body_name": "chassis-front APPS2 APPS 2 (Bosch 0 280 122 001-type) (3 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 22.0,
+    "height": 11.0,
+    "center": [
+     430.0,
+     -2950,
+     760.0
+    ],
+    "name": "Connector chassis-front BLSW",
+    "body_name": "chassis-front BLSW Brake light pressure switch (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 22.0,
+    "width": 14,
+    "height": 11.0,
+    "center": [
+     480,
+     -2880.0,
+     860.0
+    ],
+    "name": "Connector chassis-front BOTS",
+    "body_name": "chassis-front BOTS Brake over-travel switch (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 18,
+    "width": 22.0,
+    "height": 11.0,
+    "center": [
+     448.0,
+     -2930,
+     780.0
+    ],
+    "name": "Connector chassis-front BSE",
+    "body_name": "chassis-front BSE Brake pressure sensor (Bosch, BSE) (3 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 22.0,
+    "height": 16.0,
+    "center": [
+     295.0,
+     -2348.0,
+     1236.0
+    ],
+    "name": "Connector chassis-front DASH_J1",
+    "body_name": "chassis-front DASH_J1 Molex Micro-Fit 3.0 (4 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 26,
+    "width": 22.0,
+    "height": 16.0,
+    "center": [
+     324.0,
+     -2348.0,
+     1236.0
+    ],
+    "name": "Connector chassis-front DASH_J2",
+    "body_name": "chassis-front DASH_J2 Molex Micro-Fit 3.0 (10 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 18,
+    "width": 22.0,
+    "height": 16.0,
+    "center": [
+     353.0,
+     -2348.0,
+     1236.0
+    ],
+    "name": "Connector chassis-front DASH_J3",
+    "body_name": "chassis-front DASH_J3 Molex Micro-Fit 3.0 (6 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 22.0,
+    "height": 11.0,
+    "center": [
+     382.0,
+     -2348.0,
+     1236.0
+    ],
+    "name": "Connector chassis-front DASH_J4",
+    "body_name": "chassis-front DASH_J4 Molex Micro-Fit 3.0 (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 22.0,
+    "width": 18,
+    "height": 16.0,
+    "center": [
+     650,
+     -1420.0,
+     1200.0
+    ],
+    "name": "Connector chassis-front DVE5",
+    "body_name": "chassis-front DVE5 Bosch DV-E5 40 mm throttle body (6 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 11.0,
+    "height": 22.0,
+    "center": [
+     263.0,
+     -2381.0,
+     1267
+    ],
+    "name": "Connector chassis-front ESTOP",
+    "body_name": "chassis-front ESTOP Cockpit shutdown button (dash E-stop) (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     511.0,
+     -2196.5,
+     814.0
+    ],
+    "name": "Connector chassis-front ETC_J1",
+    "body_name": "chassis-front ETC_J1 Molex Micro-Fit 3.0 (4 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 18,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     536.0,
+     -2196.5,
+     814.0
+    ],
+    "name": "Connector chassis-front ETC_J2",
+    "body_name": "chassis-front ETC_J2 Molex Micro-Fit 3.0 (6 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 18,
+    "width": 11.0,
+    "height": 22.0,
+    "center": [
+     561.0,
+     -2196.5,
+     814.0
+    ],
+    "name": "Connector chassis-front ETC_J3",
+    "body_name": "chassis-front ETC_J3 Molex Micro-Fit 3.0 (3 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     511.0,
+     -2177.5,
+     814.0
+    ],
+    "name": "Connector chassis-front ETC_J4",
+    "body_name": "chassis-front ETC_J4 Molex Micro-Fit 3.0 (4 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 22,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     536.0,
+     -2177.5,
+     814.0
+    ],
+    "name": "Connector chassis-front ETC_J5",
+    "body_name": "chassis-front ETC_J5 Molex Micro-Fit 3.0 (8 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 11.0,
+    "height": 22.0,
+    "center": [
+     561.0,
+     -2177.5,
+     814.0
+    ],
+    "name": "Connector chassis-front ETC_J6",
+    "body_name": "chassis-front ETC_J6 Molex Micro-Fit 3.0 (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 30,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     265.5,
+     -1867.0,
+     783.0
+    ],
+    "name": "Connector chassis-front FB-C",
+    "body_name": "chassis-front FB-C Deutsch DT (12 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 22.0,
+    "height": 11.0,
+    "center": [
+     411.0,
+     -2348.0,
+     1236.0
+    ],
+    "name": "Connector chassis-front FSDF",
+    "body_name": "chassis-front FSDF In-line fuse holder (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 22,
+    "width": 22.0,
+    "height": 16.0,
+    "center": [
+     523.5,
+     -2110,
+     790.0
+    ],
+    "name": "Connector chassis-front IBT_LOGIC",
+    "body_name": "chassis-front IBT_LOGIC IBT-2 logic header (8 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 22.0,
+    "height": 16.0,
+    "center": [
+     548.5,
+     -2110,
+     790.0
+    ],
+    "name": "Connector chassis-front IBT_PWR",
+    "body_name": "chassis-front IBT_PWR IBT-2 power terminals (4 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     232.0,
+     -2177.5,
+     805.0
+    ],
+    "name": "Connector chassis-front MB_J2",
+    "body_name": "chassis-front MB_J2 Molex Micro-Fit 3.0 (4 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 26,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     261.0,
+     -2177.5,
+     805.0
+    ],
+    "name": "Connector chassis-front MB_J3",
+    "body_name": "chassis-front MB_J3 IDC socket 2x5 (10 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 26,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     261.0,
+     -2158.5,
+     805.0
+    ],
+    "name": "Connector chassis-front PB_J4",
+    "body_name": "chassis-front PB_J4 IDC socket 2x5 (10 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 22.0,
+    "height": 11.0,
+    "center": [
+     440.0,
+     -2348.0,
+     1236.0
+    ],
+    "name": "Connector chassis-front STARTB",
+    "body_name": "chassis-front STARTB Start push-button (dash switch panel) (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 7.01,
+    "width": 30.0,
+    "height": 7.01,
+    "center": [
+     469.0,
+     -2352.0,
+     1236.0
+    ],
+    "name": "Connector chassis-front S_SDC4",
+    "body_name": "chassis-front S_SDC4 Splice (1 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 30.0,
+    "width": 11.31,
+    "height": 11.31,
+    "center": [
+     306.0,
+     -2320.0,
+     1176.0
+    ],
+    "name": "Connector chassis-front T_DASH",
+    "body_name": "chassis-front T_DASH Backbone tee (4 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 11.31,
+    "width": 30.0,
+    "height": 11.31,
+    "center": [
+     596.0,
+     -2245,
+     821.0
+    ],
+    "name": "Connector chassis-front T_ETC",
+    "body_name": "chassis-front T_ETC Backbone tee (4 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 11.48,
+    "width": 30.0,
+    "height": 11.48,
+    "center": [
+     353.0,
+     -1850,
+     821.0
+    ],
+    "name": "Connector chassis-front T_TPS",
+    "body_name": "chassis-front T_TPS Backbone tee (4 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 11.0,
+    "height": 22.0,
+    "center": [
+     370.0,
+     -1850.0,
+     821.0
+    ],
+    "name": "Connector chassis-front XEA",
+    "body_name": "chassis-front XEA Deutsch DTM (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 22.0,
+    "width": 22,
+    "height": 16.0,
+    "center": [
+     613,
+     -2500.0,
+     830.0
+    ],
+    "name": "Connector chassis-front XFL",
+    "body_name": "chassis-front XFL Deutsch DTM (8 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 22,
+    "width": 22.0,
+    "height": 16.0,
+    "center": [
+     150.0,
+     -2500,
+     830.0
+    ],
+    "name": "Connector chassis-front XFR",
+    "body_name": "chassis-front XFR Deutsch DTM (8 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 30,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     397.5,
+     -1480.0,
+     820
+    ],
+    "name": "Connector chassis-front XFW1",
+    "body_name": "chassis-front XFW1 Deutsch DTM (12 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 30,
+    "width": 22.0,
+    "height": 16.0,
+    "center": [
+     528.5,
+     -2251,
+     1159.0
+    ],
+    "name": "Connector chassis-front XSW",
+    "body_name": "chassis-front XSW Deutsch DTM (12 pins)"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "components": [
+     "Harness chassis-front"
+    ],
+    "color": "#2ca02c"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "chassis-front APPS1 APPS 1 (Bosch 0 280 122 001-type) (3 pins)",
+     "chassis-front APPS2 APPS 2 (Bosch 0 280 122 001-type) (3 pins)",
+     "chassis-front BLSW Brake light pressure switch (2 pins)",
+     "chassis-front BOTS Brake over-travel switch (2 pins)",
+     "chassis-front BSE Brake pressure sensor (Bosch, BSE) (3 pins)",
+     "chassis-front DASH_J1 Molex Micro-Fit 3.0 (4 pins)",
+     "chassis-front DASH_J2 Molex Micro-Fit 3.0 (10 pins)",
+     "chassis-front DASH_J3 Molex Micro-Fit 3.0 (6 pins)",
+     "chassis-front DASH_J4 Molex Micro-Fit 3.0 (2 pins)",
+     "chassis-front DVE5 Bosch DV-E5 40 mm throttle body (6 pins)",
+     "chassis-front ESTOP Cockpit shutdown button (dash E-stop) (2 pins)",
+     "chassis-front ETC_J1 Molex Micro-Fit 3.0 (4 pins)",
+     "chassis-front ETC_J2 Molex Micro-Fit 3.0 (6 pins)",
+     "chassis-front ETC_J3 Molex Micro-Fit 3.0 (3 pins)",
+     "chassis-front ETC_J4 Molex Micro-Fit 3.0 (4 pins)",
+     "chassis-front ETC_J5 Molex Micro-Fit 3.0 (8 pins)",
+     "chassis-front ETC_J6 Molex Micro-Fit 3.0 (2 pins)",
+     "chassis-front FB-C Deutsch DT (12 pins)",
+     "chassis-front FSDF In-line fuse holder (2 pins)",
+     "chassis-front IBT_LOGIC IBT-2 logic header (8 pins)",
+     "chassis-front IBT_PWR IBT-2 power terminals (4 pins)",
+     "chassis-front MB_J2 Molex Micro-Fit 3.0 (4 pins)",
+     "chassis-front MB_J3 IDC socket 2x5 (10 pins)",
+     "chassis-front PB_J4 IDC socket 2x5 (10 pins)",
+     "chassis-front STARTB Start push-button (dash switch panel) (2 pins)",
+     "chassis-front S_SDC4 Splice (1 pins)",
+     "chassis-front T_DASH Backbone tee (4 pins)",
+     "chassis-front T_ETC Backbone tee (4 pins)",
+     "chassis-front T_TPS Backbone tee (4 pins)",
+     "chassis-front XEA Deutsch DTM (2 pins)",
+     "chassis-front XFL Deutsch DTM (8 pins)",
+     "chassis-front XFR Deutsch DTM (8 pins)",
+     "chassis-front XFW1 Deutsch DTM (12 pins)",
+     "chassis-front XSW Deutsch DTM (12 pins)"
+    ],
+    "color": "#2b2b2b"
+   }
+  }
+ ]
+}

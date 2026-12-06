@@ -80,7 +80,7 @@ metadata:
     XSW: SWQR
     FSDF: DASH
     XEA: EB
-    XFW1: FW_L
+    XFW1: FWX
     XFL: XFL
     XFR: XFR
     T_DASH: DASH_T
@@ -100,7 +100,7 @@ metadata:
       - FH_R
       - FH_RU
       - DASH_T
-      route_m: 0.877
+      route_m: 0.739
       fixed_length: false
       current_a: 0.5
       circuit: MB PTC 1.1 A
@@ -110,7 +110,7 @@ metadata:
       - FH_RU
       - FH_R
       - XFR
-      route_m: 0.73
+      route_m: 0.67
       fixed_length: false
       current_a: 0.5
       circuit: MB PTC 1.1 A
@@ -126,15 +126,17 @@ metadata:
       route:
       - XFL
       - RF_L
-      route_m: 0.406
+      route_m: 0.293
       fixed_length: false
       current_a: 0.3
       circuit: MB PTC 1.1 A
     C14:
       route:
       - RF_L
-      - FW_L
-      route_m: 0.733
+      - BB_L
+      - FW
+      - FWX
+      route_m: 1.029
       fixed_length: false
       current_a: 0.3
       circuit: MB PTC 1.1 A
@@ -148,7 +150,7 @@ metadata:
       route:
       - RF_L
       - ETC
-      route_m: 0.097
+      route_m: 0.124
       fixed_length: false
     C17:
       route:
@@ -156,7 +158,7 @@ metadata:
       - EB
       - RF_L
       - ETC
-      route_m: 0.789
+      route_m: 0.905
       fixed_length: false
       current_a: 0.4
       circuit: F10 1 A
@@ -168,7 +170,7 @@ metadata:
       - FH_R
       - FH_RU
       - DASH
-      route_m: 1.473
+      route_m: 1.379
       fixed_length: false
       current_a: 1.6
       circuit: F08 3 A
@@ -178,7 +180,7 @@ metadata:
       - EB
       - RF_L
       - IBT
-      route_m: 0.853
+      route_m: 0.995
       fixed_length: false
       current_a: 4
       circuit: F03 10 A
@@ -192,10 +194,11 @@ metadata:
       route:
       - IBT
       - RF_L
-      - FW_L
+      - BB_L
+      - FW
       - ENG_TOP
       - TB
-      route_m: 2.006
+      route_m: 2.192
       fixed_length: false
       current_a: 4
       circuit: F03 10 A
@@ -204,15 +207,15 @@ metadata:
       - ETC
       - RF_L
       - EB
-      route_m: 0.694
+      route_m: 0.779
       fixed_length: false
     C23:
       route:
       - EB
-      - FW_C
+      - FW
       - ENG_TOP
       - TB
-      route_m: 1.33
+      route_m: 1.405
       fixed_length: false
     C24:
       route:
@@ -223,17 +226,21 @@ metadata:
       route:
       - ETC
       - RF_L
+      - FH_L
+      - PED_L
       - PEDAL
       - APPS
-      route_m: 1.187
+      route_m: 1.181
       fixed_length: false
     C26:
       route:
       - ETC
       - RF_L
+      - FH_L
+      - PED_L
       - PEDAL
       - BSE
-      route_m: 1.178
+      route_m: 1.232
       fixed_length: false
     C27:
       route:
@@ -243,7 +250,7 @@ metadata:
       - FH_R
       - FH_RU
       - ESTOP
-      route_m: 1.426
+      route_m: 1.352
       fixed_length: false
       current_a: 0.3
       circuit: F06 3 A
@@ -260,9 +267,10 @@ metadata:
       - DASH
       - FH_RU
       - FH_R
+      - PED_R
       - PEDAL
       - BOTS
-      route_m: 1.618
+      route_m: 1.448
       fixed_length: false
       current_a: 0.3
       circuit: F06 3 A
@@ -270,9 +278,11 @@ metadata:
       route:
       - BOTS
       - PEDAL
+      - PED_L
+      - FH_L
       - RF_L
       - ETC
-      route_m: 1.2
+      route_m: 1.134
       fixed_length: false
       current_a: 0.3
       circuit: F06 3 A
@@ -283,7 +293,7 @@ metadata:
       - RF_R
       - EB
       - FB
-      route_m: 1.099
+      route_m: 1.215
       fixed_length: false
       current_a: 0.3
       circuit: F06 3 A
@@ -302,9 +312,11 @@ metadata:
       - FB
       - EB
       - RF_L
+      - FH_L
+      - PED_L
       - PEDAL
       - BLSW
-      route_m: 1.795
+      route_m: 1.911
       fixed_length: false
       current_a: 0.5
       circuit: F05 5 A
@@ -316,7 +328,7 @@ metadata:
       - FH_R
       - FH_RU
       - DASH
-      route_m: 1.473
+      route_m: 1.379
       fixed_length: false
       current_a: 0.2
       circuit: F16 5 A
@@ -334,8 +346,10 @@ metadata:
       - FH_R
       - RF_R
       - RF_L
-      - FW_L
-      route_m: 2.072
+      - BB_L
+      - FW
+      - FWX
+      route_m: 2.147
       fixed_length: false
 options:
   fontname: DejaVu Sans
@@ -806,7 +820,7 @@ connectors:
     - GND
     - SHIELD
     - SPARE
-    subtype: "DTM06-12SA (firewall bulkhead, left)"
+    subtype: "DTM06-12SA (inline, engine side of the firewall grommet)"
     notes: CAN1 backbone + GCU paddle lines to the rear harness
   XFL:
     type: Deutsch DTM
@@ -917,7 +931,7 @@ cables:
   C10:
     gauge: 22 AWG
     show_equiv: true
-    length: 1.1
+    length: 0.95
     colors:
     - GN
     - YE
@@ -932,7 +946,7 @@ cables:
   C11:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.95
+    length: 0.85
     colors:
     - GN
     - YE
@@ -962,7 +976,7 @@ cables:
   C13:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.55
+    length: 0.45
     colors:
     - GN
     - YE
@@ -977,7 +991,7 @@ cables:
   C14:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.95
+    length: 1.25
     colors:
     - GN
     - YE
@@ -1016,7 +1030,7 @@ cables:
   C17:
     gauge: 20 AWG
     show_equiv: true
-    length: 1.0
+    length: 1.1
     colors:
     - OG
     - BK
@@ -1027,7 +1041,7 @@ cables:
   C18:
     gauge: 18 AWG
     show_equiv: true
-    length: 1.75
+    length: 1.65
     colors:
     - OG
     - BK
@@ -1038,7 +1052,7 @@ cables:
   C19:
     gauge: 18 AWG
     show_equiv: true
-    length: 1.05
+    length: 1.2
     colors:
     - RD
     - BK
@@ -1073,7 +1087,7 @@ cables:
   C21:
     gauge: 16 AWG
     show_equiv: true
-    length: 2.35
+    length: 2.55
     colors:
     - RD
     - BK
@@ -1085,7 +1099,7 @@ cables:
   C22:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.9
+    length: 1.0
     colors:
     - VT
     - WH
@@ -1102,7 +1116,7 @@ cables:
   C23:
     gauge: 22 AWG
     show_equiv: true
-    length: 1.6
+    length: 1.65
     colors:
     - VT
     - WH
@@ -1128,7 +1142,7 @@ cables:
   C25:
     gauge: 22 AWG
     show_equiv: true
-    length: 1.45
+    length: 1.4
     colors:
     - VT
     - WH
@@ -1149,7 +1163,7 @@ cables:
   C26:
     gauge: 22 AWG
     show_equiv: true
-    length: 1.4
+    length: 1.5
     colors:
     - VT
     - WHGN
@@ -1163,7 +1177,7 @@ cables:
   C27:
     gauge: 20 AWG
     show_equiv: true
-    length: 1.7
+    length: 1.6
     colors:
     - BU
     - BUWH
@@ -1183,7 +1197,7 @@ cables:
   C29:
     gauge: 20 AWG
     show_equiv: true
-    length: 1.9
+    length: 1.7
     colors:
     - BUWH
     type: single wire
@@ -1192,7 +1206,7 @@ cables:
   C30:
     gauge: 20 AWG
     show_equiv: true
-    length: 1.45
+    length: 1.35
     colors:
     - BUWH
     type: single wire
@@ -1201,7 +1215,7 @@ cables:
   C31:
     gauge: 20 AWG
     show_equiv: true
-    length: 1.35
+    length: 1.45
     colors:
     - BUWH
     type: single wire
@@ -1229,7 +1243,7 @@ cables:
   C34:
     gauge: 20 AWG
     show_equiv: true
-    length: 2.1
+    length: 2.25
     colors:
     - RD
     - RDWH
@@ -1240,7 +1254,7 @@ cables:
   C35:
     gauge: 20 AWG
     show_equiv: true
-    length: 1.75
+    length: 1.65
     colors:
     - PK
     - PKWH
@@ -1280,7 +1294,7 @@ cables:
   C37:
     gauge: 22 AWG
     show_equiv: true
-    length: 2.4
+    length: 2.5
     colors:
     - TQ
     - TQ

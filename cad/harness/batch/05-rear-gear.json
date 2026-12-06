@@ -1,0 +1,1196 @@
+{
+ "commands": [
+  {
+   "command": "component.activate",
+   "params": {
+    "component": 0
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Harness rear-gear",
+    "activate": true
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Route rear-gear"
+   }
+  },
+  {
+   "command": "sketch.options",
+   "params": {
+    "sketch_3d": true,
+    "show_points": false
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      640,
+      -1460,
+      1000
+     ],
+     [
+      388.4,
+      -1480.5,
+      807.4
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      640,
+      -1460,
+      1000
+     ],
+     [
+      643,
+      -1496,
+      1036.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      348.0,
+      -1850,
+      833.0
+     ],
+     [
+      249,
+      -1848,
+      794.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      348.0,
+      -1850,
+      833.0
+     ],
+     [
+      388.4,
+      -1540.5,
+      807.4
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      388.4,
+      -1480.5,
+      807.4
+     ],
+     [
+      388.4,
+      -1540.5,
+      807.4
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      388.4,
+      -1480.5,
+      807.4
+     ],
+     [
+      643,
+      -1496,
+      1036.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      381,
+      -1480,
+      820
+     ],
+     [
+      643,
+      -1496,
+      1036.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      623.0,
+      -1241,
+      1060
+     ],
+     [
+      643,
+      -1496,
+      1036.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      643,
+      -1496,
+      1036.0
+     ],
+     [
+      540,
+      -1200,
+      900
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      643,
+      -1496,
+      1036.0
+     ],
+     [
+      588,
+      -1000,
+      800
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      588,
+      -1000,
+      800
+     ],
+     [
+      175,
+      -1000,
+      800
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      640,
+      -1468.5,
+      1000.0
+     ],
+     [
+      640,
+      -1460,
+      1000
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      648.5,
+      -1460,
+      1000.0
+     ],
+     [
+      640,
+      -1460,
+      1000
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      298.5,
+      -1867.0,
+      794.0
+     ],
+     [
+      249,
+      -1848,
+      794.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      559.0,
+      -1496.0,
+      1036.0
+     ],
+     [
+      643,
+      -1496,
+      1036.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      580.0,
+      -1496.0,
+      1036.0
+     ],
+     [
+      643,
+      -1496,
+      1036.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      601.0,
+      -1496.0,
+      1036.0
+     ],
+     [
+      643,
+      -1496,
+      1036.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      622.0,
+      -1496.0,
+      1036.0
+     ],
+     [
+      643,
+      -1496,
+      1036.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      664.0,
+      -1496.0,
+      1036.0
+     ],
+     [
+      643,
+      -1496,
+      1036.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      527.5,
+      -1200,
+      900.0
+     ],
+     [
+      540,
+      -1200,
+      900
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      552.5,
+      -1200,
+      900.0
+     ],
+     [
+      540,
+      -1200,
+      900
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      685.0,
+      -1496.0,
+      1028.0
+     ],
+     [
+      643,
+      -1496,
+      1036.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      706.0,
+      -1496.0,
+      1028.0
+     ],
+     [
+      643,
+      -1496,
+      1036.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      727.0,
+      -1496.0,
+      1028.0
+     ],
+     [
+      643,
+      -1496,
+      1036.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      381,
+      -1496.5,
+      820.0
+     ],
+     [
+      381,
+      -1480,
+      820
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      381,
+      -1463.5,
+      820.0
+     ],
+     [
+      381,
+      -1480,
+      820
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "w1",
+     "w2",
+     "w3",
+     "w4",
+     "w5",
+     "w6",
+     "w7",
+     "w8",
+     "w9",
+     "w10",
+     "w11",
+     "w12",
+     "w13",
+     "w14",
+     "w15",
+     "w16",
+     "w17",
+     "w18",
+     "w19",
+     "w20",
+     "w21",
+     "w22",
+     "w23",
+     "w24",
+     "w25",
+     "w26"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w1"
+    ],
+    "diameter": 5.87,
+    "name": "Bundle rear-gear BOOST-FW+",
+    "body_name": "rear-gear BOOST-FW+ OD5.9 (R01)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w2"
+    ],
+    "diameter": 4.34,
+    "name": "Bundle rear-gear BOOST-GCU",
+    "body_name": "rear-gear BOOST-GCU OD4.3 (R02)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w3"
+    ],
+    "diameter": 7.23,
+    "name": "Bundle rear-gear EB-FB",
+    "body_name": "rear-gear EB-FB OD7.2 (R01 R04)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w4"
+    ],
+    "diameter": 7.23,
+    "name": "Bundle rear-gear EB-FW-",
+    "body_name": "rear-gear EB-FW- OD7.2 (R01 R04)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w5"
+    ],
+    "diameter": 7.23,
+    "name": "Bundle rear-gear FW+-FW-",
+    "body_name": "rear-gear FW+-FW- OD7.2 (R01 R04)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w6"
+    ],
+    "diameter": 5.02,
+    "name": "Bundle rear-gear FW+-GCU",
+    "body_name": "rear-gear FW+-GCU OD5.0 (R04)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w7"
+    ],
+    "diameter": 9.06,
+    "name": "Bundle rear-gear FWX-GCU",
+    "body_name": "rear-gear FWX-GCU OD9.1 (R07 R08 R10)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w8"
+    ],
+    "diameter": 5.64,
+    "name": "Bundle rear-gear GA-GCU",
+    "body_name": "rear-gear GA-GCU OD5.6 (R03)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w9"
+    ],
+    "diameter": 3.7,
+    "name": "Bundle rear-gear GCU-GPOS",
+    "body_name": "rear-gear GCU-GPOS OD3.7 (R06)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w10"
+    ],
+    "diameter": 4.0,
+    "name": "Bundle rear-gear GCU-XRL",
+    "body_name": "rear-gear GCU-XRL OD4.0 (R11)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w11"
+    ],
+    "diameter": 4.0,
+    "name": "Bundle rear-gear XRL-XRR",
+    "body_name": "rear-gear XRL-XRR OD4.0 (R13)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w12"
+    ],
+    "diameter": 5.87,
+    "name": "Bundle rear-gear BST_IN breakout",
+    "body_name": "rear-gear BST_IN breakout OD5.9"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w13"
+    ],
+    "diameter": 4.34,
+    "name": "Bundle rear-gear BST_OUT breakout",
+    "body_name": "rear-gear BST_OUT breakout OD4.3"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w14"
+    ],
+    "diameter": 7.23,
+    "name": "Bundle rear-gear FB-D breakout",
+    "body_name": "rear-gear FB-D breakout OD7.2"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w15"
+    ],
+    "diameter": 4.39,
+    "name": "Bundle rear-gear GCU_J1 breakout",
+    "body_name": "rear-gear GCU_J1 breakout OD4.4"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w16"
+    ],
+    "diameter": 4.87,
+    "name": "Bundle rear-gear GCU_J2 breakout",
+    "body_name": "rear-gear GCU_J2 breakout OD4.9"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w17"
+    ],
+    "diameter": 3.7,
+    "name": "Bundle rear-gear GCU_J3 breakout",
+    "body_name": "rear-gear GCU_J3 breakout OD3.7"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w18"
+    ],
+    "diameter": 3.32,
+    "name": "Bundle rear-gear GCU_J4 breakout",
+    "body_name": "rear-gear GCU_J4 breakout OD3.3"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w19"
+    ],
+    "diameter": 5.64,
+    "name": "Bundle rear-gear GCU_J6 breakout",
+    "body_name": "rear-gear GCU_J6 breakout OD5.6"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w20"
+    ],
+    "diameter": 6.96,
+    "name": "Bundle rear-gear GPLAD breakout",
+    "body_name": "rear-gear GPLAD breakout OD7.0"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w21"
+    ],
+    "diameter": 6.96,
+    "name": "Bundle rear-gear GPOS breakout",
+    "body_name": "rear-gear GPOS breakout OD7.0"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w22"
+    ],
+    "diameter": 5.7,
+    "name": "Bundle rear-gear S_GCU12 breakout",
+    "body_name": "rear-gear S_GCU12 breakout OD5.7"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w23"
+    ],
+    "diameter": 5.7,
+    "name": "Bundle rear-gear S_GCUG breakout",
+    "body_name": "rear-gear S_GCUG breakout OD5.7"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w24"
+    ],
+    "diameter": 8.31,
+    "name": "Bundle rear-gear T_GCU breakout",
+    "body_name": "rear-gear T_GCU breakout OD8.3"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w25"
+    ],
+    "diameter": 3.32,
+    "name": "Bundle rear-gear XEG breakout",
+    "body_name": "rear-gear XEG breakout OD3.3"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w26"
+    ],
+    "diameter": 8.77,
+    "name": "Bundle rear-gear XFW1 breakout",
+    "body_name": "rear-gear XFW1 breakout OD8.8"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 3.61,
+    "center": [
+     348.0,
+     -1850,
+     833.0
+    ],
+    "name": "Node rear-gear EB",
+    "body_name": "rear-gear node EB"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 3.61,
+    "center": [
+     388.4,
+     -1480.5,
+     807.4
+    ],
+    "name": "Node rear-gear FW+",
+    "body_name": "rear-gear node FW+"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 3.61,
+    "center": [
+     388.4,
+     -1540.5,
+     807.4
+    ],
+    "name": "Node rear-gear FW-",
+    "body_name": "rear-gear node FW-"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 4.53,
+    "center": [
+     381,
+     -1480,
+     820
+    ],
+    "name": "Node rear-gear FWX",
+    "body_name": "rear-gear node FWX"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 22.0,
+    "width": 14,
+    "height": 11.0,
+    "center": [
+     640,
+     -1468.5,
+     1000.0
+    ],
+    "name": "Connector rear-gear BST_IN",
+    "body_name": "rear-gear BST_IN Boost module input (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 22.0,
+    "height": 11.0,
+    "center": [
+     648.5,
+     -1460,
+     1000.0
+    ],
+    "name": "Connector rear-gear BST_OUT",
+    "body_name": "rear-gear BST_OUT Boost module output (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     298.5,
+     -1867.0,
+     783.0
+    ],
+    "name": "Connector rear-gear FB-D",
+    "body_name": "rear-gear FB-D Deutsch DTP (4 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 22.0,
+    "width": 14,
+    "height": 16.0,
+    "center": [
+     612.0,
+     -1241.0,
+     1060.0
+    ],
+    "name": "Connector rear-gear GA",
+    "body_name": "rear-gear GA Deutsch DT (4 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     559.0,
+     -1496.0,
+     1047.0
+    ],
+    "name": "Connector rear-gear GCU_J1",
+    "body_name": "rear-gear GCU_J1 Molex Micro-Fit 3.0 (4 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 18,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     580.0,
+     -1496.0,
+     1047.0
+    ],
+    "name": "Connector rear-gear GCU_J2",
+    "body_name": "rear-gear GCU_J2 Molex Micro-Fit 3.0 (6 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     601.0,
+     -1496.0,
+     1047.0
+    ],
+    "name": "Connector rear-gear GCU_J3",
+    "body_name": "rear-gear GCU_J3 Molex Micro-Fit 3.0 (4 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 11.0,
+    "height": 22.0,
+    "center": [
+     622.0,
+     -1496.0,
+     1047.0
+    ],
+    "name": "Connector rear-gear GCU_J4",
+    "body_name": "rear-gear GCU_J4 Molex Micro-Fit 3.0 (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 11.0,
+    "height": 22.0,
+    "center": [
+     643.0,
+     -1496.0,
+     1047.0
+    ],
+    "name": "Connector rear-gear GCU_J5",
+    "body_name": "rear-gear GCU_J5 XT30 (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 16.0,
+    "height": 22.0,
+    "center": [
+     664.0,
+     -1496.0,
+     1047.0
+    ],
+    "name": "Connector rear-gear GCU_J6",
+    "body_name": "rear-gear GCU_J6 Molex Mini-Fit Jr (4 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 22,
+    "width": 22.0,
+    "height": 16.0,
+    "center": [
+     527.5,
+     -1200,
+     900.0
+    ],
+    "name": "Connector rear-gear GPLAD",
+    "body_name": "rear-gear GPLAD Gear position resistor ladder (7 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 22,
+    "width": 22.0,
+    "height": 16.0,
+    "center": [
+     552.5,
+     -1200,
+     900.0
+    ],
+    "name": "Connector rear-gear GPOS",
+    "body_name": "rear-gear GPOS Gear position switch (7 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 8.7,
+    "width": 8.7,
+    "height": 30.0,
+    "center": [
+     685.0,
+     -1496.0,
+     1043.0
+    ],
+    "name": "Connector rear-gear S_GCU12",
+    "body_name": "rear-gear S_GCU12 Splice (1 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 8.7,
+    "width": 8.7,
+    "height": 30.0,
+    "center": [
+     706.0,
+     -1496.0,
+     1043.0
+    ],
+    "name": "Connector rear-gear S_GCUG",
+    "body_name": "rear-gear S_GCUG Splice (1 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 11.31,
+    "width": 11.31,
+    "height": 30.0,
+    "center": [
+     727.0,
+     -1496.0,
+     1043.0
+    ],
+    "name": "Connector rear-gear T_GCU",
+    "body_name": "rear-gear T_GCU Backbone tee (4 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 22.0,
+    "width": 14,
+    "height": 11.0,
+    "center": [
+     381,
+     -1496.5,
+     820.0
+    ],
+    "name": "Connector rear-gear XEG",
+    "body_name": "rear-gear XEG Deutsch DTM (2 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 22.0,
+    "width": 30,
+    "height": 16.0,
+    "center": [
+     381,
+     -1463.5,
+     820.0
+    ],
+    "name": "Connector rear-gear XFW1",
+    "body_name": "rear-gear XFW1 Deutsch DTM (12 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 22,
+    "width": 22.0,
+    "height": 16.0,
+    "center": [
+     588.0,
+     -1000,
+     800.0
+    ],
+    "name": "Connector rear-gear XRL",
+    "body_name": "rear-gear XRL Deutsch DTM (8 pins)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 22.0,
+    "width": 22,
+    "height": 16.0,
+    "center": [
+     175,
+     -1000.0,
+     800.0
+    ],
+    "name": "Connector rear-gear XRR",
+    "body_name": "rear-gear XRR Deutsch DTM (8 pins)"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "components": [
+     "Harness rear-gear"
+    ],
+    "color": "#ff7f0e"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "rear-gear BST_IN Boost module input (2 pins)",
+     "rear-gear BST_OUT Boost module output (2 pins)",
+     "rear-gear FB-D Deutsch DTP (4 pins)",
+     "rear-gear GA Deutsch DT (4 pins)",
+     "rear-gear GCU_J1 Molex Micro-Fit 3.0 (4 pins)",
+     "rear-gear GCU_J2 Molex Micro-Fit 3.0 (6 pins)",
+     "rear-gear GCU_J3 Molex Micro-Fit 3.0 (4 pins)",
+     "rear-gear GCU_J4 Molex Micro-Fit 3.0 (2 pins)",
+     "rear-gear GCU_J5 XT30 (2 pins)",
+     "rear-gear GCU_J6 Molex Mini-Fit Jr (4 pins)",
+     "rear-gear GPLAD Gear position resistor ladder (7 pins)",
+     "rear-gear GPOS Gear position switch (7 pins)",
+     "rear-gear S_GCU12 Splice (1 pins)",
+     "rear-gear S_GCUG Splice (1 pins)",
+     "rear-gear T_GCU Backbone tee (4 pins)",
+     "rear-gear XEG Deutsch DTM (2 pins)",
+     "rear-gear XFW1 Deutsch DTM (12 pins)",
+     "rear-gear XRL Deutsch DTM (8 pins)",
+     "rear-gear XRR Deutsch DTM (8 pins)"
+    ],
+    "color": "#2b2b2b"
+   }
+  }
+ ]
+}

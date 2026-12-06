@@ -1,23 +1,23 @@
 harness	cable	type	wires	awg	route	manhattan_m	cut_length_m	method
-main	W01	single wire	1	6	BAT > EB > LVMS	1.060	1.30	1.10 x Manhattan + 0.10, up to 0.05
+main	W01	single wire	1	6	BAT > EB > LVMS	0.950	1.15	1.10 x Manhattan + 0.10, up to 0.05
 main	W02	single wire	1	6	LVMS > STR	0.130	0.25	1.10 x Manhattan + 0.10, up to 0.05
-main	W03	single wire	1	6	STR > MH_R > FW_R > STARTER	0.830	1.05	1.10 x Manhattan + 0.10, up to 0.05
-main	W04	single wire	1	6	BAT > EB > FW_C > ENG_GND	0.902	1.10	1.10 x Manhattan + 0.10, up to 0.05
-main	W05	single wire	1	8	LVMS > MF1	0.580	0.75	1.10 x Manhattan + 0.10, up to 0.05
-main	W06	single wire	1	8	MF1 > FB	0.109	0.25	1.10 x Manhattan + 0.10, up to 0.05
+main	W03	single wire	1	6	STR > MH_R > FW > STARTER	1.032	1.25	1.10 x Manhattan + 0.10, up to 0.05
+main	W04	single wire	1	6	BAT > EB > FW > ENG_GND	0.822	1.05	1.10 x Manhattan + 0.10, up to 0.05
+main	W05	single wire	1	8	LVMS > MF1	0.535	0.70	1.10 x Manhattan + 0.10, up to 0.05
+main	W06	single wire	1	8	MF1 > FB	0.130	0.25	1.10 x Manhattan + 0.10, up to 0.05
 main	W07	single wire	1	8	BAT > FB	0.367	0.55	1.10 x Manhattan + 0.10, up to 0.05
-main	W08	single wire	1	10	FB > CHGND	0.194	0.35	1.10 x Manhattan + 0.10, up to 0.05
-main	W10	2 wires, twisted	2	12	FB > EB > RF_R > MCB	0.688	0.90	1.10 x Manhattan + 0.10, up to 0.05
-main	W11	2 wires, twisted	2	12	FB > EB > RF_R > MCB	0.688	0.90	1.10 x Manhattan + 0.10, up to 0.05
-main	W12	2 wires, twisted	2	14	FB > EB > RF_R > MCB	0.688	0.90	1.10 x Manhattan + 0.10, up to 0.05
-main	W13	2 wires	2	20	FB > EB > RF_R > MCB	0.688	0.90	1.10 x Manhattan + 0.10, up to 0.05
+main	W08	single wire	1	10	FB > EB > CHGND	0.280	0.45	1.10 x Manhattan + 0.10, up to 0.05
+main	W10	2 wires, twisted	2	12	FB > EB > RF_R > MCB	0.860	1.05	1.10 x Manhattan + 0.10, up to 0.05
+main	W11	2 wires, twisted	2	12	FB > EB > RF_R > MCB	0.860	1.05	1.10 x Manhattan + 0.10, up to 0.05
+main	W12	2 wires, twisted	2	14	FB > EB > RF_R > MCB	0.860	1.05	1.10 x Manhattan + 0.10, up to 0.05
+main	W13	2 wires	2	20	FB > EB > RF_R > MCB	0.860	1.05	1.10 x Manhattan + 0.10, up to 0.05
 main	W14	2 wires, twisted	2	12	REC > FB	0.244	0.40	1.10 x Manhattan + 0.10, up to 0.05
-main	W15	3 wires	3	14	STATOR > FW_C > EB > REC	0.850	1.05	1.10 x Manhattan + 0.10, up to 0.05
-main	W16	2 wires, twisted	2	16	FB > EB > FW_C > FPUMP	0.706	0.90	1.10 x Manhattan + 0.10, up to 0.05
-main	W17	2 wires, twisted	2	16	FB > EB > FW_R > MH_R > FAN	1.087	1.30	1.10 x Manhattan + 0.10, up to 0.05
-main	W18	2 wires, twisted	2	20	FB > EB > FW_C > BL	1.036	1.25	1.10 x Manhattan + 0.10, up to 0.05
-main	W19	2 wires, twisted	2	18	FB > EB > STR	0.725	0.90	1.10 x Manhattan + 0.10, up to 0.05
-main	W20	single wire	1	20	FB > EB > MH_R > SDB_SIDE	1.045	1.25	1.10 x Manhattan + 0.10, up to 0.05
+main	W15	3 wires	3	14	STATOR > FW > EB > REC	0.880	1.10	1.10 x Manhattan + 0.10, up to 0.05
+main	W16	2 wires, twisted	2	16	FB > EB > FW > FPUMP	0.712	0.90	1.10 x Manhattan + 0.10, up to 0.05
+main	W17	2 wires, twisted	2	16	FB > EB > FW > FAN	1.163	1.40	1.10 x Manhattan + 0.10, up to 0.05
+main	W18	2 wires, twisted	2	20	FB > EB > FW > BL	1.042	1.25	1.10 x Manhattan + 0.10, up to 0.05
+main	W19	2 wires, twisted	2	18	FB > EB > STR	0.701	0.90	1.10 x Manhattan + 0.10, up to 0.05
+main	W20	single wire	1	20	FB > EB > MH_R > SDB_SIDE	1.021	1.25	1.10 x Manhattan + 0.10, up to 0.05
 main	W21	single wire	1	20	SDB_SIDE > MH_R > EB > INERTIA	1.200	1.45	1.10 x Manhattan + 0.10, up to 0.05
 main	W22	single wire	1	20	INERTIA > FB	0.183	0.35	1.10 x Manhattan + 0.10, up to 0.05
 ecu	E01	single wire	1	18	FB > ECU	0.116	0.25	1.10 x Manhattan + 0.10, up to 0.05
@@ -26,74 +26,74 @@ ecu	E31	single wire	1	20	FB		0.10	fixed
 ecu	E32	single wire	1	20	FB > ECU	0.116	0.25	1.10 x Manhattan + 0.10, up to 0.05
 ecu	E27	2 wires	2	22	FB > ECU	0.116	0.25	1.10 x Manhattan + 0.10, up to 0.05
 ecu	E02	2 wires	2	16	FB > ECU	0.116	0.25	1.10 x Manhattan + 0.10, up to 0.05
-ecu	E03	2 wires	2	18	FB > EB	0.095	0.25	1.10 x Manhattan + 0.10, up to 0.05
-ecu	E04	2 wires	2	18	EB > IGN > WBC	0.312	0.45	1.10 x Manhattan + 0.10, up to 0.05
-ecu	E28	single wire	1	20	FB > EB > WBC	0.217	0.35	1.10 x Manhattan + 0.10, up to 0.05
-ecu	E05	single wire	1	18	FB > EB > IGN	0.308	0.45	1.10 x Manhattan + 0.10, up to 0.05
+ecu	E03	2 wires	2	18	FB > EB	0.126	0.25	1.10 x Manhattan + 0.10, up to 0.05
+ecu	E04	2 wires	2	18	EB > IGN > WBC	0.367	0.55	1.10 x Manhattan + 0.10, up to 0.05
+ecu	E28	single wire	1	20	FB > EB > WBC	0.303	0.45	1.10 x Manhattan + 0.10, up to 0.05
+ecu	E05	single wire	1	18	FB > EB > IGN	0.394	0.55	1.10 x Manhattan + 0.10, up to 0.05
 ecu	E29	single wire	1	18	IGN		0.15	fixed
 ecu	E06	2 wires	2	22	ECU > IGN	0.362	0.50	1.10 x Manhattan + 0.10, up to 0.05
-ecu	E07	3 wires	3	18	IGN > EB > FW_C > ENG_TOP > COIL1	1.315	1.55	1.10 x Manhattan + 0.10, up to 0.05
+ecu	E07	3 wires	3	18	IGN > EB > FW > ENG_TOP > COIL1	1.445	1.70	1.10 x Manhattan + 0.10, up to 0.05
 ecu	E08	single wire	1	18	COIL1 > COIL2		0.25	fixed
-ecu	E09	3 wires	3	20	FB > EB > FW_C > ENG_TOP	1.066	1.30	1.10 x Manhattan + 0.10, up to 0.05
+ecu	E09	3 wires	3	20	FB > EB > FW > ENG_TOP	1.122	1.35	1.10 x Manhattan + 0.10, up to 0.05
 ecu	E10	single wire	1	20	INJ1 > INJ2		0.20	fixed
-ecu	E11	2-core twisted, screened	2	22	ECU > EB > FW_C > ENG > CRANK	1.407	1.65	1.10 x Manhattan + 0.10, up to 0.05
-ecu	E13	7 wires	7	22	ECU > EB > FW_C > ENG	0.928	1.15	1.10 x Manhattan + 0.10, up to 0.05
+ecu	E11	2-core twisted, screened	2	22	ECU > EB > FW > ENG > CRANK	1.437	1.70	1.10 x Manhattan + 0.10, up to 0.05
+ecu	E13	7 wires	7	22	ECU > EB > FW > ENG	0.958	1.20	1.10 x Manhattan + 0.10, up to 0.05
 ecu	E14	3 wires	3	22	ENG > MAP	0.429	0.60	1.10 x Manhattan + 0.10, up to 0.05
 ecu	E15	3 wires	3	22	ENG > OILP	0.491	0.65	1.10 x Manhattan + 0.10, up to 0.05
 ecu	E16	2 wires	2	22	ENG > CLT	0.119	0.25	1.10 x Manhattan + 0.10, up to 0.05
 ecu	E17	2 wires	2	22	ENG > IAT	0.514	0.70	1.10 x Manhattan + 0.10, up to 0.05
 ecu	E18	2 wires	2	22	ENG > OILT	0.536	0.70	1.10 x Manhattan + 0.10, up to 0.05
-ecu	E19	single wire	1	22	EB > ECU	0.167	0.30	1.10 x Manhattan + 0.10, up to 0.05
-ecu	E20	twisted pair	2	22	FW_C > EB > ECU	0.544	0.70	1.10 x Manhattan + 0.10, up to 0.05
-ecu	E21	twisted pair, 22 AWG, 40 twists/m	2	22	MCB > RF_R > EB	0.593	0.80	1.10 x Manhattan + 0.10, up to 0.05
+ecu	E19	single wire	1	22	EB > ECU	0.222	0.35	1.10 x Manhattan + 0.10, up to 0.05
+ecu	E20	twisted pair	2	22	FWX > FW > EB > ECU	0.678	0.85	1.10 x Manhattan + 0.10, up to 0.05
+ecu	E21	twisted pair, 22 AWG, 40 twists/m	2	22	MCB > RF_R > EB	0.734	0.95	1.10 x Manhattan + 0.10, up to 0.05
 ecu	E22	twisted pair (stub)	2	22	EB > ECU		0.15	fixed
-ecu	E23	twisted pair, backbone	2	22	EB > WBC	0.122	0.25	1.10 x Manhattan + 0.10, up to 0.05
+ecu	E23	twisted pair, backbone	2	22	EB > WBC	0.177	0.30	1.10 x Manhattan + 0.10, up to 0.05
 ecu	E24	twisted pair (stub)	2	22	WBC		0.15	fixed
 ecu	E25	twisted pair, backbone end	2	22	WBC > TERM0	0.132	0.25	1.10 x Manhattan + 0.10, up to 0.05
-ecu	E26	6-core screened (sensor extension)	6	20	WBC > EB > FW_C > LAMBDA	0.583	0.75	1.10 x Manhattan + 0.10, up to 0.05
+ecu	E26	6-core screened (sensor extension)	6	20	WBC > EB > FW > LAMBDA	0.693	0.90	1.10 x Manhattan + 0.10, up to 0.05
 chassis-front	C01	10-way 1.27 mm flat ribbon	10	28	MCB		0.10	fixed
-chassis-front	C10	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	MCB > RF_R > FH_R > FH_RU > DASH_T	0.877	1.10	1.10 x Manhattan + 0.10, up to 0.05
-chassis-front	C11	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	DASH_T > FH_RU > FH_R > XFR	0.730	0.95	1.10 x Manhattan + 0.10, up to 0.05
+chassis-front	C10	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	MCB > RF_R > FH_R > FH_RU > DASH_T	0.739	0.95	1.10 x Manhattan + 0.10, up to 0.05
+chassis-front	C11	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	DASH_T > FH_RU > FH_R > XFR	0.670	0.85	1.10 x Manhattan + 0.10, up to 0.05
 chassis-front	C12	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	XFR > XFL	0.463	0.65	1.10 x Manhattan + 0.10, up to 0.05
-chassis-front	C13	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	XFL > RF_L	0.406	0.55	1.10 x Manhattan + 0.10, up to 0.05
-chassis-front	C14	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	RF_L > FW_L	0.733	0.95	1.10 x Manhattan + 0.10, up to 0.05
+chassis-front	C13	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	XFL > RF_L	0.293	0.45	1.10 x Manhattan + 0.10, up to 0.05
+chassis-front	C14	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	RF_L > BB_L > FW > FWX	1.029	1.25	1.10 x Manhattan + 0.10, up to 0.05
 chassis-front	C15	twisted pair (stub)	2	22	DASH_T > DASH	0.148	0.30	1.10 x Manhattan + 0.10, up to 0.05
-chassis-front	C16	twisted pair (stub)	2	22	RF_L > ETC	0.097	0.25	1.10 x Manhattan + 0.10, up to 0.05
-chassis-front	C17	2 wires, twisted	2	20	FB > EB > RF_L > ETC	0.789	1.00	1.10 x Manhattan + 0.10, up to 0.05
-chassis-front	C18	2 wires, twisted	2	18	FB > EB > RF_R > FH_R > FH_RU > DASH	1.473	1.75	1.10 x Manhattan + 0.10, up to 0.05
-chassis-front	C19	2 wires, twisted	2	18	FB > EB > RF_L > IBT	0.853	1.05	1.10 x Manhattan + 0.10, up to 0.05
+chassis-front	C16	twisted pair (stub)	2	22	RF_L > ETC	0.124	0.25	1.10 x Manhattan + 0.10, up to 0.05
+chassis-front	C17	2 wires, twisted	2	20	FB > EB > RF_L > ETC	0.905	1.10	1.10 x Manhattan + 0.10, up to 0.05
+chassis-front	C18	2 wires, twisted	2	18	FB > EB > RF_R > FH_R > FH_RU > DASH	1.379	1.65	1.10 x Manhattan + 0.10, up to 0.05
+chassis-front	C19	2 wires, twisted	2	18	FB > EB > RF_L > IBT	0.995	1.20	1.10 x Manhattan + 0.10, up to 0.05
 chassis-front	C20	8-way flat/round, inside the ETC enclosure	8	24	ETC > IBT		0.20	fixed
-chassis-front	C21	twisted pair 16 AWG	2	16	IBT > RF_L > FW_L > ENG_TOP > TB	2.006	2.35	1.10 x Manhattan + 0.10, up to 0.05
-chassis-front	C22	4-core screened	4	22	ETC > RF_L > EB	0.694	0.90	1.10 x Manhattan + 0.10, up to 0.05
-chassis-front	C23	4-core screened	4	22	EB > FW_C > ENG_TOP > TB	1.330	1.60	1.10 x Manhattan + 0.10, up to 0.05
+chassis-front	C21	twisted pair 16 AWG	2	16	IBT > RF_L > BB_L > FW > ENG_TOP > TB	2.192	2.55	1.10 x Manhattan + 0.10, up to 0.05
+chassis-front	C22	4-core screened	4	22	ETC > RF_L > EB	0.779	1.00	1.10 x Manhattan + 0.10, up to 0.05
+chassis-front	C23	4-core screened	4	22	EB > FW > ENG_TOP > TB	1.405	1.65	1.10 x Manhattan + 0.10, up to 0.05
 chassis-front	C24	single wire	1	22	EB		0.15	fixed
-chassis-front	C25	6-core screened	6	22	ETC > RF_L > PEDAL > APPS	1.187	1.45	1.10 x Manhattan + 0.10, up to 0.05
-chassis-front	C26	3-core screened	3	22	ETC > RF_L > PEDAL > BSE	1.178	1.40	1.10 x Manhattan + 0.10, up to 0.05
-chassis-front	C27	2 wires	2	20	FB > EB > RF_R > FH_R > FH_RU > ESTOP	1.426	1.70	1.10 x Manhattan + 0.10, up to 0.05
+chassis-front	C25	6-core screened	6	22	ETC > RF_L > FH_L > PED_L > PEDAL > APPS	1.181	1.40	1.10 x Manhattan + 0.10, up to 0.05
+chassis-front	C26	3-core screened	3	22	ETC > RF_L > FH_L > PED_L > PEDAL > BSE	1.232	1.50	1.10 x Manhattan + 0.10, up to 0.05
+chassis-front	C27	2 wires	2	20	FB > EB > RF_R > FH_R > FH_RU > ESTOP	1.352	1.60	1.10 x Manhattan + 0.10, up to 0.05
 chassis-front	C28	single wire	1	20	ESTOP > DASH	0.211	0.35	1.10 x Manhattan + 0.10, up to 0.05
-chassis-front	C29	single wire	1	20	DASH > FH_RU > FH_R > PEDAL > BOTS	1.618	1.90	1.10 x Manhattan + 0.10, up to 0.05
-chassis-front	C30	single wire	1	20	BOTS > PEDAL > RF_L > ETC	1.200	1.45	1.10 x Manhattan + 0.10, up to 0.05
-chassis-front	C31	single wire	1	20	ETC > RF_L > RF_R > EB > FB	1.099	1.35	1.10 x Manhattan + 0.10, up to 0.05
+chassis-front	C29	single wire	1	20	DASH > FH_RU > FH_R > PED_R > PEDAL > BOTS	1.448	1.70	1.10 x Manhattan + 0.10, up to 0.05
+chassis-front	C30	single wire	1	20	BOTS > PEDAL > PED_L > FH_L > RF_L > ETC	1.134	1.35	1.10 x Manhattan + 0.10, up to 0.05
+chassis-front	C31	single wire	1	20	ETC > RF_L > RF_R > EB > FB	1.215	1.45	1.10 x Manhattan + 0.10, up to 0.05
 chassis-front	C32	single wire	1	22	DASH		0.20	fixed
 chassis-front	C33	single wire	1	22	DASH		0.15	fixed
-chassis-front	C34	2 wires, twisted	2	20	FB > EB > RF_L > PEDAL > BLSW	1.795	2.10	1.10 x Manhattan + 0.10, up to 0.05
-chassis-front	C35	2 wires, twisted	2	20	FB > EB > RF_R > FH_R > FH_RU > DASH	1.473	1.75	1.10 x Manhattan + 0.10, up to 0.05
+chassis-front	C34	2 wires, twisted	2	20	FB > EB > RF_L > FH_L > PED_L > PEDAL > BLSW	1.911	2.25	1.10 x Manhattan + 0.10, up to 0.05
+chassis-front	C35	2 wires, twisted	2	20	FB > EB > RF_R > FH_R > FH_RU > DASH	1.379	1.65	1.10 x Manhattan + 0.10, up to 0.05
 chassis-front	C36	10-core screened	10	22	SWQR > COL > DASH	0.226	0.35	1.10 x Manhattan + 0.10, up to 0.05
-chassis-front	C37	6-core screened	6	22	DASH > FH_RU > FH_R > RF_R > RF_L > FW_L	2.072	2.40	1.10 x Manhattan + 0.10, up to 0.05
+chassis-front	C37	6-core screened	6	22	DASH > FH_RU > FH_R > RF_R > RF_L > BB_L > FW > FWX	2.147	2.50	1.10 x Manhattan + 0.10, up to 0.05
 steering-wheel	SW1	10-core screened coiled lead (0.25 m retracted)	10	24	SWQR		0.60	fixed
 steering-wheel	SW2	6 x 26 AWG ground jumpers inside the wheel	6	26	SWQR		0.15	fixed
 steering-wheel	SW3	2 x 26 AWG	2	26	SWQR		0.15	fixed
-rear-gear	R01	2 wires, twisted	2	12	FB > EB > FW_L > BOOST	1.027	1.25	1.10 x Manhattan + 0.10, up to 0.05
-rear-gear	R02	2 wires, twisted	2	16	BOOST > GCU	0.187	0.35	1.10 x Manhattan + 0.10, up to 0.05
+rear-gear	R01	2 wires, twisted	2	12	FB > EB > FW > BOOST	1.041	1.25	1.10 x Manhattan + 0.10, up to 0.05
+rear-gear	R02	2 wires, twisted	2	16	BOOST > GCU	0.139	0.30	1.10 x Manhattan + 0.10, up to 0.05
 rear-gear	R03	4 wires, twisted in pairs (48V+UP, 48V+DN)	4	16	GCU > GA	0.371	0.55	1.10 x Manhattan + 0.10, up to 0.05
-rear-gear	R04	2 wires, twisted	2	14	FB > EB > FW_L > GCU	1.102	1.35	1.10 x Manhattan + 0.10, up to 0.05
+rear-gear	R04	2 wires, twisted	2	14	FB > EB > FW > GCU	1.108	1.35	1.10 x Manhattan + 0.10, up to 0.05
 rear-gear	R05	2 wires	2	20	GCU		0.15	fixed
-rear-gear	R06	2-core screened	2	22	GCU > FW_L > GPOS	0.815	1.00	1.10 x Manhattan + 0.10, up to 0.05
+rear-gear	R06	2-core screened	2	22	GCU > GPOS	0.599	0.80	1.10 x Manhattan + 0.10, up to 0.05
 rear-gear	R06A	6 x 22 AWG	6	22	GPOS		0.10	fixed
-rear-gear	R07	twisted pair	2	22	GCU > FW_L > FW_C	0.630	0.80	1.10 x Manhattan + 0.10, up to 0.05
-rear-gear	R08	6-core screened	6	22	FW_L > GCU	0.351	0.50	1.10 x Manhattan + 0.10, up to 0.05
-rear-gear	R10	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	FW_L > GCU	0.351	0.50	1.10 x Manhattan + 0.10, up to 0.05
-rear-gear	R11	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	GCU > FW_L > XRL	0.907	1.10	1.10 x Manhattan + 0.10, up to 0.05
+rear-gear	R07	twisted pair	2	22	GCU > FWX	0.558	0.75	1.10 x Manhattan + 0.10, up to 0.05
+rear-gear	R08	6-core screened	6	22	FWX > GCU	0.558	0.75	1.10 x Manhattan + 0.10, up to 0.05
+rear-gear	R10	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	FWX > GCU	0.558	0.75	1.10 x Manhattan + 0.10, up to 0.05
+rear-gear	R11	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	GCU > XRL	0.851	1.05	1.10 x Manhattan + 0.10, up to 0.05
 rear-gear	R12	twisted pair (stub)	2	22	GCU		0.15	fixed
 rear-gear	R13	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	XRL > XRR	0.413	0.60	1.10 x Manhattan + 0.10, up to 0.05
 corner-fl	K1	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	XFL > UFL	0.438	0.60	1.10 x Manhattan + 0.10, up to 0.05
