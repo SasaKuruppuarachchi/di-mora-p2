@@ -80,8 +80,9 @@ config switch.
 CAD): 32 x 60 mA = 1.92 A. Add the gear digit (8 x 23 mA), backpack, OLED and Teensy (about 0.45 A), for
 about 2.4 A at 5 V. That is under 1.1 A at 12 V. The LMR33630 is rated 3 A. The firmware caps brightness,
 and the shift-light colours never use full white. The J6 output has its own 1.5 A PTC (Littelfuse
-1812L150/12DR, 12 V). The input PTC is a Littelfuse 1812L200/16DR (2.0 A hold, 3.5 A trip, 16 V): 16 V is
-above the 14.4 V charging voltage, but a load dump is clamped only after the PTC (SMBJ20A), so the PTC is not
+1812L150/12DR, 12 V). The input PTC is a Littelfuse 1812L260/16DR (2.6 A hold, 5 A trip, 16 V). Littelfuse lists no 2 A part rated
+16 V: the 1812L200 is obsolete and the 1812L200/12 is rated only 12 V, so the next size up is used; the 3 A
+harness fuse F08 upstream protects the feed wire. 16 V is above the 14.4 V charging voltage, but a load dump is clamped only after the PTC (SMBJ20A), so the PTC is not
 rated for it. The buck inductor is a Bourns SRP7028A-100M: Isat 6.0 A (20 % inductance drop), Irms 3.5 A
 (40 K rise), against a 3 A converter limit.
 
@@ -173,8 +174,8 @@ Checked on 2026-12-06 against public manufacturer pages and datasheets.
 
 | Part | What was checked | Result | Source |
 |---|---|---|---|
-| F1 input PTC | 1812L ratings, part number | The earlier part number 1812L200/24MR does not exist (no 2 A / 24 V part in the 1812L series). Now 1812L200/16DR: 2.0 A hold, 3.5 A trip, 16 V, 100 A, R1max 0.07 ohm | Littelfuse 1812L datasheet (rev. 01/10/23), https://www.littelfuse.com/assetdocs/resettable-ptcs-1812l-datasheet?assetguid=CA5C80CB-504E-4A8A-8E74-0107520A1717 ; part search https://www.digikey.com/en/products/result?keywords=1812L200 |
-| F2 J6 output PTC | part number | 1812L150/12**DR** (the earlier "GR" suffix does not exist): 1.5 A hold, 3.0 A trip, 12 V, 100 A | same datasheet; https://www.digikey.com/en/products/result?keywords=1812L150 |
+| F1 input PTC | 1812L ratings, part number, status | 1812L200/24MR and 1812L200/16 do not exist; 1812L200 (8 V) is obsolete and 1812L200/12 is rated 12 V, below the 14.4 V charging voltage. Now 1812L260/16DR: Active, 2.6 A hold, 5 A trip, 16 V, 100 A, R1max 0.05 ohm (checked on littelfuse.com, Dec 2026) | https://www.littelfuse.com/products/fuses-overcurrent-protection/polyswitch-resettable-pptc-devices/surface-mount-polyswitch-resettable-pptc-devices/1812l/1812l260-16 ; Littelfuse 1812L datasheet https://www.littelfuse.com/assetdocs/resettable-ptcs-1812l-datasheet?assetguid=CA5C80CB-504E-4A8A-8E74-0107520A1717 |
+| F2 J6 output PTC | part number, status | 1812L150/12**DR** (the earlier "GR" suffix does not exist): Active, 1.5 A hold, 3.0 A trip, 12 V, 100 A (12 V is enough on the 5 V rail) | same datasheet; https://www.digikey.com/en/products/result?keywords=1812L150 |
 | L1 buck inductor | Isat, Irms, DCR | SRP7028A-100M: 10 uH, Isat 6.0 A (-20 % L), Irms 3.5 A (+40 K), DCR 75 mOhm typ / 85 mOhm max. Value field "10uH 6A" | https://www.bourns.com/docs/Product-Datasheets/SRP7028A.pdf |
 | U4 gear digit | Vf, chips per segment, max current | 2 chips per segment, Vf 3.6 V typ / 4.6 V max; DP 1 chip, 1.8 / 2.3 V (at 10 mA); 30 mA DC. Resistors changed 270R/510R -> 560R/680R | https://www.kingbrightusa.com/images/catalog/SPEC/SA15-11SRWA.pdf |
 | J8 Adafruit PID 878 backpack | pins, outline, header position | 4 pins (+ - D C; no IO pin, unlike the 1.2 in backpack), unchanged on the 2022 STEMMA QT revision. Board 50.04 x 26.67 mm, header 1.905 mm below the top edge, 0.254 mm off centre, 4 holes (2.0 mm) 3.18 mm / 1.905 mm from the edges. The footprint was 5 pins with a guessed outline; now from the Eagle file, mirrored to the display side | https://www.adafruit.com/product/878 ; https://learn.adafruit.com/adafruit-led-backpack/0-dot-56-seven-segment-backpack-assembly ; https://github.com/adafruit/Adafruit-LED-Backpacks (`Adafruit 0.56 7-Segment QT.brd`) |

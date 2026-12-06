@@ -8,12 +8,23 @@
 #
 # Needs python3, docker images kicad/kicad:9.0 and ghcr.io/freerouting/freerouting (2.6.0, pinned in FR_IMAGE)
 # (or a local kicad-cli 9.x / freerouting jar). KICAD_SYMBOL_DIR must point at the stock KiCad 9
-# symbol libraries (copy /usr/share/kicad/symbols out of the docker image if KiCad is not installed).
+# symbol libraries; without a local KiCad they are copied out of the docker image into ~/.cache.
 set -euo pipefail
 G=$(cd "$(dirname "$0")" && pwd)
 D=$(dirname "$G")
 B=dashboard
-export KICAD_SYMBOL_DIR=${KICAD_SYMBOL_DIR:-/usr/share/kicad/symbols}
+if [ -z "${KICAD_SYMBOL_DIR:-}" ]; then
+  if [ -f /usr/share/kicad/symbols/Device.kicad_sym ]; then KICAD_SYMBOL_DIR=/usr/share/kicad/symbols
+  else   # no local KiCad: copy the stock symbols out of the docker image once
+    KICAD_SYMBOL_DIR=${XDG_CACHE_HOME:-$HOME/.cache}/di-mora-p2/kicad9-symbols
+    if [ ! -f "$KICAD_SYMBOL_DIR/Device.kicad_sym" ]; then
+      mkdir -p "$KICAD_SYMBOL_DIR"
+      docker run --rm --user "$(id -u):$(id -g)" -v "$KICAD_SYMBOL_DIR":/o kicad/kicad:9.0 \
+        sh -c 'cp -r /usr/share/kicad/symbols/. /o/'
+    fi
+  fi
+fi
+export KICAD_SYMBOL_DIR
 stage=${1:-all}
 SCRATCH=${SCRATCH:-$(mktemp -d)}   # router log and multipage PDF staging
 mkdir -p "$SCRATCH"

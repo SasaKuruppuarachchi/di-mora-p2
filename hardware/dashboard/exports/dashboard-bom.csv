@@ -18,7 +18,7 @@
 "D14","BAT54S","Package_TO_SOT_SMD:SOT-23","1","","Vr 30V, If 200mA, Dual schottky barrier diode, in series, SOT-323","2026 clamp"
 "D15","WARN (red)","LED_SMD:LED_1206_3216Metric","1","","Light emitting diode","2026"
 "D16","CAN (green)","LED_SMD:LED_0805_2012Metric","1","","Light emitting diode","2026"
-"F1","2A hold 16V 1812 PTC","Fuse:Fuse_1812_4532Metric","1","Littelfuse 1812L200/16DR","Resettable fuse, polymeric positive temperature coefficient","2026 (Littelfuse 1812L datasheet: 2.0 A hold, 3.5 A trip, 16 V, 100 A)"
+"F1","2.6A hold 16V 1812 PTC","Fuse:Fuse_1812_4532Metric","1","Littelfuse 1812L260/16DR","Resettable fuse, polymeric positive temperature coefficient","2026 (Littelfuse 1812L260/16 product page, Active: 2.6 A hold, 5 A trip, 16 V, 100 A)"
 "F2","1.5A hold 12V 1812 PTC","Fuse:Fuse_1812_4532Metric","1","Littelfuse 1812L150/12DR","Resettable fuse, polymeric positive temperature coefficient","2026 (Littelfuse 1812L datasheet: 1.5 A hold, 3.0 A trip, 12 V, 100 A)"
 "J1","CAN1 + 12V (Micro-Fit 1x4)","Connector_Molex:Molex_Micro-Fit_3.0_43650-0415_1x04_P3.00mm_Vertical","1","","Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)","2018 CAN node pinout 1 CANL 2 CANH 3 GND 4 +12V (TSR Fig.17 P4/P5); Micro-Fit 2026"
 "J2","Steering wheel (Micro-Fit 2x5)","Connector_Molex:Molex_Micro-Fit_3.0_43045-1012_2x05_P3.00mm_Vertical","1","","Generic connector, double row, 02x05, top/bottom pin numbering scheme (row 1: 1...pins_per_row, row2: pins_per_row+1 ... num_pins), script generated (kicad-library-utils/schlib/autogen/connector/)","2018 wheel has 2 push-buttons and paddle micro-switches (CAD SteeringWheelAssembly); pinout 2026"
