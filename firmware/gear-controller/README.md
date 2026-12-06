@@ -82,7 +82,7 @@ gantt
 ## Interlocks and faults
 
 * **Over-rev:** a downshift from gear g is refused if `rpm x ratio[g-1] / ratio[g] > 9500 rpm` (MT-07 ratios
-  2.846 / 2.125 / 1.632 / 1.300 / 1.091 / 0.964, **verify**). Unknown gear: worst step 1.34 is assumed.
+  2.846 / 2.125 / 1.632 / 1.300 / 1.091 / 0.964, from the Yamaha MT07A 2014 service manual's engine specifications). Unknown gear: worst step 1.34 is assumed.
 * **Engine speed stale** (> 250 ms): downshifts refused (`allow_downshift_without_rpm = false`); upshifts still
   allowed (the hard-wired cut does not need CAN). N -> 1 is always allowed below 15 km/h (if speed is known).
 * **Coil thermal model:** `C dT/dt = I^2 R(T) - (T - T_amb)/R_th`, R(T) with alpha_Al = 0.00403/K, C = 150 J/K,
@@ -109,9 +109,11 @@ saturation, e.g. 48 V clamps at 63.75 V), and `firmware/can_conformance` round-t
 * Paddles are hard-wired to the GCU (primary, as in 2018) and also accepted from the dash as
   `GEAR_REQ.GearRequest` (edge on a fresh `Counter`, < 100 ms old; a CAN copy of a hard-wired push within 150 ms
   is ignored). Both paddles together do nothing; the neutral button requests neutral-find.
-* Gear position: **assumed** ratiometric 5 V sensor with one plateau per drum position (placeholder ratios
-  N 0.25, 1 0.15, 2-6 0.35-0.83, +/-0.04 in `gear_config.cpp`; calibrate on the car). The neutral switch
-  overrides to N.
+* Gear position: the MT-07 switch has one wire per position, grounded in that position (Yamaha MT07A 2014
+  service manual p. 8-141). An inline resistor ladder in the harness turns gears 1-6 into GEAR_POS/+5V_SENS
+  ratios 0.119 / 0.238 / 0.359 / 0.479 / 0.601 / 0.721 (+/-0.04 bands; 1 % parts give +/-0.005), and the open ladder
+  (0.872) is N when the neutral switch is closed and a transition when it is open. An open ladder for 200 ms
+  without the neutral switch (broken wire) makes the reading invalid.
 * Rx: `GEAR_REQ` 0x0A0, `DASH_DISPLAY` 0x400 (RPM, 20 Hz), `DASH_DISPLAY2` 0x401 (speed); proposed
   `ENGINE_FAST` 0x0A4 and `ETC_STATUS` 0x0B0.
 * Tx: `GEAR_STATUS` 0x0A1 at 20 Hz and on change; proposed `GEAR_TORQUE_REQ` 0x0A2 (100 Hz in a shift, 10 Hz

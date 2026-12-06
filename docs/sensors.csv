@@ -2,7 +2,7 @@ sensor,quantity,part_or_type,node,bus,interface,purpose,status_2018,source
 Lambda (wideband O2),1,Haltech wideband controller (HaltechWB in CAD),ECU,CAN0,ECU input,Closed-loop fuelling (speed-density lambda feedback),fitted,notebook 2017; report 2.6.1; CAD packaging
 Throttle position (engine),1,From throttle body TPS,ECU,CAN0,ECU analogue input,Engine load and transient fuelling,fitted,notebook 2017
 Manifold absolute pressure (MAP),1,not recorded,ECU,CAN0,ECU analogue input,Speed-density load,fitted,notebook 2017; report 2.6.1
-Crank position,1,Hall effect,ECU,CAN0,ECU trigger input,Engine speed and ignition timing,fitted,notebook 2017
+Crank position,1,Variable reluctance (OEM MT-07; the 2017 notebook says Hall),ECU,CAN0,ECU trigger input,Engine speed and ignition timing,fitted,notebook 2017
 Oil temperature,1,not recorded,ECU,CAN0,ECU analogue input,Engine protection and logging,fitted,notebook 2017
 Oil pressure,1,not recorded,ECU,CAN0,ECU analogue input,Engine protection; logger channel,fitted,notebook 2017; logger UI
 Coolant temperature,1,not recorded,ECU,CAN0,ECU analogue input,Engine protection; dash and logger channel,fitted,notebook 2017; logger UI

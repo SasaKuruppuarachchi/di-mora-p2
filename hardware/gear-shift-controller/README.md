@@ -20,7 +20,7 @@ cut on upshifts and the throttle blip on downshifts. The best complete shift rec
 This board:
 
 * reads the paddles (direct wires, debounced, ESD-protected) and the dash's CAN `GEAR_REQ` as a backup path;
-* reads the gear-position sensor and the neutral switch;
+* reads the gear position switch (through a resistor ladder in the harness) and its neutral contact;
 * fires the UP or DOWN coil from the 48 V rail with a low-side MOSFET, a gate driver and a fast-decay clamp, and
   measures the coil current with an isolated Hall sensor;
 * asks the ETC for a cut or a blip over CAN1, and cuts the ignition through a hard-wired opto to the Haltech as a
@@ -59,7 +59,7 @@ flowchart LR
     CLP["Hand-clutch pot<br/>(clutch option)"]
   end
   subgraph ENG["MT-07 engine"]
-    GPS["Gear-position sensor<br/>(5 V analog, assumed)"]
+    GPS["Gear position switch<br/>(harness resistor ladder)"]
     NSW["Neutral switch"]
     ACT["Gear actuator<br/>UP coil + DOWN coil<br/>(6.27 ohm, 78.7 mH each)"]
     CLU["Clutch solenoid<br/>(option)"]
@@ -229,12 +229,13 @@ has one micro-switch per paddle. So the paddles are wired straight to J2 through
 wire can be bypassed by a dash button. Each switch input has a 2.2k wetting pull-up to +5V_SENS, a 10k/20k divider
 to 3.3 V, 100 nF (0.67 ms RC), a BAT54S clamp and an SP0504 ESD array at the connector.
 
-**Gear-position sensor: analog (assumption).** The MT-07's gear-position sensor is assumed to give one voltage
-plateau per gear when powered from 5 V. Its real output (voltage steps, or a resistor ladder to ground) is not in
-any 2018 source. The board supports both: J3.1 gives 5 V (100 mA PTC), GEAR_POS goes through 12k/20k + 100 nF to the
-ADC, and a DNP 4.7k pull-up turns it into a ladder input. The firmware measures +5V_SENS too and decodes the gear
-ratiometrically from a calibration table (`gear_config.cpp`, to be measured on the engine). The neutral switch
-(closes to ground in neutral) is read separately and overrides the decoder.
+**Gear position: OEM switch + harness resistor ladder.** The MT-07 gear position switch is a 7-position switch
+with one wire per position, each grounded through the switch body in its position (Yamaha MT07A 2014 service
+manual, p. 8-141: Sb neutral, P 1st, W 2nd, Gy 3rd, O 4th, W/R 5th, Y/W 6th). The neutral wire goes straight to
+NSW (J3.4). The six gear wires go through an inline resistor ladder in the harness (`GPLAD`: 649R, 1k54, 2k87,
+4k99, 9k09, 19k6, 1 %) to GEAR_POS (J3.2). The 4.7k pull-up to +5V_SENS is fitted for this; with the 12k/20k
+input divider the ratios are 0.119-0.721 in gears 1-6 and 0.872 with the ladder open (neutral, or between gears).
+The firmware decodes ratiometrically against +5V_SENS (`gear_config.cpp`). J3.1 (+5V_SENS) is left unwired.
 
 **Ignition cut.** J4 is the collector and emitter of a TLP291 opto. Wire them to a Haltech DPI input configured as
 a flat-shift / gear-cut input (active low, ECU pull-up). It is a backup to the CAN cut request to the ETC: the cut
@@ -322,7 +323,7 @@ board. A different Freerouting version gives a different (also DRC-clean) route.
 | Gear control unit on CAN1 | 2018 | Progress-review slides (system layout); `docs/architecture.md` |
 | Teensy 3.2 MCU | 2026 (family 2018) | The 2018 GCU controller is not recorded; Teensy 3.2 is the 2018 choice for the ETC and wheel nodes |
 | MCP2562 transceiver, CAN harness pinout 1 CANL 2 CANH 3 GND 4 +12V | 2026 / 2018 | As the reconstructed DAQ nodes; pinout from TSR Fig.17 |
-| Gear-position sensor analog 5 V, neutral switch to ground | 2026 (assumption) | Not in any 2018 source |
+| Gear position switch (one wire per position) read through a harness resistor ladder; neutral wire to NSW | OEM part / 2026 ladder | Yamaha MT07A 2014 service manual p. 8-141 |
 | Ignition-cut opto to a Haltech DPI | 2026 | Backup to the ETC cut; 2018 goal was clutch-less shifting with ETC blips and cuts |
 | Clutch solenoid channel (DNP) | 2018 design, 2026 option | TSR p.42: "linear control of the clutch inbuilt"; clutch solenoid 1258 g (progress review). Whether it ran on the car is not recorded |
 | Coil 6.27 ohm / 78.7 mH / tau 12.5 ms | 2018 calc, 2026 recomputed | `docs/solenoid/coil_calc.py` (aluminium) |

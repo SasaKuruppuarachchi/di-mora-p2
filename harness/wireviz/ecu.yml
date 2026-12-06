@@ -40,7 +40,6 @@ metadata:
     COIL1: COIL1
     COIL2: COIL2
     CRANK: CRANK
-    CAM: CAM
     CLT: CLT
     IAT: IAT
     MAP: MAP
@@ -205,15 +204,6 @@ metadata:
       - CRANK
       route_m: 1.407
       fixed_length: false
-    E12:
-      route:
-      - ECU
-      - EB
-      - FW_C
-      - ENG_TOP
-      - CAM
-      route_m: 1.327
-      fixed_length: false
     E13:
       route:
       - ECU
@@ -325,14 +315,13 @@ connectors:
     - A11
     - B15
     - B14
-    - B16
     - A9
     - A19
     - A20
     - A3
     - A4
     - B1
-    - B2
+    - B5
     - A14
     - A15
     - A16
@@ -352,14 +341,13 @@ connectors:
     - GND
     - SENS_GND
     - SENS_GND
-    - SENS_GND
     - SENS_5V
     - INJ1
     - INJ2
     - IGN1_TRIG
     - IGN2_TRIG
     - CRANK_SIG
-    - CAM_SIG
+    - CRANK_NEG
     - TPS1
     - MAP_SIG
     - OILP_SIG
@@ -499,8 +487,8 @@ connectors:
     pinlabels:
     - INJ_12V
     - INJ1
-    subtype: OEM injector coupler
-    notes: "OEM Yamaha MT-07 coupler; pin order: verify against the MT-07 service manual"
+    subtype: OEM gray 2-way injector coupler
+    notes: "OEM wires: R/L = supply, R/B = ECU low side; 12.0 ohm, no polarity (Yamaha MT07A 2014 service manual, pp. 8-33, 8-141)"
   INJ2:
     type: Injector cyl. 2
     pins:
@@ -509,8 +497,8 @@ connectors:
     pinlabels:
     - INJ_12V
     - INJ2
-    subtype: OEM injector coupler
-    notes: "OEM Yamaha MT-07 coupler; pin order: verify against the MT-07 service manual"
+    subtype: OEM gray 2-way injector coupler
+    notes: "OEM wires: R/L = supply, G/B = ECU low side; 12.0 ohm, no polarity (Yamaha MT07A 2014 service manual, pp. 8-33, 8-141)"
   COIL1:
     type: Ignition coil cyl. 1
     pins:
@@ -519,8 +507,8 @@ connectors:
     pinlabels:
     - IGN_12V
     - COIL1_NEG
-    subtype: OEM coil primary
-    notes: "OEM Yamaha MT-07 coupler; pin order: verify against the MT-07 service manual"
+    subtype: OEM black 2-way coil coupler
+    notes: "OEM wires: + = R/B (shared by both coils), - = O; primary 1.19-1.61 ohm (Yamaha MT07A 2014 service manual, pp. 8-1, 8-134)"
   COIL2:
     type: Ignition coil cyl. 2
     pins:
@@ -529,33 +517,20 @@ connectors:
     pinlabels:
     - IGN_12V
     - COIL2_NEG
-    subtype: OEM coil primary
-    notes: "OEM Yamaha MT-07 coupler; pin order: verify against the MT-07 service manual"
+    subtype: OEM black 2-way coil coupler
+    notes: "OEM wires: + = R/B (shared by both coils), - = Gy/R; primary 1.19-1.61 ohm (Yamaha MT07A 2014 service manual, pp. 8-1, 8-134)"
   CRANK:
-    type: Crank position sensor
+    type: Crank position sensor (VR pickup)
     pins:
-    - SUP
-    - SIG
-    - GND
+    - 1
+    - 2
     pinlabels:
-    - SENS_5V
     - CRANK_SIG
-    - SENS_GND
-    subtype: OEM coupler
-    notes: "Hall per the 2017 notebook. If the MT-07 part is a 2-wire VR pickup, leave SUP open and set the Haltech trigger to reluctor. OEM Yamaha\
-      \ MT-07 coupler; pin order: verify against the MT-07 service manual"
-  CAM:
-    type: Cam / cylinder ID sensor
-    pins:
-    - SUP
-    - SIG
-    - GND
-    pinlabels:
-    - SENS_5V
-    - CAM_SIG
-    - SENS_GND
-    subtype: OEM coupler
-    notes: "Hall, 3-wire. OEM Yamaha MT-07 coupler; pin order: verify against the MT-07 service manual"
+    - CRANK_NEG
+    subtype: OEM 2-way coupler
+    notes: "2-wire variable-reluctance pickup, 228-342 ohm: terminal 1 gray, terminal 2 black (Yamaha MT07A 2014 service manual, p. 8-135). Gray\
+      \ to trigger (+) B1, black to trigger (-) B5; set the Haltech trigger to reluctor and check the polarity on the Haltech trigger scope. The\
+      \ 2017 notebook's 'Hall' crank sensor was wrong for the OEM part"
   CLT:
     type: Coolant temperature (NTC)
     pins:
@@ -564,8 +539,8 @@ connectors:
     pinlabels:
     - CLT_SIG
     - SENS_GND
-    subtype: OEM coupler
-    notes: "OEM Yamaha MT-07 coupler; pin order: verify against the MT-07 service manual"
+    subtype: OEM 2-way coupler
+    notes: "NTC, no polarity; 2510-2780 ohm at 20 C (Yamaha MT07A 2014 service manual, p. 8-138): calibrate the Haltech CLT input to it"
   IAT:
     type: Intake air temperature (NTC)
     pins:
@@ -892,29 +867,12 @@ cables:
     show_equiv: true
     length: 1.65
     colors:
-    - VT
     - WH
-    - BN
-    type: 3-core screened
+    - BK
+    type: "2-core twisted, screened"
     wirelabels:
-    - SENS_5V
     - CRANK_SIG
-    - SENS_GND
-    shield: true
-    notes: screen grounded at the ECU end only
-  E12:
-    gauge: 22 AWG
-    show_equiv: true
-    length: 1.6
-    colors:
-    - VT
-    - WH
-    - BN
-    type: 3-core screened
-    wirelabels:
-    - SENS_5V
-    - CAM_SIG
-    - SENS_GND
+    - CRANK_NEG
     shield: true
     notes: screen grounded at the ECU end only
   E13:
@@ -1248,36 +1206,17 @@ connections:
   - INJ2:
     - 1
 - - ECU:
-    - A9
     - B1
-    - B14
+    - B5
   - E11:
     - 1
     - 2
-    - 3
   - CRANK:
-    - SUP
-    - SIG
-    - GND
+    - 1
+    - 2
 - - ECU:
     - B14
   - E11:
-    - s
-- - ECU:
-    - A9
-    - B2
-    - B16
-  - E12:
-    - 1
-    - 2
-    - 3
-  - CAM:
-    - SUP
-    - SIG
-    - GND
-- - ECU:
-    - B16
-  - E12:
     - s
 - - ECU:
     - A9

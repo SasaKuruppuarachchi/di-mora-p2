@@ -1,7 +1,7 @@
 (export (version "E")
   (design
     (source "kicad/gear-shift-controller.kicad_sch")
-    (date "2026-12-06T09:23:29+0000")
+    (date "2026-12-06T12:52:03+0000")
     (tool "Eeschema 9.0.9")
     (sheet (number "1") (name "/") (tstamps "/")
       (title_block
@@ -1288,12 +1288,12 @@
       (datasheet "~")
       (description "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
       (fields
-        (field (name "Provenance") "2026 ASSUMPTION: MT-07 gear-position sensor 5 V analog; neutral switch to ground")
+        (field (name "Provenance") "MT-07 gear position switch (MT07A 2014 service manual p. 8-141) via a harness resistor ladder; neutral to NSW")
         (field (name "Footprint") "Connector_Molex:Molex_Micro-Fit_3.0_43650-0415_1x04_P3.00mm_Vertical")
         (field (name "Datasheet") "~")
         (field (name "Description") "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"))
       (libsource (lib "GCU_2026") (part "Conn_01x04") (description "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"))
-      (property (name "Provenance") (value "2026 ASSUMPTION: MT-07 gear-position sensor 5 V analog; neutral switch to ground"))
+      (property (name "Provenance") (value "MT-07 gear position switch (MT07A 2014 service manual p. 8-141) via a harness resistor ladder; neutral to NSW"))
       (property (name "Sheetname") (value ""))
       (property (name "Sheetfile") (value "gear-shift-controller.kicad_sch"))
       (property (name "ki_keywords") (value "connector"))
@@ -1885,7 +1885,6 @@
       (property (name "Provenance") (value "2026"))
       (property (name "Sheetname") (value ""))
       (property (name "Sheetfile") (value "gear-shift-controller.kicad_sch"))
-      (property (name "dnp"))
       (property (name "ki_keywords") (value "R res resistor"))
       (property (name "ki_fp_filters") (value "R_*"))
       (sheetpath (names "/") (tstamps "/"))

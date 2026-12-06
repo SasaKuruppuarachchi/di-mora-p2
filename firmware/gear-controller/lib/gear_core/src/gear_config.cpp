@@ -64,7 +64,7 @@ Config default_config() {
   c.rpm_stale_ms = 250;  // DASH_DISPLAY is 20 Hz: 5 missed frames
   c.allow_downshift_without_rpm = false;
   c.downshift_max_rpm = 9500.0f;  // MT-07 limiter ~10 000 rpm (verify against the Haltech tune)
-  // Yamaha MT-07 (2014-) internal ratios, from service data as recalled in 2026: VERIFY.
+  // Yamaha MT-07 internal ratios: Yamaha MT07A 2014 service manual, engine specifications (checked 2026).
   c.ratio[0] = 0.0f;
   c.ratio[1] = 2.846f;
   c.ratio[2] = 2.125f;
@@ -82,14 +82,18 @@ Config default_config() {
   c.stuck_ms = 20;
   c.oc_strikes = 3;
 
-  // ASSUMED plateaus (Vout/Vsupply) along the drum: 1, N, 2..6. Calibrate on the car.
-  c.gear_ratio_nominal[0] = 0.25f;  // N
-  c.gear_ratio_nominal[1] = 0.15f;
-  c.gear_ratio_nominal[2] = 0.35f;
-  c.gear_ratio_nominal[3] = 0.47f;
-  c.gear_ratio_nominal[4] = 0.59f;
-  c.gear_ratio_nominal[5] = 0.71f;
-  c.gear_ratio_nominal[6] = 0.83f;
+  // GEAR_POS / +5V_SENS with the harness resistor ladder on the MT-07 gear position switch (one wire per
+  // position, grounded in that position; Yamaha MT07A 2014 service manual p. 8-141): 649R/1k54/2k87/4k99/
+  // 9k09/19k6 against the GCU's 4k7 pull-up and 32k input divider (harness/README.md). Neutral and the gaps
+  // between gears leave every ladder wire open, so N reads the open-circuit value and the neutral switch
+  // decides (an open reading with the switch open is a transition). Worst case with 1 % parts: +/-0.005.
+  c.gear_ratio_nominal[0] = 0.872f;  // N (ladder open)
+  c.gear_ratio_nominal[1] = 0.119f;
+  c.gear_ratio_nominal[2] = 0.238f;
+  c.gear_ratio_nominal[3] = 0.359f;
+  c.gear_ratio_nominal[4] = 0.479f;
+  c.gear_ratio_nominal[5] = 0.601f;
+  c.gear_ratio_nominal[6] = 0.721f;
   c.gear_ratio_tol = 0.04f;
   c.gear_settle_ms = 3;
   c.sens_supply_min = 4.5f;

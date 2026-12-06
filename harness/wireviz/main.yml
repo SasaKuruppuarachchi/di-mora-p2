@@ -319,7 +319,8 @@ connectors:
     - STR_COIL
     - GND
     subtype: M6 studs + 2-way coil plug
-    notes: "Yamaha MT-07 OEM starter relay (coil ~3 A); OEM Yamaha MT-07 coupler; pin order: verify against the MT-07 service manual"
+    notes: "Yamaha MT-07 OEM starter relay, combined with the main fuse (Yamaha MT07A 2014 service manual, p. 8-7): B = battery (R), M = starter\
+      \ motor (B), coil + = R/W, coil - = L/W (the OEM bike grounds L/W through its starting-circuit cut-off relay)"
   STM:
     type: Starter motor
     pins:
@@ -462,7 +463,7 @@ connectors:
     - ALT_RAW
     - GND
     subtype: OEM coupler
-    notes: "MT-07 OEM regulator/rectifier (CAD 'rectifier'); OEM Yamaha MT-07 coupler; pin order: verify against the MT-07 service manual"
+    notes: "MT-07 OEM regulator/rectifier (CAD 'rectifier'): B+ = R, B- = B (Yamaha MT07A 2014 service manual, p. 8-13)"
   REC_AC:
     type: Regulator/rectifier AC
     pins:
@@ -474,7 +475,7 @@ connectors:
     - STATOR_V
     - STATOR_W
     subtype: OEM coupler
-    notes: "OEM Yamaha MT-07 coupler; pin order: verify against the MT-07 service manual"
+    notes: "three white stator wires; the phases are interchangeable (Yamaha MT07A 2014 service manual, p. 8-13)"
   STATOR:
     type: Stator coupler
     pins:
@@ -486,7 +487,7 @@ connectors:
     - STATOR_V
     - STATOR_W
     subtype: "OEM coupler (CAD 'AlternatorWire')"
-    notes: "OEM Yamaha MT-07 coupler; pin order: verify against the MT-07 service manual"
+    notes: "3 x white, phases interchangeable; 0.128-0.192 ohm W-W (Yamaha MT07A 2014 service manual, p. 8-136)"
   FP:
     type: Deutsch DT
     pins:
