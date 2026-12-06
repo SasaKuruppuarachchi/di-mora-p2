@@ -6,7 +6,7 @@ metadata:
   pn: DM-P2-HAR-STEERING-WHEEL
   description: "Paddles, neutral button, hand-clutch pot, two push-buttons and indicator LED to the column connector XSW through a coiled lead"
   location_on_car: steering wheel and column
-  status: "2026 RECONSTRUCTION, not built. Haltech / MT-07 pin numbers: verify"
+  status: "2026 RECONSTRUCTION, not built. MT-07 coupler and igniter pin numbers: verify"
   board_mates: {}
   can_terminations: []
   connector_locations:

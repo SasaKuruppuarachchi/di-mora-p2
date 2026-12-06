@@ -63,7 +63,7 @@ b.text("+12V = 12VFIL in 2018", g(138), g(31))
 
 # ------------------------------------------------------------- LT3501
 b.box(g(4), g(54), g(110), g(100), "4. LT3501 dual 3 A buck: VOUT1 = 3.3 V, VOUT2 = 5 V")
-b.add("LT3501_2018", "U3", "LT3501EFE", g(42), g(76), {
+b.add("LT3501", "U3", "LT3501EFE", g(42), g(76), {
     1: "+12V", 10: "+12V", 15: "LT_SHDN", 16: "LT_RT", 19: "SS1", 12: "SS2", 18: "VC1", 13: "VC2",
     5: None, 6: None, 21: "GND",
     20: "BST1", 2: "SW1", 3: "IND1", 4: "+3V3", 17: "FB1",
@@ -92,7 +92,7 @@ for i, (ch, out, rtop, y) in enumerate([("1", "+3V3", "31.6k", 60), ("2", "+5V",
     b.Cv("10u", g(103), g(y + 7), out, fp=FP["C1206"])
     b.Cv("100n", g(107), g(y + 7), out, src=S2018 + (" C11" if ch == "1" else " C15"))
 b.text("FB: VOUT = 0.8 V x (1 + Rtop/10k) -> 3.33 V / 4.98 V (2018 drew 10k/10k).\n"
-       "IND/VOUT pin roles follow the 2018 symbol: VERIFY against the LT3501 datasheet.\n"
+       "Pinout (incl. IND = sense-resistor input from L, VOUT = its output) checked: LT3501 datasheet rev D.\n"
        "2018 had 10 mH(?) post-filter chokes L2/L5 on the outputs - omitted.", g(28), g(93))
 
 # ------------------------------------------------------------- LDO analog rails

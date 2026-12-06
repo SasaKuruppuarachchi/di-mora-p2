@@ -168,22 +168,42 @@ is R90 (0R, 2512) on the boundary between the two areas, next to the gate driver
 ### High-current paths and trace widths
 
 The 48 V paths were hand-routed (scripted in `generator/layout.py`, locked) before the autorouter ran:
-3.0 mm for +48V and COIL_x, 2.5 mm for SW_x (drain) and CL_x (clamp), short 0.6-0.8 mm stubs onto the ACS724
-current pins (the sensor's 1.2 mOhm conductor carries the current inside the package), and PGND as pours on both
-layers with stitching vias at every MOSFET source. Everything else was routed by Freerouting (0.2 mm signals, 0.4 mm logic power; `build.sh` retries the randomised router until KiCad DRC is clean).
+3.0 mm for +48V and COIL_x, 2.5 mm for SW_x (drain), CL_x (clamp) and the COIL_x neck next to the sensor,
+1.95 mm leads onto the ACS724 current pins (as wide as the pads are long; the sensor's 1.2 mOhm conductor carries
+the current inside the package), and PGND as pours on both layers with stitching vias at every MOSFET source.
+Everything else was routed by Freerouting (0.2 mm signals, 0.4 mm logic power, 0.8 mm for the low-current HV
+nets such as the bulk-capacitor and divider taps).
 
 IPC-2221 external-layer widths (`python3 -I generator/ipc2221.py`):
 
-| Case | I | 1 oz, dT 20 K | **2 oz, dT 20 K** | 2 oz, dT 40 K |
-|---|---|---|---|---|
-| Coil pulse, Al coil cold, 48 V | 7.7 A | 3.29 mm | **1.65 mm** | 1.08 mm |
-| Coil pulse, Cu coil, 48 V | 12.5 A | 6.43 mm | **3.21 mm** | 2.11 mm |
-| Fault: coil stuck on until the 15 A fuse | 15 A | 8.26 mm | **4.13 mm** | 2.71 mm |
-| RMS, continuous hard shifting | 3 A | 0.90 mm | **0.45 mm** | 0.29 mm |
+| Case | I | 1 oz, dT 20 K | 2 oz, **dT 10 K** | 2 oz, dT 20 K | 2 oz, dT 40 K |
+|---|---|---|---|---|---|
+| Coil pulse, Al coil cold, 48 V | 7.7 A | 3.29 mm | **2.51 mm** | 1.65 mm | 1.08 mm |
+| Coil pulse, Cu coil, 48 V | 12.5 A | 6.43 mm | **4.89 mm** | 3.21 mm | 2.11 mm |
+| Fault: coil stuck on until the 15 A fuse | 15 A | 8.26 mm | **6.29 mm** | 4.13 mm | 2.71 mm |
+| RMS, continuous hard shifting | 3 A | 0.90 mm | **0.68 mm** | 0.45 mm | 0.29 mm |
 
 The pulses last tens of ms, so the steady-state IPC numbers are conservative. 2 oz copper is needed: in 1 oz the
-3 mm tracks would carry the aluminium-coil pulse only at about a 40 K rise. With 2 oz they carry a copper coil's
-12.5 A pulse within the 20 K rule and a 15 A fault (stuck coil until the fuse) within about 40 K.
+3 mm tracks would carry the aluminium-coil pulse only at about a 40 K rise. With 2 oz they carry the 7.7 A pulse
+within 10 K, a copper coil's 12.5 A pulse within 20 K and a 15 A fault (stuck coil until the fuse) within about
+40 K.
+
+Narrowest track per power net on the routed board (pcbnew), against the 10 K width in 2 oz:
+
+| Net | Current (pulse / RMS) | 10 K width, pulse / RMS | Narrowest track | Where | Verdict |
+|---|---|---|---|---|---|
+| +48V_IN | 7.7 A / 3 A (all channels) | 2.51 / 0.68 mm | 2.5 mm | XT30 -> fuse | OK (at the pulse limit) |
+| +48V | 7.7 A / 3 A | 2.51 / 0.68 mm | 3.0 mm bus and coil feed; 2.0 mm to the rail TVS; 1.2 mm to the slow-decay link (DNP); 0.8 mm to caps and the V48 divider | | OK: the narrow branches carry no coil current |
+| COIL_x | 7.7 A / 3 A | 2.51 / 0.68 mm | 3.0 mm, 2.5 mm neck, 1.95 mm lead onto the ACS724 (2.1 mm long); 0.6 mm link pad 1 -> pad 2 (1.3 mm, in parallel with the package lead frame) | | OK for RMS; pulse limited to the pad width over 2 mm |
+| SW_x | 7.7 A / 3 A | 2.51 / 0.68 mm | 2.5 mm trunk, 1.95 mm lead from the drain tab onto the ACS724 (6.5 mm, about 2.8 mm of it outside the tab); 0.6 mm link pad 4 -> pad 3 | | OK for RMS; pulse limited to the pad width over 3 mm |
+| CL_x | 7.7 A for ~12 ms at release | 2.51 mm | 2.5 mm (1.2 mm on the DNP slow-decay link) | | OK |
+| PGND | 7.7 A / 3 A return | 2.51 / 0.68 mm | pours on both layers; 1.4 / 1.0 mm source stubs with stitching vias; 0.6 mm only on the U9 driver decoupling link | | OK (pours) |
+| +12V, +12V_IN, VDRV | < 0.5 A (drivers, logic) | 0.06 mm | 0.4 mm | | OK |
+| +5V, +5V_SENS, +3V3, VIN_T32 | < 0.3 A | < 0.05 mm | 0.4 mm | | OK |
+| DRV_OUT_x, G_x | gate pulses (5 A peak for < 1 us) | n/a | 0.4 mm | | OK |
+
+In the earlier revision the drain lead onto the ACS724 was a 0.8 mm stub 5.9 mm long (7.7 A pulse in 0.8 mm 2 oz:
+about 45 K steady-state) and the coil lead 0.8 mm; both are now 1.95 mm, and the 2.0 mm COIL neck is 2.5 mm.
 
 Clearances: 0.5 mm between the 48-80 V nets and anything else (IPC-2221B A6, external uncoated component
 terminations, 51-100 V); 0.2 mm elsewhere.
@@ -268,9 +288,23 @@ The 2 oz copper is written into the board's stackup (`write_stackup` in `pcb_bui
 carries it (0.07 mm per layer); still state it in the order notes.
 
 `build.sh` runs the schematic generator, ERC, netlist, placement, the scripted hand routes, Specctra DSN export,
-Freerouting (`ghcr.io/freerouting/freerouting`, headless) and SES import, pours, DRC and the fab outputs, all in
-the `kicad/kicad:9.0` container. Freerouting is not deterministic, so a re-run gives a different track set; the
-committed board is the one that passed DRC.
+Freerouting (headless) and SES import, pours, DRC and the fab outputs, all in the `kicad/kicad:9.0` container.
+Set `SCRATCH` to keep the DSN, SES and router log (default: a temporary directory).
+
+**The route is deterministic.** Two things made earlier re-routes differ, and both are fixed:
+
+1. KiCad writes footprints and tracks in the order of their UUIDs, which are new on every build, so the DSN
+   listed components, net pins and the hand-routed wires in a different order each time; Freerouting routes in
+   input order. `generator/dsn_canon.py` now sorts the DSN (components, images and their `::n` variants,
+   padstacks, net pins, wires split into two-point paths) before routing.
+2. Freerouting ran with one thread per core. It now runs with `--router.max_threads=1
+   --router.optimizer.max_threads=1`, a fixed pass limit (`-mp 40`), from an image pinned by digest
+   (Freerouting 2.6.0, `FR_IMAGE` in `build.sh`).
+
+After routing, `build.sh` prints a `track hash`: SHA-256 over the sorted list of tracks and vias (net, layer,
+width, end points; UUIDs left out). Proof: two builds from scratch (`build.sh route`, separate copies, run at the
+same time) gave identical SES files and the same hash, `eb49737176c6d1a777866f07c28a3027a083b1492ab3a6549816a208a915d83e` (1922 tracks + vias), which is also the hash of the committed
+board. A different Freerouting version gives a different (also DRC-clean) route.
 
 ## Provenance
 

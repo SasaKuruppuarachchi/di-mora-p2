@@ -8,9 +8,13 @@ Conventions
     shared stud). Both halves carry the same pin labels; check.py verifies this.
   * Pin labels are net names. On board connectors they are the board's own net names
     (from its connectors.yaml); check.py maps them to car-level names with nets.yaml.
-  * Haltech Elite 1500 and Yamaha MT-07 pin numbers are NOT given: those connectors use
-    function names as pin IDs. Map them with the Haltech Elite 1500 wiring diagram and the
-    MT-07 service manual before crimping.
+  * Haltech Elite 1500 pins are real connector pins (A1-A34 on the 34-pin connector A, B1-B26 on
+    the 26-pin connector B) from Haltech's "Elite 1500 Wiring Diagram" (document revision 3,
+    1 Sep 2015, harness HT-140904). Fixed-function pins follow that diagram; the user-assignable
+    inputs/outputs (AVI, SPI, DPO) follow its recommended allocation where it gives one, otherwise
+    they are a 2026 choice that the ECU tune's I/O setup must match (see ECU_PINS below).
+  * Yamaha MT-07 OEM couplers still use function names as pin IDs: map them with the MT-07
+    service manual before crimping.
 
 Colour code (WireViz IEC abbreviations)
   RD  +12 V from the main bus (after LVMS + MF1)     PK  +12 V switched by the shutdown relay K1 (ENG_RUN)
@@ -26,7 +30,7 @@ AWG_NOTE = "Tefzel (ETFE) M22759/32 or TXL, 150 C"
 DT = "Deutsch DT"
 DTM = "Deutsch DTM"
 MF = "Molex Micro-Fit 3.0"
-VERIFY_HT = "pin numbers: verify against the Haltech Elite 1500 wiring diagram"
+HT_DIAG = "pins per Haltech Elite 1500 Wiring Diagram rev 3 (2015)"
 VERIFY_MT = "OEM Yamaha MT-07 coupler; pin order: verify against the MT-07 service manual"
 
 H = {}
@@ -159,24 +163,44 @@ e = Harness("ecu", "ECU / engine harness",
             "main control board, fuse-box feed FB-A, TPS tap and ignition-cut inputs",
             "electronics bay, through the firewall grommet at the main hoop, engine bay")
 H["ecu"] = e
-ECU_PINS = ["PWR_12V", "PGND1", "PGND2", "SGND", "5V_REF", "INJ1", "INJ2", "IGN1", "IGN2", "TRIG", "HOME",
-            "AVI_TPS", "AVI_MAP", "AVI_OILP", "ATI_CLT", "ATI_IAT", "ATI_OILT", "DPO_FPUMP", "DPO_FAN",
-            "DPI_FLATSHIFT", "CAN_H", "CAN_L"]
-ECU_NETS = ["ECU_PWR", "GND", "GND", "SENS_GND", "SENS_5V", "INJ1", "INJ2", "IGN1_TRIG", "IGN2_TRIG", "CRANK_SIG",
-            "CAM_SIG", "TPS1", "MAP_SIG", "OILP_SIG", "CLT_SIG", "IAT_SIG", "OILT_SIG", "FPUMP_RLY_K", "FAN_RLY_K",
-            "IGNCUT", "CAN0_H", "CAN0_L"]
-e.conn("ECU", "Haltech Elite 1500 (connectors A + B)", ECU_PINS, ECU_NETS, "ECU",
-       subtype="function names, not pin numbers", notes=VERIFY_HT, board="haltech-elite-1500", ref="ECU")
+# Haltech Elite 1500 pins used (Haltech Elite 1500 Wiring Diagram, doc. rev 3, 1 Sep 2015, harness HT-140904):
+#   A10/A11 battery ground, A13 12 V ignition input, A26 injector power input ("required for the ECU to operate";
+#   also the DBW/stepper supply and injector current return), B11 +12 V switched ECU supply, B14/B15/B16 signal
+#   ground, A9 +5 V sensor supply, A19/A20 injector 1/2, A3/A4 ignition 1/2, B1 trigger (+), B2 home (+)
+#   (B5/B6, trigger/home (-), stay isolated for Hall sensors), B23/B24 CAN H/L, A14 AVI10 (TPS) and A15 AVI9 (MAP)
+#   and B3 AVI7 (air temp) and B4 AVI8 (coolant temp) and A24 DPO5 (fuel pump) per the diagram's recommended
+#   allocation. 2026 choices among the spare user-definable I/O: A16 AVI2 oil pressure, B20 AVI5 oil temperature
+#   (the diagram's own example), B19 DPO4 fan relay (the diagram's example), B7 SPI4 flat-shift switch input
+#   (the Elite 1500 has no DPI; SPIs accept switch inputs). The tune's I/O assignment must match.
+#   Not used: A25 DPO6 ECR output (the ECU supply is switched upstream by the LVMS/F11, not by an ECU relay).
+ECU_PINS = ["B11", "A13", "A26", "A10", "A11", "B15", "B14", "B16", "A9", "A19", "A20", "A3", "A4", "B1", "B2",
+            "A14", "A15", "A16", "B4", "B3", "B20", "A24", "B19", "B7", "B23", "B24"]
+ECU_NETS = ["ECU_PWR", "ECU_PWR", "INJ_12V", "GND", "GND", "SENS_GND", "SENS_GND", "SENS_GND", "SENS_5V", "INJ1", "INJ2",
+            "IGN1_TRIG", "IGN2_TRIG", "CRANK_SIG", "CAM_SIG", "TPS1", "MAP_SIG", "OILP_SIG", "CLT_SIG", "IAT_SIG",
+            "OILT_SIG", "FPUMP_RLY_K", "FAN_RLY_K", "IGNCUT", "CAN0_H", "CAN0_L"]
+# function name -> pin, used below and by tools/fusebox.py
+EP = {"PWR_12V": "B11", "IGN_IN": "A13", "INJ_PWR_IN": "A26", "PGND1": "A10", "PGND2": "A11", "SGND": "B15",
+      "SGND_CRANK": "B14", "SGND_CAM": "B16", "5V_REF": "A9", "INJ1": "A19", "INJ2": "A20", "IGN1": "A3", "IGN2": "A4",
+      "TRIG": "B1", "HOME": "B2", "AVI_TPS": "A14", "AVI_MAP": "A15", "AVI_OILP": "A16", "ATI_CLT": "B4",
+      "ATI_IAT": "B3", "ATI_OILT": "B20", "DPO_FPUMP": "A24", "DPO_FAN": "B19", "SPI_FLATSHIFT": "B7",
+      "CAN_H": "B23", "CAN_L": "B24"}
+e.conn("ECU", "Haltech Elite 1500 (34-pin A + 26-pin B)", ECU_PINS, ECU_NETS, "ECU",
+       subtype="connector A (34-way) + B (26-way), Haltech harness plugs", notes=HT_DIAG,
+       board="haltech-elite-1500", ref="ECU")
 FBA = ["ECU_PWR", "IGN_12V", "INJ_12V", "WB_12V", "FPUMP_RLY_K", "FAN_RLY_K", "GND", "GND"]
 e.conn("FB-A", DT, list(range(1, 9)), FBA, "FB", subtype="DT06-08SA (plug)", mpn="DT06-08SA + W8S",
        board="fuse-relay-box", ref="FB-A")
 e.conn("IGNR", "Haltech igniter (CAD 'HaltechIgnighter')", ["+12V", "GND", "IN1", "IN2", "OUT1", "OUT2"],
        ["IGN_12V", "GND", "IGN1_TRIG", "IGN2_TRIG", "COIL1_NEG", "COIL2_NEG"], "IGN",
-       subtype="igniter connector", notes="pin numbers: verify against the Haltech igniter instructions")
-e.conn("WBC", "Wideband controller CAN connector (CAD 'HaltechWB')", ["+12V", "GND", "CAN_H", "CAN_L"],
+       subtype="igniter connector",
+       notes="igniter model not recorded in 2018: pin numbers to verify. If it is a Haltech HPI4 (HT-020032; Haltech HPI "
+             "Quick Start Guide V1.2): inputs 14/15, outputs 1/2, ground 12/13/25/26 and no +12 V pin (coils fed directly)")
+e.conn("WBC", "Wideband controller CAN connector (CAD 'HaltechWB')", [1, 2, 3, 4],
        ["WB_12V", "GND", "CAN0_H", "CAN0_L"], "WBC", subtype="DTM06-4S",
-       notes="ASSUMED Haltech WB1-type CAN wideband on CAN0. Haltech CAN pinout: verify. If the 2018 unit had an "
-             "analogue output, wire it to a spare AVI instead and drop the CAN0 stub")
+       notes="ASSUMED Haltech WB1-type CAN wideband on CAN0. Pins 1 +12V, 2 GND, 3 CAN H, 4 CAN L: Haltech's DTM-4 CAN "
+             "port pinout (Elite CAN Communications sheet v1.0, Elite 1500 wiring diagram rev 3); the WB1 guide itself "
+             "gives no pin table. If the 2018 unit had an analogue output, wire it to a spare AVI instead and drop the "
+             "CAN0 stub")
 e.conn("WBC_S", "Wideband controller sensor connector", ["IP", "VM", "H-", "H+", "IA", "UN"],
        ["LSU_IP", "LSU_VM", "LSU_H-", "LSU_H+", "LSU_IA", "LSU_UN"], "WBC",
        subtype="controller side", notes="use the controller's own sensor lead if supplied; listed for routing/length")
@@ -206,35 +230,46 @@ e.conn("OILP", "Oil pressure 0-10 bar, 0.5-4.5 V", [1, 2, 3], ["SENS_5V", "OILP_
 e.conn("XEA", DTM, [1, 2], ["TPS1", "SPARE"], "EB", subtype="DTM04-2P (receptacle in chassis-front)",
        notes="TPS1 tap from the ETC throttle-body lead (ECU AVI pull-up OFF)")
 e.conn("XEG", DTM, [1, 2], ["IGNCUT", "SENS_GND"], "FW_C", subtype="DTM06-2S (receptacle in rear-gear)",
-       notes="GCU J4 opto output: collector to the ECU flat-shift DPI, emitter to sensor ground")
+       notes="GCU J4 opto output: collector to the ECU flat-shift input (SPI4, B7), emitter to sensor ground")
 for s, lab, loc in [("S_SGND", "SENS_GND", "ENG"), ("S_5V", "SENS_5V", "ENG"), ("S_IGN", "IGN_12V", "IGN"), ("S_C0H", "CAN0_H", "EB"), ("S_C0L", "CAN0_L", "EB"),
                     ("S_C0H2", "CAN0_H", "WBC"), ("S_C0L2", "CAN0_L", "WBC"), ("S_GNDE", "GND", "EB")]:
     e.splice(s, lab, loc)
 e.conn("FB_GND", "Fuse box ground stud (star point)", ["1"], ["GND"], "FB", subtype="M6 stud", board="fuse-relay-box", ref="S2")
 # power and grounds
+e.splice("S_EPWR", "ECU_PWR", "ECU", notes="ECU supply split to B11 and A13 at the ECU")
+e.splice("S_INJP", "INJ_12V", "FB", notes="INJ_12V split at the fuse box: injectors and ECU pin A26")
 e.cable("E01", 18, ["RD"], ["FB", "ECU"], labels=["ECU_PWR"], current=1.0, circuit="F11 5 A")
-e.connect(("FB-A", [1]), ("E01", [1]), ("ECU", ["PWR_12V"]))
+e.connect(("FB-A", [1]), ("E01", [1]), ("S_EPWR", [1]))
+e.cable("E30", 20, ["RD", "RD"], ["ECU"], fixed=0.15, labels=["ECU_PWR", "ECU_PWR"], current=1.0, circuit="F11 5 A",
+        notes="B11 +12 V switched ECU supply, A13 12 V ignition input")
+e.connect(("S_EPWR", [1]), ("E30", [1]), ("ECU", [EP["PWR_12V"]]))
+e.connect(("S_EPWR", [1]), ("E30", [2]), ("ECU", [EP["IGN_IN"]]))
+e.cable("E31", 20, ["PK"], ["FB"], fixed=0.1, labels=["INJ_12V"], current=2, circuit="F14 5 A")
+e.connect(("FB-A", [3]), ("E31", [1]), ("S_INJP", [1]))
+e.cable("E32", 20, ["PK"], ["FB", "ECU"], labels=["INJ_12V"], current=0.5, circuit="F14 5 A",
+        notes="ECU injector power input A26: required for the ECU to operate (Haltech)")
+e.connect(("S_INJP", [1]), ("E32", [1]), ("ECU", [EP["INJ_PWR_IN"]]))
 e.cable("E27", 22, ["TQ", "TQWH"], ["FB", "ECU"], labels=["FPUMP_RLY_K", "FAN_RLY_K"], current=0.2,
         circuit="F16 5 A (relay coils)", notes="K2/K3 coil low sides, switched by ECU outputs")
-e.connect(("FB-A", [5, 6]), ("E27", [1, 2]), ("ECU", ["DPO_FPUMP", "DPO_FAN"]))
+e.connect(("FB-A", [5, 6]), ("E27", [1, 2]), ("ECU", [EP["DPO_FPUMP"], EP["DPO_FAN"]]))
 e.cable("E02", 16, ["BK", "BK"], ["FB", "ECU"], current=2, circuit="ECU ground", labels=["GND", "GND"])
-e.connect(("FB_GND", ["1"]), ("E02", [1]), ("ECU", ["PGND1"]))
-e.connect(("FB_GND", ["1"]), ("E02", [2]), ("ECU", ["PGND2"]))
+e.connect(("FB_GND", ["1"]), ("E02", [1]), ("ECU", [EP["PGND1"]]))
+e.connect(("FB_GND", ["1"]), ("E02", [2]), ("ECU", [EP["PGND2"]]))
 e.cable("E03", 18, ["BK", "BK"], ["FB", "EB"], current=2, circuit="FB-A GND", labels=["GND", "GND"])
 e.connect(("FB-A", [7]), ("E03", [1]), ("S_GNDE", [1]))
 e.connect(("FB-A", [8]), ("E03", [2]), ("S_GNDE", [1]))
 e.cable("E04", 18, ["BK", "BK"], ["EB", "IGN", "WBC"], current=2, circuit="FB-A GND", labels=["GND", "GND"])
 e.connect(("S_GNDE", [1]), ("E04", [1]), ("IGNR", ["GND"]))
-e.connect(("S_GNDE", [1]), ("E04", [2]), ("WBC", ["GND"]))
+e.connect(("S_GNDE", [1]), ("E04", [2]), ("WBC", [2]))
 e.cable("E28", 20, ["PK"], ["FB", "EB", "WBC"], labels=["WB_12V"], current=2.5, circuit="F15 5 A")
-e.connect(("FB-A", [4]), ("E28", [1]), ("WBC", ["+12V"]))
+e.connect(("FB-A", [4]), ("E28", [1]), ("WBC", [1]))
 # ignition: FB-A2 -> S_IGN at the igniter -> igniter + coils
 e.cable("E05", 18, ["PK"], ["FB", "EB", "IGN"], labels=["IGN_12V"], current=4, circuit="F13 10 A")
 e.connect(("FB-A", [2]), ("E05", [1]), ("S_IGN", [1]))
 e.cable("E29", 18, ["PK"], ["IGN"], fixed=0.15, labels=["IGN_12V"], current=0.5, circuit="F13 10 A")
 e.connect(("S_IGN", [1]), ("E29", [1]), ("IGNR", ["+12V"]))
 e.cable("E06", 22, ["WHRD", "WHGN"], ["ECU", "IGN"], labels=["IGN1_TRIG", "IGN2_TRIG"])
-e.connect(("ECU", ["IGN1", "IGN2"]), ("E06", [1, 2]), ("IGNR", ["IN1", "IN2"]))
+e.connect(("ECU", [EP["IGN1"], EP["IGN2"]]), ("E06", [1, 2]), ("IGNR", ["IN1", "IN2"]))
 e.cable("E07", 18, ["PK", "WHRD", "WHGN"], ["IGN", "EB", "FW_C", "ENG_TOP", "COIL1"], current=4, circuit="F13 10 A",
         labels=["IGN_12V", "COIL1_NEG", "COIL2_NEG"], notes="coil primaries; keep 100 mm away from sensor leads")
 e.connect(("S_IGN", [1]), ("E07", [1]), ("COIL1", ["+"]))
@@ -245,26 +280,26 @@ e.connect(("COIL1", ["+"]), ("E08", [1]), ("COIL2", ["+"]))
 # injectors
 e.cable("E09", 20, ["PK", "WHBU", "WHVT"], ["FB", "EB", "FW_C", "ENG_TOP"], labels=["INJ_12V", "INJ1", "INJ2"],
         current=2, circuit="F14 5 A")
-e.connect(("FB-A", [3]), ("E09", [1]), ("INJ1", [1]))
-e.connect(("ECU", ["INJ1"]), ("E09", [2]), ("INJ1", [2]))
-e.connect(("ECU", ["INJ2"]), ("E09", [3]), ("INJ2", [2]))
+e.connect(("S_INJP", [1]), ("E09", [1]), ("INJ1", [1]))
+e.connect(("ECU", [EP["INJ1"]]), ("E09", [2]), ("INJ1", [2]))
+e.connect(("ECU", [EP["INJ2"]]), ("E09", [3]), ("INJ2", [2]))
 e.cable("E10", 20, ["PK"], ["INJ1", "INJ2"], fixed=0.2, labels=["INJ_12V"], current=1, circuit="F14 5 A")
 e.connect(("INJ1", [1]), ("E10", [1]), ("INJ2", [1]))
 # triggers (shielded, shield to SGND at the ECU end only)
 e.cable("E11", 22, ["VT", "WH", "BN"], ["ECU", "EB", "FW_C", "ENG", "CRANK"], shield=True,
         type="3-core screened", labels=["SENS_5V", "CRANK_SIG", "SENS_GND"], notes="screen grounded at the ECU end only")
-e.connect(("ECU", ["5V_REF", "TRIG", "SGND"]), ("E11", [1, 2, 3]), ("CRANK", ["SUP", "SIG", "GND"]))
-e.connect(("ECU", ["SGND"]), ("E11", ["s"]))
+e.connect(("ECU", [EP["5V_REF"], EP["TRIG"], EP["SGND_CRANK"]]), ("E11", [1, 2, 3]), ("CRANK", ["SUP", "SIG", "GND"]))
+e.connect(("ECU", [EP["SGND_CRANK"]]), ("E11", ["s"]))
 e.cable("E12", 22, ["VT", "WH", "BN"], ["ECU", "EB", "FW_C", "ENG_TOP", "CAM"], shield=True,
         type="3-core screened", labels=["SENS_5V", "CAM_SIG", "SENS_GND"], notes="screen grounded at the ECU end only")
-e.connect(("ECU", ["5V_REF", "HOME", "SGND"]), ("E12", [1, 2, 3]), ("CAM", ["SUP", "SIG", "GND"]))
-e.connect(("ECU", ["SGND"]), ("E12", ["s"]))
+e.connect(("ECU", [EP["5V_REF"], EP["HOME"], EP["SGND_CAM"]]), ("E12", [1, 2, 3]), ("CAM", ["SUP", "SIG", "GND"]))
+e.connect(("ECU", [EP["SGND_CAM"]]), ("E12", ["s"]))
 # analogue sensors via splices at the engine
 e.cable("E13", 22, ["VT", "BN", "WHOG", "WHYE", "WHBN", "WHGY", "WHPK"], ["ECU", "EB", "FW_C", "ENG"],
         labels=["SENS_5V", "SENS_GND", "MAP_SIG", "OILP_SIG", "CLT_SIG", "IAT_SIG", "OILT_SIG"],
         notes="engine sensor trunk to the splice point at the front of the engine")
-e.connect(("ECU", ["5V_REF"]), ("E13", [1]), ("S_5V", [1]))
-e.connect(("ECU", ["SGND"]), ("E13", [2]), ("S_SGND", [1]))
+e.connect(("ECU", [EP["5V_REF"]]), ("E13", [1]), ("S_5V", [1]))
+e.connect(("ECU", [EP["SGND"]]), ("E13", [2]), ("S_SGND", [1]))
 e.cable("E14", 22, ["VT", "WHOG", "BN"], ["ENG", "MAP"], labels=["SENS_5V", "MAP_SIG", "SENS_GND"])
 e.cable("E15", 22, ["VT", "WHYE", "BN"], ["ENG", "OILP"], labels=["SENS_5V", "OILP_SIG", "SENS_GND"])
 e.cable("E16", 22, ["WHBN", "BN"], ["ENG", "CLT"], labels=["CLT_SIG", "SENS_GND"])
@@ -280,14 +315,14 @@ for w13, ecu_pin, cab, wc, dest, dpin in [(3, "AVI_MAP", "E14", 2, "MAP", 2), (4
                                           (5, "ATI_CLT", "E16", 1, "CLT", 1), (6, "ATI_IAT", "E17", 1, "IAT", 1),
                                           (7, "ATI_OILT", "E18", 1, "OILT", 1)]:
     sp = "S_" + dest
-    e.splice(sp, ECU_NETS[ECU_PINS.index(ecu_pin)], "ENG", notes="in-line butt splice where the trunk breaks out")
-    e.connect(("ECU", [ecu_pin]), ("E13", [w13]), (sp, [1]))
+    e.splice(sp, ECU_NETS[ECU_PINS.index(EP[ecu_pin])], "ENG", notes="in-line butt splice where the trunk breaks out")
+    e.connect(("ECU", [EP[ecu_pin]]), ("E13", [w13]), (sp, [1]))
     e.connect((sp, [1]), (cab, [wc]), (dest, [dpin]))
 # TPS tap and ignition cut
 e.cable("E19", 22, ["WHTQ"], ["EB", "ECU"], labels=["TPS1"])
-e.connect(("XEA", [1]), ("E19", [1]), ("ECU", ["AVI_TPS"]))
+e.connect(("XEA", [1]), ("E19", [1]), ("ECU", [EP["AVI_TPS"]]))
 e.cable("E20", 22, ["TQ", "BN"], ["FW_C", "EB", "ECU"], labels=["IGNCUT", "SENS_GND"], twisted=True)
-e.connect(("XEG", [1, 2]), ("E20", [1, 2]), ("ECU", ["DPI_FLATSHIFT", "SGND"]))
+e.connect(("XEG", [1, 2]), ("E20", [1, 2]), ("ECU", [EP["SPI_FLATSHIFT"], EP["SGND"]]))
 # CAN0: MB J1 -> ECU tap -> wideband tap -> terminator
 e.cable("E21", 22, ["GN", "YE"], ["MCB", "RF_R", "EB"], labels=["CAN0_L", "CAN0_H"], twisted=True,
         type="twisted pair, 22 AWG, 40 twists/m", notes="CAN0 backbone, MB end (120R on MB JP1)")
@@ -295,14 +330,14 @@ e.connect(("MB_J1", [1]), ("E21", [1]), ("S_C0L", [1]))
 e.connect(("MB_J1", [2]), ("E21", [2]), ("S_C0H", [1]))
 e.cable("E22", 22, ["GN", "YE"], ["EB", "ECU"], fixed=0.15, labels=["CAN0_L", "CAN0_H"], twisted=True,
         type="twisted pair (stub)", notes="ECU stub <= 0.3 m")
-e.connect(("S_C0L", [1]), ("E22", [1]), ("ECU", ["CAN_L"]))
-e.connect(("S_C0H", [1]), ("E22", [2]), ("ECU", ["CAN_H"]))
+e.connect(("S_C0L", [1]), ("E22", [1]), ("ECU", [EP["CAN_L"]]))
+e.connect(("S_C0H", [1]), ("E22", [2]), ("ECU", [EP["CAN_H"]]))
 e.cable("E23", 22, ["GN", "YE"], ["EB", "WBC"], labels=["CAN0_L", "CAN0_H"], twisted=True, type="twisted pair, backbone")
 e.connect(("S_C0L", [1]), ("E23", [1]), ("S_C0L2", [1]))
 e.connect(("S_C0H", [1]), ("E23", [2]), ("S_C0H2", [1]))
 e.cable("E24", 22, ["GN", "YE"], ["WBC"], fixed=0.15, labels=["CAN0_L", "CAN0_H"], twisted=True, type="twisted pair (stub)")
-e.connect(("S_C0L2", [1]), ("E24", [1]), ("WBC", ["CAN_L"]))
-e.connect(("S_C0H2", [1]), ("E24", [2]), ("WBC", ["CAN_H"]))
+e.connect(("S_C0L2", [1]), ("E24", [1]), ("WBC", [4]))
+e.connect(("S_C0H2", [1]), ("E24", [2]), ("WBC", [3]))
 e.cable("E25", 22, ["GN", "YE"], ["WBC", "TERM0"], labels=["CAN0_L", "CAN0_H"], twisted=True, type="twisted pair, backbone end")
 e.connect(("S_C0L2", [1]), ("E25", [1]), ("TERM0", [2]))
 e.connect(("S_C0H2", [1]), ("E25", [2]), ("TERM0", [1]))

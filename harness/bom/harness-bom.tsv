@@ -5,7 +5,7 @@ Id	Description	MPN	Qty	Unit	Used in
 4	Cable, 2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES), 4 x 22 AWG		10.75	m	chassis-front, corner-fl, corner-fr, corner-rl, corner-rr, rear-gear
 5	Cable, 2 wires, 2 x 16 AWG		0.25	m	ecu
 6	Cable, 2 wires, 2 x 18 AWG		0.7	m	ecu
-7	Cable, 2 wires, 2 x 20 AWG		2.75	m	chassis-front, main, rear-gear
+7	Cable, 2 wires, 2 x 20 AWG		2.9	m	chassis-front, ecu, main, rear-gear
 8	Cable, 2 wires, 2 x 22 AWG		2.4	m	ecu
 9	Cable, 2 wires, twisted, 2 x 12 AWG		3.45	m	main, rear-gear
 10	Cable, 2 wires, twisted, 2 x 14 AWG		2.25	m	main, rear-gear
@@ -30,7 +30,7 @@ Id	Description	MPN	Qty	Unit	Used in
 29	Cable, 8-way flat/round, inside the ETC enclosure, 8 x 24 AWG		0.2	m	chassis-front
 30	Cable, single wire, 1 x 10 AWG		0.35	m	main
 31	Cable, single wire, 1 x 18 AWG		1.1	m	ecu
-32	Cable, single wire, 1 x 20 AWG		8.65	m	chassis-front, ecu, main
+32	Cable, single wire, 1 x 20 AWG		9	m	chassis-front, ecu, main
 33	Cable, single wire, 1 x 22 AWG		0.8	m	chassis-front, ecu
 34	Cable, single wire, 1 x 6 AWG		3.7	m	main
 35	Cable, single wire, 1 x 8 AWG		1.55	m	main
@@ -85,7 +85,7 @@ Id	Description	MPN	Qty	Unit	Used in
 84	Connector, Fuse box stud ENG bus IN, M5 stud, 1 pins		1		main
 85	Connector, Fuse box stud F01 out, M5 stud, 1 pins		1		main
 86	Connector, Gear position sensor, OEM coupler, 3 pins		1		rear-gear
-87	Connector, Haltech Elite 1500 (connectors A + B), function names, not pin numbers, 22 pins		1		ecu
+87	Connector, Haltech Elite 1500 (34-pin A + 26-pin B), connector A (34-way) + B (26-way), Haltech harness plugs, 26 pins		1		ecu
 88	Connector, Haltech igniter (CAD 'HaltechIgnighter'), igniter connector, 6 pins		1		ecu
 89	Connector, Hand-clutch paddle pot, solder tabs, 3 pins		1		steering-wheel
 90	Connector, IBT-2 logic header, 2x4 2.54 mm Dupont housing, 8 pins		1		chassis-front
@@ -160,5 +160,5 @@ Id	Description	MPN	Qty	Unit	Used in
 159	Relay K4: micro ISO 280, SPST-NO 20 A		1		fuse-relay-box
 160	Relay K5: mini ISO 280, SPST-NO 20 A		1		fuse-relay-box
 161	Relay K_ALT: mini ISO 280, SPDT 30/20 A, NC contact used		1		fuse-relay-box
-162	Splice / tee (ultrasonic splice + adhesive heat-shrink)		18		chassis-front, ecu, rear-gear, steering-wheel
+162	Splice / tee (ultrasonic splice + adhesive heat-shrink)		20		chassis-front, ecu, rear-gear, steering-wheel
 163	Tie-wraps / P-clips on the frame tubes every 150 mm		1		all

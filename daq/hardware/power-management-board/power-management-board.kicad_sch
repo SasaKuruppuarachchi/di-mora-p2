@@ -3887,7 +3887,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "DAQ_2026:LT3501_2018"
+		(symbol "DAQ_2026:LT3501"
 			(pin_names
 				(offset 1.016)
 			)
@@ -3919,7 +3919,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/3501fc.pdf"
+			(property "Datasheet" "https://www.analog.com/en/products/lt3501.html"
 				(at 0 0 0)
 				(effects
 					(font
@@ -3928,7 +3928,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "LT3501 dual 3 A step-down. Pin names/numbers TRANSCRIBED FROM THE 2018 ALTIUM SYMBOL (TSR Fig.27) - verify against the ADI/LTC datasheet before fabrication"
+			(property "Description" "LT3501 dual 3 A step-down, FE20 TSSOP with exposed pad (pin 21 = GND). Pinout as the 2018 Altium symbol, checked against the ADI/LTC datasheet rev D"
 				(at 0 0 0)
 				(effects
 					(font
@@ -3937,7 +3937,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "LT3501_2018_0_1"
+			(symbol "LT3501_0_1"
 				(rectangle
 					(start -12.7 15.24)
 					(end 12.7 -15.24)
@@ -3950,7 +3950,7 @@
 					)
 				)
 			)
-			(symbol "LT3501_2018_1_1"
+			(symbol "LT3501_1_1"
 				(pin power_in line
 					(at -15.24 12.7 0)
 					(length 2.54)
@@ -9920,7 +9920,7 @@
 		(uuid "b4bfbd8e-1d77-5ae5-86d3-8834b256cfa4")
 	)
 	(symbol
-		(lib_id "DAQ_2026:LT3501_2018")
+		(lib_id "DAQ_2026:LT3501")
 		(at 106.68 193.04 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9953,7 +9953,7 @@
 			(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/3501fc.pdf"
+		(property "Datasheet" "https://www.analog.com/en/products/lt3501.html"
 			(at 106.68 193.04 0)
 			(effects
 				(font
@@ -9962,7 +9962,7 @@
 			(hide yes)
 			)
 		)
-		(property "Description" "LT3501 dual 3 A step-down. Pin names/numbers TRANSCRIBED FROM THE 2018 ALTIUM SYMBOL (TSR Fig.27) - verify against the ADI/LTC datasheet before fabrication"
+		(property "Description" "LT3501 dual 3 A step-down, FE20 TSSOP with exposed pad (pin 21 = GND). Pinout as the 2018 Altium symbol, checked against the ADI/LTC datasheet rev D"
 			(at 106.68 193.04 0)
 			(effects
 				(font
@@ -14836,7 +14836,7 @@
 			)
 		)
 	)
-	(text "FB: VOUT = 0.8 V x (1 + Rtop/10k) -> 3.33 V / 4.98 V (2018 drew 10k/10k).\nIND/VOUT pin roles follow the 2018 symbol: VERIFY against the LT3501 datasheet.\n2018 had 10 mH(?) post-filter chokes L2/L5 on the outputs - omitted."
+	(text "FB: VOUT = 0.8 V x (1 + Rtop/10k) -> 3.33 V / 4.98 V (2018 drew 10k/10k).\nPinout (incl. IND = sense-resistor input from L, VOUT = its output) checked: LT3501 datasheet rev D.\n2018 had 10 mH(?) post-filter chokes L2/L5 on the outputs - omitted."
 		(exclude_from_sim no)
 		(at 71.12 236.22 0)
 		(effects

@@ -7,7 +7,7 @@ metadata:
   description: "Main control board CAN1, MB-PB ribbon, ETC + BSPD board and IBT-2, pedal box sensors and switches, dash, E-stop, start button,\
     \ front of the CAN1 backbone with the FL/FR corner connectors, throttle-body lead, fuse box FB-C, firewall connector XFW1 to the rear harness"
   location_on_car: "cockpit floor, front-hoop side tube, pedal box, dash"
-  status: "2026 RECONSTRUCTION, not built. Haltech / MT-07 pin numbers: verify"
+  status: "2026 RECONSTRUCTION, not built. MT-07 coupler and igniter pin numbers: verify"
   board_mates:
     FB-C:
       board: fuse-relay-box

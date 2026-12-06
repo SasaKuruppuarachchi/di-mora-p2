@@ -3874,7 +3874,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "LT3501_2018"
+	(symbol "LT3501"
 		(pin_names
 			(offset 1.016)
 		)
@@ -3906,7 +3906,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/3501fc.pdf"
+		(property "Datasheet" "https://www.analog.com/en/products/lt3501.html"
 			(at 0 0 0)
 			(effects
 				(font
@@ -3915,7 +3915,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "LT3501 dual 3 A step-down. Pin names/numbers TRANSCRIBED FROM THE 2018 ALTIUM SYMBOL (TSR Fig.27) - verify against the ADI/LTC datasheet before fabrication"
+		(property "Description" "LT3501 dual 3 A step-down, FE20 TSSOP with exposed pad (pin 21 = GND). Pinout as the 2018 Altium symbol, checked against the ADI/LTC datasheet rev D"
 			(at 0 0 0)
 			(effects
 				(font
@@ -3924,7 +3924,7 @@
 				(hide yes)
 			)
 		)
-		(symbol "LT3501_2018_0_1"
+		(symbol "LT3501_0_1"
 			(rectangle
 				(start -12.7 15.24)
 				(end 12.7 -15.24)
@@ -3937,7 +3937,7 @@
 				)
 			)
 		)
-		(symbol "LT3501_2018_1_1"
+		(symbol "LT3501_1_1"
 			(pin power_in line
 				(at -15.24 12.7 0)
 				(length 2.54)

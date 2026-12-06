@@ -35,6 +35,37 @@ def local(v):
     return (pcbnew.ToMM(v.x) - OX, pcbnew.ToMM(v.y) - OY)
 
 
+def write_stackup(path, oz):
+    """Write a 2-layer 1.6 mm stackup with the given copper weight into the saved .kicad_pcb.
+
+    The pcbnew Python API does not expose the stackup layer thicknesses (BOARD_STACKUP is not usable
+    through SWIG), so the (stackup ...) block is written into the file's (setup ...) section as text
+    (same approach as hardware/gear-shift-controller/generator/pcb_build.py). KiCad keeps it on later
+    load/save cycles, and the Gerber job file takes the copper thickness from it. Idempotent."""
+    cu = round(0.035 * oz, 4)
+    core = round(1.6 - 2 * cu - 2 * 0.01, 4)
+    txt = open(path).read()
+    if "(stackup" in txt:
+        return
+    block = (
+        "\t(setup\n\t\t(stackup\n"
+        '\t\t\t(layer "F.SilkS" (type "Top Silk Screen"))\n'
+        '\t\t\t(layer "F.Paste" (type "Top Solder Paste"))\n'
+        '\t\t\t(layer "F.Mask" (type "Top Solder Mask") (thickness 0.01))\n'
+        f'\t\t\t(layer "F.Cu" (type "copper") (thickness {cu:g}))\n'
+        f'\t\t\t(layer "dielectric 1" (type "core") (thickness {core:g}) (material "FR4") (epsilon_r 4.5) '
+        '(loss_tangent 0.02))\n'
+        f'\t\t\t(layer "B.Cu" (type "copper") (thickness {cu:g}))\n'
+        '\t\t\t(layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.01))\n'
+        '\t\t\t(layer "B.Paste" (type "Bottom Solder Paste"))\n'
+        '\t\t\t(layer "B.SilkS" (type "Bottom Silk Screen"))\n'
+        '\t\t\t(copper_finish "HAL lead-free")\n'
+        "\t\t\t(dielectric_constraints no)\n"
+        "\t\t)\n")
+    assert txt.count("\t(setup\n") == 1, "unexpected .kicad_pcb layout"
+    open(path, "w").write(txt.replace("\t(setup\n", block, 1))
+
+
 class Gen:
     def __init__(self, bdir):
         self.bdir = os.path.abspath(bdir)
@@ -466,6 +497,7 @@ class Gen:
         if not pcbnew.ExportSpecctraDSN(self.board, dsn):
             raise SystemExit("DSN export failed")
         txt = open(dsn).read()
+        txt = txt.replace(f'(pcb "{dsn}"', f'(pcb "{os.path.basename(dsn)}"', 1)   # no absolute path
         # 20 um extra clearance for the router: Freerouting approximates rounded / custom pads
         # with polygons and can otherwise end a few um inside KiCad's clearance
         txt = re.sub(r"\(clearance (\d+(?:\.\d+)?)", lambda m: f"(clearance {float(m.group(1)) + 20:g}", txt)
@@ -494,6 +526,8 @@ class Gen:
         nvia = sum(1 for t in b.GetTracks() if t.GetClass() == "PCB_VIA")
         print(f"{self.name}: unconnected={un} tracks={ntr} vias={nvia}")
         pcbnew.SaveBoard(self.pcb, b)
+        write_stackup(self.pcb, self.L.get("copper_oz", 1))
+
 
     def import_ses(self, path):
         """Read the Freerouting session (pcbnew.ImportSpecctraSES needs the GUI app object)."""

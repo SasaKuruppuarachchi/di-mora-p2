@@ -200,8 +200,9 @@ checks that the DBC and generated C code are up to date, and runs the tests.
 
 Before driving with it:
 
-1. Check the Haltech frames in [`can_dbc/di_mora_p2_can0_haltech.dbc`](spec/can_dbc/di_mora_p2_can0_haltech.dbc)
-   against Haltech's current CAN broadcast document (see below).
+1. The Haltech frames in [`can_dbc/di_mora_p2_can0_haltech.dbc`](spec/can_dbc/di_mora_p2_can0_haltech.dbc) are
+   checked against Haltech's broadcast protocol V2.35.0 (see below). Confirm with a CAN capture from the car's ECU
+   (its firmware and the frames enabled in the tune), and check the DLC, which the document does not state.
 2. Calibrate each damper (`DAMPER_ZERO_COUNTS`, `DAMPER_STROKE_MM`), count the trigger teeth (`TRIGGER_TEETH`),
    measure the rolling radius (`EkfParams.wheel_radius`), and set the IMU mounting (`IMU_AXIS`, `IMU_SIGN`).
 3. Point each AMG8833 so that its columns span the tread, and check which side is inboard on each corner.
@@ -248,7 +249,7 @@ OneNote notebook of handwritten pages.
 |---|---|---|
 | Every CAN ID, rate, scaling and layout on CAN1 | See [`protocol.md`](spec/protocol.md) | Original lost |
 | CAN1 bit rate 500 kbit/s; CAN0 1 Mbit/s | From `pinmap.yaml` | Assumed (Haltech default for CAN0) |
-| Haltech CAN0 frames 0x360-0x3E0 | Recalled from Haltech's public broadcast protocol V2 | **Placeholder: verify** |
+| Haltech CAN0 frames 0x360-0x3E0 | Checked against "Haltech CAN Broadcast Protocol (V2.35.0)" (Haltech document; public copy https://www.ptmotorsport.com.au/wp-content/uploads/2022/09/Haltech-CAN-Broadcast-Protocol-V2.35.0-1.pdf, Haltech's copy attached to https://support.haltech.com/portal/en/kb/articles/haltech-can-ecu-broadcast-protocol). Two independent open-source implementations agree (rusEFI `can_dash_haltech.cpp`, ColoradoStateFSAE `haltech-can` DBC) | IDs, byte ranges, sign, scaling, offsets, units, rates verified; ThrottlePosition made unsigned, IgnAngleTrailing removed (not in V2.35.0). DLC (8) and exact periods not stated by the document. Not yet compared with a capture from the car |
 | Telemetry framing, CRC-16/CCITT-FALSE, schedule; XTend at 9600 baud | `protocol.md` section 4 | The 2018 report only says a UART protocol was "proposed" |
 | SD log format (`.DPL`, 16-byte records) | `protocol.md` section 5 | Original lost |
 | IMU = BNO055 at 0x28; GPS = MTK3339 (Adafruit Ultimate GPS) | `pinmap.yaml` | 2018 schematic only says "AbsOrientIMU" and "GPS Backpack" |

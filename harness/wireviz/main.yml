@@ -7,7 +7,7 @@ metadata:
   description: "Battery, master switch, main fuse, fuse/relay box studs and FB-B, power board power connectors, alternator/rectifier, starter,\
     \ fuel pump, fan, brake light, side shutdown button, inertia switch"
   location_on_car: electronics bay (under the seat) and engine bay
-  status: "2026 RECONSTRUCTION, not built. Haltech / MT-07 pin numbers: verify"
+  status: "2026 RECONSTRUCTION, not built. MT-07 coupler and igniter pin numbers: verify"
   board_mates:
     FB_BPLUS:
       board: fuse-relay-box

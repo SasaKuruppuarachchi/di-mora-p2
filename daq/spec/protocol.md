@@ -118,18 +118,27 @@ Bitfields and enumerations (also in the DBC as `VAL_` tables and comments):
 
 ## 3. CAN0: Haltech broadcast subset
 
-The ECU is a Haltech Elite 1500 (2018 fact). Haltech publishes a "CAN Broadcast Protocol" for the Elite series;
-the frames below were written from memory of its **V2** layout in 2026 and are a **placeholder until checked
-against Haltech's current document** (IDs, scaling and offsets especially). They are big-endian (Motorola), so
-the DBC start bit is the MSB in sawtooth numbering. The main board uses only `EngineSpeed`, `ThrottlePosition`,
+The ECU is a Haltech Elite 1500 (2018 fact). Haltech publishes a "CAN Broadcast Protocol" for the Elite series.
+The frames below were first written from memory in 2026 and then **checked against "Haltech CAN Broadcast
+Protocol (V2.35.0)"** (Haltech's document, public copy at
+<https://www.ptmotorsport.com.au/wp-content/uploads/2022/09/Haltech-CAN-Broadcast-Protocol-V2.35.0-1.pdf>;
+Haltech's own copy is attached to <https://support.haltech.com/portal/en/kb/articles/haltech-can-ecu-broadcast-protocol>,
+which asks for Elite firmware 3.10 or later for full support). IDs, byte ranges, signedness, conversions, units
+and rates all match that document. Two independent open-source implementations agree with it as well:
+rusEFI's Haltech dash emulation (`firmware/controllers/can/can_dash_haltech.cpp`) and the ColoradoStateFSAE
+`haltech-can` DBC. The check changed two things: `ThrottlePosition` is **unsigned** (it had been entered as
+signed), and `IgnAngleTrailing` (0x362 bytes 6-7) was **removed** because V2.35.0 does not define those bytes.
+The document gives neither the DLC (8 assumed) nor exact transmit periods (its Hz column is used).
+The data is big-endian (Motorola), so the DBC start bit is the MSB in sawtooth numbering. Pressures with offset
+-101.3 are gauge; `ManifoldPressure` and `BarometricPressure` are absolute; temperatures are sent in 0.1 K. The main board uses only `EngineSpeed`, `ThrottlePosition`,
 `OilPressure`, `Wideband1`, `BatteryVoltage` and the temperatures; everything on CAN0 is logged raw regardless,
 so a corrected DBC can be applied to old logs afterwards.
 
 | ID | Message | Sender | Rate | DLC | Signals: name [start bit\|length, factor, offset, unit] |
 |---|---|---|---|---|---|
-| 0x360 | HT_RPM_MAP_TPS | ECU | 50 Hz | 8 | EngineSpeed [7\|16, 1, 0, rpm]<br>ManifoldPressure [23\|16, 0.1, 0, kPa]<br>ThrottlePosition [39\|16s, 0.1, 0, %]<br>CoolantPressure [55\|16, 0.1, -101.3, kPa] |
+| 0x360 | HT_RPM_MAP_TPS | ECU | 50 Hz | 8 | EngineSpeed [7\|16, 1, 0, rpm]<br>ManifoldPressure [23\|16, 0.1, 0, kPa]<br>ThrottlePosition [39\|16, 0.1, 0, %]<br>CoolantPressure [55\|16, 0.1, -101.3, kPa] |
 | 0x361 | HT_PRESSURES | ECU | 50 Hz | 8 | FuelPressure [7\|16, 0.1, -101.3, kPa]<br>OilPressure [23\|16, 0.1, -101.3, kPa]<br>EngineDemand [39\|16, 0.1, 0, %]<br>WastegatePressure [55\|16, 0.1, -101.3, kPa] |
-| 0x362 | HT_INJ_IGN | ECU | 50 Hz | 8 | InjDutyStage1 [7\|16, 0.1, 0, %]<br>InjDutyStage2 [23\|16, 0.1, 0, %]<br>IgnAngleLeading [39\|16s, 0.1, 0, deg]<br>IgnAngleTrailing [55\|16s, 0.1, 0, deg] |
+| 0x362 | HT_INJ_IGN | ECU | 50 Hz | 8 | InjDutyStage1 [7\|16, 0.1, 0, %]<br>InjDutyStage2 [23\|16, 0.1, 0, %]<br>IgnAngleLeading [39\|16s, 0.1, 0, deg] |
 | 0x368 | HT_WIDEBAND | ECU | 20 Hz | 8 | Wideband1 [7\|16, 0.001, 0, lambda]<br>Wideband2 [23\|16, 0.001, 0, lambda]<br>Wideband3 [39\|16, 0.001, 0, lambda]<br>Wideband4 [55\|16, 0.001, 0, lambda] |
 | 0x370 | HT_SPEED_CAM | ECU | 20 Hz | 8 | VehicleSpeed [7\|16, 0.1, 0, km/h]<br>IntakeCamAngle1 [39\|16s, 0.1, 0, deg]<br>IntakeCamAngle2 [55\|16s, 0.1, 0, deg] |
 | 0x372 | HT_BATTERY_BARO | ECU | 10 Hz | 8 | BatteryVoltage [7\|16, 0.1, 0, V]<br>TargetBoost [39\|16, 0.1, 0, kPa]<br>BarometricPressure [55\|16, 0.1, 0, kPa] |

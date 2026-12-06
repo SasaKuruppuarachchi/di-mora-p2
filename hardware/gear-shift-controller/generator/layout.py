@@ -117,6 +117,15 @@ def r(net, pts, w=3.0, layer="F", vias=()):
     routes.append({"net": N(net), "w": w, "layer": layer, "pts": pts, "vias": list(vias)})
 
 
+# ACS724 current leads. The IP pads are 1.95 x 0.6 mm at 1.27 mm pitch (same y in all four channels: IP- = pads
+# 3/4 at y 50.0/48.7, IP+ = pads 1/2 at y 52.5/51.2). The leads are as wide as the pads are long; their round
+# ends stop at the outer edge of pad 3 (SW) and pad 2 (COIL), so the two leads keep the pads' own 0.67 mm gap
+# (HV clearance 0.5 mm). Before 2026-12 these were 0.8 mm stubs (5.9 mm long on SW_x).
+ACS_LEAD_W = 1.95
+ACS_LEAD_SW = 50.265 - ACS_LEAD_W / 2     # SW lead end: round end on pad 3's lower edge
+ACS_LEAD_COIL = 50.935 + ACS_LEAD_W / 2   # COIL lead end: round end on pad 2's upper edge
+COIL_NECK_W = 2.5                # COIL_x from y 57 to 54 (was 2.0 mm): 2.5 mm = IPC-2221 10 K width for 7.7 A, 2 oz
+
 # 48 V input: XT30 -> fuse -> bus
 r("+48V_IN", ["J5.1", ["J5.1", 8.05], ["F1.1", 8.05], "F1.1"], w=2.5)   # under J5.2, above C9/C10
 r("+48V", ["F1.2", ["F1.2", BUS]], w=3.0)
@@ -130,9 +139,10 @@ for i in range(4):
     r("CL_" + CH[i], [TVS[i] + ".1", FWD[i] + ".1"], w=2.5)
     r("CL_" + CH[i], [SLOW[i] + ".1", [SLOW[i] + ".1", FWD[i] + ".1"], FWD[i] + ".1"], w=1.2)
     r("SW_" + CH[i], [FWD[i] + ".2", [FWD[i] + ".2", Q[i] + ".2"], Q[i] + ".2"], w=2.5)
-    # drain tab -> ACS IP- (pads 3, 4): 2.5 mm trunk, 0.8 mm stubs onto the 0.6 mm pads
+    # drain tab -> ACS IP- (pads 3, 4): 2.5 mm trunk, then a pad-length-wide (1.95 mm) lead onto pad 4 that
+    # stops 0.5 mm short of IP+ pad 2 (HV clearance); 0.6 mm link pad 4 -> pad 3 (joined inside the package too)
     r("SW_" + CH[i], [Q[i] + ".2", [ACS[i] + ".4", Q[i] + ".2"]], w=2.5)
-    r("SW_" + CH[i], [[ACS[i] + ".4", Q[i] + ".2"], ACS[i] + ".4"], w=0.8)
+    r("SW_" + CH[i], [[ACS[i] + ".4", Q[i] + ".2"], [ACS[i] + ".4", ACS_LEAD_SW]], w=ACS_LEAD_W)
     r("SW_" + CH[i], [ACS[i] + ".4", ACS[i] + ".3"], w=0.6)
 # +48V down-lead on the left edge to J6, J6 -> J7 on B.Cu along the bottom edge
 r("+48V", [[3.2, BUS], [3.2, 65.6], ["J6.1", 65.6], "J6.1"], w=3.0)
@@ -148,8 +158,8 @@ for i in range(4):
     else:               # bottom-row pin: down, right, up past the connector
         x = CX[i] + 5.5
         r("COIL_" + CH[i], [COILPIN[i], [COILPIN[i], 76.6], [x, 76.6], [x, 57.0]], w=3.0)
-    r("COIL_" + CH[i], [[a + ".1", 57.0] if i % 2 == 0 else [CX[i] + 5.5, 57.0], [a + ".1", 54.0]], w=2.0)
-    r("COIL_" + CH[i], [[a + ".1", 54.0], a + ".1"], w=0.8)
+    r("COIL_" + CH[i], [[a + ".1", 57.0] if i % 2 == 0 else [CX[i] + 5.5, 57.0], [a + ".1", 54.0]], w=COIL_NECK_W)
+    r("COIL_" + CH[i], [[a + ".1", 54.0], [a + ".1", ACS_LEAD_COIL]], w=ACS_LEAD_W)
     r("COIL_" + CH[i], [a + ".1", a + ".2"], w=0.6)
 
 # PGND: MOSFET sources and capacitor returns stitched to the B.Cu pour

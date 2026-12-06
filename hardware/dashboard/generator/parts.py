@@ -75,12 +75,13 @@ def oled_module():
 
 
 def backpack():
-    left = [(1, "IO", PI), (2, "+", PI), (3, "-", PI), (4, "D(SDA)", BI), (5, "C(SCL)", IN)]
+    left = [(1, "+", PI), (2, "-", PI), (3, "D(SDA)", BI), (4, "C(SCL)", IN)]
     return make_box_symbol("Adafruit_7seg_Backpack", left, [], width=27.94, ref="J",
                            value="Adafruit 0.56in 4-digit 7-seg backpack",
                            footprint=FP["BACKPACK"],
                            descr="Adafruit 0.56 in 4-digit 7-segment display with HT16K33 I2C backpack (PID 878), "
-                                 "I2C 0x70, on a 1x5 socket. 2018 CAD part 'AdafruitRdig7Seg'")
+                                 "I2C 0x70, on a 1x4 socket (pins + - D C). 2018 CAD part 'AdafruitRdig7Seg'",
+                           datasheet="https://learn.adafruit.com/adafruit-led-backpack/downloads")
 
 
 class Board(Sheet):

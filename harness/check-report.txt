@@ -1,5 +1,5 @@
 DI-MORA P2 harness consistency check (harness/check.py)
-harnesses: 9   connectors: 167   wires: 338   board pins checked: 260   electrical nodes: 144
+harnesses: 9   connectors: 169   wires: 342   board pins checked: 264   electrical nodes: 144
 boards: main-control-board (daq/hardware/main-control-board/connectors.yaml), wheel-sensor-board (daq/hardware/wheel-sensor-board/connectors.yaml), power-management-board (daq/hardware/power-management-board/connectors.yaml), etc-bspd-2026 (hardware/etc-bspd/rev-2026/connectors.yaml), dashboard (hardware/dashboard/connectors.yaml), gear-shift-controller (hardware/gear-shift-controller/connectors.yaml), fuse-relay-box (harness/fuse-relay-box/connectors.yaml), haltech-elite-1500 (harness/ecu/haltech-elite-1500.yaml)
 
 ERRORS: 0

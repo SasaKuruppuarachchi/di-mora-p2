@@ -1,4 +1,5 @@
-# CAN1 conformance: hand-written ETC / gear-controller frame codecs vs the cantools code generated from the DBC.
+# CAN1 conformance: round-trip of the ETC / gear-controller app-struct <-> generated-codec mapping (cantools
+# code generated from the DBC, daq/firmware/lib/dimora_can).
 #   make          build and run
 CXX ?= g++
 CC ?= gcc
@@ -17,7 +18,8 @@ build/can1.o: $(CAN_DIR)/di_mora_p2_can1.c $(CAN_DIR)/di_mora_p2_can1.h
 	@mkdir -p build
 	$(CC) $(CFLAGS) $(SAN) -I$(CAN_DIR) -c $< -o $@
 
-$(BIN): test_conformance.cpp build/can1.o $(ETC_DIR)/etc_can.cpp $(ETC_DIR)/etc_core.cpp
+$(BIN): test_conformance.cpp build/can1.o $(ETC_DIR)/etc_can.cpp $(ETC_DIR)/etc_can.h $(ETC_DIR)/etc_core.cpp \
+  $(GEAR_DIR)/can_proposed.h
 	$(CXX) $(CXXFLAGS) $(SAN) -I$(CAN_DIR) -I$(GEAR_DIR) -I$(ETC_DIR) test_conformance.cpp \
 	  $(ETC_DIR)/etc_can.cpp $(ETC_DIR)/etc_core.cpp build/can1.o -o $@ -lm
 

@@ -8,7 +8,7 @@ Reads only files in the repo:
   */connectors.yaml of every board          daq/hardware/{main-control,wheel-sensor,power-management}-board,
                                             hardware/etc-bspd/rev-2026, hardware/dashboard,
                                             hardware/gear-shift-controller, harness/fuse-relay-box
-  harness/ecu/haltech-elite-1500.yaml       ECU functions (no pin numbers)
+  harness/ecu/haltech-elite-1500.yaml       ECU pins used (Haltech A/B connector pins)
   daq/spec/pinmap.yaml                      CAN connector pinout, J_PWR pinout, bus membership
   harness/nets.yaml                         board net -> car net aliases
 
@@ -238,7 +238,7 @@ def main():
         return uf.f(k) if k in uf.p else None
     can0 = cluster_of("main-control-board", "car", "J1", 2)
     can1 = cluster_of("main-control-board", "car", "J2", 2)
-    members = {"CAN0": [("haltech-elite-1500", "car", "ECU", "CAN_H")],
+    members = {"CAN0": [("haltech-elite-1500", "car", "ECU", "B23")],
                "CAN1": [("etc-bspd-2026", "car", "J1", 2), ("dashboard", "car", "J1", 2), ("gear-shift-controller", "car", "J1", 2)]
                + [("wheel-sensor-board", "corner-" + c, "J1", 2) for c in ("fl", "fr", "rl", "rr")]}
     for bus, root, mem in (("CAN0", can0, members["CAN0"]), ("CAN1", can1, members["CAN1"])):

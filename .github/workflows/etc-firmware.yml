@@ -1,6 +1,6 @@
 # DI-MORA P2 ETC firmware (2026 reconstruction): build the Teensy 3.2 image with the shared
 # DAQ libraries and run the host unit tests of the ETC core (plausibility, state machine,
-# shift interventions, calibration, CAN frames) under ASan/UBSan.
+# shift interventions, calibration, CAN frames via the generated dimora_can code) under ASan/UBSan.
 name: etc-firmware
 
 on:

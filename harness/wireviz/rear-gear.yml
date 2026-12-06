@@ -7,7 +7,7 @@ metadata:
   description: "Gear-shift controller (GCU), 12-48 V boost module, gear actuator, gear position and neutral, ignition-cut to the ECU, rear of\
     \ the CAN1 backbone with the RL/RR corner connectors, fuse box FB-D"
   location_on_car: "engine bay left side, main-hoop bracing, rear suspension box"
-  status: "2026 RECONSTRUCTION, not built. Haltech / MT-07 pin numbers: verify"
+  status: "2026 RECONSTRUCTION, not built. MT-07 coupler and igniter pin numbers: verify"
   board_mates:
     FB-D:
       board: fuse-relay-box

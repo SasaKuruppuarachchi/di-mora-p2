@@ -1,4 +1,4 @@
-"""Fuse/relay box ('FuseBoc' in the 2018 CAD) and Haltech ECU pin-function list.
+"""Fuse/relay box ('FuseBoc' in the 2018 CAD) and Haltech ECU pin list.
 
 The 2018 CAD has a 130 x 80 x 61 mm box called FuseBoc next to the ECU and the battery. Its
 content is not recorded. This file defines a 2026 content for it: fuses, relays, studs and four
@@ -72,20 +72,28 @@ CONNECTORS = {
              ["BOOST_12V", "GND", "GCU_12V", "GND"], ["F04 out", "ground", "F09 out", "ground"]),
 }
 
-# Haltech Elite 1500: functions used by this harness. Pin numbers deliberately not given.
+# Haltech Elite 1500: pins used by this harness (pin, net, function). Pin numbers from Haltech's
+# "Elite 1500 Wiring Diagram" (document revision 3, 1 Sep 2015, harness HT-140904). Fixed-function
+# pins as in the diagram; user-definable I/O (AVI, SPI, DPO) follows the diagram's recommended
+# allocation where it has one, otherwise a 2026 choice (marked) that the tune's I/O setup must match.
 ECU_FUNCTIONS = [
-    ("PWR_12V", "ECU_PWR", "+12 V ECU power (F11)"), ("PGND1", "GND", "power ground"), ("PGND2", "GND", "power ground"),
-    ("SGND", "SENS_GND", "sensor (signal) ground"), ("5V_REF", "SENS_5V", "+5 V sensor supply"),
-    ("INJ1", "INJ1", "injector 1 low side"), ("INJ2", "INJ2", "injector 2 low side"),
-    ("IGN1", "IGN1_TRIG", "ignition 1 logic output to the igniter"), ("IGN2", "IGN2_TRIG", "ignition 2 logic output"),
-    ("TRIG", "CRANK_SIG", "trigger (crank) input"), ("HOME", "CAM_SIG", "home (cam / cylinder ID) input"),
-    ("AVI_TPS", "TPS1", "analogue volt input: throttle position (DV-E5 TPS1 tap, pull-up OFF)"),
-    ("AVI_MAP", "MAP_SIG", "analogue volt input: MAP (or use the internal MAP sensor)"),
-    ("AVI_OILP", "OILP_SIG", "analogue volt input: oil pressure"),
-    ("ATI_CLT", "CLT_SIG", "temperature input: coolant"), ("ATI_IAT", "IAT_SIG", "temperature input: intake air"),
-    ("ATI_OILT", "OILT_SIG", "temperature input: oil"),
-    ("DPO_FPUMP", "FPUMP_RLY_K", "digital pulsed output, low side: fuel pump relay K2"),
-    ("DPO_FAN", "FAN_RLY_K", "digital pulsed output, low side: fan relay K3"),
-    ("DPI_FLATSHIFT", "IGNCUT", "digital input: flat-shift / gear cut from GCU J4 (active low, ECU pull-up ON)"),
-    ("CAN_H", "CAN0_H", "CAN high (CAN0, 1 Mbit/s)"), ("CAN_L", "CAN0_L", "CAN low (CAN0)"),
+    ("B11", "ECU_PWR", "+12 V switched ECU supply (F11)"),
+    ("A13", "ECU_PWR", "12 V ignition input (same feed as B11)"),
+    ("A26", "INJ_12V", "ECU injector power input, required for the ECU to operate (F14)"),
+    ("A10", "GND", "battery (power) ground"), ("A11", "GND", "battery (power) ground"),
+    ("B15", "SENS_GND", "signal ground"), ("B14", "SENS_GND", "signal ground (crank sensor)"),
+    ("B16", "SENS_GND", "signal ground (cam sensor)"), ("A9", "SENS_5V", "+5 V sensor supply"),
+    ("A19", "INJ1", "injector 1 low side"), ("A20", "INJ2", "injector 2 low side"),
+    ("A3", "IGN1_TRIG", "ignition 1 logic output to the igniter"), ("A4", "IGN2_TRIG", "ignition 2 logic output"),
+    ("B1", "CRANK_SIG", "trigger (+) crank input; B5 trigger (-) isolated for a Hall sensor"),
+    ("B2", "CAM_SIG", "home (+) cam / cylinder ID input; B6 home (-) isolated for a Hall sensor"),
+    ("A14", "TPS1", "AVI10 (recommended TPS): DV-E5 TPS1 tap, pull-up OFF"),
+    ("A15", "MAP_SIG", "AVI9 (recommended MAP), or use the internal MAP sensor"),
+    ("A16", "OILP_SIG", "AVI2: oil pressure (2026 choice)"),
+    ("B4", "CLT_SIG", "AVI8 (recommended coolant temperature)"), ("B3", "IAT_SIG", "AVI7 (recommended air temperature)"),
+    ("B20", "OILT_SIG", "AVI5: oil temperature (2026 choice; the diagram's own example)"),
+    ("A24", "FPUMP_RLY_K", "DPO5 (recommended fuel pump trigger), low side: fuel pump relay K2"),
+    ("B19", "FAN_RLY_K", "DPO4, low side: fan relay K3 (2026 choice; the diagram's thermofan example)"),
+    ("B7", "IGNCUT", "SPI4 as switch input: flat-shift / gear cut from GCU J4 (2026 choice; active low, pull-up ON)"),
+    ("B23", "CAN0_H", "CAN high (CAN0, 1 Mbit/s)"), ("B24", "CAN0_L", "CAN low (CAN0)"),
 ]

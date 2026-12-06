@@ -7,7 +7,7 @@ metadata:
   description: "Chassis connector XFL along the wishbone to the FL wheel sensor board, plus its sensors (wheel speed, damper pot, Grid-EYE, brake-disc\
     \ IR)"
   location_on_car: FL upright and wishbones
-  status: "2026 RECONSTRUCTION, not built. Haltech / MT-07 pin numbers: verify"
+  status: "2026 RECONSTRUCTION, not built. MT-07 coupler and igniter pin numbers: verify"
   board_mates:
     WB_J1:
       board: wheel-sensor-board

@@ -4,8 +4,9 @@
 > Racing, FSUK 2018) are lost (`docs/architecture.md`, "What was not recovered"). This folder is a new design,
 > made in 2026 for the car as it is recorded in the 2018 CAD, the 2018 report and slides, and the 2026
 > reconstructions of the boards in this repository. Every choice is listed in the [provenance table](#provenance)
-> as a 2018 fact or a 2026 assumption. **Nothing here has been built or tested.** Haltech Elite 1500 and Yamaha
-> MT-07 pin numbers are deliberately not given (see [ECU side](#ecu-side-and-mt-07-sensors)).
+> as a 2018 fact or a 2026 assumption. **Nothing here has been built or tested.** Haltech Elite 1500 pins come from
+> Haltech's published wiring diagram; Yamaha MT-07 coupler pin numbers are not given (see
+> [ECU side](#ecu-side-and-mt-07-sensors)).
 
 Original harness design: K.A.S. (Sasanka) Kuruppuarachchi, Chief Electrical & Systems Engineer, Team SHARK
 Racing, 2018.
@@ -20,7 +21,7 @@ Racing, 2018.
 | Consolidated BOM | [`bom/harness-bom.tsv`](bom/harness-bom.tsv) |
 | Wire gauge calculation, branch lengths | [`calc/wire-gauge.tsv`](calc/wire-gauge.tsv), [`calc/branch-lengths.tsv`](calc/branch-lengths.tsv) |
 | Fuse/relay box as a "board" | [`fuse-relay-box/connectors.yaml`](fuse-relay-box/connectors.yaml) |
-| ECU functions used (no pin numbers) | [`ecu/haltech-elite-1500.yaml`](ecu/haltech-elite-1500.yaml) |
+| ECU pins used (Haltech connector A/B pins) | [`ecu/haltech-elite-1500.yaml`](ecu/haltech-elite-1500.yaml) |
 | Consistency check | [`check.py`](check.py), last result in [`check-report.txt`](check-report.txt) |
 | Sources of all the above | [`tools/`](tools/): `defs.py` (the harness), `geometry.py` (positions), `fusebox.py`, `build.sh` |
 
@@ -276,7 +277,7 @@ that is robust in a car harness and fits DTM (20-24 AWG) and Micro-Fit (20-24 AW
 | GCU coils | Molex Mini-Fit Jr | the board's own choice (16 AWG) |
 | Main/power board link | 2x5 IDC, 1.27 mm ribbon, 100 mm, inside the MCB enclosure | the boards' own choice |
 | Battery, LVMS, MF1, starter, fuse-box studs | ring lugs M5-M8 | high current |
-| ECU, igniter, MT-07 sensors and actuators | the parts' own connectors | pin numbers to verify |
+| ECU, igniter, wideband, MT-07 sensors and actuators | the parts' own connectors | ECU and wideband CAN pins from Haltech documents; igniter and MT-07 pins to verify |
 
 PCB connectors sit inside enclosures; the harness enters through glands with the Micro-Fit plugs on the end. All
 CAN pairs are twisted; crank, cam, wideband, TPS, APPS, BSE, gear position, paddle lines and the I2C legs are
@@ -284,15 +285,50 @@ screened, the screen grounded at the controller end only.
 
 ## ECU side and MT-07 sensors
 
-The Haltech Elite 1500 is wired **by function**: `ecu/haltech-elite-1500.yaml` lists the 22 functions the car
-uses (power, grounds, sensor supply/ground, 2 injectors, 2 ignition outputs to the Haltech igniter, trigger and
-home, TPS/MAP/oil-pressure analogue inputs, coolant/air/oil temperature inputs, fuel-pump and fan outputs,
-flat-shift input, CAN). **Map each function to a pin with the Haltech Elite 1500 wiring diagram** and the I/O
-assignment of the tune before crimping. The same holds for the MT-07 OEM couplers (injectors, coils, crank and
-cam sensors, coolant temperature, stator, regulator/rectifier, gear position, neutral, starter relay): their pin
-orders are marked "verify against the MT-07 service manual". The ECU's throttle input is a tap of the DV-E5 TPS1
+The Haltech Elite 1500 connector pins are taken from Haltech's **"Elite 1500 Wiring Diagram"** (document
+revision 3, 1 September 2015, premium harness HT-140904; published on Haltech's wiring-diagram downloads page,
+a public copy is at <https://cdn.z1motorsports.com/upload/Elite_1500_Wiring_Diagram_V3.pdf>). The CAN pins also
+match Haltech's "Elite Series CAN Communications" sheet (version 1.0: B23 CAN H, B24 CAN L, B11 12 V, B15 ground),
+and the fixed-function pins match the A/B tables in Haltech's "Upgrading to Elite 2500 from Platinum Sport"
+pinout sheet. `ecu/haltech-elite-1500.yaml` lists the 26 pins the car uses:
+
+| Pin | Net | Function | Allocation |
+|---|---|---|---|
+| B11 | ECU_PWR | +12 V switched ECU supply | fixed |
+| A13 | ECU_PWR | 12 V ignition input | fixed |
+| A26 | INJ_12V | ECU injector power input (Haltech: required for the ECU to operate) | fixed |
+| A10, A11 | GND | battery ground | fixed |
+| B14, B15, B16 | SENS_GND | signal ground (B14 crank, B16 cam, B15 trunk and flat-shift) | fixed |
+| A9 | SENS_5V | +5 V sensor supply | fixed |
+| A19, A20 | INJ1, INJ2 | injector 1, 2 | fixed |
+| A3, A4 | IGN1_TRIG, IGN2_TRIG | ignition 1, 2 to the igniter | fixed |
+| B1 | CRANK_SIG | trigger (+); B5 trigger (-) isolated for a Hall sensor | fixed |
+| B2 | CAM_SIG | home (+); B6 home (-) isolated for a Hall sensor | fixed |
+| B23, B24 | CAN0_H, CAN0_L | CAN | fixed |
+| A14 | TPS1 | AVI 10 | Haltech recommended (TPS) |
+| A15 | MAP_SIG | AVI 9 | Haltech recommended (MAP) |
+| B4 | CLT_SIG | AVI 8 | Haltech recommended (coolant temperature) |
+| B3 | IAT_SIG | AVI 7 | Haltech recommended (air temperature) |
+| A24 | FPUMP_RLY_K | DPO 5 | Haltech recommended (fuel pump) |
+| A16 | OILP_SIG | AVI 2 | 2026 choice |
+| B20 | OILT_SIG | AVI 5 | 2026 choice (the diagram's oil-temperature example) |
+| B19 | FAN_RLY_K | DPO 4 | 2026 choice (the diagram's thermofan example) |
+| B7 | IGNCUT | SPI 4 as switch input (the Elite 1500 has no DPI) | 2026 choice |
+
+The user-definable pins (AVI, SPI, DPO) must match the I/O assignment in the tune. A25 (DPO 6, ECR output) is not
+used: F11 is switched upstream by the LVMS. A26 is fed from INJ_12V (F14, via splice S_INJP at the fuse box) and
+A13 from the ECU feed (splice S_EPWR at the ECU), as the Haltech diagram requires; both were missing before the
+pinout was checked. The wideband CAN connector WBC uses Haltech's DTM-4 CAN pinout (1 +12 V, 2 ground, 3 CAN H,
+4 CAN L, from the CAN Communications sheet and the main-harness CAN connector on the Elite 1500 diagram); the WB1
+quick start guide has no pin table of its own. The igniter model is not recorded, so its pins stay "verify" (the
+note on IGNR gives the Haltech HPI4 pinout in case it is one).
+
+The MT-07 OEM couplers (injectors, coils, crank and cam sensors, coolant temperature, stator, regulator/rectifier,
+gear position, neutral, starter relay) still use function names: their pin orders are marked "verify against
+the MT-07 service manual", which is not publicly available. The ECU's throttle input is a tap of the DV-E5 TPS1
 track (powered by the ETC board at 5 V); turn the ECU's AVI pull-up off. The 2017 notebook calls the crank sensor
-Hall; if the MT-07 part is a 2-wire VR pickup, leave the supply core open.
+Hall; if the MT-07 part is a 2-wire VR pickup, leave the supply core open, wire the sensor to B1 (+) and B5 (-) and
+set the Haltech trigger to reluctor.
 
 ## Length estimate
 
@@ -309,7 +345,7 @@ Each cable has a route through these points and through route nodes on the frame
 side tube, firewall at the main hoop). Cut length = **1.10 x sum of Manhattan segment lengths + 0.10 m**, rounded
 up to 50 mm: Manhattan because harnesses follow the orthogonal frame tubes, +10 % for bends and service loops,
 +2 x 50 mm for breakouts. A few lengths are fixed (stubs, jumpers inside enclosures, the coiled steering-wheel
-lead). Expect +-15 %; check on the car with a string before cutting. Total copper: about 250 m of wire in 117
+lead). Expect +-15 %; check on the car with a string before cutting. Total copper: about 250 m of wire in 120
 cables.
 
 ## Bill of materials
@@ -339,11 +375,11 @@ above, without scrap allowance.
 | C7 | wire ampacity >= the current the board specifies on every wired pin |
 | C8 | board pins and connectors not wired (information) |
 
-**Last result (2026-12-05): PASS - 0 errors, 0 warnings, 10 information notes**
+**Last result (2026-12-06): PASS - 0 errors, 0 warnings, 10 information notes**
 
 ```
 DI-MORA P2 harness consistency check (harness/check.py)
-harnesses: 9   connectors: 167   wires: 338   board pins checked: 260   electrical nodes: 144
+harnesses: 9   connectors: 169   wires: 342   board pins checked: 264   electrical nodes: 144
 boards: main-control-board (daq/hardware/main-control-board/connectors.yaml), wheel-sensor-board (daq/hardware/wheel-sensor-board/connectors.yaml), power-management-board (daq/hardware/power-management-board/connectors.yaml), etc-bspd-2026 (hardware/etc-bspd/rev-2026/connectors.yaml), dashboard (hardware/dashboard/connectors.yaml), gear-shift-controller (hardware/gear-shift-controller/connectors.yaml), fuse-relay-box (harness/fuse-relay-box/connectors.yaml), haltech-elite-1500 (harness/ecu/haltech-elite-1500.yaml)
 
 ERRORS: 0
@@ -411,7 +447,9 @@ These are resolved in the harness as stated, but differ from wording in another 
 | Brake light by pressure switch | 2026 | design |
 | Connector families (Deutsch DT/DTM/DTP inline, Micro-Fit at PCBs) | 2026 | FS practice; boards' own choices |
 | Wire gauges, colours, ampacity table | 2026 | `tools/build.py` |
-| Haltech and MT-07 pin numbers | **not given** | verify against the Haltech Elite 1500 wiring diagram and the MT-07 service manual |
+| Haltech Elite 1500 pin numbers | 2026, from Haltech documents | Haltech "Elite 1500 Wiring Diagram" rev 3 (2015); user-definable I/O allocation is a 2026 choice |
+| Wideband CAN connector pins (DTM-4: 1 +12 V, 2 GND, 3 CAN H, 4 CAN L) | 2026, from Haltech documents | Haltech DTM-4 CAN port pinout (Elite CAN Communications sheet v1.0); WB1 model itself assumed |
+| Igniter and MT-07 pin numbers | **not given** | igniter model unknown; MT-07 service manual not public |
 | LSU 4.9, DV-E5, IBT-2 pin orders | 2026, to verify | Bosch data / 2018 ETC P3 order / IBT-2 module header |
 
 *Licence: see the top-level [`LICENSE`](../LICENSE) (documentation and drawings CC-BY-4.0, design files as the rest of the hardware).*

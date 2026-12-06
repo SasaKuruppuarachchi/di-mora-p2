@@ -130,18 +130,22 @@ connectors:
       5: {net: OLED_RST}
       6: {net: GND, signal: "DC = address select, GND = 0x3C"}
       7: {net: GND, signal: "CS, tied low in I2C mode"}
-    notes: "Pin order of the common 7-pin 2.42 in modules: VERIFY against the module before fitting."
+    notes: >
+      Pin order of the generic 7-pin 2.42 in modules: VERIFY against the module before fitting. These modules
+      have no manufacturer datasheet. Waveshare's documented 2.42 in module (SKU 25742) does NOT fit this socket:
+      pins VCC GND DIN CLK CS DC RES on a right-angle header at a short edge, PCB 61.5 x 39.5 mm.
 
   J8:
     function: "Adafruit 0.56 in 4-digit 7-segment I2C backpack (HT16K33, 0x70) socket, front side"
-    part: "1x5 2.54 mm socket"
+    part: "1x4 2.54 mm socket"
     side: front
     pins:
-      1: {net: +5V, signal: "IO (logic level) = 5 V"}
-      2: {net: +5V, signal: "+ (display supply)", current_a: 0.2}
-      3: {net: GND, signal: "-"}
-      4: {net: I2C_SDA, signal: "D"}
-      5: {net: I2C_SCL, signal: "C"}
+      1: {net: +5V, signal: "+ (VDD, display and logic supply)", current_a: 0.2}
+      2: {net: GND, signal: "-"}
+      3: {net: I2C_SDA, signal: "D"}
+      4: {net: I2C_SCL, signal: "C"}
     notes: >
-      Pin order and header position VERIFY against the backpack in hand (Adafruit PID 878). The bus is pulled
-      up to +5 V on this board; the Teensy 3.5 pins 18/19 are 5 V tolerant.
+      Adafruit PID 878 has a 4-pin header (+ - D C) along the top edge, also on the 2022 STEMMA QT revision
+      ("same size and pinout"). Pad positions from Adafruit's Eagle file "Adafruit 0.56 7-Segment QT.brd"
+      (github.com/adafruit/Adafruit-LED-Backpacks), mirrored to the display side. The bus is pulled up to +5 V
+      on this board; the Teensy 3.5 pins 18/19 are 5 V tolerant.

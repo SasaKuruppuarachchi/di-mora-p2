@@ -7,7 +7,7 @@ metadata:
   description: "Haltech Elite 1500 to engine sensors, injectors, igniter and coils, wideband controller, CAN0 to the main control board, fuse-box\
     \ feed FB-A, TPS tap and ignition-cut inputs"
   location_on_car: "electronics bay, through the firewall grommet at the main hoop, engine bay"
-  status: "2026 RECONSTRUCTION, not built. Haltech / MT-07 pin numbers: verify"
+  status: "2026 RECONSTRUCTION, not built. MT-07 coupler and igniter pin numbers: verify"
   board_mates:
     ECU:
       board: haltech-elite-1500
@@ -57,6 +57,8 @@ metadata:
     S_C0L2: WBC
     S_GNDE: EB
     FB_GND: FB
+    S_EPWR: ECU
+    S_INJP: FB
     S_MAP: ENG
     S_OILP: ENG
     S_CLT: ENG
@@ -71,6 +73,28 @@ metadata:
       fixed_length: false
       current_a: 1.0
       circuit: F11 5 A
+    E30:
+      route:
+      - ECU
+      route_m: null
+      fixed_length: true
+      current_a: 1.0
+      circuit: F11 5 A
+    E31:
+      route:
+      - FB
+      route_m: null
+      fixed_length: true
+      current_a: 2
+      circuit: F14 5 A
+    E32:
+      route:
+      - FB
+      - ECU
+      route_m: 0.116
+      fixed_length: false
+      current_a: 0.5
+      circuit: F14 5 A
     E27:
       route:
       - FB
@@ -292,34 +316,42 @@ options:
   mini_bom_mode: false
 connectors:
   ECU:
-    type: Haltech Elite 1500 (connectors A + B)
+    type: Haltech Elite 1500 (34-pin A + 26-pin B)
     pins:
-    - PWR_12V
-    - PGND1
-    - PGND2
-    - SGND
-    - 5V_REF
-    - INJ1
-    - INJ2
-    - IGN1
-    - IGN2
-    - TRIG
-    - HOME
-    - AVI_TPS
-    - AVI_MAP
-    - AVI_OILP
-    - ATI_CLT
-    - ATI_IAT
-    - ATI_OILT
-    - DPO_FPUMP
-    - DPO_FAN
-    - DPI_FLATSHIFT
-    - CAN_H
-    - CAN_L
+    - B11
+    - A13
+    - A26
+    - A10
+    - A11
+    - B15
+    - B14
+    - B16
+    - A9
+    - A19
+    - A20
+    - A3
+    - A4
+    - B1
+    - B2
+    - A14
+    - A15
+    - A16
+    - B4
+    - B3
+    - B20
+    - A24
+    - B19
+    - B7
+    - B23
+    - B24
     pinlabels:
     - ECU_PWR
+    - ECU_PWR
+    - INJ_12V
     - GND
     - GND
+    - SENS_GND
+    - SENS_GND
     - SENS_GND
     - SENS_5V
     - INJ1
@@ -339,8 +371,8 @@ connectors:
     - IGNCUT
     - CAN0_H
     - CAN0_L
-    subtype: "function names, not pin numbers"
-    notes: "pin numbers: verify against the Haltech Elite 1500 wiring diagram"
+    subtype: "connector A (34-way) + B (26-way), Haltech harness plugs"
+    notes: pins per Haltech Elite 1500 Wiring Diagram rev 3 (2015)
   FB-A:
     type: Deutsch DT
     pins:
@@ -380,22 +412,24 @@ connectors:
     - COIL1_NEG
     - COIL2_NEG
     subtype: igniter connector
-    notes: "pin numbers: verify against the Haltech igniter instructions"
+    notes: "igniter model not recorded in 2018: pin numbers to verify. If it is a Haltech HPI4 (HT-020032; Haltech HPI Quick Start Guide V1.2):\
+      \ inputs 14/15, outputs 1/2, ground 12/13/25/26 and no +12 V pin (coils fed directly)"
   WBC:
     type: "Wideband controller CAN connector (CAD 'HaltechWB')"
     pins:
-    - "+12V"
-    - GND
-    - CAN_H
-    - CAN_L
+    - 1
+    - 2
+    - 3
+    - 4
     pinlabels:
     - WB_12V
     - GND
     - CAN0_H
     - CAN0_L
     subtype: DTM06-4S
-    notes: "ASSUMED Haltech WB1-type CAN wideband on CAN0. Haltech CAN pinout: verify. If the 2018 unit had an analogue output, wire it to a spare\
-      \ AVI instead and drop the CAN0 stub"
+    notes: "ASSUMED Haltech WB1-type CAN wideband on CAN0. Pins 1 +12V, 2 GND, 3 CAN H, 4 CAN L: Haltech's DTM-4 CAN port pinout (Elite CAN Communications\
+      \ sheet v1.0, Elite 1500 wiring diagram rev 3); the WB1 guide itself gives no pin table. If the 2018 unit had an analogue output, wire it\
+      \ to a spare AVI instead and drop the CAN0 stub"
   WBC_S:
     type: Wideband controller sensor connector
     pins:
@@ -594,7 +628,7 @@ connectors:
     - IGNCUT
     - SENS_GND
     subtype: DTM06-2S (receptacle in rear-gear)
-    notes: "GCU J4 opto output: collector to the ECU flat-shift DPI, emitter to sensor ground"
+    notes: "GCU J4 opto output: collector to the ECU flat-shift input (SPI4, B7), emitter to sensor ground"
   S_SGND:
     type: Splice SENS_GND
     subtype: ultrasonic splice + adhesive heat-shrink
@@ -642,6 +676,18 @@ connectors:
     pinlabels:
     - GND
     subtype: M6 stud
+  S_EPWR:
+    type: Splice ECU_PWR
+    subtype: ultrasonic splice + adhesive heat-shrink
+    notes: ECU supply split to B11 and A13 at the ECU
+    style: simple
+    pincount: 1
+  S_INJP:
+    type: Splice INJ_12V
+    subtype: ultrasonic splice + adhesive heat-shrink
+    notes: "INJ_12V split at the fuse box: injectors and ECU pin A26"
+    style: simple
+    pincount: 1
   S_MAP:
     type: Splice MAP_SIG
     subtype: ultrasonic splice + adhesive heat-shrink
@@ -682,6 +728,37 @@ cables:
     type: single wire
     wirelabels:
     - ECU_PWR
+  E30:
+    gauge: 20 AWG
+    show_equiv: true
+    length: 0.15
+    colors:
+    - RD
+    - RD
+    type: 2 wires
+    wirelabels:
+    - ECU_PWR
+    - ECU_PWR
+    notes: "B11 +12 V switched ECU supply, A13 12 V ignition input"
+  E31:
+    gauge: 20 AWG
+    show_equiv: true
+    length: 0.1
+    colors:
+    - PK
+    type: single wire
+    wirelabels:
+    - INJ_12V
+  E32:
+    gauge: 20 AWG
+    show_equiv: true
+    length: 0.25
+    colors:
+    - PK
+    type: single wire
+    wirelabels:
+    - INJ_12V
+    notes: "ECU injector power input A26: required for the ECU to operate (Haltech)"
   E27:
     gauge: 22 AWG
     show_equiv: true
@@ -1024,8 +1101,32 @@ connections:
     - 1
   - E01:
     - 1
+  - S_EPWR:
+    - 1
+- - S_EPWR:
+    - 1
+  - E30:
+    - 1
   - ECU:
-    - PWR_12V
+    - B11
+- - S_EPWR:
+    - 1
+  - E30:
+    - 2
+  - ECU:
+    - A13
+- - FB-A:
+    - 3
+  - E31:
+    - 1
+  - S_INJP:
+    - 1
+- - S_INJP:
+    - 1
+  - E32:
+    - 1
+  - ECU:
+    - A26
 - - FB-A:
     - 5
     - 6
@@ -1033,20 +1134,20 @@ connections:
     - 1
     - 2
   - ECU:
-    - DPO_FPUMP
-    - DPO_FAN
+    - A24
+    - B19
 - - FB_GND:
     - 1
   - E02:
     - 1
   - ECU:
-    - PGND1
+    - A10
 - - FB_GND:
     - 1
   - E02:
     - 2
   - ECU:
-    - PGND2
+    - A11
 - - FB-A:
     - 7
   - E03:
@@ -1070,13 +1171,13 @@ connections:
   - E04:
     - 2
   - WBC:
-    - GND
+    - 2
 - - FB-A:
     - 4
   - E28:
     - 1
   - WBC:
-    - "+12V"
+    - 1
 - - FB-A:
     - 2
   - E05:
@@ -1090,8 +1191,8 @@ connections:
   - IGNR:
     - "+12V"
 - - ECU:
-    - IGN1
-    - IGN2
+    - A3
+    - A4
   - E06:
     - 1
     - 2
@@ -1122,20 +1223,20 @@ connections:
     - 1
   - COIL2:
     - "+"
-- - FB-A:
-    - 3
+- - S_INJP:
+    - 1
   - E09:
     - 1
   - INJ1:
     - 1
 - - ECU:
-    - INJ1
+    - A19
   - E09:
     - 2
   - INJ1:
     - 2
 - - ECU:
-    - INJ2
+    - A20
   - E09:
     - 3
   - INJ2:
@@ -1147,9 +1248,9 @@ connections:
   - INJ2:
     - 1
 - - ECU:
-    - 5V_REF
-    - TRIG
-    - SGND
+    - A9
+    - B1
+    - B14
   - E11:
     - 1
     - 2
@@ -1159,13 +1260,13 @@ connections:
     - SIG
     - GND
 - - ECU:
-    - SGND
+    - B14
   - E11:
     - s
 - - ECU:
-    - 5V_REF
-    - HOME
-    - SGND
+    - A9
+    - B2
+    - B16
   - E12:
     - 1
     - 2
@@ -1175,17 +1276,17 @@ connections:
     - SIG
     - GND
 - - ECU:
-    - SGND
+    - B16
   - E12:
     - s
 - - ECU:
-    - 5V_REF
+    - A9
   - E13:
     - 1
   - S_5V:
     - 1
 - - ECU:
-    - SGND
+    - B15
   - E13:
     - 2
   - S_SGND:
@@ -1233,7 +1334,7 @@ connections:
   - OILT:
     - 2
 - - ECU:
-    - AVI_MAP
+    - A15
   - E13:
     - 3
   - S_MAP:
@@ -1245,7 +1346,7 @@ connections:
   - MAP:
     - 2
 - - ECU:
-    - AVI_OILP
+    - A16
   - E13:
     - 4
   - S_OILP:
@@ -1257,7 +1358,7 @@ connections:
   - OILP:
     - 2
 - - ECU:
-    - ATI_CLT
+    - B4
   - E13:
     - 5
   - S_CLT:
@@ -1269,7 +1370,7 @@ connections:
   - CLT:
     - 1
 - - ECU:
-    - ATI_IAT
+    - B3
   - E13:
     - 6
   - S_IAT:
@@ -1281,7 +1382,7 @@ connections:
   - IAT:
     - 1
 - - ECU:
-    - ATI_OILT
+    - B20
   - E13:
     - 7
   - S_OILT:
@@ -1297,7 +1398,7 @@ connections:
   - E19:
     - 1
   - ECU:
-    - AVI_TPS
+    - A14
 - - XEG:
     - 1
     - 2
@@ -1305,8 +1406,8 @@ connections:
     - 1
     - 2
   - ECU:
-    - DPI_FLATSHIFT
-    - SGND
+    - B7
+    - B15
 - - MB_J1:
     - 1
   - E21:
@@ -1324,13 +1425,13 @@ connections:
   - E22:
     - 1
   - ECU:
-    - CAN_L
+    - B24
 - - S_C0H:
     - 1
   - E22:
     - 2
   - ECU:
-    - CAN_H
+    - B23
 - - S_C0L:
     - 1
   - E23:
@@ -1348,13 +1449,13 @@ connections:
   - E24:
     - 1
   - WBC:
-    - CAN_L
+    - 4
 - - S_C0H2:
     - 1
   - E24:
     - 2
   - WBC:
-    - CAN_H
+    - 3
 - - S_C0L2:
     - 1
   - E25:

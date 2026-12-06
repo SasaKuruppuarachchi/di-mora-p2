@@ -1,13 +1,20 @@
 # Host unit tests for the ETC firmware core (2026 reconstruction).
 #   cmake -S firmware/etc/host_test -B /tmp/etc-test && cmake --build /tmp/etc-test && ctest --test-dir /tmp/etc-test -V
 cmake_minimum_required(VERSION 3.10)
-project(etc_host_test CXX)
+project(etc_host_test C CXX)
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_C_STANDARD 99)
 set(CORE ${CMAKE_CURRENT_SOURCE_DIR}/../lib/etc_core/src)
+# cantools-generated CAN1 pack/unpack (daq/spec/can_dbc -> dimora_daq codegen), as in the PlatformIO build
+set(CAN ${CMAKE_CURRENT_SOURCE_DIR}/../../../daq/firmware/lib/dimora_can/src)
+add_library(dimora_can1 STATIC ${CAN}/di_mora_p2_can1.c)
+target_include_directories(dimora_can1 PUBLIC ${CAN})
+target_compile_options(dimora_can1 PRIVATE -Wall -O1 -fsanitize=address,undefined)
 add_executable(test_etc test_etc.cpp ${CORE}/etc_core.cpp ${CORE}/etc_can.cpp)
 target_include_directories(test_etc PRIVATE ${CORE})
 target_compile_options(test_etc PRIVATE -Wall -Wextra -Werror -O1 -fsanitize=address,undefined)
 target_link_options(test_etc PRIVATE -fsanitize=address,undefined)
+target_link_libraries(test_etc PRIVATE dimora_can1 m)
 enable_testing()
 add_test(NAME etc_core COMMAND test_etc)

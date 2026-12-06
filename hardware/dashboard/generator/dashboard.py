@@ -71,8 +71,8 @@ b.box(*P(0, 0), *P(128, 56), "1. 12 V input protection and 5 V / 3 A buck (sized
 b.add("Connector_Generic:Conn_01x04", "J1", "CAN1 + 12V (Micro-Fit 1x4)", *P(8, 14),
       {"1": "CAN_L", "2": "CAN_H", "3": "GND", "4": "+12V_IN"}, fp=FP["MF4"],
       src="2018 CAN node pinout 1 CANL 2 CANH 3 GND 4 +12V (TSR Fig.17 P4/P5); Micro-Fit 2026")
-b.add("Device:Polyfuse", "F1", "2A hold 1812 PTC", *P(22, 10), {"1": "+12V_IN", "2": "12V_F"}, r=90, fp=FP["PTC"],
-      src="2026", mpn="Littelfuse 1812L200/24MR (verify)")
+b.add("Device:Polyfuse", "F1", "2A hold 16V 1812 PTC", *P(22, 10), {"1": "+12V_IN", "2": "12V_F"}, r=90, fp=FP["PTC"],
+      src="2026 (Littelfuse 1812L datasheet: 2.0 A hold, 3.5 A trip, 16 V, 100 A)", mpn="Littelfuse 1812L200/16DR")
 b.Q("Transistor_FET:Si2319CDS", "Si2319CDS", *P(34, 11), "Q1_G", "12V_F", "+12V",
     src="2026 reverse-polarity P-FET (-40 V)")
 b.D("Device:D_Zener", "BZT52C15", *P(42, 20), "+12V", "Q1_G", r=270, fp=FP["SOD123"], src="2026 Vgs clamp")
@@ -95,7 +95,8 @@ Rv("22k", P(82, 35), "BUCK_EN", "GND")
 b.text("EN: UVLO ~6.7 V", *P(84, 40))
 Cv("1u", P(90, 34), "BUCK_VCC")
 Cv("100n", P(112, 30), "BUCK_BOOT", "BUCK_SW")
-b.Lh("10uH 4.5A", *P(118, 10), "BUCK_SW", "+5V", mpn="Bourns SRP7028A-100M (Isat >= 4.5 A, verify)")
+b.Lh("10uH 6A", *P(118, 10), "BUCK_SW", "+5V", mpn="Bourns SRP7028A-100M",
+     src="2026 (Bourns SRP7028A datasheet: Isat 6.0 A at -20 % L, Irms 3.5 A at +40 K, DCR 85 mOhm max)")
 Rv("100k 1%", P(100, 34), "+5V", "BUCK_FB")
 Rv("24.9k 1%", P(100, 39), "BUCK_FB", "GND")
 b.text("Vout = 1.0 V x (1 + 100k/24.9k) = 5.02 V", *P(88, 48))
@@ -126,7 +127,7 @@ R("120R", P(38, 46), "CAN_TERM", "CAN_L")
 P = At(198, 4)
 b.box(*P(0, 0), *P(76, 56), "5. Displays: 4-digit backpack (I2C0, 5 V) and OLED (I2C1, 3.3 V)")
 b.add("Adafruit_7seg_Backpack", "J8", "Adafruit 0.56in 4-digit backpack", *P(16, 12),
-      {1: "+5V", 2: "+5V", 3: "GND", 4: "I2C_SDA", 5: "I2C_SCL"}, custom=True, fp=FP["BACKPACK"],
+      {1: "+5V", 2: "GND", 3: "I2C_SDA", 4: "I2C_SCL"}, custom=True, fp=FP["BACKPACK"],
       src=S_CAD + " 'AdafruitRdig7Seg' (HT16K33, I2C 0x70)")
 Rv("4.7k", P(40, 12), "+5V", "I2C_SDA")
 Rv("4.7k", P(48, 12), "+5V", "I2C_SCL")
@@ -185,8 +186,8 @@ R("100R", P(52, 72), "NEO_D9", "NEO_EXT")
 b.add("Connector_Generic:Conn_01x03", "J6", "NeoPixel expansion (JST-PH 3)", *P(84, 14),
       {"1": "+5V_EXT", "2": "NEO_EXT", "3": "GND"}, fp=FP["PH3"],
       src="2018 CAD has 4x 8-LED sticks; expansion for the other 24 (2026)")
-b.add("Device:Polyfuse", "F2", "1.5A hold 1812 PTC", *P(64, 10), {"1": "+5V", "2": "+5V_EXT"}, r=90, fp=FP["PTC"],
-      src="2026", mpn="Littelfuse 1812L150/12GR (verify)")
+b.add("Device:Polyfuse", "F2", "1.5A hold 12V 1812 PTC", *P(64, 10), {"1": "+5V", "2": "+5V_EXT"}, r=90, fp=FP["PTC"],
+      src="2026 (Littelfuse 1812L datasheet: 1.5 A hold, 3.0 A trip, 12 V, 100 A)", mpn="Littelfuse 1812L150/12DR")
 
 # =========================================================== 6. gear digit (x 200..330, y 64..140)
 P = At(200, 64)
@@ -197,8 +198,9 @@ b.add("Display_Character:SA15-11SRWA", "U4", "SA15-11SRWA (1.5 in, red)", *P(16,
       src="2018 'Gear Digit' (CAD, single large digit; photos); 1.5 in Kingbright part 2026")
 segs = ["A", "B", "C", "D", "E", "F", "G", "DP"]
 for i, s in enumerate(segs):
-    R("510R" if s == "DP" else "270R", P(42, 10 + 6 * i), f"SEGK_{s}", f"SEGO_{s}", fp=FP["R1206"],
-      src="2026: (12 V - 0.8 V - Vf) / 15 mA; Vf 7.4 V (4 dice) per segment, 3.7 V DP: VERIFY on the datasheet")
+    R("680R" if s == "DP" else "560R", P(42, 10 + 6 * i), f"SEGK_{s}", f"SEGO_{s}", fp=FP["R1206"],
+      src="2026: (Vbat - 0.8 V - Vf) / R, Vf 3.6 V typ (2 chips) per segment, 1.8 V DP (Kingbright SA15-11SRWA "
+          "datasheet): 13.6/13.8 mA at 12 V, 17.9/17.4 mA at 14.4 V (max 30 mA)")
 b.add("Transistor_Array:ULN2803A", "U5", "ULN2803A", *P(74, 30),
       dict([(f"I{i + 1}", f"SEG_{s}") for i, s in enumerate(segs)] + [(f"O{i + 1}", f"SEGO_{s}") for i, s in enumerate(segs)] +
            [("GND", "GND"), ("COM", "+12V")]), fp=FP["SOIC18W"], src="2026")
@@ -207,7 +209,7 @@ Rv("10k", P(104, 22), "+12V", "GEAR_G")
 Rv("10k", P(112, 32), "GEAR_G", "GEAR_N")
 b.Q("Transistor_FET:2N7002", "2N7002", *P(112, 46), "GEAR_PWM", "GEAR_N", "GND")
 Rv("100k", P(102, 52), "GEAR_PWM", "GND")
-b.text("Vgs = -Vbat/2. Segment current 15 mA at 12 V, 23 mA at 14.4 V.\nPWM on GEAR_PWM sets the brightness.", *P(4, 66))
+b.text("Vgs = -Vbat/2. Segment current 14 mA at 12 V, 18 mA at 14.4 V (SA15-11SRWA Vf 3.6 V).\nPWM on GEAR_PWM sets the brightness.", *P(4, 66))
 
 # =========================================================== 7. wheel and GCU (x 4..124, y 144..218)
 P = At(4, 144)

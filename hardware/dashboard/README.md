@@ -10,7 +10,7 @@
 | | |
 |---|---|
 | Schematic | `dashboard.kicad_sch`, PDF: `exports/dashboard-schematic.pdf`. ERC: **0 errors, 0 warnings** |
-| PCB | `dashboard.kicad_pcb`: 2 layers, 181 x 73.6 mm, routed by Freerouting (owner-approved), GND pour on both layers. DRC with schematic parity: **0 violations, 0 unconnected, 0 parity issues** (`exports/dashboard-drc.rpt`) |
+| PCB | `dashboard.kicad_pcb`: 2 layers, 1 oz, 181 x 73.6 mm, routed by Freerouting (owner-approved), GND pour on both layers. DRC with schematic parity: **0 violations, 0 unconnected, 0 parity issues** (`exports/dashboard-drc.rpt`) |
 | Fabrication | `exports/dashboard-gerbers.zip` (Gerbers + Excellon), `exports/dashboard-pos.csv` (pick-and-place, both sides), `exports/dashboard-bom.csv` |
 | Docs | `exports/dashboard-pcb.pdf`, `exports/dashboard.step`, renders `exports/dashboard-render-{top,bottom,iso}.png` |
 | Harness | `connectors.yaml` (pinout of J1-J8 for the harness) |
@@ -79,15 +79,49 @@ config switch.
 **Power.** Worst case is 32 WS2812B at full white (8 on the board plus 3 more sticks of 8 on J6, as in the
 CAD): 32 x 60 mA = 1.92 A. Add the gear digit (8 x 23 mA), backpack, OLED and Teensy (about 0.45 A), for
 about 2.4 A at 5 V. That is under 1.1 A at 12 V. The LMR33630 is rated 3 A. The firmware caps brightness,
-and the shift-light colours never use full white. The J6 output has its own 1.5 A PTC.
+and the shift-light colours never use full white. The J6 output has its own 1.5 A PTC (Littelfuse
+1812L150/12DR, 12 V). The input PTC is a Littelfuse 1812L200/16DR (2.0 A hold, 3.5 A trip, 16 V): 16 V is
+above the 14.4 V charging voltage, but a load dump is clamped only after the PTC (SMBJ20A), so the PTC is not
+rated for it. The buck inductor is a Bourns SRP7028A-100M: Isat 6.0 A (20 % inductance drop), Irms 3.5 A
+(40 K rise), against a 3 A converter limit.
 
-**Gear digit.** SA15-11SRWA (1.5 in, common anode, 2 LEDs in series per segment). The segments run from
-12 V through a P-FET anode switch (PWM = brightness), with 270R per segment (510R for DP) into a ULN2803A.
-Segment Vf is assumed; verify it on the part fitted.
+**Gear digit.** SA15-11SRWA (1.5 in, common anode, 2 LED chips in series per segment, 1 for the DP). The
+segments run from 12 V through a P-FET anode switch (PWM = brightness), with 560R per segment (680R for DP)
+into a ULN2803A. Kingbright datasheet: Vf 3.6 V typ / 4.6 V max per segment and 1.8 V typ / 2.3 V max for the
+DP at 10 mA, 30 mA DC maximum. With 0.8 V across the ULN2803A that gives 13.6 mA per segment (13.8 mA DP) at
+12 V and 17.9 mA (17.4 mA) at 14.4 V. The earlier 270R/510R values assumed 4 chips (7.4 V) per segment and
+would have driven 37 mA at 14.4 V, above the 30 mA rating. Farnell and RS list the SA15-11SRWA as no longer
+stocked; any 1.5 in common-anode digit with 2 chips per segment and the same pinout fits.
 
 **5 V I/O.** Teensy 3.5 digital pins are 5 V tolerant. The backpack I2C is pulled up to 5 V, and the
 switch pull-ups go to +5V. The OLED runs on its own 3.3 V I2C bus (Wire1). Analog inputs (VBAT, clutch, SDC,
 ALS) are divided down or clamped to 3.3 V.
+
+## Current and track widths
+
+1 oz (35 um) outer copper (the Gerber job file says 0.035 mm). Required width = IPC-2221 external layer,
+10 K rise, I = 0.048 dT^0.44 A^0.725. Narrowest = narrowest routed track of the net (pcbnew, after
+routing; segments shorter than 0.2 mm at pads ignored). GND is a pour on both layers.
+
+| Net | Worst-case current | IPC-2221 width, 10 K | Narrowest track | OK |
+|---|---|---|---|---|
+| +5V | 2.4 A (32 NeoPixels full white + displays + Teensy) | 1.00 mm | 1.0 mm (7 mm of 494 mm), 1.2 mm elsewhere | yes |
+| BUCK_SW | 2.4 A (inductor current) | 1.00 mm | 1.2 mm | yes |
+| +5V_EXT (J6) | 1.44 A (24 NeoPixels) | 0.48 mm | 1.0 mm | yes |
+| +12V_IN, 12V_F, +12V | 1.6 A at 10 V (1.1 A at 12 V) | 0.57 mm | 1.0 mm | yes |
+| +3V3 | 0.1 A | < 0.1 mm | 0.5 mm | yes |
+| VIN_T35 | 0.25 A | < 0.1 mm | 0.5 mm | yes |
+| GEAR_CA | 8 x 18 mA = 0.15 A | < 0.1 mm | 0.5 mm | yes |
+
+Before this revision +5V was 1.0 mm (exactly the 10 K width for 2.4 A) and Freerouting had necked parts of
++12V and +5V to 0.5-0.6 mm. Now +5V and BUCK_SW are a 1.2 mm class, and the route stage limits necking to
+1.0 mm (`--router.neck_width_um=1000`), so no power track is narrower than 1.0 mm.
+
+The route is deterministic: the DSN is put in a canonical order (`generator/dsn_canon.py`, KiCad exports it
+in random UUID order), and Freerouting runs single-threaded with a fixed pass count from a pinned image. Two
+`build.sh pcb` runs in separate copies gave the same copper (SHA-256 over the sorted track and via list:
+`f985919c8f03d7c8e7ddac2f7976346eb396fe61fed63cff71ed7c352e6c8881`, 1922 tracks + vias), which is the
+committed board.
 
 ## Board outline and mounting
 
@@ -125,7 +159,7 @@ Check the lengths against the real panel before ordering; these come from a mesh
 |---|---|---|
 | CAN1 node, 500 kbit/s, data from the MCB | TSR Fig. 13, PROG slide 3, blog | Message set = existing DBC (`DASH_DISPLAY`, `DASH_DISPLAY2`, `DASH_INPUTS`, `GEAR_REQ`) |
 | MCU | Teensy family used across the 2018 car | Teensy 3.5 (one FlexCAN, 5 V tolerant pins) |
-| OLED, 4-digit backpack, gear digit, NeoPixel row | CAD parts `DisplayOLED`, `AdafruitRdig7Seg`, gear digit, NeoPixel sticks; photos | 2.42 in SSD1309 I2C module, Adafruit PID 878, SA15-11SRWA, 32 LEDs total |
+| OLED, 4-digit backpack, gear digit, NeoPixel row | CAD parts `DisplayOLED`, `AdafruitRdig7Seg`, gear digit, NeoPixel sticks; photos | 2.42 in SSD1309 I2C module (generic, unverified), Adafruit PID 878 (checked, see Sources), SA15-11SRWA (checked), 32 LEDs total |
 | Panel buttons and switches | CAD (3 micro push-buttons, switch panel), photos | button functions, green = launch arm, map switch = wet map |
 | Paddles to GCU | blog ("micro-switch ... signals the gear controller") | pass-through J2 -> J3, dash taps at high impedance |
 | Outline, display positions | dash.glb | board shape, standoffs, 1.5 mm clearances |
@@ -133,10 +167,23 @@ Check the lengths against the real panel before ordering; these come from a mesh
 | Shift-light RPMs, warning thresholds | none (MCB 2026 uses 8000-9800 / 10000 rpm, 105 degC, 1 bar, 12 V) | same, per gear, in `firmware/dashboard/lib/dash_core/src/dash_config.cpp` |
 | Connector pinouts | none | `connectors.yaml` |
 
+## Sources for the module parts
+
+Checked on 2026-12-06 against public manufacturer pages and datasheets.
+
+| Part | What was checked | Result | Source |
+|---|---|---|---|
+| F1 input PTC | 1812L ratings, part number | The earlier part number 1812L200/24MR does not exist (no 2 A / 24 V part in the 1812L series). Now 1812L200/16DR: 2.0 A hold, 3.5 A trip, 16 V, 100 A, R1max 0.07 ohm | Littelfuse 1812L datasheet (rev. 01/10/23), https://www.littelfuse.com/assetdocs/resettable-ptcs-1812l-datasheet?assetguid=CA5C80CB-504E-4A8A-8E74-0107520A1717 ; part search https://www.digikey.com/en/products/result?keywords=1812L200 |
+| F2 J6 output PTC | part number | 1812L150/12**DR** (the earlier "GR" suffix does not exist): 1.5 A hold, 3.0 A trip, 12 V, 100 A | same datasheet; https://www.digikey.com/en/products/result?keywords=1812L150 |
+| L1 buck inductor | Isat, Irms, DCR | SRP7028A-100M: 10 uH, Isat 6.0 A (-20 % L), Irms 3.5 A (+40 K), DCR 75 mOhm typ / 85 mOhm max. Value field "10uH 6A" | https://www.bourns.com/docs/Product-Datasheets/SRP7028A.pdf |
+| U4 gear digit | Vf, chips per segment, max current | 2 chips per segment, Vf 3.6 V typ / 4.6 V max; DP 1 chip, 1.8 / 2.3 V (at 10 mA); 30 mA DC. Resistors changed 270R/510R -> 560R/680R | https://www.kingbrightusa.com/images/catalog/SPEC/SA15-11SRWA.pdf |
+| J8 Adafruit PID 878 backpack | pins, outline, header position | 4 pins (+ - D C; no IO pin, unlike the 1.2 in backpack), unchanged on the 2022 STEMMA QT revision. Board 50.04 x 26.67 mm, header 1.905 mm below the top edge, 0.254 mm off centre, 4 holes (2.0 mm) 3.18 mm / 1.905 mm from the edges. The footprint was 5 pins with a guessed outline; now from the Eagle file, mirrored to the display side | https://www.adafruit.com/product/878 ; https://learn.adafruit.com/adafruit-led-backpack/0-dot-56-seven-segment-backpack-assembly ; https://github.com/adafruit/Adafruit-LED-Backpacks (`Adafruit 0.56 7-Segment QT.brd`) |
+| J7 2.42 in OLED module | pins, outline | **Still VERIFY.** The generic 7-pin SSD1309 modules have no manufacturer datasheet or drawing; listings disagree on the size (71 x 43.5 and 63 x 42.4 mm). The one documented module, Waveshare 2.42inch OLED Module (SKU 25742), does not match this footprint: VCC GND DIN CLK CS DC RES on a right-angle header at a short edge, PCB 61.5 x 39.5 mm, 4x M2.5 at 55.5 x 32.5 mm; I2C by moving two 0R links, DC low = 0x3C. Using it needs a cable or a new footprint | https://www.waveshare.net/wiki/2.42inch_OLED_Module ; drawing https://www.waveshare.net/w/upload/e/e8/2_42inch_oled_module-sku25742.pdf |
+
 ## To verify before building
 
-* OLED module pin order (J7) and backpack pin order (J8): the module footprints say "VERIFY PINOUT".
-* SA15-11 forward voltage and the segment resistors.
+* OLED module (J7): pin order, outline and header position of the module you buy (no public drawing exists
+  for the generic modules; see the table above). The footprint's F.Fab layer says "VERIFY PINOUT".
 * Standoff lengths, measured on the real panel.
 
 ## Regenerating

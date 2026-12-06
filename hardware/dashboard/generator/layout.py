@@ -84,8 +84,12 @@ TEXTS = [
     ("J4 SDC", 31.8, 96.0, 0.8, "B"),
 ]
 
+# Track widths, 1 oz outer copper, IPC-2221 external layer, 10 K rise (README "Current and track widths"):
+# +5V and BUCK_SW carry up to 2.4 A (32 NeoPixels at full white) -> 1.0 mm minimum, 1.2 mm used;
+# 12 V side 1.6 A worst case at 10 V -> 0.57 mm, 1.0 mm used; J6 output 1.44 A -> 0.5 mm, 1.0 mm used.
 NETCLASSES = {
+    "Power5": dict(width=1.2, via=1.0, drill=0.5, nets=["+5V", "/BUCK_SW"]),
     "Power": dict(width=1.0, via=1.0, drill=0.5,
-                  nets=["+12V", "+5V", "/+12V_IN", "/12V_F", "/BUCK_SW", "/+5V_EXT"]),
+                  nets=["+12V", "/+12V_IN", "/12V_F", "/+5V_EXT"]),
     "PowerSmall": dict(width=0.5, via=0.8, drill=0.4, nets=["+3V3", "/VIN_T35", "/GEAR_CA", "/+5V_SENS"]),
 }

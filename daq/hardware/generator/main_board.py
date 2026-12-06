@@ -78,10 +78,10 @@ b.Cv("100n", g(156), g(72), "+5V")
 b.box(g(114), g(78), g(162), g(98), "6. GPS (Serial2) + absolute-orientation IMU (I2C)")
 b.add("GPS_Breakout_MTK3339", "U4", "GPS (MTK3339)", g(126), g(86), {
     "VIN": "+5V", "GND": "GND", "TX": "GPS_TXD", "RX": "GPS_RXD", "3.3V": None, "EN": None, "VBAT": None,
-    "FIX": "GPS_FIX", "PPS": "GPS_PPS"}, custom=True, fp=FP["S9"], src=S2018 + " 'GPS Backpack' (part 2026)")
+    "FIX": "GPS_FIX", "PPS": "GPS_PPS"}, custom=True, fp=FP["GPS"], src=S2018 + " 'GPS Backpack' (part 2026)")
 b.add("BNO055_Breakout", "U5", "BNO055 breakout", g(150), g(86), {
     "Vin": "+5V", "GND": "GND", "SDA": "I2C_SDA", "SCL": "I2C_SCL", "3Vo": None, "~{RST}": "IMU_RST",
-    "INT": "IMU_INT", "ADR": None, "PS0": None, "PS1": None}, custom=True, fp=FP["S10"],
+    "INT": "IMU_INT", "ADR": None, "PS0": None, "PS1": None}, custom=True, fp=FP["BNO"],
     src=S2018 + " 'AbsOrientIMU' on SDA0/SCL0 (BNO055 inferred)")
 
 # ------------------------------------------------------------- ADC + ALT_CUT

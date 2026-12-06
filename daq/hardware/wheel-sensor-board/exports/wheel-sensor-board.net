@@ -1,7 +1,7 @@
 (export (version "E")
   (design
-    (source "/w/wheel-sensor-board.kicad_sch")
-    (date "2026-12-05T10:30:31+0000")
+    (source "wheel-sensor-board.kicad_sch")
+    (date "2026-12-06T09:22:09+0000")
     (tool "Eeschema 9.0.9")
     (sheet (number "1") (name "/") (tstamps "/")
       (title_block
@@ -1246,7 +1246,7 @@
         (pin (num "28") (name "VIN") (type "power_in")))))
   (libraries
     (library (logical "DAQ_2026")
-      (uri "/w/DAQ_2026.kicad_sym")))
+      (uri "DAQ_2026.kicad_sym")))
   (nets
     (net (code "1") (name "+3.3VA") (class "Default")
       (node (ref "C10") (pin "1") (pintype "passive"))

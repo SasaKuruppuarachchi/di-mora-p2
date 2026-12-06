@@ -104,7 +104,6 @@ extern "C" {
 #define DI_MORA_P2_CAN0_HALTECH_HT_INJ_IGN_INJ_DUTY_STAGE1_NAME "InjDutyStage1"
 #define DI_MORA_P2_CAN0_HALTECH_HT_INJ_IGN_INJ_DUTY_STAGE2_NAME "InjDutyStage2"
 #define DI_MORA_P2_CAN0_HALTECH_HT_INJ_IGN_IGN_ANGLE_LEADING_NAME "IgnAngleLeading"
-#define DI_MORA_P2_CAN0_HALTECH_HT_INJ_IGN_IGN_ANGLE_TRAILING_NAME "IgnAngleTrailing"
 #define DI_MORA_P2_CAN0_HALTECH_HT_WIDEBAND_WIDEBAND1_NAME "Wideband1"
 #define DI_MORA_P2_CAN0_HALTECH_HT_WIDEBAND_WIDEBAND2_NAME "Wideband2"
 #define DI_MORA_P2_CAN0_HALTECH_HT_WIDEBAND_WIDEBAND3_NAME "Wideband3"
@@ -145,13 +144,17 @@ struct di_mora_p2_can0_haltech_ht_rpm_map_tps_t {
     uint16_t manifold_pressure;
 
     /**
-     * Range: -32768..32767 (-3276.8..3276.7 %)
+     * Unsigned per V2.35.0.
+     *
+     * Range: 0..65535 (0.0..6553.5 %)
      * Scale: 0.1
      * Offset: 0
      */
-    int16_t throttle_position;
+    uint16_t throttle_position;
 
     /**
+     * Gauge (raw is 0.1 kPa abs - 101.3).
+     *
      * Range: 0..65535 (-101.3..6452.2 kPa)
      * Scale: 0.1
      * Offset: -101.3
@@ -199,7 +202,7 @@ struct di_mora_p2_can0_haltech_ht_pressures_t {
 /**
  * Signals in message HT_INJ_IGN.
  *
- * Haltech 0x362 (50 Hz).
+ * Haltech 0x362 (50 Hz). Bytes 6-7 undefined in protocol V2.35.0.
  *
  * All signal values are as on the CAN bus.
  */
@@ -224,13 +227,6 @@ struct di_mora_p2_can0_haltech_ht_inj_ign_t {
      * Offset: 0
      */
     int16_t ign_angle_leading;
-
-    /**
-     * Range: -32768..32767 (-3276.8..3276.7 deg)
-     * Scale: 0.1
-     * Offset: 0
-     */
-    int16_t ign_angle_trailing;
 };
 
 /**
@@ -323,6 +319,8 @@ struct di_mora_p2_can0_haltech_ht_battery_baro_t {
     uint16_t target_boost;
 
     /**
+     * Absolute.
+     *
      * Range: 0..65535 (0.0..6553.5 kPa)
      * Scale: 0.1
      * Offset: 0
@@ -493,7 +491,7 @@ bool di_mora_p2_can0_haltech_ht_rpm_map_tps_manifold_pressure_is_in_phys_range(f
  *
  * @return Encoded signal.
  */
-int16_t di_mora_p2_can0_haltech_ht_rpm_map_tps_throttle_position_encode(float value);
+uint16_t di_mora_p2_can0_haltech_ht_rpm_map_tps_throttle_position_encode(float value);
 
 /**
  * Decode given signal by applying scaling and offset.
@@ -502,7 +500,7 @@ int16_t di_mora_p2_can0_haltech_ht_rpm_map_tps_throttle_position_encode(float va
  *
  * @return Decoded signal.
  */
-float di_mora_p2_can0_haltech_ht_rpm_map_tps_throttle_position_decode(int16_t value);
+float di_mora_p2_can0_haltech_ht_rpm_map_tps_throttle_position_decode(uint16_t value);
 
 /**
  * Check that given signal is in allowed range.
@@ -511,7 +509,7 @@ float di_mora_p2_can0_haltech_ht_rpm_map_tps_throttle_position_decode(int16_t va
  *
  * @return true if in range, false otherwise.
  */
-bool di_mora_p2_can0_haltech_ht_rpm_map_tps_throttle_position_is_in_range(int16_t value);
+bool di_mora_p2_can0_haltech_ht_rpm_map_tps_throttle_position_is_in_range(uint16_t value);
 
 /**
  * Check that given physical value is in allowed range before encoding.
@@ -919,46 +917,6 @@ bool di_mora_p2_can0_haltech_ht_inj_ign_ign_angle_leading_is_in_range(int16_t va
  * @return true if in range, false otherwise.
  */
 bool di_mora_p2_can0_haltech_ht_inj_ign_ign_angle_leading_is_in_phys_range(float value);
-
-/**
- * Encode given signal by applying scaling and offset.
- *
- * @param[in] value Signal to encode.
- *
- * @return Encoded signal.
- */
-int16_t di_mora_p2_can0_haltech_ht_inj_ign_ign_angle_trailing_encode(float value);
-
-/**
- * Decode given signal by applying scaling and offset.
- *
- * @param[in] value Signal to decode.
- *
- * @return Decoded signal.
- */
-float di_mora_p2_can0_haltech_ht_inj_ign_ign_angle_trailing_decode(int16_t value);
-
-/**
- * Check that given signal is in allowed range.
- *
- * @param[in] value Signal to check.
- *
- * @return true if in range, false otherwise.
- */
-bool di_mora_p2_can0_haltech_ht_inj_ign_ign_angle_trailing_is_in_range(int16_t value);
-
-/**
- * Check that given physical value is in allowed range before encoding.
- *
- * Use this BEFORE calling _encode() to avoid silent integer overflow:
- *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
- *   is_in_phys_range(-1.0) correctly returns false.
- *
- * @param[in] value Physical signal value to check.
- *
- * @return true if in range, false otherwise.
- */
-bool di_mora_p2_can0_haltech_ht_inj_ign_ign_angle_trailing_is_in_phys_range(float value);
 
 /**
  * Pack message HT_WIDEBAND.

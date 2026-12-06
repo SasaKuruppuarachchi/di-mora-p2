@@ -1,10 +1,12 @@
-// CAN1 conformance test: the hand-written frame codecs in the ETC and gear-controller firmware against the
-// cantools-generated code from daq/spec/can_dbc (the single source of truth). 2026 reconstruction.
+// CAN1 conformance test: the ETC and gear-controller app-level frame structs against the cantools-generated
+// code from daq/spec/can_dbc (the single source of truth). 2026 reconstruction.
 //
-// For every message the firmware handles by hand:
-//   * random frame -> generated unpack and hand unpack -> same raw fields;
-//   * hand pack of those values -> generated unpack -> same raw fields.
-// The dashboard and the gear controller's GEAR_STATUS already use the generated code directly.
+// Both firmwares pack/unpack with the generated di_mora_p2_can1_* functions; what is still firmware code is
+// the mapping between their app structs (physical units, own field names) and the raw DBC signals. For every
+// such message this test round-trips that mapping:
+//   * random frame -> generated unpack (raw) and app unpack (physical) -> physical == raw * factor + offset;
+//   * app pack of those values -> the identical frame;
+//   * app pack of random / out-of-range physical values -> generated unpack -> rounded, saturated raw.
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -154,27 +156,70 @@ static void etc_sensors_diag() {
   }
 }
 
-static void ids() {
-  CHECK(gear::proposed::GEAR_TORQUE_REQ_ID == DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_FRAME_ID);
-  CHECK(gear::proposed::GCU_DIAG_ID == DI_MORA_P2_CAN1_GCU_DIAG_FRAME_ID);
-  CHECK(gear::proposed::ENGINE_FAST_ID == DI_MORA_P2_CAN1_ENGINE_FAST_FRAME_ID);
-  CHECK(gear::proposed::ETC_STATUS_ID == DI_MORA_P2_CAN1_ETC_STATUS_FRAME_ID);
-  CHECK(gear::proposed::GEAR_TORQUE_REQ_DLC == DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_LENGTH);
-  CHECK(gear::proposed::GCU_DIAG_DLC == DI_MORA_P2_CAN1_GCU_DIAG_LENGTH);
-  CHECK(gear::proposed::ENGINE_FAST_DLC == DI_MORA_P2_CAN1_ENGINE_FAST_LENGTH);
-  CHECK(etc::can::ID_GEAR_TORQUE_REQ == DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_FRAME_ID);
-  CHECK(etc::can::ID_ETC_STATUS == DI_MORA_P2_CAN1_ETC_STATUS_FRAME_ID);
-  CHECK(etc::can::ID_ETC_SENSORS == DI_MORA_P2_CAN1_ETC_SENSORS_FRAME_ID);
-  CHECK(etc::can::ID_ETC_DIAG == DI_MORA_P2_CAN1_ETC_DIAG_FRAME_ID);
-  CHECK(etc::can::ID_ETC_CMD == DI_MORA_P2_CAN1_ETC_CMD_FRAME_ID);
-  CHECK(etc::can::PERIOD_STATUS_MS == DI_MORA_P2_CAN1_ETC_STATUS_CYCLE_TIME_MS);
-  CHECK(etc::can::PERIOD_SENSORS_MS == DI_MORA_P2_CAN1_ETC_SENSORS_CYCLE_TIME_MS);
-  CHECK(etc::can::PERIOD_DIAG_MS == DI_MORA_P2_CAN1_ETC_DIAG_CYCLE_TIME_MS);
+static int clampRaw(float v, float f, float off, int maxraw) {
+  const float r = (v - off) / f + 0.5f;
+  return r <= 0.0f ? 0 : r >= (float)maxraw ? maxraw : (int)r;
+}
+
+static void gcu_diag_physical() {
+  // gear pack from physical values, including out-of-range ones -> generated unpack: rounded and saturated
+  // (e.g. the 48 V rail clamps at 63.75 V instead of wrapping).
+  std::uniform_real_distribution<float> cur(-2.0f, 30.0f), tc(-60.0f, 230.0f), v(-5.0f, 80.0f);
+  for (int k = 0; k < 2000; ++k) {
+    gear::proposed::GcuDiag h;
+    h.i_up_a = cur(rng); h.i_dn_a = cur(rng); h.t_up_c = tc(rng); h.t_dn_c = tc(rng); h.v48 = v(rng);
+    h.last_shift_ms = (uint16_t)(rng() % 700); h.last_reject = (uint8_t)(rng() % 12);
+    h.coils_disabled = (uint8_t)(rng() & 0xF); h.counter = (uint8_t)(rng() & 0xFF);
+    uint8_t d[8];
+    gear::proposed::pack(h, d);
+    di_mora_p2_can1_gcu_diag_t g;
+    CHECK(di_mora_p2_can1_gcu_diag_unpack(&g, d, 8) == 0);
+    CHECK(g.coil_current_up == clampRaw(h.i_up_a, 0.1f, 0, 255) && g.coil_current_dn == clampRaw(h.i_dn_a, 0.1f, 0, 255));
+    CHECK(g.coil_temp_up == clampRaw(h.t_up_c, 1, -40, 255) && g.coil_temp_dn == clampRaw(h.t_dn_c, 1, -40, 255));
+    CHECK(g.supply_voltage48 == clampRaw(h.v48, 0.25f, 0, 255));
+    CHECK(g.last_shift_time == clampRaw((float)h.last_shift_ms, 2, 0, 255));
+    CHECK(g.last_reject == h.last_reject && g.coils_disabled == h.coils_disabled && g.counter == h.counter);
+  }
+  gear::proposed::GcuDiag h = {0, 0, 0, 0, 70.0f, 0, 0, 0, 0};
+  uint8_t d[8];
+  gear::proposed::pack(h, d);
+  CHECK(d[4] == 255);  // 63.75 V
+}
+
+static void torque_req_physical() {
+  // Both ends of GEAR_TORQUE_REQ: GCU pack -> ETC unpack, and ETC pack saturation (BlipTarget <= 100 %).
+  std::uniform_real_distribution<float> pct(-10.0f, 130.0f);
+  for (int k = 0; k < 2000; ++k) {
+    gear::proposed::GearTorqueReq q;
+    q.request = (uint8_t)(rng() % 3); q.ign_cut_hw = (uint8_t)(rng() & 1); q.shift_id = (uint8_t)(rng() & 0xF);
+    q.blip_target_pct = pct(rng); q.blip_ms = (uint8_t)(rng() & 0xFF); q.counter = (uint8_t)(rng() & 0xFF);
+    uint8_t d[8] = {0};
+    gear::proposed::pack(q, d);
+    etc::can::TorqueReq t;
+    CHECK(etc::can::unpackTorqueReq(d, 4, &t));
+    CHECK(t.kind == q.request && t.ign_cut_hw == q.ign_cut_hw && t.shift_id == q.shift_id && t.counter == q.counter);
+    CHECK(t.remaining_ms == q.blip_ms * 2u && r8(t.blip_pct, 0.5f) == clampRaw(q.blip_target_pct, 0.5f, 0, 255));
+    etc::can::TorqueReq e = t;
+    e.blip_pct = q.blip_target_pct;
+    uint8_t f[8];
+    etc::can::packTorqueReq(e, f);
+    di_mora_p2_can1_gear_torque_req_t g;
+    CHECK(di_mora_p2_can1_gear_torque_req_unpack(&g, f, 4) == 0);
+    CHECK(g.blip_target == clampRaw(q.blip_target_pct, 0.5f, 0, 200) && g.blip_duration == q.blip_ms);
+  }
+}
+
+static void sizes() {
+  // the GCU parses the first bytes of ETC_STATUS; the IDs/DLCs/periods themselves come from the generated header
+  CHECK(gear::proposed::ETC_STATUS_DLC <= DI_MORA_P2_CAN1_ETC_STATUS_LENGTH);
+  CHECK(DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_LENGTH <= 8 && DI_MORA_P2_CAN1_ETC_CMD_LENGTH <= 8);
 }
 
 int main() {
-  ids();
+  sizes();
   gear_torque_req();
+  torque_req_physical();
+  gcu_diag_physical();
   gcu_diag();
   engine_fast();
   etc_status_first4();
