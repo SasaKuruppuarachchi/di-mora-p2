@@ -1,70 +1,70 @@
 harness	cable	circuit	fuse_A	awg	mm2	design_I_A	ampacity_A	length_m	R_mohm_per_m_60C	drop_V_round_trip	drop_pct	limit_pct	result
-main	W01	starter (unfused, short, double-insulated)		6	13.30	150	75	1.15	1.5	0.260	2.17		see path total
+main	W01	starter (unfused, short, double-insulated)		6	13.30	150	75	1.10	1.5	0.249	2.07		see path total
 main	W02	starter		6	13.30	150	75	0.25	1.5	0.057	0.47		see path total
-main	W03	starter		6	13.30	150	75	1.25	1.5	0.283	2.36		see path total
-main	W04	starter return		6	13.30	150	75	1.05	1.5	0.238	1.98		see path total
-main	W05	MF1 50 A	50.0	8	8.37	40	55	0.70	2.4	0.134	1.12	3	OK
-main	W06	MF1 50 A	50.0	8	8.37	40	55	0.25	2.4	0.048	0.40	3	OK
-main	W07	MF1 50 A	50.0	8	8.37	40	55	0.55	2.4	0.105	0.88	3	OK
-main	W08	bond		10	5.26	0	40	0.45	3.8	0.000	0.00	3	OK
-main	W10	F01 30 A	30.0	12	3.31	25	30	1.05	6.0	0.317	2.64	3	OK
-main	W11	F_ALT 30 A	30.0	12	3.31	25	30	1.05	6.0	0.317	2.64	3	OK
-main	W12	PB F1 15 A	15.0	14	2.08	10	22	1.05	9.6	0.202	1.68	3	OK
-main	W13	PB internal		20	0.52	0.25	10	1.05	38.6	0.020	0.17	3	OK
-main	W14	F_ALT 30 A	30.0	12	3.31	25	30	0.40	6.0	0.121	1.01	3	OK
+main	W03	starter		6	13.30	150	75	1.45	1.5	0.328	2.73		see path total
+main	W04	starter return		6	13.30	150	75	1.20	1.5	0.271	2.26		see path total
+main	W05	MF1 50 A	50.0	8	8.37	40	55	0.80	2.4	0.153	1.27	3	OK
+main	W06	MF1 50 A	50.0	8	8.37	40	55	0.40	2.4	0.076	0.64	3	OK
+main	W07	MF1 50 A	50.0	8	8.37	40	55	1.45	2.4	0.277	2.31	3	OK
+main	W08	bond		10	5.26	0	40	0.70	3.8	0.000	0.00	3	OK
+main	W10	F01 30 A	30.0	12	3.31	25	30	0.65	6.0	0.196	1.64	3	OK
+main	W11	F_ALT 30 A	30.0	12	3.31	25	30	0.65	6.0	0.196	1.64	3	OK
+main	W12	PB F1 15 A	15.0	14	2.08	10	22	0.65	9.6	0.125	1.04	3	OK
+main	W13	PB internal		20	0.52	0.25	10	0.65	38.6	0.013	0.10	3	OK
+main	W14	F_ALT 30 A	30.0	12	3.31	25	30	0.60	6.0	0.181	1.51	3	OK
 main	W15	stator (unfused AC)		14	2.08	17	22	1.10	9.6	0.359	2.99	3	OK
-main	W16	F12 10 A	10.0	16	1.31	5	17	0.90	15.3	0.138	1.15	3	OK
-main	W17	F02 10 A	10.0	16	1.31	8	17	1.40	15.3	0.343	2.86	3	OK
-main	W18	F05 5 A	5.0	20	0.52	0.5	10	1.25	38.6	0.048	0.40	3	OK
-main	W19	F16 5 A	5.0	18	0.82	3	13	0.90	24.4	0.132	1.10	3	OK
-main	W20	F06 3 A	3.0	20	0.52	0.3	10	1.25	38.6	0.029	0.24	3	OK
-main	W21	F06 3 A	3.0	20	0.52	0.3	10	1.45	38.6	0.034	0.28	3	OK
-main	W22	F06 3 A	3.0	20	0.52	0.3	10	0.35	38.6	0.008	0.07	3	OK
-ecu	E01	F11 5 A	5.0	18	0.82	1.0	13	0.25	24.4	0.012	0.10	3	OK
+main	W16	F12 10 A	10.0	16	1.31	5	17	1.75	15.3	0.268	2.23	3	OK
+main	W17	F02 10 A	10.0	16	1.31	8	17	1.05	15.3	0.257	2.14	3	OK
+main	W18	F05 5 A	5.0	20	0.52	0.5	10	1.55	38.6	0.060	0.50	3	OK
+main	W19	F16 5 A	5.0	18	0.82	3	13	0.80	24.4	0.117	0.97	3	OK
+main	W20	F06 3 A	3.0	20	0.52	0.3	10	1.10	38.6	0.025	0.21	3	OK
+main	W21	F06 3 A	3.0	20	0.52	0.3	10	1.15	38.6	0.027	0.22	3	OK
+main	W22	F06 3 A	3.0	20	0.52	0.3	10	0.45	38.6	0.010	0.09	3	OK
+ecu	E01	F11 5 A	5.0	18	0.82	1.0	13	0.40	24.4	0.019	0.16	3	OK
 ecu	E30	F11 5 A	5.0	20	0.52	1.0	10	0.15	38.6	0.012	0.10	3	OK
 ecu	E31	F14 5 A	5.0	20	0.52	2	10	0.10	38.6	0.015	0.13	3	OK
-ecu	E32	F14 5 A	5.0	20	0.52	0.5	10	0.25	38.6	0.010	0.08	3	OK
-ecu	E27	F16 5 A (relay coils)	5.0	22	0.33	0.2	7	0.25	61.4	0.006	0.05	3	OK
-ecu	E02	ECU ground		16	1.31	2	17	0.25	15.3	0.015	0.13	3	OK
+ecu	E32	F14 5 A	5.0	20	0.52	0.5	10	0.40	38.6	0.015	0.13	3	OK
+ecu	E27	F16 5 A (relay coils)	5.0	22	0.33	0.2	7	0.40	61.4	0.010	0.08	3	OK
+ecu	E02	ECU ground		16	1.31	2	17	0.40	15.3	0.024	0.20	3	OK
 ecu	E03	FB-A GND		18	0.82	2	13	0.25	24.4	0.024	0.20	3	OK
-ecu	E04	FB-A GND		18	0.82	2	13	0.55	24.4	0.054	0.45	3	OK
-ecu	E28	F15 5 A	5.0	20	0.52	2.5	10	0.45	38.6	0.087	0.72	3	OK
-ecu	E05	F13 10 A	10.0	18	0.82	4	13	0.55	24.4	0.107	0.89	3	OK
+ecu	E04	FB-A GND		18	0.82	2	13	0.65	24.4	0.063	0.53	3	OK
+ecu	E28	F15 5 A	5.0	20	0.52	2.5	10	0.80	38.6	0.155	1.29	3	OK
+ecu	E05	F13 10 A	10.0	18	0.82	4	13	1.30	24.4	0.253	2.11	3	OK
 ecu	E29	F13 10 A	10.0	18	0.82	0.5	13	0.15	24.4	0.004	0.03	3	OK
-ecu	E07	F13 10 A	10.0	18	0.82	4	13	1.70	24.4	0.331	2.76	3	OK
+ecu	E07	F13 10 A	10.0	18	0.82	4	13	3.75	24.4	0.731	6.09	3	FAIL
 ecu	E08	F13 10 A	10.0	18	0.82	2	13	0.25	24.4	0.024	0.20	3	OK
-ecu	E09	F14 5 A	5.0	20	0.52	2	10	1.35	38.6	0.209	1.74	3	OK
+ecu	E09	F14 5 A	5.0	20	0.52	2	10	2.50	38.6	0.386	3.22	3	FAIL
 ecu	E10	F14 5 A	5.0	20	0.52	1	10	0.20	38.6	0.015	0.13	3	OK
-ecu	E26	F15 5 A (heater)	5.0	20	0.52	2.5	10	0.90	38.6	0.174	1.45	3	OK
-chassis-front	C10	MB PTC 1.1 A	1.1	22	0.33	0.5	7	0.95	61.4	0.058	0.49	3	OK
-chassis-front	C11	MB PTC 1.1 A	1.1	22	0.33	0.5	7	0.85	61.4	0.052	0.43	3	OK
-chassis-front	C12	MB PTC 1.1 A	1.1	22	0.33	0.4	7	0.65	61.4	0.032	0.27	3	OK
-chassis-front	C13	MB PTC 1.1 A	1.1	22	0.33	0.3	7	0.45	61.4	0.017	0.14	3	OK
-chassis-front	C14	MB PTC 1.1 A	1.1	22	0.33	0.3	7	1.25	61.4	0.046	0.38	3	OK
+ecu	E26	F15 5 A (heater)	5.0	20	0.52	2.5	10	2.05	38.6	0.396	3.30	3	FAIL
+chassis-front	C10	MB PTC 1.1 A	1.1	22	0.33	0.5	7	1.05	61.4	0.064	0.54	3	OK
+chassis-front	C11	MB PTC 1.1 A	1.1	22	0.33	0.5	7	0.75	61.4	0.046	0.38	3	OK
+chassis-front	C12	MB PTC 1.1 A	1.1	22	0.33	0.4	7	1.30	61.4	0.064	0.53	3	OK
+chassis-front	C13	MB PTC 1.1 A	1.1	22	0.33	0.3	7	0.65	61.4	0.024	0.20	3	OK
+chassis-front	C14	MB PTC 1.1 A	1.1	22	0.33	0.3	7	1.70	61.4	0.063	0.52	3	OK
 chassis-front	C17	F10 1 A	1.0	20	0.52	0.4	10	1.10	38.6	0.034	0.28	3	OK
-chassis-front	C18	F08 3 A	3.0	18	0.82	1.6	13	1.65	24.4	0.129	1.07	3	OK
-chassis-front	C19	F03 10 A	10.0	18	0.82	4	13	1.20	24.4	0.234	1.95	3	OK
-chassis-front	C21	F03 10 A	10.0	16	1.31	4	17	2.55	15.3	0.312	2.60	3	OK
-chassis-front	C27	F06 3 A	3.0	20	0.52	0.3	10	1.60	38.6	0.037	0.31	3	OK
-chassis-front	C28	F06 3 A	3.0	20	0.52	0.3	10	0.35	38.6	0.008	0.07	3	OK
-chassis-front	C29	F06 3 A	3.0	20	0.52	0.3	10	1.70	38.6	0.039	0.33	3	OK
-chassis-front	C30	F06 3 A	3.0	20	0.52	0.3	10	1.35	38.6	0.031	0.26	3	OK
-chassis-front	C31	F06 3 A	3.0	20	0.52	0.3	10	1.45	38.6	0.034	0.28	3	OK
-chassis-front	C34	F05 5 A	5.0	20	0.52	0.5	10	2.25	38.6	0.087	0.72	3	OK
-chassis-front	C35	F16 5 A	5.0	20	0.52	0.2	10	1.65	38.6	0.025	0.21	3	OK
-rear-gear	R01	F04 25 A	25.0	12	3.31	18	30	1.25	6.0	0.272	2.27	3	OK
-rear-gear	R02	GCU F1 15 A	15.0	16	1.31	4	17	0.30	15.3	0.037	0.31	3	OK
-rear-gear	R03	GCU F1 15 A	15.0	16	1.31	3	17	0.55	15.3	0.051	0.42	3	OK
-rear-gear	R04	F09 2 A	2.0	14	2.08	0.5	22	1.35	9.6	0.013	0.11	3	OK
+chassis-front	C18	F08 3 A	3.0	18	0.82	1.6	13	1.45	24.4	0.113	0.94	3	OK
+chassis-front	C19	F03 10 A	10.0	18	0.82	4	13	0.95	24.4	0.185	1.54	3	OK
+chassis-front	C21	F03 10 A	10.0	16	1.31	4	17	2.60	15.3	0.318	2.65	3	OK
+chassis-front	C27	F06 3 A	3.0	20	0.52	0.3	10	1.35	38.6	0.031	0.26	3	OK
+chassis-front	C28	F06 3 A	3.0	20	0.52	0.3	10	0.30	38.6	0.007	0.06	3	OK
+chassis-front	C29	F06 3 A	3.0	20	0.52	0.3	10	1.30	38.6	0.030	0.25	3	OK
+chassis-front	C30	F06 3 A	3.0	20	0.52	0.3	10	1.15	38.6	0.027	0.22	3	OK
+chassis-front	C31	F06 3 A	3.0	20	0.52	0.3	10	1.10	38.6	0.025	0.21	3	OK
+chassis-front	C34	F05 5 A	5.0	20	0.52	0.5	10	2.00	38.6	0.077	0.64	3	OK
+chassis-front	C35	F16 5 A	5.0	20	0.52	0.2	10	1.45	38.6	0.022	0.19	3	OK
+rear-gear	R01	F04 25 A	25.0	12	3.31	18	30	2.55	6.0	0.555	4.62	3	FAIL
+rear-gear	R02	GCU F1 15 A	15.0	16	1.31	4	17	0.20	15.3	0.024	0.20	3	OK
+rear-gear	R03	GCU F1 15 A	15.0	16	1.31	3	17	0.85	15.3	0.078	0.65	3	OK
+rear-gear	R04	F09 2 A	2.0	14	2.08	0.5	22	2.60	9.6	0.025	0.21	3	OK
 rear-gear	R05	F09 2 A	2.0	20	0.52	0.5	10	0.15	38.6	0.006	0.05	3	OK
-rear-gear	R10	MB PTC 1.1 A	1.1	22	0.33	0.2	7	0.75	61.4	0.018	0.15	3	OK
-rear-gear	R11	MB PTC 1.1 A	1.1	22	0.33	0.2	7	1.05	61.4	0.026	0.21	3	OK
-rear-gear	R13	MB PTC 1.1 A	1.1	22	0.33	0.1	7	0.60	61.4	0.007	0.06	3	OK
-corner-fl	K1	MB PTC 1.1 A	1.1	22	0.33	0.4	7	0.60	61.4	0.029	0.25	3	OK
-corner-fl	K2	MB PTC 1.1 A	1.1	22	0.33	0.3	7	0.60	61.4	0.022	0.18	3	OK
-corner-fr	K1	MB PTC 1.1 A	1.1	22	0.33	0.4	7	0.60	61.4	0.029	0.25	3	OK
-corner-fr	K2	MB PTC 1.1 A	1.1	22	0.33	0.3	7	0.60	61.4	0.022	0.18	3	OK
-corner-rl	K1	MB PTC 1.1 A	1.1	22	0.33	0.4	7	0.65	61.4	0.032	0.27	3	OK
-corner-rl	K2	MB PTC 1.1 A	1.1	22	0.33	0.3	7	0.65	61.4	0.024	0.20	3	OK
-corner-rr	K1	MB PTC 1.1 A	1.1	22	0.33	0.4	7	0.65	61.4	0.032	0.27	3	OK
-main	W01+W02+W03+W04	starter path total (battery + > LVMS > relay > motor, return motor > battery -)		6	13.30	150	n/a (cranking)			0.837	6.97	8	OK
+rear-gear	R10	MB PTC 1.1 A	1.1	22	0.33	0.2	7	1.20	61.4	0.029	0.25	3	OK
+rear-gear	R11	MB PTC 1.1 A	1.1	22	0.33	0.2	7	0.85	61.4	0.021	0.17	3	OK
+rear-gear	R13	MB PTC 1.1 A	1.1	22	0.33	0.1	7	1.60	61.4	0.020	0.16	3	OK
+corner-fl	K1	MB PTC 1.1 A	1.1	22	0.33	0.4	7	0.50	61.4	0.025	0.20	3	OK
+corner-fl	K2	MB PTC 1.1 A	1.1	22	0.33	0.3	7	0.50	61.4	0.018	0.15	3	OK
+corner-fr	K1	MB PTC 1.1 A	1.1	22	0.33	0.4	7	0.50	61.4	0.025	0.20	3	OK
+corner-fr	K2	MB PTC 1.1 A	1.1	22	0.33	0.3	7	0.50	61.4	0.018	0.15	3	OK
+corner-rl	K1	MB PTC 1.1 A	1.1	22	0.33	0.4	7	0.45	61.4	0.022	0.18	3	OK
+corner-rl	K2	MB PTC 1.1 A	1.1	22	0.33	0.3	7	0.45	61.4	0.017	0.14	3	OK
+corner-rr	K1	MB PTC 1.1 A	1.1	22	0.33	0.4	7	0.60	61.4	0.029	0.25	3	OK
+main	W01+W02+W03+W04	starter path total (battery + > LVMS > relay > motor, return motor > battery -)		6	13.30	150	n/a (cranking)			0.905	7.54	8	OK

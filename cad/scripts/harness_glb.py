@@ -2,7 +2,8 @@
 """Light-weight GLB of the 3D harness model, and the car GLB with the harness added.
 
 Reads the SolidCraft batch files cad/harness/batch/*.json (written by harness/tools/harness3d.py)
-and rebuilds the same solids as coarse meshes: pipes (12-sided), node spheres, connector boxes,
+and rebuilds the same solids as coarse meshes: pipes swept along their lines and arcs (12-sided),
+breakout spheres, connector boxes, cable-tie rings,
 the firewall panel with its one pass-through and the grommet. SolidCraft's own GLB export of the
 harness is about 32 MB because it tessellates finely; this one is a few hundred kB.
 
@@ -38,6 +39,7 @@ def rgba(hexcol):
 
 def build():
     groups = {}            # name -> (colour, [meshes])
+    ties = []
     for f in sorted(glob.glob(os.path.join(BATCH, "*.json"))):
         cmds = json.load(open(f))["commands"]
         comp = next(c["params"]["name"] for c in cmds if c["command"] == "component.create")
@@ -45,17 +47,31 @@ def build():
                     and c["params"].get("components")), "#808080")
         conn_col = next((c["params"]["color"] for c in cmds if c["command"] == "appearance.assign"
                          and c["params"].get("bodies") and len(c["params"]["bodies"]) > 2), "#2b2b2b")
-        lines = [c["params"]["points"] for c in cmds if c["command"] == "sketch.line3d"]
-        body, conn = [], []
+        ents, body, conn, named = [], [], [], {}
         for c in cmds:
             p = c["params"] if isinstance(c.get("params"), dict) else {}
-            if c["command"] == "solid.pipe":
-                a, b = lines[int(p["path"][0][1:]) - 1]
-                body.append(trimesh.creation.cylinder(radius=p["diameter"] / 2, segment=[a, b], sections=SECTIONS))
+            if c["command"] == "sketch.create":
+                ents = []                                    # wire ids w1, w2... count per sketch
+            elif c["command"] == "sketch.line3d":
+                ents.append(("line", p["points"]))
+            elif c["command"] == "sketch.arc3d":
+                ents.append(("arc", (p["start"], p["through"], p["end"])))
+            elif c["command"] == "solid.pipe":
+                pts = []
+                for w in p["path"]:
+                    kind, g = ents[int(w[1:]) - 1]
+                    seg = [np.array(x, float) for x in g] if kind == "line" else arc_points(*g)
+                    pts.extend(seg if not pts else seg[1:])
+                body.append(tube(np.array(pts), p["diameter"] / 2))
             elif c["command"] == "solid.sphere":
                 body.append(trimesh.creation.icosphere(subdivisions=1, radius=p["radius"]).apply_translation(p["center"]))
             elif c["command"] == "solid.box":
                 conn.append(trimesh.creation.box(extents=[p["length"], p["width"], p["height"]]).apply_translation(p["center"]))
+            elif c["command"] == "solid.torus":                   # cable tie, placed by the solid.move after it
+                named[p["body_name"]] = trimesh.creation.torus(p["major"], p["minor"], major_sections=24, minor_sections=6)
+            elif c["command"] == "solid.move" and p["bodies"][0] in named:
+                T = np.vstack([np.array(p["matrix"], float), [0, 0, 0, 1]])
+                ties.append(named.pop(p["bodies"][0]).apply_transform(T))
         if comp == "Firewall":
             body, conn = firewall(cmds)
             col, conn_col = "#b8bcc2", "#111111"
@@ -63,6 +79,8 @@ def build():
             groups[comp] = (col, body)
         if conn:
             groups[comp + " connectors"] = (conn_col, conn)
+    if ties:
+        groups["Cable ties"] = ("#1a1a1a", ties)
     root = trimesh.transformations.rotation_matrix(-math.pi / 2, [1, 0, 0]) @ np.diag([1e-3, 1e-3, 1e-3, 1])
     scene = trimesh.Scene()
     for name, (col, meshes) in groups.items():
@@ -72,6 +90,32 @@ def build():
             name=name, baseColorFactor=rgba(col), metallicFactor=0.0, roughnessFactor=0.7))
         scene.add_geometry(m, node_name=name, geom_name=name)
     return trimesh.exchange.gltf.export_glb(scene)
+
+
+def arc_points(a, m, b, step_deg=15):
+    """Points along the circular arc from a through m to b."""
+    a, m, b = (np.array(x, float) for x in (a, m, b))
+    u, v = a - m, b - m
+    w = np.cross(u, v)
+    c = m + (np.cross(w, u) * v.dot(v) + np.cross(v, w) * u.dot(u)) / (2 * w.dot(w))
+    e1 = (a - c) / np.linalg.norm(a - c)
+    e2 = np.cross(w / np.linalg.norm(w), e1)
+    r = np.linalg.norm(a - c)
+    ang = lambda q: math.atan2((q - c).dot(e2), (q - c).dot(e1))
+    tb, tm = ang(b), ang(m)
+    if not (0 <= tm <= tb if tb >= 0 else tb <= tm <= 0):
+        tb += -2 * math.pi if tb > 0 else 2 * math.pi
+    n = max(2, int(abs(math.degrees(tb)) / step_deg) + 1)
+    return [c + r * (math.cos(t) * e1 + math.sin(t) * e2) for t in np.linspace(0, tb, n)]
+
+
+def tube(pts, r):
+    """A round tube along a polyline (straight lines and sampled arcs)."""
+    keep = [pts[0]] + [q for p_, q in zip(pts, pts[1:]) if np.linalg.norm(q - p_) > 1e-6]
+    pts = np.array(keep)
+    if len(pts) == 2:
+        return trimesh.creation.cylinder(radius=r, segment=pts, sections=SECTIONS)
+    return trimesh.creation.sweep_polygon(Point(0, 0).buffer(r, SECTIONS // 4), pts)
 
 
 def firewall(cmds):

@@ -32,14 +32,634 @@
    "params": {
     "points": [
      [
+      544.512,
+      -1375.968,
+      738.471
+     ],
+     [
+      545.539,
+      -1414.213,
+      731.722
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     545.539,
+     -1414.213,
+     731.722
+    ],
+    "through": [
+     535.985,
+     -1439.044,
+     730.399
+    ],
+    "end": [
+     512.127,
+     -1449.612,
+     735.761
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      512.127,
+      -1449.612,
+      735.761
+     ],
+     [
+      373.933,
+      -1450.0,
+      777.067
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      544.512,
+      -1375.968,
+      738.471
+     ],
+     [
+      543.635,
+      -1206.425,
+      769.39
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     543.635,
+     -1206.425,
+     769.39
+    ],
+    "through": [
+     544.462,
+     -1193.16,
+     773.616
+    ],
+    "end": [
+     547.016,
+     -1181.606,
+     780.999
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      547.016,
+      -1181.606,
+      780.999
+     ],
+     [
+      549.234,
+      -1174.759,
+      786.796
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     549.234,
+     -1174.759,
+     786.796
+    ],
+    "through": [
+     556.207,
+     -1163.036,
+     801.694
+    ],
+    "end": [
+     566.319,
+     -1159.33,
+     818.782
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      566.319,
+      -1159.33,
+      818.782
+     ],
+     [
+      619.59,
+      -1162.625,
+      901.066
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      373.933,
+      -1450.0,
+      777.067
+     ],
+     [
+      208.37,
+      -1421.352,
+      767.27
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     208.37,
+     -1421.352,
+     767.27
+    ],
+    "through": [
+     198.723,
+     -1415.839,
+     767.4
+    ],
+    "end": [
+     194.935,
+     -1405.507,
+     768.939
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      194.935,
+      -1405.507,
+      768.939
+     ],
+     [
+      195.821,
+      -1242.586,
+      798.706
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     195.821,
+     -1242.586,
+     798.706
+    ],
+    "through": [
+     194.462,
+     -1235.949,
+     800.594
+    ],
+    "end": [
+     190.574,
+     -1230.818,
+     803.425
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      190.574,
+      -1230.818,
+      803.425
+     ],
+     [
+      140.069,
+      -1189.774,
+      835.462
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     140.069,
+     -1189.774,
+     835.462
+    ],
+    "through": [
+     136.052,
+     -1183.606,
+     835.031
+    ],
+    "end": [
+     137.574,
+     -1179.806,
+     828.898
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      137.574,
+      -1179.806,
+      828.898
+     ],
+     [
+      147.392,
+      -1179.182,
+      813.844
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      373.933,
+      -1450.0,
+      777.067
+     ],
+     [
+      373.933,
+      -1552.099,
+      777.067
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     373.933,
+     -1552.099,
+     777.067
+    ],
+    "through": [
+     365.983,
+     -1568.15,
+     774.566
+    ],
+    "end": [
+     348.885,
+     -1570.567,
+     769.186
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      348.885,
+      -1570.567,
+      769.186
+     ],
+     [
+      327.777,
+      -1562.617,
+      762.544
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     327.777,
+     -1562.617,
+     762.544
+    ],
+    "through": [
+     321.576,
+     -1560.922,
+     761.128
+    ],
+    "end": [
+     315.036,
+     -1560.347,
+     760.647
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      315.036,
+      -1560.347,
+      760.647
+     ],
+     [
+      218.444,
+      -1560.347,
+      760.647
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     218.444,
+     -1560.347,
+     760.647
+    ],
+    "through": [
+     204.508,
+     -1560.174,
+     764.222
+    ],
+    "end": [
+     194.022,
+     -1559.698,
+     774.062
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      194.022,
+      -1559.698,
+      774.062
+     ],
+     [
+      180.303,
+      -1558.653,
+      795.668
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     180.303,
+     -1558.653,
+     795.668
+    ],
+    "through": [
+     178.978,
+     -1558.571,
+     797.978
+    ],
+    "end": [
+     177.865,
+     -1558.544,
+     800.399
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      177.865,
+      -1558.544,
+      800.399
+     ],
+     [
+      142.758,
+      -1558.544,
+      886.809
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     142.758,
+     -1558.544,
+     886.809
+    ],
+    "through": [
+     138.574,
+     -1561.761,
+     899.722
+    ],
+    "end": [
+     137.186,
+     -1570.664,
+     910.371
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      137.186,
+      -1570.664,
+      910.371
+     ],
+     [
+      137.907,
+      -1615.473,
+      945.005
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     137.907,
+     -1615.473,
+     945.005
+    ],
+    "through": [
+     138.847,
+     -1629.946,
+     950.915
+    ],
+    "end": [
+     141.008,
+     -1645.264,
+     948.476
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      141.008,
+      -1645.264,
+      948.476
+     ],
+     [
+      181.882,
+      -1869.98,
+      844.288
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      716.269,
+      -1162.103,
+      939.258
+     ],
+     [
+      726.409,
+      -1162.727,
+      954.754
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     726.409,
+     -1162.727,
+     954.754
+    ],
+    "through": [
+     727.326,
+     -1163.166,
+     965.415
+    ],
+    "end": [
+     718.931,
+     -1163.453,
+     972.058
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      718.931,
+      -1163.453,
+      972.058
+     ],
+     [
+      689.398,
+      -1163.718,
+      977.321
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      643.226,
+      -1461.1,
+      1012.113
+     ],
+     [
+      593.696,
+      -1213.426,
+      1066.787
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     593.696,
+     -1213.426,
+     1066.787
+    ],
+    "through": [
+     595.294,
+     -1174.19,
+     1064.377
+    ],
+    "end": [
+     613.388,
+     -1146.719,
+     1042.795
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      613.388,
+      -1146.719,
+      1042.795
+     ],
+     [
+      649.139,
+      -1122.632,
+      1000.563
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      643.226,
+      -1461.1,
+      1012.113
+     ],
+     [
       640,
       -1460,
       1000
-     ],
-     [
-      388.4,
-      -1480.5,
-      807.4
      ]
     ]
    }
@@ -49,9 +669,9 @@
    "params": {
     "points": [
      [
-      640,
-      -1460,
-      1000
+      643.226,
+      -1461.1,
+      1012.113
      ],
      [
       643,
@@ -66,14 +686,88 @@
    "params": {
     "points": [
      [
-      348.0,
-      -1850,
-      833.0
+      689.398,
+      -1163.718,
+      977.321
      ],
      [
-      249,
-      -1848,
-      794.0
+      684.32,
+      -1166.226,
+      964.054
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     684.32,
+     -1166.226,
+     964.054
+    ],
+    "through": [
+     683.357,
+     -1166.518,
+     961.896
+    ],
+    "end": [
+     682.162,
+     -1166.562,
+     959.837
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      682.162,
+      -1166.562,
+      959.837
+     ],
+     [
+      669.879,
+      -1165.796,
+      941.042
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     669.879,
+     -1165.796,
+     941.042
+    ],
+    "through": [
+     663.773,
+     -1165.411,
+     935.552
+    ],
+    "end": [
+     655.753,
+     -1164.897,
+     933.825
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      655.753,
+      -1164.897,
+      933.825
+     ],
+     [
+      641.41,
+      -1163.975,
+      934.516
      ]
     ]
    }
@@ -83,14 +777,14 @@
    "params": {
     "points": [
      [
-      348.0,
-      -1850,
-      833.0
+      689.398,
+      -1163.718,
+      977.321
      ],
      [
-      388.4,
-      -1540.5,
-      807.4
+      668.412,
+      -1146.292,
+      980.406
      ]
     ]
    }
@@ -100,14 +794,14 @@
    "params": {
     "points": [
      [
-      388.4,
-      -1480.5,
-      807.4
+      641.41,
+      -1163.975,
+      934.516
      ],
      [
-      388.4,
-      -1540.5,
-      807.4
+      619.59,
+      -1162.625,
+      901.066
      ]
     ]
    }
@@ -117,14 +811,14 @@
    "params": {
     "points": [
      [
-      388.4,
-      -1480.5,
-      807.4
+      641.41,
+      -1163.975,
+      934.516
      ],
      [
-      643,
-      -1496,
-      1036.0
+      649.139,
+      -1122.632,
+      1000.563
      ]
     ]
    }
@@ -134,43 +828,9 @@
    "params": {
     "points": [
      [
-      381,
-      -1480,
-      820
-     ],
-     [
-      643,
-      -1496,
-      1036.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      623.0,
-      -1241,
-      1060
-     ],
-     [
-      643,
-      -1496,
-      1036.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      643,
-      -1496,
-      1036.0
+      619.59,
+      -1162.625,
+      901.066
      ],
      [
       540,
@@ -185,14 +845,14 @@
    "params": {
     "points": [
      [
-      643,
-      -1496,
-      1036.0
+      181.882,
+      -1869.98,
+      844.288
      ],
      [
-      588,
-      -1000,
-      800
+      298.5,
+      -1867.0,
+      794.0
      ]
     ]
    }
@@ -202,14 +862,14 @@
    "params": {
     "points": [
      [
-      588,
-      -1000,
-      800
+      668.412,
+      -1146.292,
+      980.406
      ],
      [
-      175,
-      -1000,
-      800
+      649.139,
+      -1122.632,
+      1000.563
      ]
     ]
    }
@@ -219,9 +879,26 @@
    "params": {
     "points": [
      [
-      640,
-      -1468.5,
-      1000.0
+      668.412,
+      -1146.292,
+      980.406
+     ],
+     [
+      623.0,
+      -1241,
+      1060
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      631.5,
+      -1460.0,
+      1000
      ],
      [
       640,
@@ -237,30 +914,13 @@
     "points": [
      [
       648.5,
-      -1460,
-      1000.0
+      -1460.0,
+      1000
      ],
      [
       640,
       -1460,
       1000
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      298.5,
-      -1867.0,
-      794.0
-     ],
-     [
-      249,
-      -1848,
-      794.0
      ]
     ]
    }
@@ -355,8 +1015,8 @@
    "params": {
     "points": [
      [
-      527.5,
-      -1200,
+      540,
+      -1212.5,
       900.0
      ],
      [
@@ -372,8 +1032,8 @@
    "params": {
     "points": [
      [
-      552.5,
-      -1200,
+      540,
+      -1187.5,
       900.0
      ],
      [
@@ -440,14 +1100,14 @@
    "params": {
     "points": [
      [
-      381,
-      -1496.5,
-      820.0
+      509.838,
+      -1387.786,
+      731.206
      ],
      [
-      381,
-      -1480,
-      820
+      544.512,
+      -1375.968,
+      738.471
      ]
     ]
    }
@@ -457,14 +1117,48 @@
    "params": {
     "points": [
      [
-      381,
-      -1463.5,
-      820.0
+      509.838,
+      -1361.786,
+      731.206
      ],
      [
-      381,
-      -1480,
-      820
+      544.512,
+      -1375.968,
+      738.471
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      728.16,
+      -1160.352,
+      934.815
+     ],
+     [
+      716.269,
+      -1162.103,
+      939.258
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      145.795,
+      -1186.101,
+      812.641
+     ],
+     [
+      147.392,
+      -1179.182,
+      813.844
      ]
     ]
    }
@@ -498,7 +1192,45 @@
      "w23",
      "w24",
      "w25",
-     "w26"
+     "w26",
+     "w27",
+     "w28",
+     "w29",
+     "w30",
+     "w31",
+     "w32",
+     "w33",
+     "w34",
+     "w35",
+     "w36",
+     "w37",
+     "w38",
+     "w39",
+     "w40",
+     "w41",
+     "w42",
+     "w43",
+     "w44",
+     "w45",
+     "w46",
+     "w47",
+     "w48",
+     "w49",
+     "w50",
+     "w51",
+     "w52",
+     "w53",
+     "w54",
+     "w55",
+     "w56",
+     "w57",
+     "w58",
+     "w59",
+     "w60",
+     "w61",
+     "w62",
+     "w63",
+     "w64"
     ],
     "fixed": true
    }
@@ -512,35 +1244,13 @@
    "params": {
     "path_sketch": "Route rear-gear",
     "path": [
-     "w1"
-    ],
-    "diameter": 5.87,
-    "name": "Bundle rear-gear BOOST-FW+",
-    "body_name": "rear-gear BOOST-FW+ OD5.9 (R01)"
-   }
-  },
-  {
-   "command": "solid.pipe",
-   "params": {
-    "path_sketch": "Route rear-gear",
-    "path": [
-     "w2"
-    ],
-    "diameter": 4.34,
-    "name": "Bundle rear-gear BOOST-GCU",
-    "body_name": "rear-gear BOOST-GCU OD4.3 (R02)"
-   }
-  },
-  {
-   "command": "solid.pipe",
-   "params": {
-    "path_sketch": "Route rear-gear",
-    "path": [
+     "w1",
+     "w2",
      "w3"
     ],
-    "diameter": 7.23,
-    "name": "Bundle rear-gear EB-FB",
-    "body_name": "rear-gear EB-FB OD7.2 (R01 R04)"
+    "diameter": 8.91,
+    "name": "Bundle rear-gear R01 R04 R13",
+    "body_name": "rear-gear R01 R04 R13 OD8.9"
    }
   },
   {
@@ -548,59 +1258,15 @@
    "params": {
     "path_sketch": "Route rear-gear",
     "path": [
-     "w4"
-    ],
-    "diameter": 7.23,
-    "name": "Bundle rear-gear EB-FW-",
-    "body_name": "rear-gear EB-FW- OD7.2 (R01 R04)"
-   }
-  },
-  {
-   "command": "solid.pipe",
-   "params": {
-    "path_sketch": "Route rear-gear",
-    "path": [
-     "w5"
-    ],
-    "diameter": 7.23,
-    "name": "Bundle rear-gear FW+-FW-",
-    "body_name": "rear-gear FW+-FW- OD7.2 (R01 R04)"
-   }
-  },
-  {
-   "command": "solid.pipe",
-   "params": {
-    "path_sketch": "Route rear-gear",
-    "path": [
-     "w6"
-    ],
-    "diameter": 5.02,
-    "name": "Bundle rear-gear FW+-GCU",
-    "body_name": "rear-gear FW+-GCU OD5.0 (R04)"
-   }
-  },
-  {
-   "command": "solid.pipe",
-   "params": {
-    "path_sketch": "Route rear-gear",
-    "path": [
-     "w7"
-    ],
-    "diameter": 9.06,
-    "name": "Bundle rear-gear FWX-GCU",
-    "body_name": "rear-gear FWX-GCU OD9.1 (R07 R08 R10)"
-   }
-  },
-  {
-   "command": "solid.pipe",
-   "params": {
-    "path_sketch": "Route rear-gear",
-    "path": [
+     "w4",
+     "w5",
+     "w6",
+     "w7",
      "w8"
     ],
-    "diameter": 5.64,
-    "name": "Bundle rear-gear GA-GCU",
-    "body_name": "rear-gear GA-GCU OD5.6 (R03)"
+    "diameter": 12.21,
+    "name": "Bundle rear-gear R01 R04 R07 R08 R10 R13",
+    "body_name": "rear-gear R01 R04 R07 R08 R10 R13 OD12.2"
    }
   },
   {
@@ -608,11 +1274,157 @@
    "params": {
     "path_sketch": "Route rear-gear",
     "path": [
-     "w9"
+     "w9",
+     "w10",
+     "w11",
+     "w12",
+     "w13",
+     "w14",
+     "w15"
+    ],
+    "diameter": 4.0,
+    "name": "Bundle rear-gear R13",
+    "body_name": "rear-gear R13 OD4.0"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w16",
+     "w17",
+     "w18",
+     "w19",
+     "w20",
+     "w21",
+     "w22",
+     "w23",
+     "w24",
+     "w25",
+     "w26",
+     "w27",
+     "w28"
+    ],
+    "diameter": 7.23,
+    "name": "Bundle rear-gear R01 R04",
+    "body_name": "rear-gear R01 R04 OD7.2"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w29",
+     "w30",
+     "w31"
+    ],
+    "diameter": 7.99,
+    "name": "Bundle rear-gear R11 R13",
+    "body_name": "rear-gear R11 R13 OD8.0"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w32",
+     "w33",
+     "w34"
+    ],
+    "diameter": 13.87,
+    "name": "Bundle rear-gear R01 R03 R04 R06 R07 R08 R10 R11",
+    "body_name": "rear-gear R01 R03 R04 R06 R07 R08 R10 R11 OD13.9"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w35"
+    ],
+    "diameter": 6.82,
+    "name": "Bundle rear-gear R01 R02",
+    "body_name": "rear-gear R01 R02 OD6.8"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w36"
+    ],
+    "diameter": 13.39,
+    "name": "Bundle rear-gear R02 R03 R04 R06 R07 R08 R10 R11",
+    "body_name": "rear-gear R02 R03 R04 R06 R07 R08 R10 R11 OD13.4"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w37",
+     "w38",
+     "w39",
+     "w40",
+     "w41"
+    ],
+    "diameter": 4.0,
+    "name": "Bundle rear-gear R13",
+    "body_name": "rear-gear R13 OD4.0 (2)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w42"
+    ],
+    "diameter": 4.0,
+    "name": "Bundle rear-gear R11",
+    "body_name": "rear-gear R11 OD4.0"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w43"
+    ],
+    "diameter": 13.07,
+    "name": "Bundle rear-gear R01 R04 R06 R07 R08 R10 R13",
+    "body_name": "rear-gear R01 R04 R06 R07 R08 R10 R13 OD13.1"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w44"
+    ],
+    "diameter": 12.05,
+    "name": "Bundle rear-gear R01 R04 R06 R07 R08 R10",
+    "body_name": "rear-gear R01 R04 R06 R07 R08 R10 OD12.1"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w45"
     ],
     "diameter": 3.7,
-    "name": "Bundle rear-gear GCU-GPOS",
-    "body_name": "rear-gear GCU-GPOS OD3.7 (R06)"
+    "name": "Bundle rear-gear R06",
+    "body_name": "rear-gear R06 OD3.7"
    }
   },
   {
@@ -620,11 +1432,11 @@
    "params": {
     "path_sketch": "Route rear-gear",
     "path": [
-     "w10"
+     "w46"
     ],
-    "diameter": 4.0,
-    "name": "Bundle rear-gear GCU-XRL",
-    "body_name": "rear-gear GCU-XRL OD4.0 (R11)"
+    "diameter": 7.23,
+    "name": "Bundle rear-gear R01 R04",
+    "body_name": "rear-gear R01 R04 OD7.2 (2)"
    }
   },
   {
@@ -632,11 +1444,11 @@
    "params": {
     "path_sketch": "Route rear-gear",
     "path": [
-     "w11"
+     "w47"
     ],
-    "diameter": 4.0,
-    "name": "Bundle rear-gear XRL-XRR",
-    "body_name": "rear-gear XRL-XRR OD4.0 (R13)"
+    "diameter": 7.74,
+    "name": "Bundle rear-gear R03 R11",
+    "body_name": "rear-gear R03 R11 OD7.7"
    }
   },
   {
@@ -644,7 +1456,19 @@
    "params": {
     "path_sketch": "Route rear-gear",
     "path": [
-     "w12"
+     "w48"
+    ],
+    "diameter": 5.64,
+    "name": "Bundle rear-gear R03",
+    "body_name": "rear-gear R03 OD5.6"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w49"
     ],
     "diameter": 5.87,
     "name": "Bundle rear-gear BST_IN breakout",
@@ -656,7 +1480,7 @@
    "params": {
     "path_sketch": "Route rear-gear",
     "path": [
-     "w13"
+     "w50"
     ],
     "diameter": 4.34,
     "name": "Bundle rear-gear BST_OUT breakout",
@@ -668,19 +1492,7 @@
    "params": {
     "path_sketch": "Route rear-gear",
     "path": [
-     "w14"
-    ],
-    "diameter": 7.23,
-    "name": "Bundle rear-gear FB-D breakout",
-    "body_name": "rear-gear FB-D breakout OD7.2"
-   }
-  },
-  {
-   "command": "solid.pipe",
-   "params": {
-    "path_sketch": "Route rear-gear",
-    "path": [
-     "w15"
+     "w51"
     ],
     "diameter": 4.39,
     "name": "Bundle rear-gear GCU_J1 breakout",
@@ -692,7 +1504,7 @@
    "params": {
     "path_sketch": "Route rear-gear",
     "path": [
-     "w16"
+     "w52"
     ],
     "diameter": 4.87,
     "name": "Bundle rear-gear GCU_J2 breakout",
@@ -704,7 +1516,7 @@
    "params": {
     "path_sketch": "Route rear-gear",
     "path": [
-     "w17"
+     "w53"
     ],
     "diameter": 3.7,
     "name": "Bundle rear-gear GCU_J3 breakout",
@@ -716,7 +1528,7 @@
    "params": {
     "path_sketch": "Route rear-gear",
     "path": [
-     "w18"
+     "w54"
     ],
     "diameter": 3.32,
     "name": "Bundle rear-gear GCU_J4 breakout",
@@ -728,7 +1540,7 @@
    "params": {
     "path_sketch": "Route rear-gear",
     "path": [
-     "w19"
+     "w55"
     ],
     "diameter": 5.64,
     "name": "Bundle rear-gear GCU_J6 breakout",
@@ -740,7 +1552,7 @@
    "params": {
     "path_sketch": "Route rear-gear",
     "path": [
-     "w20"
+     "w56"
     ],
     "diameter": 6.96,
     "name": "Bundle rear-gear GPLAD breakout",
@@ -752,7 +1564,7 @@
    "params": {
     "path_sketch": "Route rear-gear",
     "path": [
-     "w21"
+     "w57"
     ],
     "diameter": 6.96,
     "name": "Bundle rear-gear GPOS breakout",
@@ -764,7 +1576,7 @@
    "params": {
     "path_sketch": "Route rear-gear",
     "path": [
-     "w22"
+     "w58"
     ],
     "diameter": 5.7,
     "name": "Bundle rear-gear S_GCU12 breakout",
@@ -776,7 +1588,7 @@
    "params": {
     "path_sketch": "Route rear-gear",
     "path": [
-     "w23"
+     "w59"
     ],
     "diameter": 5.7,
     "name": "Bundle rear-gear S_GCUG breakout",
@@ -788,7 +1600,7 @@
    "params": {
     "path_sketch": "Route rear-gear",
     "path": [
-     "w24"
+     "w60"
     ],
     "diameter": 8.31,
     "name": "Bundle rear-gear T_GCU breakout",
@@ -800,7 +1612,7 @@
    "params": {
     "path_sketch": "Route rear-gear",
     "path": [
-     "w25"
+     "w61"
     ],
     "diameter": 3.32,
     "name": "Bundle rear-gear XEG breakout",
@@ -812,7 +1624,7 @@
    "params": {
     "path_sketch": "Route rear-gear",
     "path": [
-     "w26"
+     "w62"
     ],
     "diameter": 8.77,
     "name": "Bundle rear-gear XFW1 breakout",
@@ -820,67 +1632,526 @@
    }
   },
   {
-   "command": "solid.sphere",
+   "command": "solid.pipe",
    "params": {
-    "radius": 3.61,
-    "center": [
-     348.0,
-     -1850,
-     833.0
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w63"
     ],
-    "name": "Node rear-gear EB",
-    "body_name": "rear-gear node EB"
+    "diameter": 7.99,
+    "name": "Bundle rear-gear XRL breakout",
+    "body_name": "rear-gear XRL breakout OD8.0"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route rear-gear",
+    "path": [
+     "w64"
+    ],
+    "diameter": 4.0,
+    "name": "Bundle rear-gear XRR breakout",
+    "body_name": "rear-gear XRR breakout OD4.0"
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 34.122,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie rear-gear tie 1",
+    "body_name": "rear-gear tie 1"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "rear-gear tie 1"
+    ],
+    "matrix": [
+     [
+      -0.9661626264,
+      -0.2578832511,
+      -0.0050998143,
+      570.8146050933
+     ],
+     [
+      0.0414163961,
+      -0.1746216111,
+      0.9837641867,
+      -1396.7484763616
+     ],
+     [
+      -0.2545868446,
+      0.9502649745,
+      0.1793934693,
+      741.7906514109
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 28.167,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie rear-gear tie 2",
+    "body_name": "rear-gear tie 2"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "rear-gear tie 2"
+    ],
+    "matrix": [
+     [
+      -0.8354282215,
+      0.0617704054,
+      -0.5461172985,
+      625.981085048
+     ],
+     [
+      0.0517017467,
+      0.9980903852,
+      0.0338010707,
+      -1163.0231945826
+     ],
+     [
+      0.5471623307,
+      3.1501e-06,
+      -0.8370265132,
+      872.980161802
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 24.503,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie rear-gear tie 3",
+    "body_name": "rear-gear tie 3"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "rear-gear tie 3"
+    ],
+    "matrix": [
+     [
+      0.7064018427,
+      0.7077911742,
+      0.0053000374,
+      179.7077611678
+     ],
+     [
+      -0.1308776048,
+      0.123254571,
+      0.9837069499,
+      -1396.5138111621
+     ],
+     [
+      0.6956058433,
+      -0.6955860583,
+      0.1797012696,
+      755.0378988801
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 24.503,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie rear-gear tie 4",
+    "body_name": "rear-gear tie 4"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "rear-gear tie 4"
+    ],
+    "matrix": [
+     [
+      0.7064018427,
+      0.7077911742,
+      0.0053000374,
+      180.486574611
+     ],
+     [
+      -0.1308776048,
+      0.123254571,
+      0.9837069499,
+      -1251.9630971982
+     ],
+     [
+      0.6956058433,
+      -0.6955860583,
+      0.1797012696,
+      781.4440829803
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 17.95,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie rear-gear tie 5",
+    "body_name": "rear-gear tie 5"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "rear-gear tie 5"
+    ],
+    "matrix": [
+     [
+      -0.3628347006,
+      -0.7552847141,
+      0.54579848,
+      143.4100337421
+     ],
+     [
+      -0.8908235845,
+      0.4530223592,
+      0.0346999034,
+      -1166.3748179582
+     ],
+     [
+      -0.2734672216,
+      -0.4736198293,
+      -0.8371976684,
+      832.4331536476
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 21.939,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie rear-gear tie 6",
+    "body_name": "rear-gear tie 6"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "rear-gear tie 6"
+    ],
+    "matrix": [
+     [
+      0.8221979522,
+      0.1566878272,
+      -0.5472106105,
+      712.0045643292
+     ],
+     [
+      0.2086943316,
+      -0.9774000931,
+      0.0337006535,
+      -1166.2601839628
+     ],
+     [
+      -0.5295632195,
+      -0.1419083608,
+      -0.8363162163,
+      963.1833626187
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 27.716,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie rear-gear tie 7",
+    "body_name": "rear-gear tie 7"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "rear-gear tie 7"
+    ],
+    "matrix": [
+     [
+      -0.9228952034,
+      0.3205763382,
+      -0.2132961671,
+      657.3068529034
+     ],
+     [
+      -0.2964667504,
+      -0.2381138369,
+      0.92488338,
+      -1436.7075037556
+     ],
+     [
+      0.2457069584,
+      0.9168056567,
+      0.3147943432,
+      1013.5240946078
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 17.744,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie rear-gear tie 8",
+    "body_name": "rear-gear tie 8"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "rear-gear tie 8"
+    ],
+    "matrix": [
+     [
+      -0.8349755086,
+      0.062626988,
+      -0.5467117708,
+      683.2404213576
+     ],
+     [
+      0.0523984637,
+      0.9980370035,
+      0.0343007385,
+      -1166.6294131792
+     ],
+     [
+      0.5477867295,
+      -6.5803e-06,
+      -0.8366180126,
+      941.6691372649
+     ]
+    ],
+    "tolerance": 1e-06
    }
   },
   {
    "command": "solid.sphere",
    "params": {
-    "radius": 3.61,
+    "radius": 2.4,
     "center": [
-     388.4,
-     -1480.5,
-     807.4
+     147.4,
+     -1179.2,
+     813.8
     ],
-    "name": "Node rear-gear FW+",
-    "body_name": "rear-gear node FW+"
+    "name": "Joint rear-gear 118",
+    "body_name": "rear-gear breakout boot 118"
    }
   },
   {
    "command": "solid.sphere",
    "params": {
-    "radius": 3.61,
+    "radius": 4.01,
     "center": [
-     388.4,
-     -1540.5,
-     807.4
+     181.9,
+     -1870.0,
+     844.3
     ],
-    "name": "Node rear-gear FW-",
-    "body_name": "rear-gear node FW-"
+    "name": "Joint rear-gear 119",
+    "body_name": "rear-gear breakout boot 119"
    }
   },
   {
    "command": "solid.sphere",
    "params": {
-    "radius": 4.53,
+    "radius": 4.85,
     "center": [
-     381,
-     -1480,
-     820
+     373.9,
+     -1450.0,
+     777.1
     ],
-    "name": "Node rear-gear FWX",
-    "body_name": "rear-gear node FWX"
+    "name": "Joint rear-gear 120",
+    "body_name": "rear-gear breakout boot 120"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 6.5,
+    "center": [
+     544.5,
+     -1376.0,
+     738.5
+    ],
+    "name": "Joint rear-gear 121",
+    "body_name": "rear-gear breakout boot 121"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 6.93,
+    "center": [
+     619.6,
+     -1162.6,
+     901.1
+    ],
+    "name": "Joint rear-gear 122",
+    "body_name": "rear-gear breakout boot 122"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 6.93,
+    "center": [
+     641.4,
+     -1164.0,
+     934.5
+    ],
+    "name": "Joint rear-gear 123",
+    "body_name": "rear-gear breakout boot 123"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 7.34,
+    "center": [
+     643.2,
+     -1461.1,
+     1012.1
+    ],
+    "name": "Joint rear-gear 124",
+    "body_name": "rear-gear breakout boot 124"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 7.34,
+    "center": [
+     649.1,
+     -1122.6,
+     1000.6
+    ],
+    "name": "Joint rear-gear 125",
+    "body_name": "rear-gear breakout boot 125"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 4.27,
+    "center": [
+     668.4,
+     -1146.3,
+     980.4
+    ],
+    "name": "Joint rear-gear 126",
+    "body_name": "rear-gear breakout boot 126"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 4.39,
+    "center": [
+     689.4,
+     -1163.7,
+     977.3
+    ],
+    "name": "Joint rear-gear 127",
+    "body_name": "rear-gear breakout boot 127"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 4.39,
+    "center": [
+     716.3,
+     -1162.1,
+     939.3
+    ],
+    "name": "Joint rear-gear 128",
+    "body_name": "rear-gear breakout boot 128"
    }
   },
   {
    "command": "solid.box",
    "params": {
-    "length": 22.0,
-    "width": 14,
-    "height": 11.0,
+    "length": 14,
+    "width": 11.0,
+    "height": 22.0,
     "center": [
-     640,
-     -1468.5,
-     1000.0
+     631.5,
+     -1460.0,
+     1000
     ],
     "name": "Connector rear-gear BST_IN",
     "body_name": "rear-gear BST_IN Boost module input (2 pins)"
@@ -890,12 +2161,12 @@
    "command": "solid.box",
    "params": {
     "length": 14,
-    "width": 22.0,
-    "height": 11.0,
+    "width": 11.0,
+    "height": 22.0,
     "center": [
      648.5,
-     -1460,
-     1000.0
+     -1460.0,
+     1000
     ],
     "name": "Connector rear-gear BST_OUT",
     "body_name": "rear-gear BST_OUT Boost module output (2 pins)"
@@ -1024,12 +2295,12 @@
   {
    "command": "solid.box",
    "params": {
-    "length": 22,
-    "width": 22.0,
+    "length": 22.0,
+    "width": 22,
     "height": 16.0,
     "center": [
-     527.5,
-     -1200,
+     540,
+     -1212.5,
      900.0
     ],
     "name": "Connector rear-gear GPLAD",
@@ -1039,12 +2310,12 @@
   {
    "command": "solid.box",
    "params": {
-    "length": 22,
-    "width": 22.0,
+    "length": 22.0,
+    "width": 22,
     "height": 16.0,
     "center": [
-     552.5,
-     -1200,
+     540,
+     -1187.5,
      900.0
     ],
     "name": "Connector rear-gear GPOS",
@@ -1099,13 +2370,13 @@
   {
    "command": "solid.box",
    "params": {
-    "length": 22.0,
-    "width": 14,
-    "height": 11.0,
+    "length": 11.0,
+    "width": 22.0,
+    "height": 14,
     "center": [
-     381,
-     -1496.5,
-     820.0
+     504.3,
+     -1387.8,
+     731.2
     ],
     "name": "Connector rear-gear XEG",
     "body_name": "rear-gear XEG Deutsch DTM (2 pins)"
@@ -1114,13 +2385,13 @@
   {
    "command": "solid.box",
    "params": {
-    "length": 22.0,
-    "width": 30,
-    "height": 16.0,
+    "length": 16.0,
+    "width": 22.0,
+    "height": 30,
     "center": [
-     381,
-     -1463.5,
-     820.0
+     501.8,
+     -1361.8,
+     731.2
     ],
     "name": "Connector rear-gear XFW1",
     "body_name": "rear-gear XFW1 Deutsch DTM (12 pins)"
@@ -1129,13 +2400,13 @@
   {
    "command": "solid.box",
    "params": {
-    "length": 22,
-    "width": 22.0,
-    "height": 16.0,
+    "length": 16.0,
+    "width": 22,
+    "height": 22.0,
     "center": [
-     588.0,
-     -1000,
-     800.0
+     736.2,
+     -1160.4,
+     934.8
     ],
     "name": "Connector rear-gear XRL",
     "body_name": "rear-gear XRL Deutsch DTM (8 pins)"
@@ -1144,13 +2415,13 @@
   {
    "command": "solid.box",
    "params": {
-    "length": 22.0,
-    "width": 22,
-    "height": 16.0,
+    "length": 22,
+    "width": 16.0,
+    "height": 22.0,
     "center": [
-     175,
-     -1000.0,
-     800.0
+     145.8,
+     -1194.1,
+     812.6
     ],
     "name": "Connector rear-gear XRR",
     "body_name": "rear-gear XRR Deutsch DTM (8 pins)"
@@ -1190,6 +2461,31 @@
      "rear-gear XRR Deutsch DTM (8 pins)"
     ],
     "color": "#2b2b2b"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "rear-gear tie 1",
+     "rear-gear tie 2",
+     "rear-gear tie 3",
+     "rear-gear tie 4",
+     "rear-gear tie 5",
+     "rear-gear tie 6",
+     "rear-gear tie 7",
+     "rear-gear tie 8"
+    ],
+    "color": "#1a1a1a"
+   }
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "items": [
+     "Route rear-gear"
+    ],
+    "visible": false
    }
   }
  ]

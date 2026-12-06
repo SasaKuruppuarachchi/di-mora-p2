@@ -1,9 +1,9 @@
 Id	Description	Qty	Unit	Designators	MPN
-1	Cable, 2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES), 4 x 22 AWG	1.2	m	K1, K2	
+1	Cable, 2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES), 4 x 22 AWG	1	m	K1, K2	
 2	Cable, 3-core screened, 3 x 22 AWG shielded	0.2	m	K3	
-3	Cable, 3-core, 3 x 22 AWG	1.25	m	K4	
-4	Cable, 4-core screened, 4 x 24 AWG shielded	0.3	m	K6	
-5	Cable, 5-core screened, 5 x 24 AWG shielded	0.55	m	K5	
+3	Cable, 3-core, 3 x 22 AWG	0.75	m	K4	
+4	Cable, 4-core screened, 4 x 24 AWG shielded	0.25	m	K6	
+5	Cable, 5-core screened, 5 x 24 AWG shielded	0.45	m	K5	
 6	Connector, AMG8833 Grid-EYE pod, DTM06-6S (pin 6 empty), 5 pins	1		TT_FL	
 7	Connector, Brake-disc IR sensor (TMP007 / MLX90614), DTM06-4S, 4 pins	1		IR_FL	
 8	Connector, Damper position pot, DTM06-3S, 3 pins	1		DMP_FL	

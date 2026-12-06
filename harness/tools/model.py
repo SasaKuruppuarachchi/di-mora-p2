@@ -12,7 +12,15 @@ def _p(x):
     """WireViz turns numeric strings in connection lists into ints, so do the same for pin IDs."""
     return int(x) if isinstance(x, str) and x.isdigit() else x
 
+import json
+import os
+
 from geometry import LOC
+
+# cable paths routed along the frame tubes in 3D (tools/route3d.py); used for the cut length when
+# the cable's ends match, else the Manhattan estimate below
+_R3 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "geometry", "routes3d.json")
+ROUTES3D = json.load(open(_R3))["cables"] if os.path.exists(_R3) else {}
 
 SLACK = 1.10        # +10 % for bends, clips and service loops along the route
 END_ALLOW = 0.10    # m, 50 mm breakout/termination allowance at each end
@@ -28,16 +36,26 @@ def route_m(route):
     return sum(manhattan(p, q) for p, q in zip(pts, pts[1:]))
 
 
-def length_m(route, fixed=None):
+def routed3d_m(key, route):
+    """3D path length (m) of cable `key` ('harness/designator') routed along the tubes, or None."""
+    r = ROUTES3D.get(key)
+    if r and r["from"] == route[0] and r["to"] == route[-1]:
+        return r["length_mm"] / 1000.0
+    return None
+
+
+def length_m(route, fixed=None, key=None):
     """Harness cut length (m) for a route through location keys.
 
-    L = ceil_50mm( 1.10 * sum(|dx|+|dy|+|dz|) over route segments + 0.10 m ).
-    Manhattan distance because the harness follows the orthogonal-ish frame tubes, not a
-    straight line. `fixed` overrides the estimate (short PCB jumpers, coiled cable).
+    L = ceil_50mm( 1.10 * path + 0.10 m ), path = the cable's 3D path along the frame tubes
+    (harness/geometry/routes3d.json) where it has one, else sum(|dx|+|dy|+|dz|) over the route
+    segments (Manhattan, because the harness follows the orthogonal-ish frame tubes).
+    `fixed` overrides the estimate (short PCB jumpers, coiled cable).
     """
     if fixed is not None:
         return fixed
-    raw = SLACK * route_m(route) + END_ALLOW
+    l3 = routed3d_m(key, route) if key else None
+    raw = SLACK * (l3 if l3 is not None else route_m(route)) + END_ALLOW
     return math.ceil(raw / STEP - 1e-9) * STEP
 
 
@@ -75,9 +93,12 @@ class Harness:
 
     def cable(self, des, gauge, colors, route, type=None, labels=None, shield=False, notes=None, fixed=None,
               current=None, circuit=None, twisted=False):
+        key = "%s/%s" % (self.name, des)
+        l3 = routed3d_m(key, route) if fixed is None else None
         c = {"gauge": "%s AWG" % gauge if isinstance(gauge, int) else gauge, "show_equiv": True,
-             "length": round(length_m(route, fixed), 2), "colors": list(colors), "_route": route,
-             "_route_m": round(route_m(route), 3) if fixed is None else None, "_fixed": fixed is not None}
+             "length": round(length_m(route, fixed, key), 2), "colors": list(colors), "_route": route,
+             "_route_m": round(route_m(route), 3) if fixed is None else None, "_fixed": fixed is not None,
+             "_route3d_m": round(l3, 3) if l3 is not None else None}
         t = type or ("twisted pair" if twisted else ("single wire" if len(colors) == 1 else "%d wires" % len(colors)))
         c["type"] = t
         if labels:

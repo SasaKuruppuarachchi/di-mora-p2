@@ -32,15 +32,35 @@
    "params": {
     "points": [
      [
-      490,
-      -1781,
-      853.0
+      185.385,
+      -1417.259,
+      757.139
      ],
      [
-      312.0,
-      -1850,
-      797.0
+      151.562,
+      -1406.666,
+      806.891
      ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     151.562,
+     -1406.666,
+     806.891
+    ],
+    "through": [
+     146.941,
+     -1403.461,
+     814.11
+    ],
+    "end": [
+     143.67,
+     -1397.398,
+     820.135
     ]
    }
   },
@@ -49,15 +69,35 @@
    "params": {
     "points": [
      [
-      490,
-      -1781,
-      853.0
+      143.67,
+      -1397.398,
+      820.135
      ],
      [
-      249,
-      -1848,
-      794.0
+      113.182,
+      -1306.534,
+      884.547
      ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     113.182,
+     -1306.534,
+     884.547
+    ],
+    "through": [
+     115.061,
+     -1292.894,
+     898.002
+    ],
+    "end": [
+     128.934,
+     -1288.113,
+     910.465
     ]
    }
   },
@@ -66,298 +106,9 @@
    "params": {
     "points": [
      [
-      381,
-      -1500,
-      1300
-     ],
-     [
-      373.6,
-      -1480.5,
-      792.6
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      330,
-      -1900,
-      711
-     ],
-     [
-      312.0,
-      -1850,
-      797.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      312.0,
-      -1850,
-      797.0
-     ],
-     [
-      249,
-      -1848,
-      794.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      312.0,
-      -1850,
-      797.0
-     ],
-     [
-      373.6,
-      -1540.5,
-      792.6
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      312.0,
-      -1850,
-      797.0
-     ],
-     [
-      200,
-      -1950,
-      740
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      312.0,
-      -1850,
-      797.0
-     ],
-     [
-      50,
-      -1560,
-      950
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      312.0,
-      -1850,
-      797.0
-     ],
-     [
-      42.0,
-      -1540,
-      882.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      312.0,
-      -1850,
-      797.0
-     ],
-     [
-      417,
-      -1799,
-      767.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      312.0,
-      -1850,
-      797.0
-     ],
-     [
-      157.0,
-      -2245,
-      797.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      312.0,
-      -1850,
-      797.0
-     ],
-     [
-      90,
-      -1600,
-      900
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      382,
-      -1440,
-      900
-     ],
-     [
-      373.6,
-      -1480.5,
-      792.6
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      -40,
-      -1450,
-      950
-     ],
-     [
-      373.6,
-      -1480.5,
-      792.6
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      249,
-      -1848,
-      794.0
-     ],
-     [
-      200,
-      -1950,
-      740
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      249,
-      -1848,
-      794.0
-     ],
-     [
-      200,
-      -1795,
-      800
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      249,
-      -1848,
-      794.0
-     ],
-     [
-      417,
-      -1799,
-      767.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      381,
-      -1480,
-      950
-     ],
-     [
-      373.6,
-      -1480.5,
-      792.6
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      373.6,
-      -1480.5,
-      792.6
-     ],
-     [
-      373.6,
-      -1540.5,
-      792.6
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      373.6,
-      -1480.5,
-      792.6
+      128.934,
+      -1288.113,
+      910.465
      ],
      [
       300,
@@ -372,14 +123,14 @@
    "params": {
     "points": [
      [
-      373.6,
-      -1480.5,
-      792.6
+      185.385,
+      -1417.259,
+      757.139
      ],
      [
-      486,
-      -1395,
-      846
+      388.067,
+      -1450.0,
+      762.933
      ]
     ]
    }
@@ -389,47 +140,13 @@
    "params": {
     "points": [
      [
-      373.6,
-      -1540.5,
-      792.6
+      185.385,
+      -1417.259,
+      757.139
      ],
      [
-      42.0,
-      -1540,
-      882.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      50,
-      -1560,
-      950
-     ],
-     [
-      200,
-      -1795,
-      800
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      50,
-      -1560,
-      950
-     ],
-     [
-      90,
-      -1600,
+      382,
+      -1440,
       900
      ]
     ]
@@ -440,14 +157,14 @@
    "params": {
     "points": [
      [
-      261,
-      -2168,
-      816.0
+      185.385,
+      -1417.259,
+      757.139
      ],
      [
-      157.0,
-      -2245,
-      797.0
+      381,
+      -1480,
+      950
      ]
     ]
    }
@@ -457,9 +174,228 @@
    "params": {
     "points": [
      [
-      42.0,
-      -1540,
-      882.0
+      72.87,
+      -1531.34,
+      1073.744
+     ],
+     [
+      100.878,
+      -1531.104,
+      1215.739
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     100.878,
+     -1531.104,
+     1215.739
+    ],
+    "through": [
+     102.969,
+     -1531.316,
+     1220.882
+    ],
+    "end": [
+     106.818,
+     -1531.94,
+     1224.842
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      106.818,
+      -1531.94,
+      1224.842
+     ],
+     [
+      118.23,
+      -1533.95,
+      1232.735
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     118.23,
+     -1533.95,
+     1232.735
+    ],
+    "through": [
+     119.353,
+     -1534.173,
+     1233.595
+    ],
+    "end": [
+     120.38,
+     -1534.428,
+     1234.558
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      120.38,
+      -1534.428,
+      1234.558
+     ],
+     [
+      126.576,
+      -1536.147,
+      1240.971
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     126.576,
+     -1536.147,
+     1240.971
+    ],
+    "through": [
+     130.252,
+     -1540.026,
+     1244.269
+    ],
+    "end": [
+     130.544,
+     -1546.25,
+     1243.483
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      130.544,
+      -1546.25,
+      1243.483
+     ],
+     [
+      129.26,
+      -1550.248,
+      1241.382
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     129.26,
+     -1550.248,
+     1241.382
+    ],
+    "through": [
+     131.13,
+     -1556.688,
+     1238.537
+    ],
+    "end": [
+     138.175,
+     -1558.543,
+     1238.606
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      138.175,
+      -1558.543,
+      1238.606
+     ],
+     [
+      381,
+      -1500,
+      1300
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      72.87,
+      -1531.34,
+      1073.744
+     ],
+     [
+      57.317,
+      -1527.761,
+      999.854
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     57.317,
+     -1527.761,
+     999.854
+    ],
+    "through": [
+     56.986,
+     -1527.696,
+     997.652
+    ],
+    "end": [
+     56.913,
+     -1527.715,
+     995.427
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      56.913,
+      -1527.715,
+      995.427
+     ],
+     [
+      58.016,
+      -1528.882,
+      951.989
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      72.87,
+      -1531.34,
+      1073.744
      ],
      [
       50,
@@ -474,9 +410,185 @@
    "params": {
     "points": [
      [
-      42.0,
-      -1540,
-      882.0
+      388.067,
+      -1580.0,
+      762.933
+     ],
+     [
+      388.067,
+      -1450.0,
+      762.933
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      388.067,
+      -1580.0,
+      762.933
+     ],
+     [
+      321.75,
+      -1538.002,
+      738.302
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      388.067,
+      -1580.0,
+      762.933
+     ],
+     [
+      440.95,
+      -1537.557,
+      737.857
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      388.067,
+      -1450.0,
+      762.933
+     ],
+     [
+      521.474,
+      -1450.541,
+      741.731
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     521.474,
+     -1450.541,
+     741.731
+    ],
+    "through": [
+     544.774,
+     -1443.599,
+     750.556
+    ],
+    "end": [
+     543.805,
+     -1431.005,
+     773.126
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      543.805,
+      -1431.005,
+      773.126
+     ],
+     [
+      486,
+      -1395,
+      846
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      58.016,
+      -1528.882,
+      951.989
+     ],
+     [
+      57.769,
+      -1526.187,
+      960.782
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     57.769,
+     -1526.187,
+     960.782
+    ],
+    "through": [
+     55.665,
+     -1522.954,
+     966.169
+    ],
+    "end": [
+     50.844,
+     -1518.641,
+     967.601
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      50.844,
+      -1518.641,
+      967.601
+     ],
+     [
+      -40,
+      -1450,
+      950
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      58.016,
+      -1528.882,
+      951.989
+     ],
+     [
+      50,
+      -1560,
+      950
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      58.016,
+      -1528.882,
+      951.989
      ],
      [
       90,
@@ -491,13 +603,487 @@
    "params": {
     "points": [
      [
+      282.01,
+      -1538.002,
+      738.302
+     ],
+     [
+      131.88,
+      -1537.959,
+      858.896
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      282.01,
+      -1538.002,
+      738.302
+     ],
+     [
+      321.75,
+      -1538.002,
+      738.302
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      282.01,
+      -1538.002,
+      738.302
+     ],
+     [
+      417,
+      -1799,
+      767.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      321.75,
+      -1538.002,
+      738.302
+     ],
+     [
+      440.95,
+      -1537.557,
+      737.857
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      440.95,
+      -1537.557,
+      737.857
+     ],
+     [
+      461.615,
+      -1537.557,
+      737.857
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     461.615,
+     -1537.557,
+     737.857
+    ],
+    "through": [
+     475.334,
+     -1542.569,
+     740.228
+    ],
+    "end": [
+     481.349,
+     -1554.791,
+     746.008
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      481.349,
+      -1554.791,
+      746.008
+     ],
+     [
+      490,
+      -1781,
+      853.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      131.88,
+      -1537.959,
+      858.896
+     ],
+     [
+      124.128,
+      -1537.426,
+      876.563
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     124.128,
+     -1537.426,
+     876.563
+    ],
+    "through": [
+     118.426,
+     -1541.333,
+     890.656
+    ],
+    "end": [
+     115.188,
+     -1552.686,
+     901.001
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      115.188,
+      -1552.686,
+      901.001
+     ],
+     [
+      109.033,
+      -1607.042,
+      929.056
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     109.033,
+     -1607.042,
+     929.056
+    ],
+    "through": [
+     108.319,
+     -1627.779,
+     934.337
+    ],
+    "end": [
+     110.499,
+     -1648.636,
+     930.022
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      110.499,
+      -1648.636,
+      930.022
+     ],
+     [
+      137.943,
+      -1799.521,
+      860.064
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      131.88,
+      -1537.959,
+      858.896
+     ],
+     [
+      90,
+      -1600,
+      900
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      137.943,
+      -1799.521,
+      860.064
+     ],
+     [
+      144.644,
+      -1833.906,
+      844.365
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      137.943,
+      -1799.521,
+      860.064
+     ],
+     [
+      200,
+      -1795,
+      800
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      144.644,
+      -1833.906,
+      844.365
+     ],
+     [
+      152.304,
+      -1868.344,
+      829.156
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      144.644,
+      -1833.906,
+      844.365
+     ],
+     [
+      417,
+      -1799,
+      767.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      152.304,
+      -1868.344,
+      829.156
+     ],
+     [
+      168.792,
+      -1971.309,
+      780.199
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      152.304,
+      -1868.344,
+      829.156
+     ],
+     [
+      241.929,
+      -1845.286,
+      794.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      168.792,
+      -1971.309,
+      780.199
+     ],
+     [
+      181.155,
+      -2040.031,
+      748.269
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      168.792,
+      -1971.309,
+      780.199
+     ],
+     [
+      200,
+      -1950,
+      740
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      181.155,
+      -2040.031,
+      748.269
+     ],
+     [
+      180.723,
+      -2086.448,
+      754.404
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     180.723,
+     -2086.448,
+     754.404
+    ],
+    "through": [
+     180.057,
+     -2097.795,
+     757.746
+    ],
+    "end": [
+     178.345,
+     -2107.473,
+     764.361
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      178.345,
+      -2107.473,
+      764.361
+     ],
+     [
+      177.005,
+      -2112.684,
+      769.3
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc3d",
+   "params": {
+    "start": [
+     177.005,
+     -2112.684,
+     769.3
+    ],
+    "through": [
+     179.11,
+     -2123.771,
+     779.574
+    ],
+    "end": [
+     189.887,
+     -2131.913,
+     786.677
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      189.887,
+      -2131.913,
+      786.677
+     ],
+     [
+      282.75,
+      -2168.0,
+      816.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      181.155,
+      -2040.031,
+      748.269
+     ],
+     [
+      330,
+      -1900,
+      711
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
       232.5,
       -1867.0,
       794.0
      ],
      [
-      249,
-      -1848,
+      241.929,
+      -1845.286,
       794.0
      ]
     ]
@@ -513,8 +1099,8 @@
       794.0
      ],
      [
-      249,
-      -1848,
+      241.929,
+      -1845.286,
       794.0
      ]
     ]
@@ -530,8 +1116,8 @@
       794.0
      ],
      [
-      249,
-      -1848,
+      241.929,
+      -1845.286,
       794.0
      ]
     ]
@@ -547,8 +1133,8 @@
       794.0
      ],
      [
-      249,
-      -1848,
+      241.929,
+      -1845.286,
       794.0
      ]
     ]
@@ -564,8 +1150,8 @@
       794.0
      ],
      [
-      249,
-      -1848,
+      241.929,
+      -1845.286,
       794.0
      ]
     ]
@@ -581,8 +1167,8 @@
       794.0
      ],
      [
-      249,
-      -1848,
+      241.929,
+      -1845.286,
       794.0
      ]
     ]
@@ -598,8 +1184,8 @@
       794.0
      ],
      [
-      249,
-      -1848,
+      241.929,
+      -1845.286,
       794.0
      ]
     ]
@@ -615,8 +1201,8 @@
       816.0
      ],
      [
-      261,
-      -2168,
+      282.75,
+      -2168.0,
       816.0
      ]
     ]
@@ -632,8 +1218,8 @@
       816.0
      ],
      [
-      261,
-      -2168,
+      282.75,
+      -2168.0,
       816.0
      ]
     ]
@@ -649,8 +1235,8 @@
       816.0
      ],
      [
-      261,
-      -2168,
+      282.75,
+      -2168.0,
       816.0
      ]
     ]
@@ -666,8 +1252,8 @@
       816.0
      ],
      [
-      261,
-      -2168,
+      282.75,
+      -2168.0,
       816.0
      ]
     ]
@@ -750,7 +1336,39 @@
      "w37",
      "w38",
      "w39",
-     "w40"
+     "w40",
+     "w41",
+     "w42",
+     "w43",
+     "w44",
+     "w45",
+     "w46",
+     "w47",
+     "w48",
+     "w49",
+     "w50",
+     "w51",
+     "w52",
+     "w53",
+     "w54",
+     "w55",
+     "w56",
+     "w57",
+     "w58",
+     "w59",
+     "w60",
+     "w61",
+     "w62",
+     "w63",
+     "w64",
+     "w65",
+     "w66",
+     "w67",
+     "w68",
+     "w69",
+     "w70",
+     "w71",
+     "w72"
     ],
     "fixed": true
    }
@@ -764,59 +1382,15 @@
    "params": {
     "path_sketch": "Route main",
     "path": [
-     "w1"
-    ],
-    "diameter": 11.72,
-    "name": "Bundle main BAT-EB",
-    "body_name": "main BAT-EB OD11.7 (W01 W04)"
-   }
-  },
-  {
-   "command": "solid.pipe",
-   "params": {
-    "path_sketch": "Route main",
-    "path": [
-     "w2"
-    ],
-    "diameter": 4.8,
-    "name": "Bundle main BAT-FB",
-    "body_name": "main BAT-FB OD4.8 (W07)"
-   }
-  },
-  {
-   "command": "solid.pipe",
-   "params": {
-    "path_sketch": "Route main",
-    "path": [
-     "w3"
-    ],
-    "diameter": 3.58,
-    "name": "Bundle main BL-FW+",
-    "body_name": "main BL-FW+ OD3.6 (W18)"
-   }
-  },
-  {
-   "command": "solid.pipe",
-   "params": {
-    "path_sketch": "Route main",
-    "path": [
-     "w4"
-    ],
-    "diameter": 3.5,
-    "name": "Bundle main CHGND-EB",
-    "body_name": "main CHGND-EB OD3.5 (W08)"
-   }
-  },
-  {
-   "command": "solid.pipe",
-   "params": {
-    "path_sketch": "Route main",
-    "path": [
+     "w1",
+     "w2",
+     "w3",
+     "w4",
      "w5"
     ],
-    "diameter": 12.02,
-    "name": "Bundle main EB-FB",
-    "body_name": "main EB-FB OD12.0 (W08 W10 W11 W12 W13 W16 W17 W18 W19 W20)"
+    "diameter": 6.2,
+    "name": "Bundle main W03",
+    "body_name": "main W03 OD6.2"
    }
   },
   {
@@ -826,9 +1400,9 @@
     "path": [
      "w6"
     ],
-    "diameter": 11.33,
-    "name": "Bundle main EB-FW-",
-    "body_name": "main EB-FW- OD11.3 (W04 W15 W16 W17 W18)"
+    "diameter": 12.18,
+    "name": "Bundle main W03 W04 W16",
+    "body_name": "main W03 W04 W16 OD12.2"
    }
   },
   {
@@ -838,9 +1412,9 @@
     "path": [
      "w7"
     ],
-    "diameter": 3.0,
-    "name": "Bundle main EB-INERTIA",
-    "body_name": "main EB-INERTIA OD3.0 (W21)"
+    "diameter": 6.2,
+    "name": "Bundle main W04",
+    "body_name": "main W04 OD6.2"
    }
   },
   {
@@ -850,9 +1424,9 @@
     "path": [
      "w8"
     ],
-    "diameter": 6.2,
-    "name": "Bundle main EB-LVMS",
-    "body_name": "main EB-LVMS OD6.2 (W01)"
+    "diameter": 4.34,
+    "name": "Bundle main W16",
+    "body_name": "main W16 OD4.3"
    }
   },
   {
@@ -863,8 +1437,8 @@
      "w9"
     ],
     "diameter": 3.58,
-    "name": "Bundle main EB-MH_R",
-    "body_name": "main EB-MH_R OD3.6 (W20 W21)"
+    "name": "Bundle main W18",
+    "body_name": "main W18 OD3.6 seg 1"
    }
   },
   {
@@ -874,9 +1448,9 @@
     "path": [
      "w10"
     ],
-    "diameter": 5.88,
-    "name": "Bundle main EB-REC",
-    "body_name": "main EB-REC OD5.9 (W15)"
+    "diameter": 3.58,
+    "name": "Bundle main W18",
+    "body_name": "main W18 OD3.6 seg 2"
    }
   },
   {
@@ -886,9 +1460,9 @@
     "path": [
      "w11"
     ],
-    "diameter": 9.19,
-    "name": "Bundle main EB-RF_R",
-    "body_name": "main EB-RF_R OD9.2 (W10 W11 W12 W13)"
+    "diameter": 3.58,
+    "name": "Bundle main W18",
+    "body_name": "main W18 OD3.6 seg 3"
    }
   },
   {
@@ -898,9 +1472,9 @@
     "path": [
      "w12"
     ],
-    "diameter": 3.92,
-    "name": "Bundle main EB-STR",
-    "body_name": "main EB-STR OD3.9 (W19)"
+    "diameter": 3.58,
+    "name": "Bundle main W18",
+    "body_name": "main W18 OD3.6 seg 4"
    }
   },
   {
@@ -910,9 +1484,9 @@
     "path": [
      "w13"
     ],
-    "diameter": 6.2,
-    "name": "Bundle main ENG_GND-FW+",
-    "body_name": "main ENG_GND-FW+ OD6.2 (W04)"
+    "diameter": 3.58,
+    "name": "Bundle main W18",
+    "body_name": "main W18 OD3.6 seg 5"
    }
   },
   {
@@ -922,9 +1496,9 @@
     "path": [
      "w14"
     ],
-    "diameter": 4.34,
-    "name": "Bundle main FAN-FW+",
-    "body_name": "main FAN-FW+ OD4.3 (W17)"
+    "diameter": 3.58,
+    "name": "Bundle main W18",
+    "body_name": "main W18 OD3.6 seg 6"
    }
   },
   {
@@ -934,9 +1508,9 @@
     "path": [
      "w15"
     ],
-    "diameter": 3.0,
-    "name": "Bundle main FB-INERTIA",
-    "body_name": "main FB-INERTIA OD3.0 (W22)"
+    "diameter": 3.58,
+    "name": "Bundle main W18",
+    "body_name": "main W18 OD3.6 seg 7"
    }
   },
   {
@@ -946,9 +1520,9 @@
     "path": [
      "w16"
     ],
-    "diameter": 4.8,
-    "name": "Bundle main FB-MF1",
-    "body_name": "main FB-MF1 OD4.8 (W06)"
+    "diameter": 3.58,
+    "name": "Bundle main W18",
+    "body_name": "main W18 OD3.6 seg 8"
    }
   },
   {
@@ -958,9 +1532,9 @@
     "path": [
      "w17"
     ],
-    "diameter": 5.87,
-    "name": "Bundle main FB-REC",
-    "body_name": "main FB-REC OD5.9 (W14)"
+    "diameter": 3.58,
+    "name": "Bundle main W18",
+    "body_name": "main W18 OD3.6 seg 9"
    }
   },
   {
@@ -968,35 +1542,13 @@
    "params": {
     "path_sketch": "Route main",
     "path": [
-     "w18"
-    ],
-    "diameter": 4.34,
-    "name": "Bundle main FPUMP-FW+",
-    "body_name": "main FPUMP-FW+ OD4.3 (W16)"
-   }
-  },
-  {
-   "command": "solid.pipe",
-   "params": {
-    "path_sketch": "Route main",
-    "path": [
-     "w19"
-    ],
-    "diameter": 13.77,
-    "name": "Bundle main FW+-FW-",
-    "body_name": "main FW+-FW- OD13.8 (W03 W04 W15 W16 W17 W18)"
-   }
-  },
-  {
-   "command": "solid.pipe",
-   "params": {
-    "path_sketch": "Route main",
-    "path": [
+     "w18",
+     "w19",
      "w20"
     ],
-    "diameter": 6.2,
-    "name": "Bundle main FW+-STARTER",
-    "body_name": "main FW+-STARTER OD6.2 (W03)"
+    "diameter": 4.56,
+    "name": "Bundle main W18 W20 W21",
+    "body_name": "main W18 W20 W21 OD4.6"
    }
   },
   {
@@ -1006,9 +1558,9 @@
     "path": [
      "w21"
     ],
-    "diameter": 5.88,
-    "name": "Bundle main FW+-STATOR",
-    "body_name": "main FW+-STATOR OD5.9 (W15)"
+    "diameter": 3.58,
+    "name": "Bundle main W20 W21",
+    "body_name": "main W20 W21 OD3.6"
    }
   },
   {
@@ -1018,9 +1570,9 @@
     "path": [
      "w22"
     ],
-    "diameter": 6.2,
-    "name": "Bundle main FW--MH_R",
-    "body_name": "main FW--MH_R OD6.2 (W03)"
+    "diameter": 13.13,
+    "name": "Bundle main W03 W04 W15 W16",
+    "body_name": "main W03 W04 W15 W16 OD13.1"
    }
   },
   {
@@ -1030,9 +1582,9 @@
     "path": [
      "w23"
     ],
-    "diameter": 4.8,
-    "name": "Bundle main LVMS-MF1",
-    "body_name": "main LVMS-MF1 OD4.8 (W05)"
+    "diameter": 10.53,
+    "name": "Bundle main W03 W15 W16",
+    "body_name": "main W03 W15 W16 OD10.5"
    }
   },
   {
@@ -1043,8 +1595,8 @@
      "w24"
     ],
     "diameter": 6.2,
-    "name": "Bundle main LVMS-STR",
-    "body_name": "main LVMS-STR OD6.2 (W02)"
+    "name": "Bundle main W04",
+    "body_name": "main W04 OD6.2 (2)"
    }
   },
   {
@@ -1052,35 +1604,13 @@
    "params": {
     "path_sketch": "Route main",
     "path": [
-     "w25"
-    ],
-    "diameter": 9.19,
-    "name": "Bundle main MCB-RF_R",
-    "body_name": "main MCB-RF_R OD9.2 (W10 W11 W12 W13)"
-   }
-  },
-  {
-   "command": "solid.pipe",
-   "params": {
-    "path_sketch": "Route main",
-    "path": [
-     "w26"
-    ],
-    "diameter": 3.58,
-    "name": "Bundle main MH_R-SDB_SIDE",
-    "body_name": "main MH_R-SDB_SIDE OD3.6 (W20 W21)"
-   }
-  },
-  {
-   "command": "solid.pipe",
-   "params": {
-    "path_sketch": "Route main",
-    "path": [
+     "w25",
+     "w26",
      "w27"
     ],
-    "diameter": 6.2,
-    "name": "Bundle main MH_R-STR",
-    "body_name": "main MH_R-STR OD6.2 (W03)"
+    "diameter": 5.88,
+    "name": "Bundle main W15",
+    "body_name": "main W15 OD5.9"
    }
   },
   {
@@ -1088,7 +1618,259 @@
    "params": {
     "path_sketch": "Route main",
     "path": [
-     "w28"
+     "w28",
+     "w29",
+     "w30"
+    ],
+    "diameter": 4.34,
+    "name": "Bundle main W17",
+    "body_name": "main W17 OD4.3"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route main",
+    "path": [
+     "w31"
+    ],
+    "diameter": 13.2,
+    "name": "Bundle main W01 W02 W05",
+    "body_name": "main W01 W02 W05 OD13.2"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route main",
+    "path": [
+     "w32"
+    ],
+    "diameter": 14.05,
+    "name": "Bundle main W01 W02 W05 W17 W18 W20 W21",
+    "body_name": "main W01 W02 W05 W17 W18 W20 W21 OD14.0"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route main",
+    "path": [
+     "w33"
+    ],
+    "diameter": 13.6,
+    "name": "Bundle main W01 W03 W07 W16",
+    "body_name": "main W01 W03 W07 W16 OD13.6"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route main",
+    "path": [
+     "w34"
+    ],
+    "diameter": 14.45,
+    "name": "Bundle main W01 W03 W07 W15 W16",
+    "body_name": "main W01 W03 W07 W15 W16 OD14.5"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route main",
+    "path": [
+     "w35"
+    ],
+    "diameter": 5.88,
+    "name": "Bundle main W15",
+    "body_name": "main W15 OD5.9 (2)"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route main",
+    "path": [
+     "w36"
+    ],
+    "diameter": 10.61,
+    "name": "Bundle main W01 W07",
+    "body_name": "main W01 W07 OD10.6"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route main",
+    "path": [
+     "w37",
+     "w38",
+     "w39"
+    ],
+    "diameter": 13.2,
+    "name": "Bundle main W01 W04 W07",
+    "body_name": "main W01 W04 W07 OD13.2"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route main",
+    "path": [
+     "w40",
+     "w41",
+     "w42",
+     "w43",
+     "w44"
+    ],
+    "diameter": 11.43,
+    "name": "Bundle main W05 W07 W16 W17 W18 W19 W20 W21",
+    "body_name": "main W05 W07 W16 W17 W18 W19 W20 W21 OD11.4"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route main",
+    "path": [
+     "w45"
+    ],
+    "diameter": 14.33,
+    "name": "Bundle main W01 W03 W05 W17 W18 W19 W20 W21",
+    "body_name": "main W01 W03 W05 W17 W18 W19 W20 W21 OD14.3"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route main",
+    "path": [
+     "w46"
+    ],
+    "diameter": 11.43,
+    "name": "Bundle main W06 W07 W16 W17 W18 W19 W20 W21",
+    "body_name": "main W06 W07 W16 W17 W18 W19 W20 W21 OD11.4"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route main",
+    "path": [
+     "w47"
+    ],
+    "diameter": 9.35,
+    "name": "Bundle main W05 W06",
+    "body_name": "main W05 W06 OD9.3"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route main",
+    "path": [
+     "w48"
+    ],
+    "diameter": 12.45,
+    "name": "Bundle main W06 W07 W14 W16 W17 W18 W19 W20 W21",
+    "body_name": "main W06 W07 W14 W16 W17 W18 W19 W20 W21 OD12.4"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route main",
+    "path": [
+     "w49"
+    ],
+    "diameter": 5.87,
+    "name": "Bundle main W14",
+    "body_name": "main W14 OD5.9"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route main",
+    "path": [
+     "w50"
+    ],
+    "diameter": 10.53,
+    "name": "Bundle main W08 W10 W11 W12 W13 W21 W22",
+    "body_name": "main W08 W10 W11 W12 W13 W21 W22 OD10.5"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route main",
+    "path": [
+     "w51"
+    ],
+    "diameter": 15.62,
+    "name": "Bundle main W06 W07 W08 W10 W11 W12 W13 W14 W16 W17 W18 W19 W20 W22",
+    "body_name": "main W06 W07 W08 W10 W11 W12 W13 W14 W16 W17 W18 W19 W20 W22 OD15.6"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route main",
+    "path": [
+     "w52"
+    ],
+    "diameter": 10.22,
+    "name": "Bundle main W08 W10 W11 W12 W13",
+    "body_name": "main W08 W10 W11 W12 W13 OD10.2"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route main",
+    "path": [
+     "w53"
+    ],
+    "diameter": 3.58,
+    "name": "Bundle main W21 W22",
+    "body_name": "main W21 W22 OD3.6"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route main",
+    "path": [
+     "w54",
+     "w55",
+     "w56",
+     "w57",
+     "w58"
+    ],
+    "diameter": 9.19,
+    "name": "Bundle main W10 W11 W12 W13",
+    "body_name": "main W10 W11 W12 W13 OD9.2"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route main",
+    "path": [
+     "w59"
+    ],
+    "diameter": 3.5,
+    "name": "Bundle main W08",
+    "body_name": "main W08 OD3.5"
+   }
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route main",
+    "path": [
+     "w60"
     ],
     "diameter": 7.83,
     "name": "Bundle main FB-B breakout",
@@ -1100,7 +1882,7 @@
    "params": {
     "path_sketch": "Route main",
     "path": [
-     "w29"
+     "w61"
     ],
     "diameter": 5.87,
     "name": "Bundle main FB_ALTIN breakout",
@@ -1112,7 +1894,7 @@
    "params": {
     "path_sketch": "Route main",
     "path": [
-     "w30"
+     "w62"
     ],
     "diameter": 5.87,
     "name": "Bundle main FB_ALTOUT breakout",
@@ -1124,7 +1906,7 @@
    "params": {
     "path_sketch": "Route main",
     "path": [
-     "w31"
+     "w63"
     ],
     "diameter": 4.8,
     "name": "Bundle main FB_BPLUS breakout",
@@ -1136,7 +1918,7 @@
    "params": {
     "path_sketch": "Route main",
     "path": [
-     "w32"
+     "w64"
     ],
     "diameter": 5.02,
     "name": "Bundle main FB_ENG breakout",
@@ -1148,7 +1930,7 @@
    "params": {
     "path_sketch": "Route main",
     "path": [
-     "w33"
+     "w65"
     ],
     "diameter": 12.63,
     "name": "Bundle main FB_GND breakout",
@@ -1160,7 +1942,7 @@
    "params": {
     "path_sketch": "Route main",
     "path": [
-     "w34"
+     "w66"
     ],
     "diameter": 5.87,
     "name": "Bundle main FB_PB breakout",
@@ -1172,7 +1954,7 @@
    "params": {
     "path_sketch": "Route main",
     "path": [
-     "w35"
+     "w67"
     ],
     "diameter": 5.87,
     "name": "Bundle main PB_J1 breakout",
@@ -1184,7 +1966,7 @@
    "params": {
     "path_sketch": "Route main",
     "path": [
-     "w36"
+     "w68"
     ],
     "diameter": 5.87,
     "name": "Bundle main PB_J2 breakout",
@@ -1196,7 +1978,7 @@
    "params": {
     "path_sketch": "Route main",
     "path": [
-     "w37"
+     "w69"
     ],
     "diameter": 5.02,
     "name": "Bundle main PB_J3 breakout",
@@ -1208,7 +1990,7 @@
    "params": {
     "path_sketch": "Route main",
     "path": [
-     "w38"
+     "w70"
     ],
     "diameter": 3.58,
     "name": "Bundle main PB_J5 breakout",
@@ -1220,7 +2002,7 @@
    "params": {
     "path_sketch": "Route main",
     "path": [
-     "w39"
+     "w71"
     ],
     "diameter": 5.88,
     "name": "Bundle main REC_AC breakout",
@@ -1232,7 +2014,7 @@
    "params": {
     "path_sketch": "Route main",
     "path": [
-     "w40"
+     "w72"
     ],
     "diameter": 5.87,
     "name": "Bundle main REC_DC breakout",
@@ -1240,68 +2022,1020 @@
    }
   },
   {
-   "command": "solid.sphere",
+   "command": "solid.torus",
    "params": {
-    "radius": 6.01,
+    "major": 19.313,
+    "minor": 0.8,
     "center": [
-     312.0,
-     -1850,
-     797.0
+     0,
+     0,
+     0
     ],
-    "name": "Node main EB",
-    "body_name": "main node EB"
+    "name": "Tie main tie 1",
+    "body_name": "main tie 1"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "main tie 1"
+    ],
+    "matrix": [
+     [
+      0.9097616528,
+      0.3203715341,
+      -0.2639996502,
+      131.4876755731
+     ],
+     [
+      0.0110026172,
+      0.6171112889,
+      0.7867989575,
+      -1389.371168498
+     ],
+     [
+      0.4149851535,
+      -0.718704207,
+      0.5578992608,
+      821.5988798553
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 19.313,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie main tie 2",
+    "body_name": "main tie 2"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "main tie 2"
+    ],
+    "matrix": [
+     [
+      0.9097616528,
+      0.3203715341,
+      -0.2639996502,
+      102.3100830688
+     ],
+     [
+      0.0110026172,
+      0.6171112889,
+      0.7867989575,
+      -1302.4131011406
+     ],
+     [
+      0.4149851535,
+      -0.718704207,
+      0.5578992608,
+      883.2586482573
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 16.03,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie main tie 3",
+    "body_name": "main tie 3"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "main tie 3"
+    ],
+    "matrix": [
+     [
+      -0.850125378,
+      -0.490832862,
+      -0.1907090541,
+      87.6079526657
+     ],
+     [
+      -0.5000097383,
+      0.8660197813,
+      0.0,
+      -1524.9149492634
+     ],
+     [
+      0.1651578133,
+      0.0953563842,
+      -0.9816466048,
+      1091.2514086979
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 16.03,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie main tie 4",
+    "body_name": "main tie 4"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "main tie 4"
+    ],
+    "matrix": [
+     [
+      -0.850125378,
+      -0.490832862,
+      -0.1907090541,
+      108.7035215987
+     ],
+     [
+      -0.5000097383,
+      0.8660197813,
+      0.0,
+      -1524.9149492634
+     ],
+     [
+      0.1651578133,
+      0.0953563842,
+      -0.9816466048,
+      1199.8377247157
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 16.03,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie main tie 5",
+    "body_name": "main tie 5"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "main tie 5"
+    ],
+    "matrix": [
+     [
+      -0.850125378,
+      -0.490832862,
+      -0.1907090541,
+      73.2488851357
+     ],
+     [
+      -0.5000097383,
+      0.8660197813,
+      0.0,
+      -1524.9149492634
+     ],
+     [
+      0.1651578133,
+      0.0953563842,
+      -0.9816466048,
+      1017.3402357171
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 34.971,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie main tie 6",
+    "body_name": "main tie 6"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "main tie 6"
+    ],
+    "matrix": [
+     [
+      0.0,
+      0.0,
+      1.0,
+      262.0111505982
+     ],
+     [
+      -0.7071067812,
+      -0.7071067812,
+      0.0,
+      -1538.8116348455
+     ],
+     [
+      0.7071067812,
+      -0.7071067812,
+      0.0,
+      739.1116348455
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 33.695,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie main tie 7",
+    "body_name": "main tie 7"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "main tie 7"
+    ],
+    "matrix": [
+     [
+      0.6551002357,
+      -0.6551167396,
+      0.3763850936,
+      166.176438392
+     ],
+     [
+      -0.707115688,
+      -0.7070978742,
+      0.0,
+      -1537.9097208644
+     ],
+     [
+      0.2661410995,
+      -0.2661478044,
+      -0.9264633081,
+      774.338229198
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 33.695,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie main tie 8",
+    "body_name": "main tie 8"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "main tie 8"
+    ],
+    "matrix": [
+     [
+      0.6551002357,
+      -0.6551167396,
+      0.3763850936,
+      139.3565859323
+     ],
+     [
+      -0.707115688,
+      -0.7070978742,
+      0.0,
+      -1537.9097208644
+     ],
+     [
+      0.2661410995,
+      -0.2661478044,
+      -0.9264633081,
+      840.3546832466
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 34.971,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie main tie 9",
+    "body_name": "main tie 9"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "main tie 9"
+    ],
+    "matrix": [
+     [
+      0.0,
+      0.0,
+      1.0,
+      341.7266537023
+     ],
+     [
+      -0.7071067812,
+      -0.7071067812,
+      0.0,
+      -1538.8116348455
+     ],
+     [
+      0.7071067812,
+      -0.7071067812,
+      0.0,
+      739.1116348455
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 34.971,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie main tie 10",
+    "body_name": "main tie 10"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "main tie 10"
+    ],
+    "matrix": [
+     [
+      0.0,
+      0.0,
+      1.0,
+      420.9605837446
+     ],
+     [
+      -0.7071067812,
+      -0.7071067812,
+      0.0,
+      -1538.8116348455
+     ],
+     [
+      0.7071067812,
+      -0.7071067812,
+      0.0,
+      739.1116348455
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 36.094,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie main tie 11",
+    "body_name": "main tie 11"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "main tie 11"
+    ],
+    "matrix": [
+     [
+      0.8891832919,
+      -0.4276066576,
+      0.1628054663,
+      113.3075824627
+     ],
+     [
+      -0.0491838517,
+      -0.4430836651,
+      -0.8951300545,
+      -1645.798047697
+     ],
+     [
+      0.4549000134,
+      0.7879272886,
+      -0.4150139343,
+      933.1428454315
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 36.094,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie main tie 12",
+    "body_name": "main tie 12"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "main tie 12"
+    ],
+    "matrix": [
+     [
+      0.8891832919,
+      -0.4276066576,
+      0.1628054663,
+      125.6750811309
+     ],
+     [
+      -0.0491838517,
+      -0.4430836651,
+      -0.8951300545,
+      -1713.7965001415
+     ],
+     [
+      0.4549000134,
+      0.7879272886,
+      -0.4150139343,
+      901.6163592686
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 36.094,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie main tie 13",
+    "body_name": "main tie 13"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "main tie 13"
+    ],
+    "matrix": [
+     [
+      0.8891832919,
+      -0.4276066576,
+      0.1628054663,
+      138.042579955
+     ],
+     [
+      -0.0491838517,
+      -0.4430836651,
+      -0.8951300545,
+      -1781.7949534424
+     ],
+     [
+      0.4549000134,
+      0.7879272886,
+      -0.4150139343,
+      870.0898727085
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 36.094,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie main tie 14",
+    "body_name": "main tie 14"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "main tie 14"
+    ],
+    "matrix": [
+     [
+      0.8891832919,
+      -0.4276066576,
+      0.1628054663,
+      150.6761600218
+     ],
+     [
+      -0.0491838517,
+      -0.4430836651,
+      -0.8951300545,
+      -1851.2454664513
+     ],
+     [
+      0.4549000134,
+      0.7879272886,
+      -0.4150139343,
+      837.8878596388
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 36.094,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie main tie 15",
+    "body_name": "main tie 15"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "main tie 15"
+    ],
+    "matrix": [
+     [
+      0.8891832919,
+      -0.4276066576,
+      0.1628054663,
+      169.294720291
+     ],
+     [
+      -0.0491838517,
+      -0.4430836651,
+      -0.8951300545,
+      -1953.6097557443
+     ],
+     [
+      0.4549000134,
+      0.7879272886,
+      -0.4150139343,
+      790.4286673066
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 36.094,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie main tie 16",
+    "body_name": "main tie 16"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "main tie 16"
+    ],
+    "matrix": [
+     [
+      0.8891832919,
+      -0.4276066576,
+      0.1628054663,
+      181.7951150401
+     ],
+     [
+      -0.0491838517,
+      -0.4430836651,
+      -0.8951300545,
+      -2022.3384433361
+     ],
+     [
+      0.4549000134,
+      0.7879272886,
+      -0.4150139343,
+      758.5597863429
+     ]
+    ],
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "major": 25.361,
+    "minor": 0.8,
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "name": "Tie main tie 17",
+    "body_name": "main tie 17"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "main tie 17"
+    ],
+    "matrix": [
+     [
+      0.9229809719,
+      -0.3382804407,
+      -0.1835005964,
+      171.7600951924
+     ],
+     [
+      0.1117142925,
+      0.6917926342,
+      -0.7134023186,
+      -2112.7966440626
+     ],
+     [
+      0.3682744117,
+      0.6379571261,
+      0.676302198,
+      766.641151522
+     ]
+    ],
+    "tolerance": 1e-06
    }
   },
   {
    "command": "solid.sphere",
    "params": {
-    "radius": 6.88,
+    "radius": 7.42,
     "center": [
-     373.6,
-     -1480.5,
-     792.6
+     58.0,
+     -1528.9,
+     952.0
     ],
-    "name": "Node main FW+",
-    "body_name": "main node FW+"
+    "name": "Joint main 164",
+    "body_name": "main breakout boot 164"
    }
   },
   {
    "command": "solid.sphere",
    "params": {
-    "radius": 6.88,
+    "radius": 2.68,
     "center": [
-     373.6,
-     -1540.5,
-     792.6
+     72.9,
+     -1531.3,
+     1073.7
     ],
-    "name": "Node main FW-",
-    "body_name": "main node FW-"
+    "name": "Joint main 165",
+    "body_name": "main breakout boot 165"
    }
   },
   {
    "command": "solid.sphere",
    "params": {
-    "radius": 3.1,
+    "radius": 1.84,
     "center": [
-     42.0,
-     -1540,
-     882.0
+     100.9,
+     -1531.1,
+     1215.7
     ],
-    "name": "Node main MH_R",
-    "body_name": "main node MH_R"
+    "name": "Joint main 166",
+    "body_name": "main breakout boot 166"
    }
   },
   {
    "command": "solid.sphere",
    "params": {
-    "radius": 4.59,
+    "radius": 1.84,
     "center": [
-     157.0,
-     -2245,
-     797.0
+     106.8,
+     -1531.9,
+     1224.8
     ],
-    "name": "Node main RF_R",
-    "body_name": "main node RF_R"
+    "name": "Joint main 167",
+    "body_name": "main breakout boot 167"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 1.84,
+    "center": [
+     118.2,
+     -1534.0,
+     1232.7
+    ],
+    "name": "Joint main 168",
+    "body_name": "main breakout boot 168"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 1.84,
+    "center": [
+     120.4,
+     -1534.4,
+     1234.6
+    ],
+    "name": "Joint main 169",
+    "body_name": "main breakout boot 169"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 1.84,
+    "center": [
+     126.6,
+     -1536.1,
+     1241.0
+    ],
+    "name": "Joint main 170",
+    "body_name": "main breakout boot 170"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 1.84,
+    "center": [
+     129.3,
+     -1550.2,
+     1241.4
+    ],
+    "name": "Joint main 171",
+    "body_name": "main breakout boot 171"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 1.84,
+    "center": [
+     130.5,
+     -1546.3,
+     1243.5
+    ],
+    "name": "Joint main 172",
+    "body_name": "main breakout boot 172"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 7.57,
+    "center": [
+     131.9,
+     -1538.0,
+     858.9
+    ],
+    "name": "Joint main 173",
+    "body_name": "main breakout boot 173"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 6.12,
+    "center": [
+     137.9,
+     -1799.5,
+     860.1
+    ],
+    "name": "Joint main 174",
+    "body_name": "main breakout boot 174"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 1.84,
+    "center": [
+     138.2,
+     -1558.5,
+     1238.6
+    ],
+    "name": "Joint main 175",
+    "body_name": "main breakout boot 175"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 6.62,
+    "center": [
+     144.6,
+     -1833.9,
+     844.4
+    ],
+    "name": "Joint main 176",
+    "body_name": "main breakout boot 176"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 8.21,
+    "center": [
+     152.3,
+     -1868.3,
+     829.2
+    ],
+    "name": "Joint main 177",
+    "body_name": "main breakout boot 177"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 5.67,
+    "center": [
+     168.8,
+     -1971.3,
+     780.2
+    ],
+    "name": "Joint main 178",
+    "body_name": "main breakout boot 178"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 5.51,
+    "center": [
+     181.2,
+     -2040.0,
+     748.3
+    ],
+    "name": "Joint main 179",
+    "body_name": "main breakout boot 179"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 6.49,
+    "center": [
+     185.4,
+     -1417.3,
+     757.1
+    ],
+    "name": "Joint main 180",
+    "body_name": "main breakout boot 180"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 7.63,
+    "center": [
+     282.0,
+     -1538.0,
+     738.3
+    ],
+    "name": "Joint main 181",
+    "body_name": "main breakout boot 181"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 7.63,
+    "center": [
+     321.8,
+     -1538.0,
+     738.3
+    ],
+    "name": "Joint main 182",
+    "body_name": "main breakout boot 182"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 6.97,
+    "center": [
+     388.1,
+     -1580.0,
+     762.9
+    ],
+    "name": "Joint main 183",
+    "body_name": "main breakout boot 183"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 6.97,
+    "center": [
+     388.1,
+     -1450.0,
+     762.9
+    ],
+    "name": "Joint main 184",
+    "body_name": "main breakout boot 184"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 7.0,
+    "center": [
+     440.9,
+     -1537.6,
+     737.9
+    ],
+    "name": "Joint main 185",
+    "body_name": "main breakout boot 185"
    }
   },
   {
@@ -1322,13 +3056,13 @@
   {
    "command": "solid.box",
    "params": {
-    "length": 14,
-    "width": 11.0,
-    "height": 22.0,
+    "length": 22.0,
+    "width": 14,
+    "height": 11.0,
     "center": [
-     381.0,
+     381,
      -1500.0,
-     1300
+     1300.0
     ],
     "name": "Connector main BL",
     "body_name": "main BL Deutsch DT (2 pins)"
@@ -1337,13 +3071,13 @@
   {
    "command": "solid.box",
    "params": {
-    "length": 10.0,
-    "width": 11.0,
-    "height": 22.0,
+    "length": 22.0,
+    "width": 10.0,
+    "height": 11.0,
     "center": [
-     330.0,
+     330,
      -1900.0,
-     711
+     711.0
     ],
     "name": "Connector main CHGND",
     "body_name": "main CHGND Chassis bond (1 pins)"
@@ -1352,13 +3086,13 @@
   {
    "command": "solid.box",
    "params": {
-    "length": 10.0,
-    "width": 11.0,
-    "height": 22.0,
+    "length": 22.0,
+    "width": 10.0,
+    "height": 11.0,
     "center": [
-     382.0,
+     382,
      -1440.0,
-     900
+     900.0
     ],
     "name": "Connector main ENG_GND",
     "body_name": "main ENG_GND Engine ground stud (1 pins)"
@@ -1487,13 +3221,13 @@
   {
    "command": "solid.box",
    "params": {
-    "length": 14,
-    "width": 11.0,
-    "height": 22.0,
+    "length": 22.0,
+    "width": 14,
+    "height": 11.0,
     "center": [
-     381.0,
+     381,
      -1480.0,
-     950
+     950.0
     ],
     "name": "Connector main FP",
     "body_name": "main FP Deutsch DT (2 pins)"
@@ -1502,13 +3236,13 @@
   {
    "command": "solid.box",
    "params": {
-    "length": 22.0,
-    "width": 14,
-    "height": 11.0,
+    "length": 14,
+    "width": 11.0,
+    "height": 22.0,
     "center": [
-     200,
+     200.0,
      -1950.0,
-     740.0
+     740
     ],
     "name": "Connector main INERTIA",
     "body_name": "main INERTIA Inertia switch (2 pins)"
@@ -1532,12 +3266,12 @@
   {
    "command": "solid.box",
    "params": {
-    "length": 14,
-    "width": 22.0,
+    "length": 22.0,
+    "width": 14,
     "height": 11.0,
     "center": [
-     200.0,
-     -1795,
+     200,
+     -1795.0,
      800.0
     ],
     "name": "Connector main MF1",
@@ -1638,12 +3372,12 @@
    "command": "solid.box",
    "params": {
     "length": 14,
-    "width": 11.0,
-    "height": 22.0,
+    "width": 22.0,
+    "height": 11.0,
     "center": [
      50.0,
-     -1560.0,
-     1100
+     -1560,
+     1100.0
     ],
     "name": "Connector main SDB_SIDE",
     "body_name": "main SDB_SIDE Shutdown button (side) (2 pins)"
@@ -1652,13 +3386,13 @@
   {
    "command": "solid.box",
    "params": {
-    "length": 22.0,
-    "width": 18,
-    "height": 11.0,
+    "length": 18,
+    "width": 11.0,
+    "height": 22.0,
     "center": [
-     486,
+     486.0,
      -1395.0,
-     846.0
+     846
     ],
     "name": "Connector main STATOR",
     "body_name": "main STATOR Stator coupler (3 pins)"
@@ -1667,13 +3401,13 @@
   {
    "command": "solid.box",
    "params": {
-    "length": 10.0,
-    "width": 11.0,
-    "height": 22.0,
+    "length": 22.0,
+    "width": 10.0,
+    "height": 11.0,
     "center": [
-     300.0,
+     300,
      -1300.0,
-     1000
+     1000.0
     ],
     "name": "Connector main STM",
     "body_name": "main STM Starter motor (1 pins)"
@@ -1683,12 +3417,12 @@
    "command": "solid.box",
    "params": {
     "length": 14,
-    "width": 16.0,
-    "height": 22.0,
+    "width": 22.0,
+    "height": 16.0,
     "center": [
      90.0,
-     -1600.0,
-     900
+     -1600,
+     900.0
     ],
     "name": "Connector main STR",
     "body_name": "main STR Starter relay (4 pins)"
@@ -1735,6 +3469,40 @@
      "main STR Starter relay (4 pins)"
     ],
     "color": "#2b2b2b"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "main tie 1",
+     "main tie 2",
+     "main tie 3",
+     "main tie 4",
+     "main tie 5",
+     "main tie 6",
+     "main tie 7",
+     "main tie 8",
+     "main tie 9",
+     "main tie 10",
+     "main tie 11",
+     "main tie 12",
+     "main tie 13",
+     "main tie 14",
+     "main tie 15",
+     "main tie 16",
+     "main tie 17"
+    ],
+    "color": "#1a1a1a"
+   }
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "items": [
+     "Route main"
+    ],
+    "visible": false
    }
   }
  ]

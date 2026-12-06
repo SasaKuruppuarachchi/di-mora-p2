@@ -32,14 +32,31 @@
    "params": {
     "points": [
      [
+      95.056,
+      -2351.597,
+      948.093
+     ],
+     [
+      -219,
+      -2500,
+      900
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
       282,
       -2560,
       1200
      ],
      [
-      150,
+      -219,
       -2500,
-      830
+      900
      ]
     ]
    }
@@ -101,23 +118,6 @@
     "points": [
      [
       -219,
-      -2500,
-      900
-     ],
-     [
-      150,
-      -2500,
-      830
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.line3d",
-   "params": {
-    "points": [
-     [
-      -219,
       -2552.5,
       900.0
      ],
@@ -151,9 +151,9 @@
    "params": {
     "points": [
      [
-      -229.5,
-      -2500.0,
-      900
+      -219,
+      -2510.5,
+      900.0
      ],
      [
       -219,
@@ -202,14 +202,31 @@
    "params": {
     "points": [
      [
-      -166.5,
-      -2500,
+      -219,
+      -2447.5,
       900.0
      ],
      [
       -219,
       -2500,
       900
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line3d",
+   "params": {
+    "points": [
+     [
+      90.062,
+      -2351.597,
+      948.093
+     ],
+     [
+      95.056,
+      -2351.597,
+      948.093
      ]
     ]
    }
@@ -228,7 +245,8 @@
      "w8",
      "w9",
      "w10",
-     "w11"
+     "w11",
+     "w12"
     ],
     "fixed": true
    }
@@ -244,9 +262,9 @@
     "path": [
      "w1"
     ],
-    "diameter": 3.6,
-    "name": "Bundle corner-fr DFR-XFR",
-    "body_name": "corner-fr DFR-XFR OD3.6 (K4)"
+    "diameter": 7.99,
+    "name": "Bundle corner-fr K1 K2",
+    "body_name": "corner-fr K1 K2 OD8.0"
    }
   },
   {
@@ -256,9 +274,9 @@
     "path": [
      "w2"
     ],
-    "diameter": 3.84,
-    "name": "Bundle corner-fr IRFR-UFR",
-    "body_name": "corner-fr IRFR-UFR OD3.8 (K6)"
+    "diameter": 3.6,
+    "name": "Bundle corner-fr K4",
+    "body_name": "corner-fr K4 OD3.6"
    }
   },
   {
@@ -268,9 +286,9 @@
     "path": [
      "w3"
     ],
-    "diameter": 4.15,
-    "name": "Bundle corner-fr TTFR-UFR",
-    "body_name": "corner-fr TTFR-UFR OD4.2 (K5)"
+    "diameter": 3.84,
+    "name": "Bundle corner-fr K6",
+    "body_name": "corner-fr K6 OD3.8"
    }
   },
   {
@@ -280,9 +298,9 @@
     "path": [
      "w4"
     ],
-    "diameter": 3.8,
-    "name": "Bundle corner-fr UFR-WSFR",
-    "body_name": "corner-fr UFR-WSFR OD3.8 (K3)"
+    "diameter": 4.15,
+    "name": "Bundle corner-fr K5",
+    "body_name": "corner-fr K5 OD4.2"
    }
   },
   {
@@ -292,9 +310,9 @@
     "path": [
      "w5"
     ],
-    "diameter": 9.25,
-    "name": "Bundle corner-fr UFR-XFR",
-    "body_name": "corner-fr UFR-XFR OD9.2 (K1 K2 K4)"
+    "diameter": 3.8,
+    "name": "Bundle corner-fr K3",
+    "body_name": "corner-fr K3 OD3.8"
    }
   },
   {
@@ -370,15 +388,40 @@
    }
   },
   {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Route corner-fr",
+    "path": [
+     "w12"
+    ],
+    "diameter": 7.99,
+    "name": "Bundle corner-fr XFR breakout",
+    "body_name": "corner-fr XFR breakout OD8.0"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 4.39,
+    "center": [
+     95.1,
+     -2351.6,
+     948.1
+    ],
+    "name": "Joint corner-fr 30",
+    "body_name": "corner-fr breakout boot 30"
+   }
+  },
+  {
    "command": "solid.box",
    "params": {
-    "length": 18,
-    "width": 11.0,
-    "height": 22.0,
+    "length": 22.0,
+    "width": 18,
+    "height": 11.0,
     "center": [
-     282.0,
+     282,
      -2560.0,
-     1200
+     1200.0
     ],
     "name": "Connector corner-fr DMP_FR",
     "body_name": "corner-fr DMP_FR Damper position pot (3 pins)"
@@ -447,13 +490,13 @@
   {
    "command": "solid.box",
    "params": {
-    "length": 18,
-    "width": 11.0,
-    "height": 22.0,
+    "length": 22.0,
+    "width": 18,
+    "height": 11.0,
     "center": [
-     -229.5,
-     -2500.0,
-     900
+     -219,
+     -2510.5,
+     900.0
     ],
     "name": "Connector corner-fr WB_J3",
     "body_name": "corner-fr WB_J3 Molex Micro-Fit 3.0 (3 pins)"
@@ -492,12 +535,12 @@
   {
    "command": "solid.box",
    "params": {
-    "length": 14,
-    "width": 22.0,
+    "length": 22.0,
+    "width": 14,
     "height": 16.0,
     "center": [
-     -166.5,
-     -2500,
+     -219,
+     -2447.5,
      900.0
     ],
     "name": "Connector corner-fr WB_J6",
@@ -522,13 +565,13 @@
   {
    "command": "solid.box",
    "params": {
-    "length": 22.0,
+    "length": 16.0,
     "width": 22,
-    "height": 16.0,
+    "height": 22.0,
     "center": [
-     150,
-     -2500.0,
-     830.0
+     82.1,
+     -2351.6,
+     948.1
     ],
     "name": "Connector corner-fr XFR",
     "body_name": "corner-fr XFR Deutsch DTM (8 pins)"
@@ -560,6 +603,15 @@
      "corner-fr XFR Deutsch DTM (8 pins)"
     ],
     "color": "#2b2b2b"
+   }
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "items": [
+     "Route corner-fr"
+    ],
+    "visible": false
    }
   }
  ]

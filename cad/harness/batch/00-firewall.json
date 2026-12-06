@@ -102,12 +102,12 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": 36.65,
+    "diameter": 35.12,
     "height": 20,
     "base": [
-     381,
+     381.0,
      -1521.0,
-     800
+     770.0
     ],
     "axis": "Y",
     "operation": "cut",
@@ -120,12 +120,12 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": 44.65,
+    "diameter": 43.12,
     "height": 12,
     "base": [
-     381,
+     381.0,
      -1516.5,
-     800
+     770.0
     ],
     "axis": "Y",
     "operation": "new",
@@ -136,12 +136,12 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": 34.65,
+    "diameter": 33.12,
     "height": 20,
     "base": [
-     381,
+     381.0,
      -1521.0,
-     800
+     770.0
     ],
     "axis": "Y",
     "operation": "cut",

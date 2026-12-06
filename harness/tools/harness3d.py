@@ -42,6 +42,7 @@ Assumptions (2026; the 2018 team never modelled the harness):
 
 Usage: python3 -I harness/tools/harness3d.py   (pure Python, no SolidCraft needed to generate)
 """
+import itertools
 import json
 import math
 import os
@@ -64,6 +65,7 @@ OFF = {"main": -12, "ecu": -4, "chassis-front": 4, "rear-gear": 12, "steering-wh
 OFF_SCALE = 1.5          # mm of offset per unit, in X and Z
 NO_OFFSET = {"FWX"}      # mated inline connectors of two harnesses: both halves at the same point
 CONN_COLOR = "#2b2b2b"
+TIE_COLOR = "#1a1a1a"
 
 WIRE_OD = {28: 0.90, 26: 1.00, 24: 1.10, 22: 1.25, 20: 1.40, 18: 1.60, 16: 1.85, 14: 2.25, 12: 2.75, 10: 3.50,
            8: 4.80, 6: 6.20}
@@ -115,7 +117,7 @@ GEO = json.load(open(os.path.join(os.path.dirname(HERE), "geometry", "car_geomet
 # connectors that plug into a face of a CAD component: (component, face). The connector body sits on
 # that face, mating axis along its normal, and the cable leaves along the normal from LEAD out.
 FACE = {"BAT": ("battery_box", "+z"), "FB": ("fuse_box", "+z"), "ECU": ("ecu", "+z"), "REC": ("rectifier", "+z"),
-        "IGN": ("igniter", "+z"), "WBC": ("wideband_controller", "+z"), "MCB": ("mcb_enclosure", "+z"),
+        "IGN": ("igniter", "+z"), "WBC": ("wideband_controller", "-y"), "MCB": ("mcb_enclosure", "+z"),
         "ETC": ("etc_box", "+z"), "COIL1": ("ignition_coil_1", "+z"), "COIL2": ("ignition_coil_2", "+z"),
         "GCU": ("gear_controller", "-z"), "DASH": ("dash", "-y"), "GA": ("gear_actuator", "+x")}
 LEAD = 22.0              # connector body length along the mating axis
@@ -143,43 +145,144 @@ def conn_dims(c, rr=1.5):
     return [LEAD, min(70.0, max(10.0, math.ceil(n / rows) * 4 + 6)), rows * 5 + 6.0]
 
 
-def route3d(route):
-    """The cable's route for the 3D model: FW becomes a straight run through the grommet."""
-    r = clean(route)
-    out = []
-    for i, k in enumerate(r):
-        if k == "FW":
-            prev = r[i - 1] if i else r[i + 1]
-            front = LOC[prev][0][1] < LOC["FW"][0][1]
-            if not i:
-                front = not front
-            out += ["FW-", "FW+"] if front else ["FW+", "FW-"]
-        else:
-            out.append(k)
-    return out
+ROUTES = os.path.join(REPO, "harness", "geometry", "routes3d.json")
+# runs whose one-piece sweep SolidCraft's kernel refuses (found by building): swept entity by entity
+SPLIT_FILE = os.path.join(REPO, "cad", "harness", "sweep_split.txt")
+SPLIT = {l.strip() for l in open(SPLIT_FILE)} - {""} if os.path.exists(SPLIT_FILE) else set()
+R_BEND = 4.0             # minimum bend radius, x bundle OD (centreline)
+R_MIN = 12.0             # mm, smallest fillet asked for
+GAP = 0.3                # bundle to tube surface
+TIE_PITCH = 150.0        # cable ties along a tube, mm
+TIE_END = 20.0           # first and last tie from the ends of a run along a tube
+TIE_D = 1.6              # tie: a 1.6 mm round section (a 2.5 x 1.0 mm nylon tie), a round loop (torus)
+SIMPLIFY_DEG = 8.0       # corners under this are straightened (a sweep along a very short arc fails)
+_R = None
+
+
+def routes():
+    global _R
+    if _R is None:
+        _R = json.load(open(ROUTES))
+    return _R
+
+
+def anchor_point(key):
+    """Where a cable leaves a location: LEAD mm out of a component face, else the location."""
+    if key in FACE:
+        p, ax, sgn, _ = face_frame(key)
+        p = list(p)
+        p[ax] += sgn * LEAD
+        return p
+    return list(LOC[key][0])
+
+
+def add(a, b):
+    return [x + y for x, y in zip(a, b)]
+
+
+def mul(a, k):
+    return [x * k for x in a]
+
+
+def dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+
+def cross(a, b):
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+
+
+def unitv(a):
+    n = norm(a)
+    return [x / n for x in a] if n > 1e-12 else list(a)
+
+
+def rot(v, k, th):
+    """Rodrigues: v turned by th about unit axis k."""
+    c, s = math.cos(th), math.sin(th)
+    return add(add(mul(v, c), mul(cross(k, v), s)), mul(k, dot(k, v) * (1 - c)))
 
 
 class Model:
     def __init__(self):
-        self.edges = {}          # hn -> {(a, b): [od items, cables]}
+        R = routes()
+        self.nodes = R["nodes"]
+        self.gin, self.gout = str(R["grommet"][0]), str(R["grommet"][1])
+        self.grommet = R["params"]["GROMMET"]
+        self.hub = {k: str(v) for k, v in R["hubs"].items()}
+        self.seq = {}                                   # (hn, cable) -> node keys
+        self.edges = {}                                 # hn -> {(a, b): [items, cables]}
         for hn in defs.ORDER:
             e = {}
             for k, c in defs.H[hn].cables.items():
-                r = route3d(c["_route"])
-                for a, b in zip(r, r[1:]):
-                    key = tuple(sorted((a, b)))
-                    e.setdefault(key, [[], []])
-                    e[key][0].extend(cable_items(c))
-                    e[key][1].append(k)
+                rc = R["cables"].get("%s/%s" % (hn, k))
+                if not rc:
+                    continue
+                if rc["mode"] == "direct":
+                    seq = [self.loc_key(rc["from"]), self.loc_key(rc["to"])]
+                else:
+                    seq = [self.key(i) for i in rc["path"]]
+                self.seq[(hn, k)] = seq
+                for a, b in zip(seq, seq[1:]):
+                    kk = tuple(sorted((a, b)))
+                    e.setdefault(kk, [[], []])
+                    e[kk][0].extend(cable_items(c))
+                    e[kk][1].append(k)
             self.edges[hn] = e
-        # firewall pack: the harness bundles through the grommet, 2 x 2 around the hole centre
+        # bundle OD of each harness at each node, and on each tube it follows
+        self.node_od = {}
+        seg_od = {}
+        for hn, e in self.edges.items():
+            for (a, b), (items, _) in e.items():
+                od = bundle_od(items)
+                for k in (a, b):
+                    self.node_od[(hn, k)] = max(self.node_od.get((hn, k), 0), od)
+                    n = self.nodes.get(k)
+                    if n and "seg" in n:
+                        d = seg_od.setdefault(n["seg"], {})
+                        d[hn] = max(d.get(hn, 0), od)
+        # harnesses that share a tube are layered outward on its clear side, in OFF order, and
+        # tied to it together: layer offset = sum of the ODs of the layers under it
+        self.layer = {}
+        self.seg_stack = {}
+        self.tie_placed = {}
+        for seg, d in seg_od.items():
+            hs = sorted(d, key=lambda h: (OFF.get(h, 0), h))
+            off = 0.0
+            for h in hs:
+                self.layer[(seg, h)] = off
+                off += d[h] + 0.4
+            self.seg_stack[seg] = (off - 0.4, hs[-1], d[hs[-1]])
+        # the grommet: the harness bundles through it, 2 x 2 round the hole centre
         self.fw = {}
-        ods = {hn: bundle_od(e[("FW+", "FW-")][0]) for hn, e in self.edges.items() if ("FW+", "FW-") in e}
+        ods = {hn: bundle_od(e[tuple(sorted((self.gin, self.gout)))][0]) for hn, e in self.edges.items()
+               if tuple(sorted((self.gin, self.gout))) in e}
         a = max(ods.values()) / 2 + 0.5
         slots = [(-a, -a), (a, -a), (-a, a), (a, a)]
         assert len(ods) <= 4, ods
-        for (hn, od), s in zip(sorted(ods.items(), key=lambda x: OFF.get(x[0], 0)), slots):
-            self.fw[hn] = (s[0], 0.0, s[1])
+        # give each loom the slot nearest to where it comes from and goes to (fewest crossings)
+        gk = tuple(sorted((self.gin, self.gout)))
+        near = {}
+        for hn in ods:
+            nb = []
+            for (a_, b_) in self.edges[hn]:
+                for x, y in ((a_, b_), (b_, a_)):
+                    if x in gk and y not in gk:
+                        n = self.nodes.get(y)
+                        q = n["p"] if n else anchor_point(y[2:])
+                        nb.append((q[0] - self.grommet[0], q[2] - self.grommet[1]))
+            near[hn] = nb
+        hs = sorted(ods)
+        best = None
+        for perm in itertools.permutations(range(len(slots)), len(hs)):
+            cost = 0.0
+            for h, i in zip(hs, perm):
+                for dx, dz in near[h]:
+                    cost += math.hypot(dx - slots[i][0] * 4, dz - slots[i][1] * 4)
+            if best is None or cost < best[0]:
+                best = (cost, perm)
+        for h, i in zip(hs, best[1]):
+            self.fw[h] = slots[i]
         self.fw_pack_od = 2 * (a * math.sqrt(2) + max(ods.values()) / 2)
         self.hole = self.fw_pack_od + 2.0
         self.fw_ods = ods
@@ -211,68 +314,286 @@ class Model:
                 nk = min(ncol, len(names) - r * ncol)
                 self.stack[(loc, d)] = ((k - (nk - 1) / 2) * ps, (r - (nrow - 1) / 2) * po)
 
-    def pos(self, hn, key):
-        if key in ("FW-", "FW+"):
-            fx, _, fz = LOC["FW"][0]
-            o = self.fw[hn]
-            y = FW_Y0 + FW_T / 2 + (FW_LEAD if key == "FW+" else -FW_LEAD)
-            return [fx + o[0], y, fz + o[2]]
-        if key in FACE:
-            p, ax, sgn, _ = face_frame(key)
-            p[ax] += sgn * LEAD
+    def anchor_for(self, hn, loc):
+        """Where this harness's bundle ends at a location: at a component face shared by several
+        harnesses, the lead point of its own connectors (centroid of their stack slots)."""
+        p = anchor_point(loc)
+        if loc not in FACE:
             return p
-        p = list(LOC[key][0])
-        if key in NODES and key not in NO_OFFSET:
-            o = OFF.get(hn, 0) * OFF_SCALE
-            p = [p[0] + o, p[1], p[2] + o]
+        mine = [d for d, c in defs.H[hn].connectors.items() if c["_loc"] == loc]
+        if not mine or len({h for h in defs.ORDER for c in defs.H[h].connectors.values() if c["_loc"] == loc}) < 2:
+            return p
+        _, ax, _, side = face_frame(loc)
+        up = [i for i in range(3) if i not in (ax, side)][0]
+        p[side] += sum(self.stack[(loc, d)][0] for d in mine) / len(mine)
+        p[up] += sum(self.stack[(loc, d)][1] for d in mine) / len(mine)
         return p
 
+    def key(self, i):
+        n = self.nodes[str(i)]
+        return "a:" + n["anchor"] if "anchor" in n else str(i)
 
-def harness_batch(m, hn):
+    def loc_key(self, loc):
+        return self.hub[loc] if loc in self.hub else "a:" + loc
+
+    def on_tube(self, k):
+        n = self.nodes.get(k)
+        return n if n and "seg" in n else None
+
+    def pos(self, hn, k):
+        if k.startswith("a:"):
+            return self.anchor_for(hn, k[2:])
+        n = self.nodes[k]
+        if k in (self.gin, self.gout):
+            o = self.fw[hn]
+            return [self.grommet[0] + o[0], n["p"][1], self.grommet[1] + o[1]]
+        if "seg" in n:
+            od = self.node_od.get((hn, k), MIN_OD)
+            return add(n["c"], mul(n["u"], n["r"] + GAP + self.layer.get((n["seg"], hn), 0.0) + od / 2))
+        return list(n["p"])
+
+    def runs(self, hn):
+        """Chains of edges with the same cables between branch points: (node keys, cables, od)."""
+        e = self.edges[hn]
+        adj = {}
+        for (a, b) in e:
+            adj.setdefault(a, []).append(b)
+            adj.setdefault(b, []).append(a)
+        cab = {k: frozenset(v[1]) for k, v in e.items()}
+
+        def brk(k):
+            if k.startswith("a:") or k in self.hub.values() or len(adj[k]) != 2:
+                return True
+            x, y = adj[k]
+            return cab[tuple(sorted((k, x)))] != cab[tuple(sorted((k, y)))]
+        seen, out = set(), []
+        starts = sorted(k for k in adj if brk(k)) + sorted(adj)
+        for s in starts:
+            for nb in sorted(adj[s]):
+                kk = tuple(sorted((s, nb)))
+                if kk in seen:
+                    continue
+                chain = [s, nb]
+                seen.add(kk)
+                while not brk(chain[-1]) and chain[-1] != s:
+                    nxt = [x for x in adj[chain[-1]] if tuple(sorted((chain[-1], x))) not in seen]
+                    if not nxt:
+                        break
+                    seen.add(tuple(sorted((chain[-1], nxt[0]))))
+                    chain.append(nxt[0])
+                out.append((chain, sorted(cab[kk]), bundle_od(e[kk][0])))
+        return out
+
+
+def simplify(pts, od):
+    """Drop repeated points, near-straight corners (under SIMPLIFY_DEG) and zigzags: a corner of
+    more than 30 deg with a leg shorter than 3 x OD (lane jogs at tube junctions) is cut across."""
+    out = [pts[0]]
+    for p in pts[1:]:
+        if norm(sub(p, out[-1])) > 0.5:
+            out.append(p)
+    short = max(3 * od, 8.0)
+    changed = True
+    while changed:
+        changed = False
+        i = 1
+        while i < len(out) - 1:
+            a, b = sub(out[i], out[i - 1]), sub(out[i + 1], out[i])
+            c = dot(unitv(a), unitv(b))
+            if c > math.cos(math.radians(SIMPLIFY_DEG)) or (
+                    c < math.cos(math.radians(30)) and min(norm(a), norm(b)) < short):
+                del out[i]
+                changed = True
+            else:
+                i += 1
+    return out
+
+
+def fillet(pts, od, tight, label):
+    """Polyline -> pieces of tangent line/arc entities, bend radius >= R_BEND x OD where the legs allow.
+    A corner too sharp to sweep (radius under 1.0 x OD) splits the run there."""
+    want = max(R_BEND * od, R_MIN)
+    legs = [norm(sub(b, a)) for a, b in zip(pts, pts[1:])]
+    pieces, cur, start, splits = [], [], pts[0], []
+    for i in range(1, len(pts) - 1):
+        P = pts[i]
+        u, v = unitv(sub(P, pts[i - 1])), unitv(sub(pts[i + 1], P))
+        th = math.acos(max(-1.0, min(1.0, dot(u, v))))
+        t = min(want * math.tan(th / 2), 0.48 * legs[i - 1], 0.48 * legs[i])
+        R = t / math.tan(th / 2) if th < math.pi - 1e-6 else 0.0
+        if R < 1.0 * od:
+            if norm(sub(P, start)) > 0.05:
+                cur.append(("line", start, P))
+            pieces.append(cur)
+            cur, start = [], P
+            splits.append(P)
+            tight.append("%s: split at %s (bend %.0f deg)" % (label, [round(x) for x in P], math.degrees(th)))
+            continue
+        if R < 3 * od - 1e-6:
+            tight.append("%s: R %.1f mm = %.1f x OD at %s" % (label, R, R / od, [round(x) for x in P]))
+        S, Ee = add(P, mul(u, -t)), add(P, mul(v, t))
+        bis = unitv(sub(v, u))
+        C = add(P, mul(bis, R / math.cos(th / 2)))
+        M = add(C, mul(bis, -R))
+        if norm(sub(S, start)) > 0.05:
+            cur.append(("line", start, S))
+        cur.append(("arc", S, M, Ee))
+        start = Ee
+    if norm(sub(pts[-1], start)) > 0.05:
+        cur.append(("line", start, pts[-1]))
+    pieces.append(cur)
+    return [p for p in pieces if p], splits
+
+
+def ties_for(m, hn, chain, od, placed):
+    """Tie positions along the stretches of the chain that follow one tube."""
+    out = []
+    i = 0
+    while i < len(chain) - 1:
+        n0 = m.on_tube(chain[i])
+        if not n0:
+            i += 1
+            continue
+        j = i
+        while j + 1 < len(chain) and m.on_tube(chain[j + 1]) and m.on_tube(chain[j + 1])["seg"] == n0["seg"]:
+            j += 1
+        if j > i:
+            pts = [m.pos(hn, k) for k in chain[i:j + 1]]
+            L = sum(norm(sub(b, a)) for a, b in zip(pts, pts[1:]))
+            if L > 2 * TIE_END + 10:
+                n = int((L - 2 * TIE_END) // TIE_PITCH) + 2
+                ss = [TIE_END + (L - 2 * TIE_END) * q / (n - 1) for q in range(n)]
+            elif L > 30:
+                ss = [L / 2]
+            else:
+                ss = []
+            for s_ in ss:
+                acc = 0.0
+                for a, b in zip(pts, pts[1:]):
+                    l = norm(sub(b, a))
+                    if acc + l >= s_ - 1e-9:
+                        p = add(a, mul(sub(b, a), (s_ - acc) / l))
+                        break
+                    acc += l
+                key = (n0["seg"],)
+                if any(norm(sub(p, q)) < 40 for q in placed.get(key, [])):
+                    continue
+                placed.setdefault(key, []).append(p)
+                ax = n0["ax"]
+                c = add(n0["c"], mul(ax, dot(sub(p, n0["c"]), ax)))
+                top, _, od_top = m.seg_stack[n0["seg"]]
+                b = add(c, mul(n0["u"], n0["r"] + GAP + top - od_top / 2))
+                out.append((c, b, ax, n0["r"], od_top))
+        i = max(j, i + 1)
+    return out
+
+
+def tie_torus(c, b, ax, r_tube, od):
+    """A cable tie round the tube (axis point c) and the outermost bundle on it (centre b): a round
+    loop in the plane normal to the tube, through both: (major radius, centre, 3x4 placement)."""
+    ax = unitv(ax)
+    e = sub(b, c)
+    e = sub(e, mul(ax, dot(e, ax)))           # in the plane normal to the tube
+    d = norm(e)
+    e = unitv(e)
+    rb = od / 2
+    R = (d + r_tube + rb) / 2 + TIE_D / 2 + 0.1
+    m = add(c, mul(e, (d + rb - r_tube) / 2))
+    n = cross(ax, e)
+    # local X -> e, Y -> n, Z -> tube axis
+    M = [[e[0], n[0], ax[0], m[0]], [e[1], n[1], ax[1], m[1]], [e[2], n[2], ax[2], m[2]]]
+    return R, m, M
+
+
+def emit(cmds, ents):
+    for en in ents:
+        if en[0] == "line":
+            cmds.append({"command": "sketch.line3d", "params": {"points": [[round(x, 3) for x in en[1]], [round(x, 3) for x in en[2]]]}})
+        else:
+            cmds.append({"command": "sketch.arc3d", "params": {"start": [round(x, 3) for x in en[1]],
+                                                               "through": [round(x, 3) for x in en[2]],
+                                                               "end": [round(x, 3) for x in en[3]]}})
+
+
+def harness_batch(m, hn, tight, stats):
     h = defs.H[hn]
     comp = "Harness " + hn
     sk = "Route " + hn
     cmds = [{"command": "component.activate", "params": {"component": 0}},
-            {"command": "component.create", "params": {"name": comp, "activate": True}},
-            {"command": "sketch.create", "params": {"plane": "XY", "name": sk}},
-            {"command": "sketch.options", "params": {"sketch_3d": True, "show_points": False}}]
-    lines = []               # (body name, od, p0, p1)
-    node_r = {}
-    for (a, b), (items, cables) in sorted(m.edges[hn].items()):
-        pa, pb = m.pos(hn, a), m.pos(hn, b)
-        if norm(sub(pa, pb)) < 1:
+            {"command": "component.create", "params": {"name": comp, "activate": True}}]
+    pipes = []              # (body name, od, entities)
+    joints = {}             # point -> radius
+    ties = []
+    placed = m.tie_placed            # shared: one set of ties per tube holds every layer on it
+    for chain, cables, od in m.runs(hn):
+        pts = simplify([m.pos(hn, k) for k in chain], od)
+        if len(pts) < 2:
             continue
-        od = bundle_od(items)
-        lines.append(("%s %s-%s OD%.1f (%s)" % (hn, a, b, od, " ".join(sorted(set(cables)))), od, pa, pb))
-        for k in (a, b):
-            node_r[k] = max(node_r.get(k, 0), od / 2)
-    # connectors (and a breakout from each connector that sits off its bundle's end point)
+        label = "%s %s" % (hn, "+".join(cables[:3]) + ("+%d" % (len(cables) - 3) if len(cables) > 3 else ""))
+        pieces, splits = fillet(pts, od, tight, label)
+        for i, pc in enumerate(pieces):
+            nm = "%s %s OD%.1f%s" % (hn, " ".join(cables), od, "" if len(pieces) == 1 else " part %d" % (i + 1))
+            pipes.append((nm, od, pc))
+        for k, p in ((chain[0], pts[0]), (chain[-1], pts[-1])):
+            if not k.startswith("a:"):
+                kk = tuple(round(x, 1) for x in p)
+                joints[kk] = max(joints.get(kk, 0), od / 2 + 0.4)
+        for p in splits:
+            kk = tuple(round(x, 1) for x in p)
+            joints[kk] = max(joints.get(kk, 0), od / 2 + 0.4)
+        for c, b, ax, r, od_top in ties_for(m, hn, chain, od, placed):
+            ties.append((tie_torus(c, b, ax, r, od_top), "%s tie %d" % (hn, len(ties) + 1)))
+    # connectors (and a breakout from each one that sits off its bundle's end point)
     cab_of = {}
     for cs in h.connections:
         names = [list(x.keys())[0] for x in cs]
         for i in range(0, len(names), 2):
             cab_of.setdefault(names[i], set()).update(names[j] for j in (i - 1, i + 1) if 0 <= j < len(names))
-    boxes = []
+    adj = {}
+    for (a, b) in m.edges[hn]:
+        adj.setdefault(a, []).append(b)
+        adj.setdefault(b, []).append(a)
+    boxes, breakouts = [], []
     for des, c in sorted(h.connectors.items()):
         loc = c["_loc"]
-        p = m.pos(hn, loc)
-        items = [x for k in sorted(cab_of.get(des, ())) for x in cable_items(h.cables[k])]
+        k = m.loc_key(loc)
+        p = m.pos(hn, k)
+        items = [x for kk in sorted(cab_of.get(des, ())) for x in cable_items(h.cables[kk])]
         rr = bundle_od(items) / 2 if items else 1.5
         dims = conn_dims(c, rr)
         if loc in FACE:
             f, axis, sgn, side = face_frame(loc)
             q = list(f)
             q[axis] += sgn * dims[0] / 2
+        elif m.on_tube(k):
+            # on the harness at a tube: off the bundle, outward from the tube, stacked along it
+            n = m.on_tube(k)
+            u = n["u"]
+            axis = max(range(3), key=lambda i: abs(n["ax"][i]))
+            out_ax = max((i for i in range(3) if i != axis), key=lambda i: abs(u[i]))
+            side = [i for i in range(3) if i not in (axis, out_ax)][0]
+            size = [0.0, 0.0, 0.0]
+            size[axis], size[side], size[out_ax] = dims
+            q = list(p)
+            q[out_ax] += math.copysign(dims[2] / 2 + m.node_od.get((hn, k), 3) / 2 + 1.0, u[out_ax])
+            q = add(q, mul(u, m.layer.get((n["seg"], hn), 0.0)))
+            # stack: one after the other along the tube (designators of every harness at this hub)
+            idx = sorted({d for h2 in defs.ORDER for d, c2 in defs.H[h2].connectors.items() if c2["_loc"] == loc})
+            j = idx.index(des)
+            q[axis] += (j - (len(idx) - 1) / 2) * (dims[0] + 4)
+            name = "%s %s %s (%d pins)" % (hn, des, c["type"], len(c["pins"]))
+            boxes.append((name, size, q))
+            back = list(q)
+            back[out_ax] -= math.copysign(dims[2] / 2, u[out_ax])
+            if items and norm(sub(back, p)) > 1:
+                breakouts.append(("%s %s breakout OD%.1f" % (hn, des, 2 * rr), 2 * rr, [("line", back, p)]))
+            continue
         else:
             axis = 2
-            for k in sorted(cab_of.get(des, ())):
-                r = route3d(h.cables[k]["_route"])
-                seq = r if r[0] == loc else (r[::-1] if r[-1] == loc else None)
-                nxt = next((x for x in seq[1:] if norm(sub(m.pos(hn, x), p)) > 1), None) if seq else None
-                if nxt:
-                    d = sub(m.pos(hn, nxt), p)
-                    axis = max(range(3), key=lambda i: abs(d[i]))
-                    break
+            nb = sorted(adj.get(k, []))
+            if nb:
+                d = sub(m.pos(hn, nb[0]), p)
+                axis = max(range(3), key=lambda i: abs(d[i]))
             side = 0 if axis != 0 else 1
             q = list(p)
         up = [i for i in range(3) if i not in (axis, side)][0]
@@ -286,26 +607,49 @@ def harness_batch(m, hn):
         if loc in FACE:
             back[axis] += sgn * dims[0] / 2
         if items and norm(sub(back, p)) > 1:
-            lines.append(("%s %s breakout OD%.1f" % (hn, des, 2 * rr), 2 * rr, back, p))
-    for _, _, pa, pb in lines:
-        cmds.append({"command": "sketch.line3d", "params": {"points": [[r1(x) for x in pa], [r1(x) for x in pb]]}})
-    wires = ["w%d" % (i + 1) for i in range(len(lines))]
-    if wires:
-        cmds.append({"command": "sketch.constraint.fix", "params": {"entities": wires, "fixed": True}})
+            breakouts.append(("%s %s breakout OD%.1f" % (hn, des, 2 * rr), 2 * rr, [("line", back, p)]))
+    pipes += breakouts
+    seen = {}
+    for i, (name, od, ents) in enumerate(pipes):
+        seen[name] = seen.get(name, 0) + 1
+        if seen[name] > 1:
+            pipes[i] = ("%s (%d)" % (name, seen[name]), od, ents)
+    split = []
+    for name, od, ents in pipes:
+        if name in SPLIT and len(ents) > 1:
+            for i, en in enumerate(ents):
+                split.append(("%s seg %d" % (name, i + 1), od, [en]))
+                if i:
+                    kk = tuple(round(x, 1) for x in en[1])
+                    joints[kk] = max(joints.get(kk, 0), od / 2 + 0.05)
+        else:
+            split.append((name, od, ents))
+    pipes = split
+    # sketches: the route (one pipe per run), then the ties
+    nw = 0
+    if pipes:
+        cmds += [{"command": "sketch.create", "params": {"plane": "XY", "name": sk}},
+                 {"command": "sketch.options", "params": {"sketch_3d": True, "show_points": False}}]
+        paths = []
+        for name, od, ents in pipes:
+            emit(cmds, ents)
+            paths.append(["w%d" % (nw + i + 1) for i in range(len(ents))])
+            nw += len(ents)
+        cmds.append({"command": "sketch.constraint.fix", "params": {"entities": ["w%d" % (i + 1) for i in range(nw)], "fixed": True}})
         cmds.append({"command": "sketch.finish", "params": {}})
-    else:                                    # all cables of this harness lie inside one location
-        cmds = cmds[:2]
-    for w, (name, od, pa, pb) in zip(wires, lines):
-        cmds.append({"command": "solid.pipe", "params": {
-            "path_sketch": sk, "path": [w], "diameter": round(od, 2), "name": "Bundle " + name.split(" OD")[0],
-            "body_name": name}})
-    conn_locs = {c["_loc"] for c in h.connectors.values()}
-    for k, r in sorted(node_r.items()):
-        if k in conn_locs and k not in NODES:
-            continue
+        for (name, od, ents), path in zip(pipes, paths):
+            cmds.append({"command": "solid.pipe", "params": {
+                "path_sketch": sk, "path": path, "diameter": round(od, 2), "name": "Bundle " + name.split(" OD")[0][:60],
+                "body_name": name}})
+    for (R, _, M), name in ties:
+        cmds.append({"command": "solid.torus", "params": {"major": round(R, 3), "minor": TIE_D / 2, "center": [0, 0, 0],
+                                                          "name": "Tie " + name, "body_name": name}})
+        cmds.append({"command": "solid.move", "params": {"bodies": [name], "matrix": [[round(x, 10) for x in row] for row in M],
+                                                         "tolerance": 1e-6}})
+    for kk, r in sorted(joints.items()):
         cmds.append({"command": "solid.sphere", "params": {
-            "radius": round(r, 2), "center": [r1(x) for x in m.pos(hn, k)], "name": "Node %s %s" % (hn, k),
-            "body_name": "%s node %s" % (hn, k)}})
+            "radius": round(r, 2), "center": list(kk), "name": "Joint %s %s" % (hn, len(cmds)),
+            "body_name": "%s breakout boot %d" % (hn, len(cmds))}})
     for name, size, q in boxes:
         cmds.append({"command": "solid.box", "params": {
             "length": round(size[0], 2), "width": round(size[1], 2), "height": round(size[2], 2),
@@ -314,11 +658,16 @@ def harness_batch(m, hn):
     cmds.append({"command": "appearance.assign", "params": {"components": [comp], "color": COL[hn]}})
     if boxes:
         cmds.append({"command": "appearance.assign", "params": {"bodies": [b[0] for b in boxes], "color": CONN_COLOR}})
-    return cmds, len(lines)
+    if ties:
+        cmds.append({"command": "appearance.assign", "params": {"bodies": [t[1] for t in ties], "color": TIE_COLOR}})
+    for sname in ([sk] if pipes else []):
+        cmds.append({"command": "browser.visibility", "params": {"items": [sname], "visible": False}})
+    stats[hn] = {"pipes": len(pipes), "entities": nw, "ties": len(ties), "joints": len(joints), "connectors": len(boxes)}
+    return cmds
 
 
 def firewall_batch(m):
-    fx, _, fz = LOC["FW"][0]
+    fx, fz = m.grommet
     pts = [[x, z] for x, z in FW_OUTLINE]
     cmds = [{"command": "component.activate", "params": {"component": 0}},
             {"command": "component.create", "params": {"name": "Firewall", "activate": True}},
@@ -351,28 +700,34 @@ def main():
         if f.endswith(".json"):
             os.remove(os.path.join(OUT_DIR, f))
     json.dump({"commands": firewall_batch(m)}, open(os.path.join(OUT_DIR, "00-firewall.json"), "w"), indent=1)
-    tot_e = 0
+    tight, stats = [], {}
     for i, hn in enumerate(defs.ORDER, 1):
-        cmds, ne = harness_batch(m, hn)
-        tot_e += ne
+        cmds = harness_batch(m, hn, tight, stats)
         json.dump({"commands": cmds}, open(os.path.join(OUT_DIR, "%02d-%s.json" % (i, hn)), "w"), indent=1)
+    R = routes()["cables"]
     rows = []
     for hn in defs.ORDER:
         for k, c in defs.H[hn].cables.items():
-            r = route3d(c["_route"])
-            l3 = sum(norm(sub(m.pos(hn, a), m.pos(hn, b))) for a, b in zip(r, r[1:])) / 1000
-            rows.append([hn, k, len(c["colors"]), awg(c), "%.3f" % l3, "%.3f" % route_m(clean(c["_route"])), "%.2f" % c["length"],
+            rc = R.get("%s/%s" % (hn, k))
+            l3 = rc["length_mm"] / 1000 if rc else 0.0
+            mode = rc["mode"] if rc else "local"
+            rows.append([hn, k, len(c["colors"]), awg(c), mode, "%.3f" % l3, "%.3f" % route_m(clean(c["_route"])),
+                         "%.2f" % c["length"],
                          "fixed" if c["_fixed"] else ("OK" if 1.10 * l3 + 0.10 <= c["length"] + 1e-9 else "SHORT")])
     with open(OUT_TSV, "w") as f:
-        f.write("harness\tcable\twires\tawg\tpath_3d_m\tmanhattan_m\tcut_length_m\tcut_covers_1.1x3d+0.1\n")
+        f.write("harness\tcable\twires\tawg\troute\tpath_3d_m\tmanhattan_m\tcut_length_m\tcut_covers_1.1x3d+0.1\n")
         for r in rows:
             f.write("\t".join(str(x) for x in r) + "\n")
-    through = sorted({(hn, k) for hn in defs.ORDER for k, c in defs.H[hn].cables.items() if "FW" in c["_route"]})
-    print("segments %d; firewall: %d cables in %d looms, bundle ODs %s mm, pack %.1f mm, hole %.1f mm, grommet OD %.1f mm"
-          % (tot_e, len(through), len(m.fw_ods), {k: round(v, 1) for k, v in m.fw_ods.items()}, m.fw_pack_od, m.hole,
+    through = sorted(k for k, v in R.items() if int(m.gin) in v.get("path", ()))
+    print("per harness:", json.dumps(stats))
+    print("firewall: %d cables in %d looms, bundle ODs %s mm, pack %.1f mm, hole %.1f mm, grommet OD %.1f mm"
+          % (len(through), len(m.fw_ods), {k: round(v, 1) for k, v in m.fw_ods.items()}, m.fw_pack_od, m.hole,
              m.hole + 2 * GROMMET_WALL))
     short = [r[:2] for r in rows if r[-1] == "SHORT"]
-    print("3D path total %.1f m; cut lengths short of 1.1 x 3D + 0.1 m: %s" % (sum(float(r[4]) for r in rows), short or "none"))
+    print("3D path total %.1f m; cut lengths short of 1.1 x 3D + 0.1 m: %s" % (sum(float(r[5]) for r in rows), short or "none"))
+    print("bends under 3 x OD or split: %d" % len(tight))
+    for t in tight:
+        print("  TIGHT " + t)
 
 
 if __name__ == "__main__":

@@ -515,6 +515,15 @@
     ],
     "color": "#2b2b2b"
    }
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "items": [
+     "Route steering-wheel"
+    ],
+    "visible": false
+   }
   }
  ]
 }

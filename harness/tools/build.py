@@ -180,7 +180,7 @@ def calc_tables():
     os.makedirs(os.path.join(ROOT, "calc"), exist_ok=True)
     rows_g = [["harness", "cable", "circuit", "fuse_A", "awg", "mm2", "design_I_A", "ampacity_A", "length_m",
                "R_mohm_per_m_60C", "drop_V_round_trip", "drop_pct", "limit_pct", "result"]]
-    rows_l = [["harness", "cable", "type", "wires", "awg", "route", "manhattan_m", "cut_length_m", "method"]]
+    rows_l = [["harness", "cable", "type", "wires", "awg", "route", "manhattan_m", "path_3d_m", "cut_length_m", "method"]]
     fails = []
     starter_drop = []
     for hn in defs.ORDER:
@@ -188,8 +188,10 @@ def calc_tables():
         for k, c in h.cables.items():
             g = awg_of(c)
             rows_l.append([hn, k, c["type"], len(c["colors"]), g, " > ".join(r if isinstance(r, str) else str(r) for r in c["_route"]),
-                           "" if c["_fixed"] else "%.3f" % c["_route_m"], "%.2f" % c["length"],
-                           "fixed" if c["_fixed"] else "1.10 x Manhattan + 0.10, up to 0.05"])
+                           "" if c["_fixed"] else "%.3f" % c["_route_m"],
+                           "" if c["_route3d_m"] is None else "%.3f" % c["_route3d_m"], "%.2f" % c["length"],
+                           "fixed" if c["_fixed"] else ("1.10 x 3D path + 0.10, up to 0.05" if c["_route3d_m"] is not None
+                                                        else "1.10 x Manhattan + 0.10, up to 0.05")])
             if "_current" not in c:
                 continue
             i = c["_current"]

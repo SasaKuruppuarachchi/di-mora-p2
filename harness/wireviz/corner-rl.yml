@@ -253,7 +253,7 @@ cables:
   K1:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.65
+    length: 0.45
     colors:
     - GN
     - YE
@@ -268,7 +268,7 @@ cables:
   K2:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.65
+    length: 0.45
     colors:
     - GN
     - YE
@@ -297,7 +297,7 @@ cables:
   K4:
     gauge: 22 AWG
     show_equiv: true
-    length: 1.1
+    length: 0.65
     colors:
     - GY
     - WH
@@ -311,7 +311,7 @@ cables:
   K5:
     gauge: 24 AWG
     show_equiv: true
-    length: 0.55
+    length: 0.45
     colors:
     - GY
     - BK
@@ -329,7 +329,7 @@ cables:
   K6:
     gauge: 24 AWG
     show_equiv: true
-    length: 0.3
+    length: 0.25
     colors:
     - GY
     - BK
