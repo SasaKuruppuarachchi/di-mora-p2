@@ -1,4 +1,4 @@
 (fp_lib_table
   (version 7)
-  (lib (name "DAQ_2026")(type "KiCad")(uri "${KIPRJMOD}/DAQ_2026.pretty")(options "")(descr "Teensy module footprints, 2026 reconstruction"))
+  (lib (name "DAQ_2026")(type "KiCad")(uri "${KIPRJMOD}/DAQ_2026.pretty")(options "")(descr "Teensy and plug-in module footprints, 2026 reconstruction"))
 )

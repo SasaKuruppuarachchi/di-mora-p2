@@ -422,7 +422,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x10_P2.54mm_Vertical"
+			(property "Footprint" "DAQ_2026:Adafruit_BNO055_Socket"
 				(at 0 0 0)
 				(effects
 					(font
@@ -431,7 +431,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "~"
+			(property "Datasheet" "https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor/pinouts"
 				(at 0 0 0)
 				(effects
 					(font
@@ -440,7 +440,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Adafruit BNO055 absolute-orientation IMU breakout on 1x10 socket ('AbsOrientIMU' in TSR Fig.17)"
+			(property "Description" "Adafruit BNO055 absolute-orientation IMU breakout (2472, two header rows: 1x6 + 1x4) ('AbsOrientIMU' in TSR Fig.17). Not the STEMMA QT version 4646"
 				(at 0 0 0)
 				(effects
 					(font
@@ -581,7 +581,7 @@
 							)
 						)
 					)
-					(number "7"
+					(number "9"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -599,7 +599,7 @@
 							)
 						)
 					)
-					(number "8"
+					(number "10"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -617,7 +617,7 @@
 							)
 						)
 					)
-					(number "9"
+					(number "7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -635,7 +635,7 @@
 							)
 						)
 					)
-					(number "10"
+					(number "8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1653,7 +1653,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x09_P2.54mm_Vertical"
+			(property "Footprint" "DAQ_2026:Adafruit_Ultimate_GPS_Socket"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1662,7 +1662,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "~"
+			(property "Datasheet" "https://learn.adafruit.com/adafruit-ultimate-gps/pinouts"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1671,7 +1671,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Adafruit Ultimate GPS breakout (MTK3339) on 1x9 socket. 2018 schematic only says 'GPS Backpack' with GND/TX/RX/LED - part is a 2026 assumption"
+			(property "Description" "Adafruit Ultimate GPS breakout (746, MTK3339; 4279 PA1616S has the same pinout) on 1x9 socket. 2018 schematic only says 'GPS Backpack' with GND/TX/RX/LED - part is a 2026 assumption. Pin order from Adafruit's board file"
 				(at 0 0 0)
 				(effects
 					(font
@@ -4053,7 +4053,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Connector_PinHeader_2.00mm:PinHeader_2x10_P2.00mm_Vertical"
+			(property "Footprint" "DAQ_2026:XTend_900_Socket"
 				(at 0 0 0)
 				(effects
 					(font
@@ -4062,7 +4062,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.digi.com/resources/documentation/digidocs/pdfs/90002166.pdf"
+			(property "Datasheet" "https://www.digi.com/resources/documentation/digidocs/pdfs/90000958.pdf"
 				(at 0 0 0)
 				(effects
 					(font
@@ -4071,7 +4071,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Digi XTend 900 MHz 1 W OEM RF module, 20-pin 2 mm header. Pins 1,2,5,6,7 as TSR Fig.17; other pin names from Digi OEM manual (verify)"
+			(property "Description" "Digi XTend 900 MHz 1 W OEM RF module, 20-pin 2 mm header (2x10 socket). Pins 1,2,5,6,7 as TSR Fig.17; all pin names/numbers per Digi XTend User Guide 90000958 rev H"
 				(at 0 0 0)
 				(effects
 					(font
@@ -4212,7 +4212,7 @@
 							)
 						)
 					)
-					(number "9"
+					(number "10"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4241,7 +4241,7 @@
 				(pin output line
 					(at 17.78 12.7 180)
 					(length 2.54)
-					(name "GPO1/~{CTS}"
+					(name "TX_PWR"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4259,14 +4259,14 @@
 				(pin output line
 					(at 17.78 10.16 180)
 					(length 2.54)
-					(name "TX_PWR"
+					(name "GPO1/~{CTS}/TX_EN"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "10"
+					(number "9"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4274,10 +4274,10 @@
 						)
 					)
 				)
-				(pin output line
+				(pin bidirectional line
 					(at 17.78 7.62 180)
 					(length 2.54)
-					(name "RSSI"
+					(name "CONFIG/RSSI"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -10436,7 +10436,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.00mm:PinHeader_2x10_P2.00mm_Vertical"
+		(property "Footprint" "DAQ_2026:XTend_900_Socket"
 			(at 345.44 147.32 0)
 			(effects
 				(font
@@ -10445,7 +10445,7 @@
 			(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.digi.com/resources/documentation/digidocs/pdfs/90002166.pdf"
+		(property "Datasheet" "https://www.digi.com/resources/documentation/digidocs/pdfs/90000958.pdf"
 			(at 345.44 147.32 0)
 			(effects
 				(font
@@ -10454,7 +10454,7 @@
 			(hide yes)
 			)
 		)
-		(property "Description" "Digi XTend 900 MHz 1 W OEM RF module, 20-pin 2 mm header. Pins 1,2,5,6,7 as TSR Fig.17; other pin names from Digi OEM manual (verify)"
+		(property "Description" "Digi XTend 900 MHz 1 W OEM RF module, 20-pin 2 mm header (2x10 socket). Pins 1,2,5,6,7 as TSR Fig.17; all pin names/numbers per Digi XTend User Guide 90000958 rev H"
 			(at 345.44 147.32 0)
 			(effects
 				(font
@@ -10490,7 +10490,7 @@
 		(pin "8"
 			(uuid "4f1cdf00-d797-5ac0-8ebe-9c1a4c0eb5ba")
 		)
-		(pin "9"
+		(pin "10"
 			(uuid "be3fd29e-dffd-5f7b-9ea1-499371bd25b8")
 		)
 		(pin "3"
@@ -10499,7 +10499,7 @@
 		(pin "4"
 			(uuid "8066d8b3-0325-5956-87e1-bea76150cb2e")
 		)
-		(pin "10"
+		(pin "9"
 			(uuid "94fc8a0f-5776-5aa3-88cf-4377fccc7e8b")
 		)
 		(pin "11"
@@ -11746,7 +11746,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x09_P2.54mm_Vertical"
+		(property "Footprint" "DAQ_2026:Adafruit_Ultimate_GPS_Socket"
 			(at 320.04 218.44 0)
 			(effects
 				(font
@@ -11755,7 +11755,7 @@
 			(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://learn.adafruit.com/adafruit-ultimate-gps/pinouts"
 			(at 320.04 218.44 0)
 			(effects
 				(font
@@ -11764,7 +11764,7 @@
 			(hide yes)
 			)
 		)
-		(property "Description" "Adafruit Ultimate GPS breakout (MTK3339) on 1x9 socket. 2018 schematic only says 'GPS Backpack' with GND/TX/RX/LED - part is a 2026 assumption"
+		(property "Description" "Adafruit Ultimate GPS breakout (746, MTK3339; 4279 PA1616S has the same pinout) on 1x9 socket. 2018 schematic only says 'GPS Backpack' with GND/TX/RX/LED - part is a 2026 assumption. Pin order from Adafruit's board file"
 			(at 320.04 218.44 0)
 			(effects
 				(font
@@ -12094,7 +12094,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x10_P2.54mm_Vertical"
+		(property "Footprint" "DAQ_2026:Adafruit_BNO055_Socket"
 			(at 381 218.44 0)
 			(effects
 				(font
@@ -12103,7 +12103,7 @@
 			(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor/pinouts"
 			(at 381 218.44 0)
 			(effects
 				(font
@@ -12112,7 +12112,7 @@
 			(hide yes)
 			)
 		)
-		(property "Description" "Adafruit BNO055 absolute-orientation IMU breakout on 1x10 socket ('AbsOrientIMU' in TSR Fig.17)"
+		(property "Description" "Adafruit BNO055 absolute-orientation IMU breakout (2472, two header rows: 1x6 + 1x4) ('AbsOrientIMU' in TSR Fig.17). Not the STEMMA QT version 4646"
 			(at 381 218.44 0)
 			(effects
 				(font
@@ -12148,16 +12148,16 @@
 		(pin "6"
 			(uuid "4f899b2c-4a85-5c3d-995d-4ee9c78a9823")
 		)
-		(pin "7"
+		(pin "9"
 			(uuid "2ba802ea-d4c2-5dd9-ab18-fad9f5af47d5")
 		)
-		(pin "8"
+		(pin "10"
 			(uuid "65df37f5-fb8f-5567-a260-26041c251e8a")
 		)
-		(pin "9"
+		(pin "7"
 			(uuid "eaca350b-8ad4-53c6-bac1-4e3a5391ca6a")
 		)
-		(pin "10"
+		(pin "8"
 			(uuid "0389185a-8d03-5171-a7bd-57b06f51e392")
 		)
 		(instances

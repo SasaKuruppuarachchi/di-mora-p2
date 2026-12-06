@@ -592,6 +592,14 @@ TEST(proposed_frames_roundtrip) {
   unpack(s2, d);
   CHECK(s2.intervention == 2 && s2.bspd_ok == 1 && s2.counter == 4);
   CHECK(u8_scale(70.0f, 0.25f) == 255);  // saturates instead of wrapping
+  CHECK(d[2] == 0);                      // ThrottleTarget not set by the GCU
+  g.v48 = 70.0f;                         // 48 V rail clamps at 63.75 V in GCU_DIAG
+  g.t_up_c = -60.0f;                     // below the -40 C offset: clamps to raw 0
+  pack(g, d);
+  CHECK(d[4] == 255 && d[2] == 0);
+  unpack(g2, d);
+  CHECK_NEAR(g2.v48, 63.75, 1e-6);
+  CHECK_NEAR(g2.t_up_c, -40.0, 1e-6);
 }
 
 int main() {

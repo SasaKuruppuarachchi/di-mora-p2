@@ -1,4 +1,4 @@
-(pcb "/hw/wheel-sensor-board/exports/route/wheel-sensor-board.dsn"
+(pcb "wheel-sensor-board.dsn"
   (parser
     (string_quote ")
     (space_in_quoted_tokens on)

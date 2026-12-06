@@ -895,7 +895,7 @@
 			)
 		)
 		(property "Value" "Adafruit 0.56in 4-digit 7-seg backpack"
-			(at 0 -8.89 0)
+			(at 0 -6.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -911,7 +911,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://learn.adafruit.com/adafruit-led-backpack/downloads"
 			(at 0 0 0)
 			(effects
 				(font
@@ -920,7 +920,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Adafruit 0.56 in 4-digit 7-segment display with HT16K33 I2C backpack (PID 878), I2C 0x70, on a 1x5 socket. 2018 CAD part 'AdafruitRdig7Seg'"
+		(property "Description" "Adafruit 0.56 in 4-digit 7-segment display with HT16K33 I2C backpack (PID 878), I2C 0x70, on a 1x4 socket (pins + - D C). 2018 CAD part 'AdafruitRdig7Seg'"
 			(at 0 0 0)
 			(effects
 				(font
@@ -932,7 +932,7 @@
 		(symbol "Adafruit_7seg_Backpack_0_1"
 			(rectangle
 				(start -15.24 7.62)
-				(end 15.24 -7.62)
+				(end 15.24 -5.08)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -946,7 +946,7 @@
 			(pin power_in line
 				(at -17.78 5.08 0)
 				(length 2.54)
-				(name "IO"
+				(name "+"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -964,7 +964,7 @@
 			(pin power_in line
 				(at -17.78 2.54 0)
 				(length 2.54)
-				(name "+"
+				(name "-"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -979,10 +979,10 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin bidirectional line
 				(at -17.78 0 0)
 				(length 2.54)
-				(name "-"
+				(name "D(SDA)"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -997,26 +997,8 @@
 					)
 				)
 			)
-			(pin bidirectional line
-				(at -17.78 -2.54 0)
-				(length 2.54)
-				(name "D(SDA)"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
 			(pin input line
-				(at -17.78 -5.08 0)
+				(at -17.78 -2.54 0)
 				(length 2.54)
 				(name "C(SCL)"
 					(effects
@@ -1025,7 +1007,7 @@
 						)
 					)
 				)
-				(number "5"
+				(number "4"
 					(effects
 						(font
 							(size 1.27 1.27)

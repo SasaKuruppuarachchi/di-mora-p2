@@ -8,6 +8,7 @@ usage: python3 pcb_build.py <kicad_dir> <name> <layout.json> <stage>
   dsn    : export <name>.dsn (Specctra) for Freerouting
   ses    : import <name>.ses, add copper pours, refill, save
   fill   : refill zones only
+  hash   : print a hash of the copper (tracks, arcs, vias) to compare two routes
 """
 import json
 import os
@@ -426,9 +427,31 @@ def stage_fill(kdir, name, layout):
     board.Save(path)
 
 
+def track_hash(board):
+    """sha256 over the sorted copper list (tracks, arcs, vias: net, layer, width, end points in nm).
+    UUIDs and file order are left out, so two routes of the same placement compare equal only if their
+    copper is the same."""
+    import hashlib
+    rows = []
+    for t in board.GetTracks():
+        if t.Type() == pcbnew.PCB_VIA_T:
+            p = t.GetPosition()
+            rows.append(f"via {t.GetNetname()} {p.x} {p.y} {t.GetWidth(pcbnew.F_Cu)} {t.GetDrill()}")
+        else:
+            a, e = sorted([(t.GetStart().x, t.GetStart().y), (t.GetEnd().x, t.GetEnd().y)])
+            rows.append(f"{t.GetClass()} {t.GetNetname()} {t.GetLayerName()} {t.GetWidth()} {a} {e}")
+    rows.sort()
+    return hashlib.sha256("\n".join(rows).encode()).hexdigest(), len(rows)
+
+
+def stage_hash(kdir, name, layout):
+    h, n = track_hash(pcbnew.LoadBoard(os.path.join(kdir, name + ".kicad_pcb")))
+    print(f"track hash {h} ({n} tracks + vias)")
+
+
 if __name__ == "__main__":
     kdir, name, layoutf, stage = sys.argv[1:5]
     layout = json.load(open(layoutf))
     {"place": lambda: stage_place(kdir, name, layout), "hand": lambda: stage_hand(kdir, name, layout),
      "dsn": lambda: stage_dsn(kdir, name, layout), "ses": lambda: stage_ses(kdir, name, layout),
-     "fill": lambda: stage_fill(kdir, name, layout)}[stage]()
+     "fill": lambda: stage_fill(kdir, name, layout), "hash": lambda: stage_hash(kdir, name, layout)}[stage]()

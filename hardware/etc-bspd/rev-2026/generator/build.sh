@@ -9,15 +9,17 @@
 #   finish  DRC, Gerbers + drill (zip), pick-and-place, PCB PDF, 3D renders
 #
 # Needs: python3, docker images kicad/kicad:9.0 (kicad-cli + pcbnew python) and
-# ghcr.io/freerouting/freerouting:latest (jar at /app/freerouting-executable.jar).
+# ghcr.io/freerouting/freerouting (2.6.0, pinned by digest in FR_IMAGE), python3 with PIL.
 # KICAD_SYMBOL_DIR must point at the stock KiCad 9 symbol libraries; by default they are
 # copied out of the kicad/kicad:9.0 image into $SCRATCH.
 set -eu
 G=$(cd "$(dirname "$0")" && pwd)
 D=$(dirname "$G")                       # rev-2026/
 N=etc-bspd-2026
-SCRATCH=${SCRATCH:-/tmp/etc-bspd-2026-build}
+SCRATCH=${SCRATCH:-$(mktemp -d)}
 stage=${1:-all}
+# Freerouting 2.6.0 (build 2026-11-25), pinned: another router version gives another (valid) route.
+FR_IMAGE=${FR_IMAGE:-ghcr.io/freerouting/freerouting@sha256:f6df0fc0b8319bee735c37f773f00f1e8c02e4dd0de06e2e752a750718842e96}
 mkdir -p "$SCRATCH" "$D/exports"
 dk() {  # run a command in the KiCad image with $D and $G mounted at the same paths
   docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$D":"$D" -v "$SCRATCH":"$SCRATCH" -w "$D" kicad/kicad:9.0 "$@" 2>&1 |
@@ -56,10 +58,16 @@ if [ "$stage" = all ] || [ "$stage" = route ]; then
   dk python3 "$G/pcb_build.py" "$D" $N "$G/layout.json" dsn
   mv "$D/$N.dsn" "$SCRATCH/$N.dsn"
   rm -f "$SCRATCH/$N.ses"
-  docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$SCRATCH":/w -w /w ghcr.io/freerouting/freerouting:latest \
-    java -Djava.awt.headless=true -jar /app/freerouting-executable.jar \
-      -de /w/$N.dsn -do /w/$N.ses -mp 100 -mt 1 --gui.enabled=false > "$SCRATCH/freerouting.log" 2>&1 || true
-  tail -5 "$SCRATCH/freerouting.log"
+  # Deterministic route: canonical DSN order (KiCad exports in random UUID order), one thread, fixed pass
+  # limit, pinned image. --router.neck_width_um: where a track cannot get its class width, Freerouting may neck
+  # it down to this width (its own fallback is 0.15 mm). 0.3 mm keeps the power nets (class 0.5 mm) at >= 0.3 mm
+  # and is wider than the 0.25 mm signal class, so signals are not necked at all.
+  python3 -I "$G/dsn_canon.py" "$SCRATCH/$N.dsn"
+  docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$SCRATCH":/w -w /w "$FR_IMAGE" \
+    java -Djava.awt.headless=true -Duser.home=/tmp -jar /app/freerouting-executable.jar \
+      -de /w/$N.dsn -do /w/$N.ses -mp "${FR_PASSES:-100}" --router.max_threads=1 --router.optimizer.max_threads=1 \
+      --router.neck_width_um="${FR_NECK:-300}" --gui.enabled=false > "$SCRATCH/freerouting.log" 2>&1 || true
+  grep -E "Auto-routing stage completed" "$SCRATCH/freerouting.log" | sed 's/.*completed in/  autorouter: completed in/' | cut -c1-120
   [ -f "$SCRATCH/$N.ses" ] || { echo "freerouting produced no SES"; exit 1; }
   cp "$SCRATCH/$N.ses" "$D/$N.ses"
   dk python3 "$G/pcb_build.py" "$D" $N "$G/layout.json" ses
@@ -89,3 +97,6 @@ if [ "$stage" = all ] || [ "$stage" = finish ]; then
   dk kicad-cli pcb render --rotate '-40,0,30' --width 1600 --height 1100 --quality high -o $E/$N-3d-iso.png $N.kicad_pcb
   grep -E "Found [0-9]+ (DRC violations|unconnected|Footprint)" "$D/$E/$N-drc.rpt" || head -20 "$D/$E/$N-drc.rpt"
 fi
+
+# keep the committed PNGs small: 256-colour palette (needs python3-pil)
+python3 -I -c "import sys; from PIL import Image; [Image.open(f).convert('RGB').quantize(256).save(f, optimize=True) for f in sys.argv[1:]]" "$D"/exports/*.png

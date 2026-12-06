@@ -1,6 +1,6 @@
-// Host unit tests for the ETC core (2026 reconstruction). No dependencies: build with
+// Host unit tests for the ETC core (2026 reconstruction). Build with
 //   cmake -S firmware/etc/host_test -B build && cmake --build build && ctest --test-dir build
-// or simply: g++ -std=c++11 -I../lib/etc_core/src test_etc.cpp ../lib/etc_core/src/*.cpp
+// (links the cantools-generated CAN1 code from daq/firmware/lib/dimora_can).
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
@@ -497,11 +497,23 @@ static void test_can_frames() {
   CHECK(d[6] == 0 && d[7] == 0);       // no faults
   Inputs in = s.inputs();
   can::packSensors(in, -0.42f, 1, d);
-  CHECK_NEAR(can::getBits(d, 0, 12) * 0.002f, in.apps1_v, 0.002);
-  CHECK((int8_t)d[6] == -42);
+  di_mora_p2_can1_etc_sensors_t sn;
+  CHECK(di_mora_p2_can1_etc_sensors_unpack(&sn, d, 8) == 0);
+  CHECK_NEAR(sn.apps1_voltage * 0.002f, in.apps1_v, 0.002);
+  CHECK((int8_t)d[6] == -42 && sn.motor_duty == -42 && sn.counter == 1);
+  can::packSensors(in, 1.7f, 2, d);    // duty saturates at +100 %
+  CHECK((int8_t)d[6] == 100);
   can::packDiag(in, CS_SAVED, 3, d);
-  CHECK_NEAR(can::getBits(d, 40, 8) * 0.1f, 13.5f, 0.05);
-  CHECK(can::getBits(d, 48, 4) == CS_SAVED);
+  di_mora_p2_can1_etc_diag_t dg;
+  CHECK(di_mora_p2_can1_etc_diag_unpack(&dg, d, 8) == 0);
+  CHECK_NEAR(dg.battery_voltage * 0.1f, 13.5f, 0.05);
+  CHECK(dg.cal_step == CS_SAVED && dg.counter == 3);
+  in.battery_v = 30.0f;                // 8 bit x 0.1 V: saturates at 25.5 V instead of wrapping
+  can::packDiag(in, CS_SAVED, 3, d);
+  CHECK(d[5] == 255);
+  tq.blip_pct = 150.0f;                // BlipTarget saturates at 100 %
+  can::packTorqueReq(tq, d);
+  CHECK(d[1] == 200);
 }
 
 int main() {

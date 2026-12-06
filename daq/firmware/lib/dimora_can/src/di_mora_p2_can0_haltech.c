@@ -80,8 +80,6 @@ int di_mora_p2_can0_haltech_ht_rpm_map_tps_pack(
     const struct di_mora_p2_can0_haltech_ht_rpm_map_tps_t *src_p,
     size_t size)
 {
-    uint16_t throttle_position;
-
     if (size < 8u) {
         return (-EINVAL);
     }
@@ -92,9 +90,8 @@ int di_mora_p2_can0_haltech_ht_rpm_map_tps_pack(
     dst_p[1] |= pack_left_shift_u16(src_p->engine_speed, 0u, 0xffu);
     dst_p[2] |= pack_right_shift_u16(src_p->manifold_pressure, 8u, 0xffu);
     dst_p[3] |= pack_left_shift_u16(src_p->manifold_pressure, 0u, 0xffu);
-    throttle_position = (uint16_t)src_p->throttle_position;
-    dst_p[4] |= pack_right_shift_u16(throttle_position, 8u, 0xffu);
-    dst_p[5] |= pack_left_shift_u16(throttle_position, 0u, 0xffu);
+    dst_p[4] |= pack_right_shift_u16(src_p->throttle_position, 8u, 0xffu);
+    dst_p[5] |= pack_left_shift_u16(src_p->throttle_position, 0u, 0xffu);
     dst_p[6] |= pack_right_shift_u16(src_p->coolant_pressure, 8u, 0xffu);
     dst_p[7] |= pack_left_shift_u16(src_p->coolant_pressure, 0u, 0xffu);
 
@@ -106,8 +103,6 @@ int di_mora_p2_can0_haltech_ht_rpm_map_tps_unpack(
     const uint8_t *src_p,
     size_t size)
 {
-    uint16_t throttle_position;
-
     if (size < 8u) {
         return (-EINVAL);
     }
@@ -116,9 +111,8 @@ int di_mora_p2_can0_haltech_ht_rpm_map_tps_unpack(
     dst_p->engine_speed |= unpack_right_shift_u16(src_p[1], 0u, 0xffu);
     dst_p->manifold_pressure = unpack_left_shift_u16(src_p[2], 8u, 0xffu);
     dst_p->manifold_pressure |= unpack_right_shift_u16(src_p[3], 0u, 0xffu);
-    throttle_position = unpack_left_shift_u16(src_p[4], 8u, 0xffu);
-    throttle_position |= unpack_right_shift_u16(src_p[5], 0u, 0xffu);
-    dst_p->throttle_position = (int16_t)throttle_position;
+    dst_p->throttle_position = unpack_left_shift_u16(src_p[4], 8u, 0xffu);
+    dst_p->throttle_position |= unpack_right_shift_u16(src_p[5], 0u, 0xffu);
     dst_p->coolant_pressure = unpack_left_shift_u16(src_p[6], 8u, 0xffu);
     dst_p->coolant_pressure |= unpack_right_shift_u16(src_p[7], 0u, 0xffu);
 
@@ -178,17 +172,17 @@ bool di_mora_p2_can0_haltech_ht_rpm_map_tps_manifold_pressure_is_in_phys_range(f
     return ((value >= 0.0f) && (value <= 6553.5f));
 }
 
-int16_t di_mora_p2_can0_haltech_ht_rpm_map_tps_throttle_position_encode(float value)
+uint16_t di_mora_p2_can0_haltech_ht_rpm_map_tps_throttle_position_encode(float value)
 {
-    return (int16_t)(roundf(value / 0.1f));
+    return (uint16_t)(cantools_unsigned_from_double(roundf(value / 0.1f)));
 }
 
-float di_mora_p2_can0_haltech_ht_rpm_map_tps_throttle_position_decode(int16_t value)
+float di_mora_p2_can0_haltech_ht_rpm_map_tps_throttle_position_decode(uint16_t value)
 {
     return ((float)value * 0.1f);
 }
 
-bool di_mora_p2_can0_haltech_ht_rpm_map_tps_throttle_position_is_in_range(int16_t value)
+bool di_mora_p2_can0_haltech_ht_rpm_map_tps_throttle_position_is_in_range(uint16_t value)
 {
     (void)value;
 
@@ -197,7 +191,7 @@ bool di_mora_p2_can0_haltech_ht_rpm_map_tps_throttle_position_is_in_range(int16_
 
 bool di_mora_p2_can0_haltech_ht_rpm_map_tps_throttle_position_is_in_phys_range(float value)
 {
-    return ((value >= -3276.8f) && (value <= 3276.7f));
+    return ((value >= 0.0f) && (value <= 6553.5f));
 }
 
 uint16_t di_mora_p2_can0_haltech_ht_rpm_map_tps_coolant_pressure_encode(float value)
@@ -369,7 +363,6 @@ int di_mora_p2_can0_haltech_ht_inj_ign_pack(
     size_t size)
 {
     uint16_t ign_angle_leading;
-    uint16_t ign_angle_trailing;
 
     if (size < 8u) {
         return (-EINVAL);
@@ -384,9 +377,6 @@ int di_mora_p2_can0_haltech_ht_inj_ign_pack(
     ign_angle_leading = (uint16_t)src_p->ign_angle_leading;
     dst_p[4] |= pack_right_shift_u16(ign_angle_leading, 8u, 0xffu);
     dst_p[5] |= pack_left_shift_u16(ign_angle_leading, 0u, 0xffu);
-    ign_angle_trailing = (uint16_t)src_p->ign_angle_trailing;
-    dst_p[6] |= pack_right_shift_u16(ign_angle_trailing, 8u, 0xffu);
-    dst_p[7] |= pack_left_shift_u16(ign_angle_trailing, 0u, 0xffu);
 
     return (8);
 }
@@ -397,7 +387,6 @@ int di_mora_p2_can0_haltech_ht_inj_ign_unpack(
     size_t size)
 {
     uint16_t ign_angle_leading;
-    uint16_t ign_angle_trailing;
 
     if (size < 8u) {
         return (-EINVAL);
@@ -410,9 +399,6 @@ int di_mora_p2_can0_haltech_ht_inj_ign_unpack(
     ign_angle_leading = unpack_left_shift_u16(src_p[4], 8u, 0xffu);
     ign_angle_leading |= unpack_right_shift_u16(src_p[5], 0u, 0xffu);
     dst_p->ign_angle_leading = (int16_t)ign_angle_leading;
-    ign_angle_trailing = unpack_left_shift_u16(src_p[6], 8u, 0xffu);
-    ign_angle_trailing |= unpack_right_shift_u16(src_p[7], 0u, 0xffu);
-    dst_p->ign_angle_trailing = (int16_t)ign_angle_trailing;
 
     return (0);
 }
@@ -488,28 +474,6 @@ bool di_mora_p2_can0_haltech_ht_inj_ign_ign_angle_leading_is_in_range(int16_t va
 }
 
 bool di_mora_p2_can0_haltech_ht_inj_ign_ign_angle_leading_is_in_phys_range(float value)
-{
-    return ((value >= -3276.8f) && (value <= 3276.7f));
-}
-
-int16_t di_mora_p2_can0_haltech_ht_inj_ign_ign_angle_trailing_encode(float value)
-{
-    return (int16_t)(roundf(value / 0.1f));
-}
-
-float di_mora_p2_can0_haltech_ht_inj_ign_ign_angle_trailing_decode(int16_t value)
-{
-    return ((float)value * 0.1f);
-}
-
-bool di_mora_p2_can0_haltech_ht_inj_ign_ign_angle_trailing_is_in_range(int16_t value)
-{
-    (void)value;
-
-    return (true);
-}
-
-bool di_mora_p2_can0_haltech_ht_inj_ign_ign_angle_trailing_is_in_phys_range(float value)
 {
     return ((value >= -3276.8f) && (value <= 3276.7f));
 }

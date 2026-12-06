@@ -3,7 +3,7 @@
 	(generator "dash_fpgen")
 	(generator_version "9.0")
 	(layer "F.Cu")
-	(descr "2.42 in 128x64 SSD1309 OLED module (70.7 x 43.2 mm) on a 1x7 2.54 mm socket, header centred on the top edge; I2C mode (DC=addr, CS low). VERIFY outline and pin order")
+	(descr "2.42 in 128x64 SSD1309 OLED module (70.7 x 43.2 mm) on a 1x7 2.54 mm socket, header centred on the top edge; I2C mode (DC=addr, CS low). Generic module, no manufacturer drawing: VERIFY outline and pin order")
 	(tags "OLED SSD1309 2.42 module")
 	(property "Reference" "REF**" (at 0 -4.00 0) (layer "F.SilkS") (uuid "8c5e558a-1658-523f-88ce-6b8bbde4a1d7") (effects (font (size 1 1) (thickness 0.15))))
 	(property "Value" "OLED_2.42in_7pin" (at 0 42.20 0) (layer "F.Fab") (uuid "118eb320-3686-5bf1-865f-f7ff77ff66cf") (effects (font (size 1 1) (thickness 0.15))))

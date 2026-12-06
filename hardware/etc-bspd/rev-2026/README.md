@@ -13,7 +13,7 @@ Original 2018 design: K.A.S. (Sasanka) Kuruppuarachchi, Chief Electrical & Syste
 | | |
 |---|---|
 | Schematic | [`etc-bspd-2026.kicad_sch`](etc-bspd-2026.kicad_sch), PDF [`exports/etc-bspd-2026-schematic.pdf`](exports/etc-bspd-2026-schematic.pdf) |
-| PCB | [`etc-bspd-2026.kicad_pcb`](etc-bspd-2026.kicad_pcb): 2 layers, 100 x 70 mm, 175 footprints (passives on both sides), autorouted with Freerouting, 231 vias, GND pour on both layers |
+| PCB | [`etc-bspd-2026.kicad_pcb`](etc-bspd-2026.kicad_pcb): 2 layers, 100 x 70 mm, 175 footprints (passives on both sides), autorouted with Freerouting (deterministic), 241 vias, GND pour on both layers |
 | Checks | ERC: 0 errors, 0 warnings. DRC: 0 errors, 0 unconnected, 0 footprint errors (warnings: silkscreen overlap/clipping and a test-point BOM-flag mismatch only) ([`exports/etc-bspd-2026-drc.rpt`](exports/etc-bspd-2026-drc.rpt)) |
 | Fabrication | Gerbers + drill [`exports/etc-bspd-2026-gerbers.zip`](exports/etc-bspd-2026-gerbers.zip), pick-and-place [`exports/etc-bspd-2026-pos.csv`](exports/etc-bspd-2026-pos.csv), BOM [`exports/etc-bspd-2026-bom.csv`](exports/etc-bspd-2026-bom.csv) |
 | Harness contract | [`connectors.yaml`](connectors.yaml) (pin -> signal -> current, Micro-Fit 3.0 throughout) |
@@ -108,12 +108,41 @@ in `exports/` (`-3d-top.png`, `-3d-bottom.png`, `-3d-iso.png`) and the layer PDF
   (12 V protection, R-78E5.0, three 78L05) top left, sensor front end top centre, BSPD (U11-U13, RV1-RV3, its
   passives on the bottom side) centre left, Teensy 3.2 along the bottom edge, IBT-2 header J5 and gates bottom right.
 - Net classes: default 0.25 mm; power nets 0.5 mm; shutdown-circuit nets SDC_IN/SDC_MID/SDC_OUT 1.5 mm with
-  0.4 mm clearance (checked: all SDC copper is 1.5 mm). GND is a pour on both layers.
-- Freerouting necks some tracks to 0.15 mm where space is tight. After routing, `generator/widen_power.py`
-  widens each thin segment on +12V and the 5 V standby/sensor/BSPD rails to 0.5/0.4/0.3 mm wherever DRC still
-  passes: 24 of 48 segments were widened, and about 99 mm across those four nets stays at 0.15 mm. Those nets
-  carry well under 0.3 A (relay coils, regulators, sensors), within 0.15 mm/1 oz capacity, but a hand pass in
-  pcbnew before ordering is still recommended.
+  0.4 mm clearance. GND is a pour on both layers.
+- Routing: where a track cannot get its class width, Freerouting necks it down. Its built-in fallback is
+  0.15 mm, which left about 99 mm of +12V and +5V_SB at 0.15 mm (and many signals) in the previous revision.
+  The route stage now sets `--router.neck_width_um=300`: power tracks may neck to 0.3 mm at most, and signals
+  (0.25 mm class) are not necked at all. After routing, `generator/widen_power.py` tries every power segment
+  under 0.5 mm at 0.5, then 0.4 mm, and every SDC segment at 2.8, 2.4, then 2.0 mm, keeping a width only if
+  KiCad DRC still passes; the GND pours are refilled afterwards. Result of this build: 9 of 14 necked power
+  segments back to 0.5 mm (41.9 mm of +5V_SB stays at 0.3 mm), 8 of 14 SDC segments widened.
+- The route is deterministic: the DSN is put into a canonical order (`generator/dsn_canon.py`; KiCad exports
+  in random UUID order) and Freerouting runs single-threaded with a fixed pass count from a pinned image. Two
+  builds in separate copies gave identical SES files and the same copper after the widening pass (SHA-256 over
+  the sorted track and via list: `e38d207d0d038a21697b44d119bb95ee408fc2e17c834e237eb4e4852aa05f3f`, 2132
+  tracks + vias), which is the committed board.
+
+### Current and track widths
+
+1 oz (35 um) copper. Required width = IPC-2221 external layer, 10 K rise. Currents from `connectors.yaml`.
+Narrowest = narrowest routed track of the net (pcbnew).
+
+| Net | Design current | IPC-2221 width, 10 K | Narrowest before | Narrowest now | OK |
+|---|---|---|---|---|---|
+| +12V_IN, 12V_F, 12V_PROT | 0.4 A (board + relay coils; harness fuse 1 A) | 0.09 mm (1 A: 0.30 mm) | 0.5 mm | 0.5 mm | yes |
+| +12V | < 0.4 A | 0.09 mm | **0.15 mm** (49.8 mm) | 0.5 mm | yes |
+| +5V, +3V3, VIN_T32 | < 0.15 A | < 0.04 mm | 0.5 mm | 0.5 mm | yes |
+| +5V_SA, +5V_BSPD | < 0.05 A (sensors, BSPD logic) | < 0.01 mm | 0.5 mm | 0.5 mm | yes |
+| +5V_SB | < 0.05 A (APPS2, TPS sensors) | < 0.01 mm | **0.15 mm** (49.1 mm) | 0.3 mm (41.9 mm) | yes |
+| K1_COIL, K2_COIL | 0.04 A (G5Q coil) | < 0.01 mm | 0.5 mm | 0.5 mm | yes |
+| SDC_IN, SDC_MID, SDC_OUT | 5 A design limit per J6 pin (Micro-Fit) | 2.77 mm | 1.5 mm | 1.5 mm (SDC_OUT 2.4 mm; 23 mm of 2.0-2.8 mm on the others) | see below |
+| Signals | mA | - | 0.15 mm | 0.25 mm | yes |
+
+The shutdown circuit carries the AIR / relay coil current of the car, typically 1-2 A. A 1.5 mm track in 1 oz
+carries 3.2 A at a 10 K rise and 4.4 A at 20 K; at the full 5 A pin limit the 1.5 mm segments (about 49 mm)
+would rise about 27 K. If the car's shutdown current can exceed 3 A, order the board in 2 oz or widen those
+segments by hand.
+
 - DRC: 0 errors and 0 unconnected (`exports/etc-bspd-2026-drc.rpt`). The remaining warnings in `-drc-all.rpt` are
   silkscreen overlap/clipping and a "exclude from BOM" mismatch on the test points; they are cosmetic.
 - Not yet reviewed by a person: tidy the silkscreen, check that the relay and connector footprints match the parts
@@ -141,8 +170,8 @@ hardware/etc-bspd/rev-2026/generator/build.sh sch      # schematic + ERC + expor
 
 `etc_board.py` writes the schematic (copy of the DAQ generator `daq/hardware/generator/schgen.py`, extended for
 multi-unit symbols and with a stub-overlap check), `pcb_build.py` runs inside `kicad/kicad:9.0` (pcbnew) for
-placement (`layout.json`), DSN export and SES import, and Freerouting runs from
-`ghcr.io/freerouting/freerouting:latest`. Footprints and symbols are KiCad 9 stock parts except the Teensy 3.2
+placement (`layout.json`), DSN export and SES import, and Freerouting 2.6.0 runs from the image pinned in
+`build.sh` (`FR_IMAGE`). Set `SCRATCH` to keep the DSN, SES and router log (default: a temporary directory). Footprints and symbols are KiCad 9 stock parts except the Teensy 3.2
 module footprint. The 3D renders show bare footprints where KiCad's 3D models are not installed in the image.
 
 ## Open issues

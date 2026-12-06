@@ -21,6 +21,9 @@ main	W20	single wire	1	20	FB > EB > MH_R > SDB_SIDE	1.045	1.25	1.10 x Manhattan 
 main	W21	single wire	1	20	SDB_SIDE > MH_R > EB > INERTIA	1.200	1.45	1.10 x Manhattan + 0.10, up to 0.05
 main	W22	single wire	1	20	INERTIA > FB	0.183	0.35	1.10 x Manhattan + 0.10, up to 0.05
 ecu	E01	single wire	1	18	FB > ECU	0.116	0.25	1.10 x Manhattan + 0.10, up to 0.05
+ecu	E30	2 wires	2	20	ECU		0.15	fixed
+ecu	E31	single wire	1	20	FB		0.10	fixed
+ecu	E32	single wire	1	20	FB > ECU	0.116	0.25	1.10 x Manhattan + 0.10, up to 0.05
 ecu	E27	2 wires	2	22	FB > ECU	0.116	0.25	1.10 x Manhattan + 0.10, up to 0.05
 ecu	E02	2 wires	2	16	FB > ECU	0.116	0.25	1.10 x Manhattan + 0.10, up to 0.05
 ecu	E03	2 wires	2	18	FB > EB	0.095	0.25	1.10 x Manhattan + 0.10, up to 0.05

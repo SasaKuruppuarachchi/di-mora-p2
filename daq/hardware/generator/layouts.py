@@ -72,15 +72,13 @@ WHEEL = dict(
 
 
 # ----------------------------------------------------------------------------- main board
-# Plug-in modules sit 5-11 mm above the board on their headers. Their bodies (drawn on F.Fab,
-# sizes from the vendor drawings, 2026 assumption) may cover low SMD parts but not each other.
+# Plug-in modules sit 5-11 mm above the board on their sockets. Their bodies are drawn on F.Fab by
+# their footprints (footprints.py, sizes from the vendor drawings) and may cover low SMD parts but
+# not each other: XTend x 1.0-62.0 / y 7.5-44.5, GPS x 3.1-37.4 / y 45.3-70.7, BNO055 x 40.0-66.7 / y 45.5-65.8.
 MAIN = dict(
     title="Main Control Board (TSR_ES_MB, 2026 reconstruction)",
     size=(100.0, 80.0),
-    bodies=[("Digi XTend 900 OEM (70.7 x 35.6), RF connector end", 1.0, 8.0, 71.7, 43.6),
-            ("Adafruit Ultimate GPS (35 x 25.5), antenna up", 2.0, 45.5, 37.0, 71.0),
-            ("Adafruit BNO055 (26.7 x 20.3)", 40.0, 45.5, 66.7, 65.8),
-            ("Teensy 3.6: USB at the top edge, microSD at the bottom end", 75.9, 8.0, 94.0, 70.3)],
+    bodies=[("Teensy 3.6: USB at the top edge, microSD at the bottom end", 75.9, 8.0, 94.0, 70.3)],
     place=dict(
         holes(100, 80),
         # harness: CAN connectors on the top edge, J_PWR on the bottom edge
@@ -89,7 +87,7 @@ MAIN = dict(
         R15=(49.5, 3.0, 0), D2=(49.5, 5.6, 0), R16=(55.0, 3.0, 0), D3=(55.0, 5.6, 0),
         R17=(60.5, 3.0, 0), D4=(60.5, 5.6, 0), R18=(66.0, 3.0, 0), D5=(66.0, 5.6, 0),
         # modules
-        A1=(85.0, 39.2, 0), U3=(5.0, 26.0, 0), U4=(35.4, 58.0, 0), U5=(53.4, 47.3, 90),
+        A1=(85.0, 39.2, 0), U3=(5.0, 26.0, 0), U4=(35.4, 58.0, 0), U5=(53.35, 55.65, 0),
         # CAN transceivers under the XTend, straight below their connectors
         U1=(17.5, 14.5, 0), C6=(23.6, 14.5, 90), R1=(12.0, 17.5, 90), JP1=(17.5, 20.0, 0), R2=(22.0, 20.0, 0),
         U2=(37.0, 14.5, 0), C7=(43.1, 14.5, 90), R3=(31.5, 17.5, 90), JP2=(37.0, 20.0, 0), R4=(41.5, 20.0, 0),
@@ -97,7 +95,7 @@ MAIN = dict(
         C8=(12.5, 27.5, 90), C9=(9.0, 21.0, 90), R5=(9.6, 34.0, 90), R6=(12.4, 37.5, 0), R7=(16.4, 34.0, 90),
         # power input next to J_PWR
         C1=(66.8, 71.0, 0), C2=(66.0, 76.8, 0), C4=(73.8, 72.0, 90), F1=(32.0, 76.3, 0), C5=(25.0, 76.3, 90),
-        C3=(58.0, 66.4, 0), D1=(85.0, 12.5, 90),
+        C3=(64.0, 63.8, 90), D1=(85.0, 12.5, 90),
         # ADC dividers + ALT_CUT series resistor between the Teensy rows, next to A0..A2
         R8=(88.5, 36.0, 0), R9=(84.0, 33.5, 90), C10=(81.4, 33.5, 90),
         R10=(88.5, 41.0, 0), R11=(84.0, 41.0, 90), C11=(81.4, 41.0, 90),
@@ -150,6 +148,7 @@ PU3 = (66.0, 33.0)
 POWER = dict(
     title="Power Management Board (TSR_ES_MB_01_Pwr, 2026 reconstruction)",
     size=(100.0, 70.0),
+    copper_oz=2,      # 2 oz (70 um) on both layers for the 30 A path: written into the stackup
     place=dict(
         holes(100, 70),
         # 30 A section on the left: XT60/XT30 with ground (pin 1, chamfered side) on the outside,
@@ -159,7 +158,7 @@ POWER = dict(
         F1=(23.5, 41.5, 180), F2=(42.3, 41.5, 0),
         C3=(38.8, 10.6, 0), C1=(38.8, 13.6, 0), C4=(38.8, 31.1, 0), C2=(38.8, 34.0, 0),
         # reverse-polarity FET, TVS and 12 V LC filter along the bottom
-        Q1=(53.2, 41.5, 180), R1=(53.2, 45.4, 0), D1=(57.4, 45.2, 0),
+        Q1=(53.2, 41.5, 180), R1=(53.2, 45.4, 0), D1=(61.6, 45.2, 0),   # D1 clear of the Q1 -> C6 path
         D2=(49.0, 49.8, 0), C5=(50.0, 58.0, 0), C6=(57.6, 48.2, 0), C7=(57.6, 50.8, 0),
         L1=(67.0, 57.5, 0), C8=(75.5, 51.2, 0), C10=(78.2, 58.6, 90),
         # LT3501: power pins face right, inductors / catch diodes / input caps hand-placed
@@ -203,8 +202,29 @@ POWER = dict(
         dict(net="/ECU_12V", layers="FB", prio=6, via_pitch=2.6,
              poly=[(16.6, 39.2), (24.5, 39.2), (24.5, 60.5), (16.6, 60.5)]),
     ],
-        routes=buck_routes(PU3[0], PU3[1], dict(vin="+12V", sw="/SW2", ind="/IND2", vout="+5V"),
-                       dict(vin="+12V", sw="/SW1", ind="/IND1", vout="+3V3")),
+    routes=buck_routes(PU3[0], PU3[1], dict(vin="+12V", sw="/SW2", ind="/IND2", vout="+5V"),
+                       dict(vin="+12V", sw="/SW1", ind="/IND1", vout="+3V3")) + [
+        # 3 A branch F2 -> Q1 -> TVS/caps -> L1 -> J4 hand-routed without vias: left to the autorouter,
+        # these nets got single 0.3 mm vias in series (too small for 3 A). 0.8 mm = 3.4 A at 2 oz (IPC-2221).
+        dict(net="/VFUSED", w=1.4, pts=[(47.26, 43.2), (48.96, 41.5), (51.3, 41.5)]),
+        dict(net="/VFUSED", w=0.8, pts=[(51.3, 41.5), (52.26, 41.5)]),
+        dict(net="/VPROT", w=1.4, pts=[(54.14, 40.55), (55.02, 40.55), (57.4, 42.93), (57.4, 46.92), (56.12, 48.2),
+                                       (56.12, 50.8)]),
+        dict(net="/VPROT", w=1.4, pts=[(46.85, 49.8), (48.97, 47.68), (55.61, 47.68), (56.12, 48.2)]),   # D2
+        dict(net="/VPROT", w=1.4, pts=[(56.12, 50.8), (48.93, 58.0), (46.75, 58.0)]),                   # C5
+        dict(net="/VPROT", w=1.4, pts=[(56.12, 50.8), (61.0, 55.68)]),                                  # L1
+        # +12V trunk L1 -> C8/C10 -> D7/J5 on F.Cu; J5 -> J4 on B.Cu through their THT pads
+        dict(net="+12V", w=1.4, pts=[(71.85, 57.5), (74.22, 57.5), (74.22, 57.87), (78.2, 61.85), (78.75, 61.85),
+                                     (82.27, 58.33), (83.77, 59.83), (93.87, 59.83), (95.09, 58.62), (95.09, 55.0)]),
+        dict(net="+12V", w=1.4, pts=[(82.27, 58.33), (84.6, 56.0)]),
+        dict(net="+12V", w=1.4, pts=[(74.22, 57.5), (74.22, 51.53), (74.55, 51.2)]),
+        dict(net="+12V", w=1.4, layer="B", pts=[(95.09, 55.0), (97.49, 52.6), (97.49, 28.74), (95.67, 26.92)]),
+        # +5V output caps -> J4 pins 3/4 (the autorouter necked this to 0.15 mm)
+        dict(net="+5V", w=0.8, pts=[(84.6, 29.1), (84.96, 29.46), (95.67, 29.46)]),
+        # SHDN pull-up between the R5 / R3 pads (keeps the crowded U3 fan-out routable)
+        dict(net="/LT_SHDN", w=0.25, pts=[(63.14, 32.68), (62.3, 32.68), (61.67, 32.05), (58.3, 32.05),
+                                         (57.11, 33.2)]),
+    ],
     # LT3501 exposed pad: thermal vias to the bottom ground pour
     vias=[("GND", PU3[0] + dx, PU3[1] + dy) for dx in (-0.7, 0.7) for dy in (-1.35, -0.45, 0.45, 1.35)],
     texts=[("DI-MORA P2 power management board", 62.0, 64.5, 1.5, pcbnew_B_SilkS, True),

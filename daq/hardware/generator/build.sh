@@ -14,6 +14,16 @@ kc() {  # kc <dir> <kicad-cli args>
   if command -v kicad-cli >/dev/null; then (cd "$d" && kicad-cli "$@")
   else docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$d":/w -w /w kicad/kicad:9.0 kicad-cli "$@"; fi
 }
+pngq() {  # keep the committed PNGs small: 256-colour palette (needs Pillow; skipped without it)
+  python3 -I - "$@" <<'PY' || echo "PNG quantize skipped (no Pillow?)"
+import sys
+from PIL import Image
+for f in sys.argv[1:]:
+    im = Image.open(f)
+    if im.mode != "P":
+        im.convert("RGB").quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(f, optimize=True)
+PY
+}
 for b in wheel-sensor-board main-control-board power-management-board; do
   case $b in wheel-sensor-board) s=wheel_board;; main-control-board) s=main_board;; *) s=power_board;; esac
   d=$HW/$b
@@ -21,18 +31,21 @@ for b in wheel-sensor-board main-control-board power-management-board; do
   rm -f "$d/$b.kicad_sch" "$d/$b.kicad_pro"; rm -rf "$d/DAQ_2026.pretty" "$d/fp-lib-table"
   python3 -I "$G/$s.py" "$d"
   case $b in
-    wheel-sensor-board) python3 -I "$G/footprints.py" "$d/DAQ_2026.pretty"; rm "$d/DAQ_2026.pretty/Teensy36_Module.kicad_mod";;
-    main-control-board) python3 -I "$G/footprints.py" "$d/DAQ_2026.pretty"; rm "$d/DAQ_2026.pretty/Teensy32_Module.kicad_mod";;
+    wheel-sensor-board) python3 -I "$G/footprints.py" "$d/DAQ_2026.pretty" Teensy32_Module;;
+    main-control-board) python3 -I "$G/footprints.py" "$d/DAQ_2026.pretty" Teensy36_Module XTend_900_Socket \
+                          Adafruit_Ultimate_GPS_Socket Adafruit_BNO055_Socket;;
   esac
-  [ -d "$d/DAQ_2026.pretty" ] && printf '(fp_lib_table\n  (version 7)\n  (lib (name "DAQ_2026")(type "KiCad")(uri "${KIPRJMOD}/DAQ_2026.pretty")(options "")(descr "Teensy module footprints, 2026 reconstruction"))\n)\n' > "$d/fp-lib-table"
+  [ -d "$d/DAQ_2026.pretty" ] && printf '(fp_lib_table\n  (version 7)\n  (lib (name "DAQ_2026")(type "KiCad")(uri "${KIPRJMOD}/DAQ_2026.pretty")(options "")(descr "Teensy and plug-in module footprints, 2026 reconstruction"))\n)\n' > "$d/fp-lib-table"
   kc "$d" sch erc --severity-all -o exports/$b-erc.rpt $b.kicad_sch
   kc "$d" sch export pdf -o exports/$b-schematic.pdf $b.kicad_sch
   kc "$d" sch export netlist --format kicadsexpr -o exports/$b.net $b.kicad_sch
+  sed -i -E 's#\((source|uri) "[^"]*/([^"/]+)"#(\1 "\2"#' "$d/exports/$b.net"   # no absolute paths
   kc "$d" sch export bom -o exports/$b-bom.csv \
      --fields 'Reference,Value,Footprint,${QUANTITY},Description,Provenance' \
      --labels 'Refs,Value,Footprint,Qty,Description,Provenance' \
      --group-by 'Value,Footprint,Provenance' $b.kicad_sch
   pdftoppm -r 150 -png -singlefile "$d/exports/$b-schematic.pdf" "$d/exports/$b-schematic"
+  pngq "$d/exports/$b-schematic.png"
   grep "ERC messages" "$d/exports/$b-erc.rpt"
 done
 
@@ -51,6 +64,7 @@ for b in wheel-sensor-board main-control-board power-management-board; do
   docker run --rm --user "$U" -e HOME=/tmp -v "$d/exports/route":/w ghcr.io/freerouting/freerouting:latest \
     java -jar /app/freerouting-executable.jar -de /w/$b.dsn -do /w/$b.ses -mp 30 -mt 1 --gui.enabled=false \
     > "$d/exports/route/freerouting.log" 2>&1
+  sed -i "s#'/w/#'#g" "$d/exports/route/freerouting.log"
   grep -E "Auto-routing stage completed" "$d/exports/route/freerouting.log" | sed 's/.*\] //' | cut -c1-120
   kd $b python3 /hw/generator/pcbgen.py finish /hw/$b || exit 1
   rm -f "$d/exports/route/$b-placed.kicad_pcb" "$d/exports/route/$b-placed.kicad_pro" "$d/exports/route/$b-placed.kicad_prl"
@@ -74,5 +88,7 @@ for b in wheel-sensor-board main-control-board power-management-board; do
     kd $b kicad-cli pcb render --side $side ${rot:+--rotate $rot} $persp --quality high -w 1200 -h 860 \
       --background opaque --zoom 0.95 -o exports/$b-3d-$name.png $b.kicad_pcb >/dev/null
   done
+  pngq "$d"/exports/$b-3d-*.png
   python3 -I "$G/connectors.py" "$d"
 done
+

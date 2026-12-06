@@ -41,9 +41,10 @@ FP = dict(
     HOLE="MountingHole:MountingHole_3.2mm_M3",
     T36="DAQ_2026:Teensy36_Module",
     T32="DAQ_2026:Teensy32_Module",
-    XTEND="Connector_PinHeader_2.00mm:PinHeader_2x10_P2.00mm_Vertical",
-    S9="Connector_PinSocket_2.54mm:PinSocket_1x09_P2.54mm_Vertical",
-    S10="Connector_PinSocket_2.54mm:PinSocket_1x10_P2.54mm_Vertical",
+    # plug-in modules: socket footprints drawn from the vendor drawings (footprints.py)
+    XTEND="DAQ_2026:XTend_900_Socket",
+    GPS="DAQ_2026:Adafruit_Ultimate_GPS_Socket",
+    BNO="DAQ_2026:Adafruit_BNO055_Socket",
     LT3501="Package_SO:HTSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP2.74x3.86mm",
 )
 
@@ -84,32 +85,40 @@ def teensy32():
 
 
 def xtend():
+    # Pin numbers/names: Digi XTend RF Module User Guide 90000958 rev H (2016), "Pin signals" table
     left = [(1, "GND", PI), (2, "VCC", PI), (5, "DI", IN), (6, "DO", OUT), (7, "~{SHDN}", IN),
-            (8, "GPI2/SLEEP", IN), (9, "GPI1/~{RTS}/CMD", IN)]
-    right = [(3, "GPO2/RX_LED", OUT), (4, "GPO1/~{CTS}", OUT), (10, "TX_PWR", OUT), (11, "RSSI", OUT)] + \
+            (8, "GPI2/SLEEP", IN), (10, "GPI1/~{RTS}/CMD", IN)]
+    right = [(3, "GPO2/RX_LED", OUT), (4, "TX_PWR", OUT), (9, "GPO1/~{CTS}/TX_EN", OUT), (11, "CONFIG/RSSI", BI)] + \
         [(n, f"RSVD{n}", NCT) for n in range(12, 21)]
     return make_box_symbol("XTend_900_OEM", left, right, width=30.48, ref="U", value="Digi XTend 900 MHz",
                            footprint=FP["XTEND"],
-                           descr="Digi XTend 900 MHz 1 W OEM RF module, 20-pin 2 mm header. Pins 1,2,5,6,7 as TSR Fig.17; "
-                                 "other pin names from Digi OEM manual (verify)",
-                           datasheet="https://www.digi.com/resources/documentation/digidocs/pdfs/90002166.pdf")
+                           descr="Digi XTend 900 MHz 1 W OEM RF module, 20-pin 2 mm header (2x10 socket). Pins 1,2,5,6,7 "
+                                 "as TSR Fig.17; all pin names/numbers per Digi XTend User Guide 90000958 rev H",
+                           datasheet="https://www.digi.com/resources/documentation/digidocs/pdfs/90000958.pdf")
 
 
 def gps():
+    # Pin order: Adafruit Eagle board 'Adafruit Ultimate GPS.brd' (github.com/adafruit/Adafruit-Ultimate-GPS), 1x9 header
     left = [(8, "VIN", PI), (7, "GND", PI), (5, "TX", OUT), (6, "RX", IN)]
     right = [(1, "3.3V", PO), (2, "EN", IN), (3, "VBAT", PA), (4, "FIX", OUT), (9, "PPS", OUT)]
     return make_box_symbol("GPS_Breakout_MTK3339", left, right, width=25.4, ref="U", value="GPS breakout (MTK3339)",
-                           footprint=FP["S9"],
-                           descr="Adafruit Ultimate GPS breakout (MTK3339) on 1x9 socket. 2018 schematic only says "
-                                 "'GPS Backpack' with GND/TX/RX/LED - part is a 2026 assumption")
+                           footprint=FP["GPS"],
+                           descr="Adafruit Ultimate GPS breakout (746, MTK3339; 4279 PA1616S has the same pinout) on 1x9 "
+                                 "socket. 2018 schematic only says 'GPS Backpack' with GND/TX/RX/LED - part is a 2026 "
+                                 "assumption. Pin order from Adafruit's board file",
+                           datasheet="https://learn.adafruit.com/adafruit-ultimate-gps/pinouts")
 
 
 def bno055():
+    # Pin numbers: footprint pads, from Adafruit 'Adafruit BNO055.brd' (github.com/adafruit/Adafruit-BNO055-Breakout-PCB):
+    # 6-pin row VIN 3VO GND SDA SCL RST = 1-6, 4-pin row PS0 PS1 INT ADR = 7-10
     left = [(1, "Vin", PI), (3, "GND", PI), (4, "SDA", BI), (5, "SCL", IN)]
-    right = [(2, "3Vo", PO), (6, "~{RST}", IN), (7, "INT", OUT), (8, "ADR", IN), (9, "PS0", IN), (10, "PS1", IN)]
+    right = [(2, "3Vo", PO), (6, "~{RST}", IN), (9, "INT", OUT), (10, "ADR", IN), (7, "PS0", IN), (8, "PS1", IN)]
     return make_box_symbol("BNO055_Breakout", left, right, width=20.32, ref="U", value="BNO055 breakout",
-                           footprint=FP["S10"],
-                           descr="Adafruit BNO055 absolute-orientation IMU breakout on 1x10 socket ('AbsOrientIMU' in TSR Fig.17)")
+                           footprint=FP["BNO"],
+                           descr="Adafruit BNO055 absolute-orientation IMU breakout (2472, two header rows: 1x6 + 1x4) "
+                                 "('AbsOrientIMU' in TSR Fig.17). Not the STEMMA QT version 4646",
+                           datasheet="https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor/pinouts")
 
 
 def lt3501():
@@ -118,11 +127,12 @@ def lt3501():
             (5, "PG1", OUT), (6, "PG2", OUT), (21, "GND(EP)", PI)]
     right = [(20, "BST1", PA), (2, "SW1", PO), (3, "IND1", PA), (4, "VOUT1", PO), (17, "FB1", IN), None,
              (11, "BST2", PA), (9, "SW2", PO), (8, "IND2", PA), (7, "VOUT2", PO), (14, "FB2", IN)]
-    return make_box_symbol("LT3501_2018", left, right, width=25.4, ref="U", value="LT3501EFE",
+    # Pin numbers/names checked against the LT3501 datasheet rev D (LT 0612), FE20 (CB) package, pin 21 = exposed pad GND
+    return make_box_symbol("LT3501", left, right, width=25.4, ref="U", value="LT3501EFE",
                            footprint=FP["LT3501"],
-                           descr="LT3501 dual 3 A step-down. Pin names/numbers TRANSCRIBED FROM THE 2018 ALTIUM SYMBOL "
-                                 "(TSR Fig.27) - verify against the ADI/LTC datasheet before fabrication",
-                           datasheet="https://www.analog.com/media/en/technical-documentation/data-sheets/3501fc.pdf")
+                           descr="LT3501 dual 3 A step-down, FE20 TSSOP with exposed pad (pin 21 = GND). Pinout as the "
+                                 "2018 Altium symbol, checked against the ADI/LTC datasheet rev D",
+                           datasheet="https://www.analog.com/en/products/lt3501.html")
 
 
 class Board(Sheet):

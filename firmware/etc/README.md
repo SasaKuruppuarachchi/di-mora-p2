@@ -102,8 +102,10 @@ released). Engine off, IBT-2 powered. Then press CAL (or send the command) for e
 | 0x0B8 | ETC_CMD | DASH/MCB -> ETC | event |
 
 These frames are in the DBC (merged from
-[`daq/spec/dbc_change_requests/etc.md`](../../daq/spec/dbc_change_requests/etc.md)). The firmware keeps its
-hand-written codecs in `etc_can.cpp`; `firmware/can_conformance` checks them against the generated code in CI.
+[`daq/spec/dbc_change_requests/etc.md`](../../daq/spec/dbc_change_requests/etc.md)). The firmware packs/unpacks
+them with the generated `dimora_can` code (`daq/firmware/lib/dimora_can`, also linked by the host tests);
+`etc_can.cpp` only maps its app structs to the raw signals (rounding and saturation), and
+`firmware/can_conformance` round-trips that mapping in CI.
 
 ## Open points
 
