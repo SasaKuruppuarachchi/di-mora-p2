@@ -1,18 +1,18 @@
 Id	Description	Qty	Unit	Designators	MPN
-1	Cable, 10-core screened, 10 x 22 AWG shielded	0.35	m	C36	
+1	Cable, 10-core screened, 10 x 22 AWG shielded	0.65	m	C36	
 2	Cable, 10-way 1.27 mm flat ribbon, 10 x 28 AWG	0.1	m	C01	
-3	Cable, 2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES), 4 x 22 AWG	4.15	m	C10, C11, C12, C13, C14	
-4	Cable, 2 wires, 2 x 20 AWG	1.6	m	C27	
-5	Cable, 2 wires, twisted, 2 x 18 AWG	2.85	m	C18, C19	
-6	Cable, 2 wires, twisted, 2 x 20 AWG	5	m	C17, C34, C35	
-7	Cable, 3-core screened, 3 x 22 AWG shielded	1.5	m	C26	
-8	Cable, 4-core screened, 4 x 22 AWG shielded	2.65	m	C22, C23	
-9	Cable, 6-core screened, 6 x 22 AWG shielded	3.9	m	C25, C37	
+3	Cable, 2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES), 4 x 22 AWG	5.45	m	C10, C11, C12, C13, C14	
+4	Cable, 2 wires, 2 x 20 AWG	1.35	m	C27	
+5	Cable, 2 wires, twisted, 2 x 18 AWG	2.4	m	C18, C19	
+6	Cable, 2 wires, twisted, 2 x 20 AWG	4.55	m	C17, C34, C35	
+7	Cable, 3-core screened, 3 x 22 AWG shielded	1.2	m	C26	
+8	Cable, 4-core screened, 4 x 22 AWG shielded	3.45	m	C22, C23	
+9	Cable, 6-core screened, 6 x 22 AWG shielded	4.25	m	C25, C37	
 10	Cable, 8-way flat/round, inside the ETC enclosure, 8 x 24 AWG	0.2	m	C20	
-11	Cable, single wire, 1 x 20 AWG	4.85	m	C28, C29, C30, C31	
+11	Cable, single wire, 1 x 20 AWG	3.85	m	C28, C29, C30, C31	
 12	Cable, single wire, 1 x 22 AWG	0.5	m	C24, C32, C33	
 13	Cable, twisted pair (stub), 2 x 22 AWG	0.55	m	C15, C16	
-14	Cable, twisted pair 16 AWG, 2 x 16 AWG	2.55	m	C21	
+14	Cable, twisted pair 16 AWG, 2 x 16 AWG	2.6	m	C21	
 15	Connector, APPS 1 (Bosch 0 280 122 001-type), Bosch 3-way, 3 pins	1		APPS1	
 16	Connector, APPS 2 (Bosch 0 280 122 001-type), Bosch 3-way, 3 pins	1		APPS2	
 17	Connector, Backbone tee, 4 splices under one adhesive heat-shrink boot, 4 pins	3		T_DASH, T_ETC, T_TPS	

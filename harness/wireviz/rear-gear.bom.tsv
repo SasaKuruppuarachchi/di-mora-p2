@@ -1,15 +1,15 @@
 Id	Description	Qty	Unit	Designators	MPN
-1	Cable, 2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES), 4 x 22 AWG	2.4	m	R10, R11, R13	
+1	Cable, 2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES), 4 x 22 AWG	3.65	m	R10, R11, R13	
 2	Cable, 2 wires, 2 x 20 AWG	0.15	m	R05	
-3	Cable, 2 wires, twisted, 2 x 12 AWG	1.25	m	R01	
-4	Cable, 2 wires, twisted, 2 x 14 AWG	1.35	m	R04	
-5	Cable, 2 wires, twisted, 2 x 16 AWG	0.3	m	R02	
-6	Cable, 2-core screened, 2 x 22 AWG shielded	0.8	m	R06	
-7	Cable, 4 wires, twisted in pairs (48V+UP, 48V+DN), 4 x 16 AWG	0.55	m	R03	
+3	Cable, 2 wires, twisted, 2 x 12 AWG	2.55	m	R01	
+4	Cable, 2 wires, twisted, 2 x 14 AWG	2.6	m	R04	
+5	Cable, 2 wires, twisted, 2 x 16 AWG	0.2	m	R02	
+6	Cable, 2-core screened, 2 x 22 AWG shielded	0.95	m	R06	
+7	Cable, 4 wires, twisted in pairs (48V+UP, 48V+DN), 4 x 16 AWG	0.85	m	R03	
 8	Cable, 6 x 22 AWG, 6 x 22 AWG	0.1	m	R06A	
-9	Cable, 6-core screened, 6 x 22 AWG shielded	0.75	m	R08	
+9	Cable, 6-core screened, 6 x 22 AWG shielded	1.2	m	R08	
 10	Cable, twisted pair (stub), 2 x 22 AWG	0.15	m	R12	
-11	Cable, twisted pair, 2 x 22 AWG	0.75	m	R07	
+11	Cable, twisted pair, 2 x 22 AWG	1.2	m	R07	
 12	Connector, Backbone tee, 4 splices under one adhesive heat-shrink boot, 4 pins	1		T_GCU	
 13	Connector, Boost module input, screw terminals, ferrules, 2 pins	1		BST_IN	
 14	Connector, Boost module output, screw terminals, ferrules, 2 pins	1		BST_OUT	

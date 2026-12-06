@@ -460,8 +460,10 @@ c.wire("T_ETC", [1, 2, 3, 4], "C14", "XFW1", [1, 2, 3, 4])
 c.cable("C15", 22, ["GN", "YE"], ["DASH_T", "DASH"], labels=["CAN1_L", "CAN1_H"], twisted=True, type="twisted pair (stub)",
         notes="dash stub <= 0.3 m")
 c.wire("T_DASH", [1, 2], "C15", "DASH_J1", [1, 2])
-c.cable("C16", 22, ["GN", "YE"], ["RF_L", "ETC"], labels=["CAN1_L", "CAN1_H"], twisted=True, type="twisted pair (stub)",
-        notes="ETC stub <= 0.3 m")
+# fixed: the tee T_ETC goes on the backbone beside the ETC box (the rail passes 2 mm from its side); the
+# 3D route of this stub runs out to a lane and back because the box itself blocks a modelled straight lead
+c.cable("C16", 22, ["GN", "YE"], ["RF_L", "ETC"], fixed=0.3, labels=["CAN1_L", "CAN1_H"], twisted=True,
+        type="twisted pair (stub)", notes="ETC stub <= 0.3 m: place T_ETC on the backbone beside the ETC box")
 c.wire("T_ETC", [1, 2], "C16", "ETC_J1", [1, 2])
 # node power from the fuse box
 c.cable("C17", 20, ["OG", "BK"], ["FB", "EB", "RF_L", "ETC"], labels=["ETC_12V", "GND"], current=0.4, circuit="F10 1 A",

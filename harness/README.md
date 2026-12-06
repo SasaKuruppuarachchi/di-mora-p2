@@ -367,70 +367,140 @@ CAD (suspension, sensors, fuel tank, radiator, switches, boost module) are place
 [`tools/geometry.py`](tools/geometry.py)); the uprights use a 1525 mm wheelbase (front axle at the front
 suspension box, rear axle at the differential) and 1200/1160 mm track.
 
-Each cable has a route through these points and through route nodes along the frame (the electronics bay over
-the boxes, the floor rails, the front-hoop side tube, past the pedal-tray crossmember, and the one firewall grommet
-at the main hoop). The route nodes were checked in 3D against the car (see [3D model](#3d-model)) and moved where a
-straight run would have passed through a part. Cut length = **1.10 x sum of Manhattan segment lengths + 0.10 m**, rounded
-up to 50 mm: Manhattan because harnesses follow the orthogonal frame tubes, +10 % for bends and service loops,
-+2 x 50 mm for breakouts. A few lengths are fixed (stubs, jumpers inside enclosures, the coiled steering-wheel
-lead). Expect +-15 %; check on the car with a string before cutting. Total copper: about 250 m of wire in 120
-cables.
+Each cable has a route through these points (the electronics bay over the boxes, the floor rails, the front-hoop
+side tube, past the pedal-tray crossmember, and the one firewall grommet at the main hoop). The 3D router
+([`tools/route3d.py`](tools/route3d.py), see [3D model](#3d-model)) then lays every cable along the frame tubes
+between its two ends. Cut length = **1.10 x the 3D path length + 0.10 m**, rounded up to 50 mm: +10 % for bends,
+sag and service loops, +2 x 50 mm for breakouts. Cables the router does not lay (jumpers inside an enclosure)
+keep the old estimate, 1.10 x the Manhattan length of their route + 0.10 m. A few lengths are fixed (stubs,
+jumpers, the coiled steering-wheel lead). Expect +-15 %; check on the car with a string before cutting. Total
+copper: about 290 m of wire in 120 cables (99 m of cut cable lengths; the earlier Manhattan estimate was 89 m).
 
 ## 3D model
 
 ![Harness in the car CAD](../cad/renders/harness_iso.png)
 
-| Firewall from the engine side, sectioned just behind it: one grommet, four looms | Side view through the main hoop |
+| Side view: the trunk along the left lower rail, through the grommet at the hoop base | Firewall from the engine side |
 |---|---|
-| ![Firewall grommet](../cad/renders/harness_firewall_grommet.png) | ![Firewall side view](../cad/renders/harness_firewall_side.png) |
+| ![Side view](../cad/renders/harness_firewall_side.png) | ![Firewall from the engine side](../cad/renders/harness_firewall_grommet.png) |
 
-The harness is modelled in SolidCraft in the frame of the car's STEP (`cad/step`), from the same routes the cut
-lengths come from. [`tools/harness3d.py`](tools/harness3d.py) writes one SolidCraft batch per harness, plus one for
-the firewall, to [`../cad/harness/batch/`](../cad/harness/batch/). Each harness becomes a component with:
+![Top view: the cockpit harness runs round the frame, clear of the seat and the driver's legs](../cad/renders/harness_top.png)
 
-* a **3D sketch** (`Route <harness>`) holding one fixed 3D line per bundle segment (0 degrees of freedom);
-* a **pipe** along each line, its diameter the bundle OD of every cable on that segment;
-* a sphere at every junction and bend, and a **box per connector**. Connectors that plug into a part (battery,
-  fuse box, ECU, MCB, ETC, igniter, wideband, rectifier, coils, gear controller, dash, gear actuator) sit on that
-  part's face with the cable leaving along the face normal. The others sit at their location, turned along their
-  cable. A short breakout pipe joins each connector that is offset from its bundle's end.
+The harness is modelled in SolidCraft in the frame of the car's STEP (`cad/step`). It is laid out the way a loom
+is built on a car: along the frame tubes and tied to them, clear of the driver. Three scripts do it:
 
-The firewall component is a 1 mm aluminium panel on the engine side of the main hoop. It runs from the floor tube up
-to Z 1055, under the gear controller (on the hoop) and the seat back (which crosses the hoop plane higher up). It has
-one hole and the grommet. Outputs:
+1. [`tools/extract_tubes.py`](tools/extract_tubes.py) reads the exact car STEP and writes the centreline of every
+   straight and bent section of the space frame (271 sections, 25.4 mm tube) to
+   [`geometry/chassis_tubes.json`](geometry/chassis_tubes.json). It needs build123d; its output is committed.
+2. [`tools/route3d.py`](tools/route3d.py) builds a routing graph and lays every cable in it, writing
+   [`geometry/routes3d.json`](geometry/routes3d.json). Needs numpy, scipy and trimesh.
+   * **Lanes:** one lane per tube section, running beside the tube 6 mm off its surface, on the side that is clear
+     of the car's parts (every non-frame body of `cad/mesh/DI-MORA_P2_exact.glb`, sampled every 2 mm), of the
+     other tubes and of the driver, preferring the inside of the frame. Main-hoop tubes take the driver side (the
+     firewall is on the engine side). Floor tubes never get a lane underneath (that is the floor panel).
+   * **Driver envelope:** the seat shell (its convex hull) plus boxes for the legs, the feet and the shoulders.
+     No lane or jog may enter it.
+   * **Joins:** short jog edges (under 110 mm, checked clear) join lanes of tubes that meet.
+   * **Drops:** each cable end (connector lead point, splice, tee) drops onto up to eight lane nodes within
+     350 mm by a clear straight run.
+   * **Hubs:** the inline connectors at the firewall, the corners and the dash tee sit on a lane.
+   * **The firewall:** no edge may cross the firewall panel except the one through the grommet.
+   * **Routing:** Dijkstra, one cable at a time, biggest bundle first. An edge that already carries cables costs
+     0.55 x, so cables gather into trunks.
+   * **Direct runs:** wheel-corner sensor leads (the 2018 CAD has no uprights or suspension) and the engine
+     sub-harness between engine-mounted sensors run straight.
+   * **Result:** 106 cables laid (30 of them direct), 76.5 m of path, 16 through the grommet, none failed.
+3. [`tools/harness3d.py`](tools/harness3d.py) turns the routes into SolidCraft batches, one per harness plus one for
+   the firewall, in [`../cad/harness/batch/`](../cad/harness/batch/). Each harness becomes a component with:
+   * **Route sketch:** a 3D sketch (`Route <harness>`) of fixed 3D lines and true arcs (0 degrees of freedom).
+     Each run between branch points is simplified, then filleted at every corner with a bend radius of
+     4 x the bundle OD (at least 12 mm).
+   * **Bundles:** one **pipe** per run, along that run's lines and arcs, its diameter the OD of every cable on the run.
+   * **Layering:** where several harnesses share a tube they are **layered** outward from it, in a fixed order
+     (main, ecu, chassis-front, rear-gear), each on top of the ones below.
+   * **Cable ties:** a tie ring round the tube and the whole stack every 150 mm along each tube the harness
+     follows, 20 mm in from the ends; there are 99.
+   * **Breakouts:** a breakout boot (sphere) at each branch.
+   * **Connectors:** a **box per connector**. Connectors that plug into a part (battery, fuse box, ECU, MCB, ETC,
+     igniter, wideband, rectifier, coils, gear controller, dash, gear actuator) sit on that part's face, with the
+     cable leaving along the face normal. Inline connectors at a hub sit off the tube, stacked along it.
+     A short breakout pipe joins each connector that is offset from its bundle's end.
+
+The firewall component is a 1 mm aluminium panel on the engine side of the main hoop, from the floor tube up to
+Z 1055 (under the gear controller and the seat back). It has **one hole**, with a grommet at X 381, Z 770, low on
+the hoop. The four looms pass through it in a 2 x 2 pack (33.1 mm), hole 35.1 mm, grommet OD 43.1 mm.
+
+Outputs:
 
 | File | What |
 |---|---|
-| [`../cad/harness/DI-MORA_P2_harness.sc`](../cad/harness/DI-MORA_P2_harness.sc) | SolidCraft design: firewall + nine harness components with their route sketches and features |
-| [`../cad/step/DI-MORA_P2_harness.step`](../cad/step/DI-MORA_P2_harness.step) | the same solids as STEP AP242, mm, car frame (427 bodies) |
+| [`../cad/harness/DI-MORA_P2_harness.sc`](../cad/harness/DI-MORA_P2_harness.sc) | SolidCraft design: firewall + nine harness components with their route sketches and features (598 bodies) |
+| [`../cad/step/DI-MORA_P2_harness.step.zip`](../cad/step/DI-MORA_P2_harness.step.zip) | the same solids as STEP AP242, mm, car frame (35 MB unzipped: SolidCraft writes the swept bends as B-splines) |
 | [`../cad/mesh/DI-MORA_P2_harness.glb`](../cad/mesh/DI-MORA_P2_harness.glb), [`DI-MORA_P2_exact_with_harness.glb`](../cad/mesh/DI-MORA_P2_exact_with_harness.glb) | light meshes for the web viewer, the second with the car ([`../cad/scripts/harness_glb.py`](../cad/scripts/harness_glb.py)) |
-| [`calc/harness-3d.tsv`](calc/harness-3d.tsv) | per cable: 3D path length, Manhattan length, cut length; every cut length covers 1.1 x the 3D path + 0.1 m |
+| [`calc/harness-3d.tsv`](calc/harness-3d.tsv) | per cable: how it is laid (lanes, direct, local), 3D path length, Manhattan length, cut length |
 
-To put the harness into the car in SolidCraft: open `cad/step/DI-MORA_P2_Chassis_ColumnMount.step` (unzipped), then
-either insert `DI-MORA_P2_harness.sc` (`component.insert_design`) or run the batch files in order
-(`00-firewall.json` first). Regenerate the batches with `python3 -I harness/tools/harness3d.py` after any change to
-`defs.py` or `geometry.py`.
+To put the harness into the car in SolidCraft, open `cad/step/DI-MORA_P2_Chassis_ColumnMount.step` (unzipped).
+Then either insert `DI-MORA_P2_harness.sc` (`component.insert_design`), or run the batch files in order
+(`00-firewall.json` first). To regenerate everything after a change to `defs.py` or `geometry.py`:
 
-**Checked in SolidCraft** (car + harness, `inspect.interference`, every harness body against every car body):
+```
+python3 -I harness/tools/route3d.py      # routes  (numpy, scipy, trimesh)
+python3 -I harness/tools/harness3d.py    # batches
+harness/tools/build.sh                   # drawings, cut lengths, BOM, checks
+```
 
-* All 427 bodies present and closed, and each one's volume equals the value computed from the batch (total 1 897 270
-  mm³). Every route sketch solves to 0 degrees of freedom.
-* The firewall touches nothing but the hoop tubes it is fixed to (edge contact, under 40 mm³). The four looms pass
-  through the grommet bore without touching the panel.
-* No bundle passes through the battery box, fuse box, MCB, ETC, ECU, igniter, wideband, rectifier or gear
-  controller. Their connector bodies overlap the part they plug into, which is intended.
-* What is left is expected or harmless. Connectors and leads sit inside the pedal box (the APPS, BSE, BOTS and
-  brake-light switch are mounted there) and inside the steering wheel (its harness runs inside the wheel). The column
-  lead C36 passes through the dash mounting plate and its outer shell, which needs a grommeted hole. Bundles touch
-  frame tubes and the seat shell at a few points (each under 500 mm³). On the car they are clipped to those tubes or
-  run under the seat. The largest such contacts are R03 (gear actuator -> GCU) against the left main-hoop brace, and
-  W01 (battery -> LVMS) against the right side tube. Both need a P-clip standoff, decided at the fit check.
+A run whose sweep fails in SolidCraft can be listed in [`../cad/harness/sweep_split.txt`](../cad/harness/sweep_split.txt).
+It is then swept entity by entity, with a sphere at each joint.
 
-**Assumptions** (the 2018 team never modelled the harness): segments are straight between route points; looms of
-different harnesses that share route points are drawn side by side (offset per harness, the order of the top view);
-wire ODs are SAE J1128 TXL (GXL 8 AWG, SGX 6 AWG); jacketed and screened cables, loom OD = 1.2 x sqrt(sum OD²) +
-0.6 mm heat-shrink; connector bodies are generic boxes sized from the pin count, not the real housings. The sensor,
-upright and fuel-pump positions are the same estimates as the lengths use (`EST` in `tools/geometry.py`).
+**Checked in SolidCraft.** The car and the harness were checked together with `inspect.interference`: every
+harness body against every car body and against the other harnesses, 974 bodies in all.
+
+* **Bodies:** all 598 harness bodies are present and closed. The total volume, 2 421 717 mm³, matches the value
+  computed independently from the batches to within 1 mm³.
+* **Driver:** no run passes through the cockpit. SolidCraft's boolean fails on the seat shell, so the seat was
+  checked offline (`qcheck`: every bundle sampled every 3 mm against the driver envelope used for routing).
+  The only harness inside the envelope is at the ends of runs:
+  * the last leads into parts that sit there in the 2018 CAD: the ETC, IBT, MCB and power-board connectors, where
+    the electronics-bay boxes reach into the seat shell's hull (Z 790-830);
+  * the pedal-box sensors;
+  * 30 mm of the R01/R04 drop into the fuse box.
+* **Firewall:** the firewall and grommet touch nothing. The four looms pass through the grommet bore without
+  touching the panel.
+* **Parts:** no bundle passes through the battery box, fuse box, MCB, ETC, ECU, igniter, wideband, rectifier or
+  gear controller. Connector bodies overlap the part they plug into, which is intended.
+
+**Known issues, to settle at the fit check:**
+
+* **Gear actuator solenoid:** the rear-gear trunk (R01-R11, OD 13.9) passes through the solenoid of the gear
+  actuator. The solenoid sits on the inboard side of the left upper tube behind the hoop (tube 37), and the trunk
+  is the outermost of four layers on that tube. Moving that lane to the clear upper side of the tube cuts off the
+  drop to the actuator connector. On the car, route the trunk over the top of the tube there, or tie it outboard.
+* **Free-air convergence:** where harnesses leave a tube for the same place, their bundles converge in free air
+  and overlap in the model, about 61 000 mm³ in all (bundles and breakouts). That happens at the drops to the battery (main, ecu,
+  chassis-front) and on the short run from the grommet exit to the first tube. On the car these are one taped
+  bundle. Pushing them apart in the model only moved the overlaps into other runs.
+* **Frame tube contacts:** bundles touch frame tubes at 11 places, under 950 mm³ in all; the largest is
+  C11/C12 at the front box (479 mm³). Each needs a P-clip standoff. Breakout boots touch tubes at 18 lane
+  jogs, by design: the loom is tied there.
+* **Tight bends:** 19 bends are tighter than 3 x the bundle OD, at lane jogs where tubes meet (listed when
+  `harness3d.py` runs). Most are 1.4-2.7 x OD on thin looms: fine for TXL wire, but avoid them with screened cable.
+* **CAN stub C16:** the stub from the backbone tee T_ETC to the ETC is drawn out to a lane and back (419 mm)
+  because the ETC box blocks a straight lead in the model. Its cut length is fixed at 0.30 m (the CAN stub limit):
+  place the tee on the backbone beside the box.
+* **Pairs not checked:** 257 harness-car pairs failed SolidCraft's boolean and are not checked there: the pedal
+  box (121), the seat shell (19), the steering-wheel hub and mount (28), frame tubes (about 30) and others. The
+  offline check covers the seat and the tubes.
+* **Expected contacts:** connectors and leads sit inside the pedal box (the APPS, BSE, BOTS and brake-light switch
+  are mounted there) and the steering wheel (its harness runs inside the wheel).
+
+**Assumptions** (the 2018 team never modelled the harness):
+
+* **Tubes and wire:** frame tube OD 25.4 mm. Wire ODs are SAE J1128 TXL (GXL 8 AWG, SGX 6 AWG). Jacketed and
+  screened cables as such; loom OD = 1.2 x sqrt(sum OD²) + 0.6 mm heat-shrink.
+* **Connectors:** connector bodies are generic boxes sized from the pin count, not the real housings.
+* **Positions:** the sensor, upright and fuel-pump positions are the same estimates the lengths use (`EST` in
+  `tools/geometry.py`).
+* **Ties and lanes:** ties are drawn as rings 1.6 mm thick. Lanes sit 6 mm off the tube for the first layer.
 
 ## Bill of materials
 

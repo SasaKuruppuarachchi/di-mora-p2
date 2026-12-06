@@ -82,7 +82,7 @@
 <polygon fill="none" stroke="black" points="2432,-247 2432,-270 2579,-270 2579,-247 2432,-247"/>
 <text text-anchor="start" x="2436" y="-254.8" font-family="DejaVu Sans" font-size="14.00">22 AWG (0.34 mm²)</text>
 <polygon fill="none" stroke="black" points="2579,-247 2579,-270 2628,-270 2628,-247 2579,-247"/>
-<text text-anchor="start" x="2583" y="-254.8" font-family="DejaVu Sans" font-size="14.00">0.6 m</text>
+<text text-anchor="start" x="2583" y="-254.8" font-family="DejaVu Sans" font-size="14.00">0.5 m</text>
 <text text-anchor="start" x="2045.5" y="-233.8" font-family="DejaVu Sans" font-size="14.00"> </text>
 <text text-anchor="start" x="1998.5" y="-214.8" font-family="DejaVu Sans" font-size="14.00">XFR:1:CAN1_L</text>
 <text text-anchor="start" x="2219.5" y="-214.8" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:GN:CAN1_L &#160;&#160;&#160;</text>
@@ -229,7 +229,7 @@
 <polygon fill="none" stroke="black" points="917,-154 917,-177 1064,-177 1064,-154 917,-154"/>
 <text text-anchor="start" x="921" y="-161.8" font-family="DejaVu Sans" font-size="14.00">22 AWG (0.34 mm²)</text>
 <polygon fill="none" stroke="black" points="1064,-154 1064,-177 1113,-177 1113,-154 1064,-154"/>
-<text text-anchor="start" x="1068" y="-161.8" font-family="DejaVu Sans" font-size="14.00">0.6 m</text>
+<text text-anchor="start" x="1068" y="-161.8" font-family="DejaVu Sans" font-size="14.00">0.5 m</text>
 <text text-anchor="start" x="527.5" y="-140.8" font-family="DejaVu Sans" font-size="14.00"> </text>
 <text text-anchor="start" x="477" y="-121.8" font-family="DejaVu Sans" font-size="14.00">WB_J2:1:CAN_L</text>
 <text text-anchor="start" x="698.5" y="-121.8" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:GN:CAN1_L &#160;&#160;&#160;</text>
@@ -474,7 +474,7 @@
 <polygon fill="none" stroke="black" points="705,-624 705,-647 922,-647 922,-624 705,-624"/>
 <text text-anchor="start" x="744" y="-631.8" font-family="DejaVu Sans" font-size="14.00">22 AWG (0.34 mm²)</text>
 <polygon fill="none" stroke="black" points="922,-624 922,-647 1050,-647 1050,-624 922,-624"/>
-<text text-anchor="start" x="961" y="-631.8" font-family="DejaVu Sans" font-size="14.00">1.25 m</text>
+<text text-anchor="start" x="961" y="-631.8" font-family="DejaVu Sans" font-size="14.00">0.75 m</text>
 <text text-anchor="start" x="573" y="-610.8" font-family="DejaVu Sans" font-size="14.00"> </text>
 <text text-anchor="start" x="518" y="-591.8" font-family="DejaVu Sans" font-size="14.00">WB_J4:1:+3.3VA</text>
 <text text-anchor="start" x="698" y="-591.8" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:GY:+3.3VA &#160;&#160;&#160;</text>
@@ -608,7 +608,7 @@
 <polygon fill="none" stroke="black" points="872,-917 872,-940 912,-940 912,-917 872,-917"/>
 <text text-anchor="start" x="879" y="-924.8" font-family="DejaVu Sans" font-size="14.00">+ S</text>
 <polygon fill="none" stroke="black" points="912,-917 912,-940 976,-940 976,-917 912,-917"/>
-<text text-anchor="start" x="919" y="-924.8" font-family="DejaVu Sans" font-size="14.00">0.55 m</text>
+<text text-anchor="start" x="919" y="-924.8" font-family="DejaVu Sans" font-size="14.00">0.45 m</text>
 <text text-anchor="start" x="622.5" y="-903.8" font-family="DejaVu Sans" font-size="14.00"> </text>
 <text text-anchor="start" x="574" y="-884.8" font-family="DejaVu Sans" font-size="14.00">WB_J5:1:+3V3</text>
 <text text-anchor="start" x="712" y="-884.8" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:GY:+3V3 &#160;&#160;&#160;</text>
@@ -778,16 +778,16 @@
 <polygon fill="#f5f0d0" stroke="black" points="971.5,-1228 564.5,-1228 564.5,-988 971.5,-988 971.5,-1228"/>
 <polygon fill="none" stroke="black" points="565,-1205 565,-1228 972,-1228 972,-1205 565,-1205"/>
 <text text-anchor="start" x="759" y="-1212.8" font-family="DejaVu Sans" font-size="14.00">K6</text>
-<polygon fill="none" stroke="black" points="565,-1182 565,-1205 692,-1205 692,-1182 565,-1182"/>
-<text text-anchor="start" x="572.5" y="-1189.8" font-family="DejaVu Sans" font-size="14.00">4&#45;core screened</text>
-<polygon fill="none" stroke="black" points="692,-1182 692,-1205 724,-1205 724,-1182 692,-1182"/>
-<text text-anchor="start" x="699" y="-1189.8" font-family="DejaVu Sans" font-size="14.00">4x</text>
-<polygon fill="none" stroke="black" points="724,-1182 724,-1205 877,-1205 877,-1182 724,-1182"/>
-<text text-anchor="start" x="731" y="-1189.8" font-family="DejaVu Sans" font-size="14.00">24 AWG (0.25 mm²)</text>
-<polygon fill="none" stroke="black" points="877,-1182 877,-1205 917,-1205 917,-1182 877,-1182"/>
-<text text-anchor="start" x="884" y="-1189.8" font-family="DejaVu Sans" font-size="14.00">+ S</text>
-<polygon fill="none" stroke="black" points="917,-1182 917,-1205 972,-1205 972,-1182 917,-1182"/>
-<text text-anchor="start" x="924" y="-1189.8" font-family="DejaVu Sans" font-size="14.00">0.3 m</text>
+<polygon fill="none" stroke="black" points="565,-1182 565,-1205 690,-1205 690,-1182 565,-1182"/>
+<text text-anchor="start" x="571.5" y="-1189.8" font-family="DejaVu Sans" font-size="14.00">4&#45;core screened</text>
+<polygon fill="none" stroke="black" points="690,-1182 690,-1205 721,-1205 721,-1182 690,-1182"/>
+<text text-anchor="start" x="696.5" y="-1189.8" font-family="DejaVu Sans" font-size="14.00">4x</text>
+<polygon fill="none" stroke="black" points="721,-1182 721,-1205 872,-1205 872,-1182 721,-1182"/>
+<text text-anchor="start" x="727" y="-1189.8" font-family="DejaVu Sans" font-size="14.00">24 AWG (0.25 mm²)</text>
+<polygon fill="none" stroke="black" points="872,-1182 872,-1205 910,-1205 910,-1182 872,-1182"/>
+<text text-anchor="start" x="878" y="-1189.8" font-family="DejaVu Sans" font-size="14.00">+ S</text>
+<polygon fill="none" stroke="black" points="910,-1182 910,-1205 972,-1205 972,-1182 910,-1182"/>
+<text text-anchor="start" x="916" y="-1189.8" font-family="DejaVu Sans" font-size="14.00">0.25 m</text>
 <text text-anchor="start" x="625" y="-1168.8" font-family="DejaVu Sans" font-size="14.00"> </text>
 <text text-anchor="start" x="576.5" y="-1149.8" font-family="DejaVu Sans" font-size="14.00">WB_J6:1:+3V3</text>
 <text text-anchor="start" x="713" y="-1149.8" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:GY:+3V3 &#160;&#160;&#160;</text>

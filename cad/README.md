@@ -38,7 +38,7 @@ original, are recoloured opaque grey.
 | `renders/car_*.png` | Whole-car renders (iso, front, back, left, right, top) | - |
 | `renders/sub_*.png` | Renders of the subassembly meshes above; `*_as_assembled.png` show the dash and wheel with their bought-in components | - |
 | `renders/solidworks-previews/` | The preview images SolidWorks had stored inside the original files | - |
-| `harness/DI-MORA_P2_harness.sc`, `step/DI-MORA_P2_harness.step` | **Wiring harness (2026 model)**: firewall with its one grommet and the nine sub-harnesses as SolidCraft components (3D route sketches, pipes, connector bodies), and the same solids as STEP, in the car frame. See `harness/README.md`, "3D model" | 2026, from `harness/tools/harness3d.py` |
+| `harness/DI-MORA_P2_harness.sc`, `step/DI-MORA_P2_harness.step.zip` | **Wiring harness (2026 model)**: firewall with its one grommet and the nine sub-harnesses as SolidCraft components (3D route sketches along the frame tubes, swept bundles with true-arc bends, cable ties, connector bodies), and the same solids as STEP (zipped), in the car frame. See `harness/README.md`, "3D model" | 2026, from `harness/tools/harness3d.py` |
 | `harness/batch/*.json` | SolidCraft batch files that build the harness model (run after inserting the car STEP) | generated |
 | `mesh/DI-MORA_P2_harness.glb`, `mesh/DI-MORA_P2_exact_with_harness.glb` | Harness alone, and the exact-car GLB with the harness added (`scripts/harness_glb.py`) | 2026 |
 | `renders/harness_*.png` | SolidCraft renders of the car with the harness; the firewall grommet from the engine side | - |

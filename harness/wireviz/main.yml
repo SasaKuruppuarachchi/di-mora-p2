@@ -542,7 +542,7 @@ cables:
   W01:
     gauge: 6 AWG
     show_equiv: true
-    length: 1.15
+    length: 1.1
     colors:
     - RD
     type: single wire
@@ -557,14 +557,14 @@ cables:
   W03:
     gauge: 6 AWG
     show_equiv: true
-    length: 1.25
+    length: 1.45
     colors:
     - RD
     type: single wire
   W04:
     gauge: 6 AWG
     show_equiv: true
-    length: 1.05
+    length: 1.2
     colors:
     - BK
     type: single wire
@@ -572,21 +572,21 @@ cables:
   W05:
     gauge: 8 AWG
     show_equiv: true
-    length: 0.7
+    length: 0.8
     colors:
     - RD
     type: single wire
   W06:
     gauge: 8 AWG
     show_equiv: true
-    length: 0.25
+    length: 0.4
     colors:
     - RD
     type: single wire
   W07:
     gauge: 8 AWG
     show_equiv: true
-    length: 0.55
+    length: 1.45
     colors:
     - BK
     type: single wire
@@ -594,7 +594,7 @@ cables:
   W08:
     gauge: 10 AWG
     show_equiv: true
-    length: 0.45
+    length: 0.7
     colors:
     - BK
     type: single wire
@@ -602,7 +602,7 @@ cables:
   W10:
     gauge: 12 AWG
     show_equiv: true
-    length: 1.05
+    length: 0.65
     colors:
     - RD
     - BK
@@ -611,7 +611,7 @@ cables:
   W11:
     gauge: 12 AWG
     show_equiv: true
-    length: 1.05
+    length: 0.65
     colors:
     - RD
     - BK
@@ -620,7 +620,7 @@ cables:
   W12:
     gauge: 14 AWG
     show_equiv: true
-    length: 1.05
+    length: 0.65
     colors:
     - RD
     - BK
@@ -629,7 +629,7 @@ cables:
   W13:
     gauge: 20 AWG
     show_equiv: true
-    length: 1.05
+    length: 0.65
     colors:
     - OG
     - TQ
@@ -641,7 +641,7 @@ cables:
   W14:
     gauge: 12 AWG
     show_equiv: true
-    length: 0.4
+    length: 0.6
     colors:
     - RD
     - BK
@@ -659,7 +659,7 @@ cables:
   W16:
     gauge: 16 AWG
     show_equiv: true
-    length: 0.9
+    length: 1.75
     colors:
     - RD
     - BK
@@ -667,7 +667,7 @@ cables:
   W17:
     gauge: 16 AWG
     show_equiv: true
-    length: 1.4
+    length: 1.05
     colors:
     - RD
     - BK
@@ -675,7 +675,7 @@ cables:
   W18:
     gauge: 20 AWG
     show_equiv: true
-    length: 1.25
+    length: 1.55
     colors:
     - RD
     - BK
@@ -683,7 +683,7 @@ cables:
   W19:
     gauge: 18 AWG
     show_equiv: true
-    length: 0.9
+    length: 0.8
     colors:
     - PK
     - BK
@@ -692,7 +692,7 @@ cables:
   W20:
     gauge: 20 AWG
     show_equiv: true
-    length: 1.25
+    length: 1.1
     colors:
     - BU
     type: single wire
@@ -701,7 +701,7 @@ cables:
   W21:
     gauge: 20 AWG
     show_equiv: true
-    length: 1.45
+    length: 1.15
     colors:
     - BUWH
     type: single wire
@@ -710,7 +710,7 @@ cables:
   W22:
     gauge: 20 AWG
     show_equiv: true
-    length: 0.35
+    length: 0.45
     colors:
     - BUWH
     type: single wire
