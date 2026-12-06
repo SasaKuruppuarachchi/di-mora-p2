@@ -144,7 +144,8 @@ Details, schematics, the KiCad conversion and a design review are in [`hardware/
 
 The full list, with part numbers, nodes and purpose, is in [`sensors.csv`](sensors.csv). In summary:
 
-* **Engine (ECU, CAN0):** lambda (wideband), throttle position, MAP, crank position (Hall), oil temperature and
+* **Engine (ECU, CAN0):** lambda (wideband), throttle position, MAP, crank position (Hall per the 2017 notebook; the OEM
+  MT-07 pickup is a 2-wire VR sensor per the Yamaha service manual), oil temperature and
   pressure, coolant temperature, intake-air temperature, battery voltage.
 * **ETC (CAN1):** APPS1/APPS2, TPS1/TPS2 (in the DV-E5), brake pressure (BSE).
 * **Wheel boards (CAN1):** wheel speed (Cherry GS101201 Hall), damper displacement (LVDT or rotary; the report's part

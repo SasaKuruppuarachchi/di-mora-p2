@@ -5,8 +5,8 @@
 > made in 2026 for the car as it is recorded in the 2018 CAD, the 2018 report and slides, and the 2026
 > reconstructions of the boards in this repository. Every choice is listed in the [provenance table](#provenance)
 > as a 2018 fact or a 2026 assumption. **Nothing here has been built or tested.** Haltech Elite 1500 pins come from
-> Haltech's published wiring diagram; Yamaha MT-07 coupler pin numbers are not given (see
-> [ECU side](#ecu-side-and-mt-07-sensors)).
+> Haltech's published wiring diagram; the Yamaha MT-07 parts' wire colours and terminals come from the 2014
+> MT07A factory service manual (see [ECU side](#ecu-side-and-mt-07-sensors)).
 
 Original harness design: K.A.S. (Sasanka) Kuruppuarachchi, Chief Electrical & Systems Engineer, Team SHARK
 Racing, 2018.
@@ -277,10 +277,10 @@ that is robust in a car harness and fits DTM (20-24 AWG) and Micro-Fit (20-24 AW
 | GCU coils | Molex Mini-Fit Jr | the board's own choice (16 AWG) |
 | Main/power board link | 2x5 IDC, 1.27 mm ribbon, 100 mm, inside the MCB enclosure | the boards' own choice |
 | Battery, LVMS, MF1, starter, fuse-box studs | ring lugs M5-M8 | high current |
-| ECU, igniter, wideband, MT-07 sensors and actuators | the parts' own connectors | ECU and wideband CAN pins from Haltech documents; igniter and MT-07 pins to verify |
+| ECU, igniter, wideband, MT-07 sensors and actuators | the parts' own connectors | ECU and wideband CAN pins from Haltech documents; MT-07 wires from the 2014 service manual; igniter pins to verify |
 
 PCB connectors sit inside enclosures; the harness enters through glands with the Micro-Fit plugs on the end. All
-CAN pairs are twisted; crank, cam, wideband, TPS, APPS, BSE, gear position, paddle lines and the I2C legs are
+CAN pairs are twisted; crank, wideband, TPS, APPS, BSE, gear position, paddle lines and the I2C legs are
 screened, the screen grounded at the controller end only.
 
 ## ECU side and MT-07 sensors
@@ -298,12 +298,11 @@ pinout sheet. `ecu/haltech-elite-1500.yaml` lists the 26 pins the car uses:
 | A13 | ECU_PWR | 12 V ignition input | fixed |
 | A26 | INJ_12V | ECU injector power input (Haltech: required for the ECU to operate) | fixed |
 | A10, A11 | GND | battery ground | fixed |
-| B14, B15, B16 | SENS_GND | signal ground (B14 crank, B16 cam, B15 trunk and flat-shift) | fixed |
+| B14, B15 | SENS_GND | signal ground (B14 crank cable screen, B15 trunk and flat-shift) | fixed |
 | A9 | SENS_5V | +5 V sensor supply | fixed |
 | A19, A20 | INJ1, INJ2 | injector 1, 2 | fixed |
 | A3, A4 | IGN1_TRIG, IGN2_TRIG | ignition 1, 2 to the igniter | fixed |
-| B1 | CRANK_SIG | trigger (+); B5 trigger (-) isolated for a Hall sensor | fixed |
-| B2 | CAM_SIG | home (+); B6 home (-) isolated for a Hall sensor | fixed |
+| B1, B5 | CRANK_SIG, CRANK_NEG | trigger (+) and trigger (-): MT-07 crank VR pickup (gray to B1, black to B5), reluctor mode | fixed |
 | B23, B24 | CAN0_H, CAN0_L | CAN | fixed |
 | A14 | TPS1 | AVI 10 | Haltech recommended (TPS) |
 | A15 | MAP_SIG | AVI 9 | Haltech recommended (MAP) |
@@ -325,12 +324,29 @@ note on IGNR gives the Haltech HPI4 pinout in case it is one). The 2018 CAD part
 placeholder box (80 x 45 x 25 mm) and does not match the HPI4 (104 x 55 x 40 mm, retailer listing of Haltech's
 specification), so the CAD cannot identify the model either.
 
-The MT-07 OEM couplers (injectors, coils, crank and cam sensors, coolant temperature, stator, regulator/rectifier,
-gear position, neutral, starter relay) still use function names: their pin orders are marked "verify against
-the MT-07 service manual", which is not publicly available. The ECU's throttle input is a tap of the DV-E5 TPS1
-track (powered by the ETC board at 5 V); turn the ECU's AVI pull-up off. The 2017 notebook calls the crank sensor
-Hall; if the MT-07 part is a 2-wire VR pickup, leave the supply core open, wire the sensor to B1 (+) and B5 (-) and
-set the Haltech trigger to reluctor.
+The MT-07 parts follow the Yamaha MT07A 2014 factory service manual (chapter 8 circuit diagrams and component
+checks; a copy is hosted publicly by a parts retailer, https://www.veloxracing.com/downloads/manuals/MT07%201XB.pdf).
+It changed three 2026 assumptions:
+
+* **Crank sensor:** a 2-wire variable-reluctance pickup (terminal 1 gray, 2 black, 228-342 ohm), not the Hall
+  sensor in the 2017 notebook. It runs in a twisted, screened pair to trigger (+) B1 and trigger (-) B5; set the
+  Haltech trigger to reluctor and check the polarity on the trigger scope.
+* **No cam sensor:** the engine has no cylinder identification sensor, so the CAM connector and its cable are
+  gone, home input B2 is unused, and the tune runs crank-only (wasted spark; batch or semi-sequential injection).
+* **Gear position:** a 7-position switch with one wire per position, grounded in that position (1 Sb neutral,
+  2 P 1st, 3 W 2nd, 4 Gy 3rd, 5 O 4th, 6 W/R 5th, 7 Y/W 6th). The neutral wire is the GCU's NSW input (the
+  separate neutral-switch connector is gone). The six gear wires go through an inline potted resistor ladder
+  (`GPLAD`: 649R, 1k54, 2k87, 4k99, 9k09, 19k6, 1 % 0.25 W) to GEAR_POS, and the GCU's 4.7k pull-up is fitted. The
+  firmware's ratio table matches (gears 1-6: 0.119-0.721, ladder open: 0.872).
+
+Wire colours on the other OEM parts: injectors R/L supply, R/B (#1) and G/B (#2) ECU side, no polarity, 12.0 ohm;
+coils R/B +12 V (shared), O (#1) and Gy/R (#2) to the igniter, primary 1.19-1.61 ohm; coolant sensor 2-way NTC,
+2510-2780 ohm at 20 C (use it for the Haltech calibration); stator 3 x white, phases interchangeable; regulator
+R = B+, B = ground; starter relay (with the main fuse) R battery, B motor, coil R/W (+) and L/W (-). The OEM
+couplers have no numbered pins in the circuit diagrams, so the harness names them by function and colour.
+
+The ECU's throttle input is a tap of the DV-E5 TPS1 track (powered by the ETC board at 5 V); turn the ECU's AVI
+pull-up off.
 
 ## Length estimate
 
@@ -381,7 +397,7 @@ above, without scrap allowance.
 
 ```
 DI-MORA P2 harness consistency check (harness/check.py)
-harnesses: 9   connectors: 169   wires: 342   board pins checked: 264   electrical nodes: 144
+harnesses: 9   connectors: 168   wires: 342   board pins checked: 263   electrical nodes: 150
 boards: main-control-board (daq/hardware/main-control-board/connectors.yaml), wheel-sensor-board (daq/hardware/wheel-sensor-board/connectors.yaml), power-management-board (daq/hardware/power-management-board/connectors.yaml), etc-bspd-2026 (hardware/etc-bspd/rev-2026/connectors.yaml), dashboard (hardware/dashboard/connectors.yaml), gear-shift-controller (hardware/gear-shift-controller/connectors.yaml), fuse-relay-box (harness/fuse-relay-box/connectors.yaml), haltech-elite-1500 (harness/ecu/haltech-elite-1500.yaml)
 
 ERRORS: 0
@@ -451,7 +467,8 @@ These are resolved in the harness as stated, but differ from wording in another 
 | Wire gauges, colours, ampacity table | 2026 | `tools/build.py` |
 | Haltech Elite 1500 pin numbers | 2026, from Haltech documents | Haltech "Elite 1500 Wiring Diagram" rev 3 (2015); user-definable I/O allocation is a 2026 choice |
 | Wideband CAN connector pins (DTM-4: 1 +12 V, 2 GND, 3 CAN H, 4 CAN L) | 2026, from Haltech documents | Haltech DTM-4 CAN port pinout (Elite CAN Communications sheet v1.0); WB1 model itself assumed |
-| Igniter and MT-07 pin numbers | **not given** | igniter model unknown; MT-07 service manual not public |
+| Igniter pin numbers | **not given** | igniter model unknown (the CAD part is a placeholder box) |
+| MT-07 crank sensor, gear position switch, injectors, coils, coolant sensor, stator, regulator, starter relay | OEM, checked 2026 | Yamaha MT07A 2014 service manual, chapter 8 (pp. 8-1, 8-7, 8-13, 8-33, 8-134 to 8-141) |
 | LSU 4.9, DV-E5, IBT-2 pin orders | 2026, to verify | Bosch data / 2018 ETC P3 order / IBT-2 module header |
 
 *Licence: see the top-level [`LICENSE`](../LICENSE) (documentation and drawings CC-BY-4.0, design files as the rest of the hardware).*

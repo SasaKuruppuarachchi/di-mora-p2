@@ -16941,7 +16941,7 @@
 		)
 		(uuid "eb317cd1-6304-572e-9c9c-41e70629f676")
 	)
-	(text "7. Paddles, neutral, gear-position sensor, monitors (ESD + RC + clamp)"
+	(text "7. Paddles, neutral, gear position (ladder), monitors (ESD + RC + clamp)"
 		(exclude_from_sim no)
 		(at 163.83 123.19 0)
 		(effects
@@ -17413,7 +17413,7 @@
 			(hide yes)
 			)
 		)
-		(property "Provenance" "2026 ASSUMPTION: MT-07 gear-position sensor 5 V analog; neutral switch to ground"
+		(property "Provenance" "MT-07 gear position switch (MT07A 2014 service manual p. 8-141) via a harness resistor ladder; neutral to NSW"
 			(at 182.88 203.2 0)
 			(effects
 				(font
@@ -21263,7 +21263,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "db7ad2ea-48d0-52c0-9a31-757aa6bd72fe")
 		(property "Reference" "R23"
 			(at 254 206.28 90)
@@ -23881,7 +23881,7 @@
 			)
 		)
 	)
-	(text "Switch inputs (NO to GND): 2k2 wetting pull-up\nto +5V_SENS, 10k/20k (5 V -> 3.3 V), 100n:\n0.67 ms RC, BAT54S clamp.\nGEAR_POS 4k7 pull-up DNP: fit for a\nresistor-ladder sensor. NSW 2k2: remove\nif a 12 V lamp shares the neutral line."
+	(text "Switch inputs (NO to GND): 2k2 wetting pull-up\nto +5V_SENS, 10k/20k (5 V -> 3.3 V), 100n:\n0.67 ms RC, BAT54S clamp.\nGEAR_POS 4k7 pull-up fitted: the MT-07\nswitch feeds an inline resistor ladder. NSW 2k2: remove\nif a 12 V lamp shares the neutral line."
 		(exclude_from_sim no)
 		(at 167.64 269.24 0)
 		(effects

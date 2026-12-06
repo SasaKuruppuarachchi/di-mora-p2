@@ -48,7 +48,7 @@ metadata:
     BST_OUT: BOOST
     GA: GA
     GPOS: GPOS
-    NSWC: NSW
+    GPLAD: GPOS
     XEG: FW_C
     XRL: XRL
     XRR: XRR
@@ -106,6 +106,11 @@ metadata:
       - GPOS
       route_m: 0.815
       fixed_length: false
+    R06A:
+      route:
+      - GPOS
+      route_m: null
+      fixed_length: true
     R07:
       route:
       - GCU
@@ -316,26 +321,48 @@ connectors:
     subtype: DT06-4S
     notes: "double-acting gear solenoid on the MT-07 shift shaft (CAD GearActuatorASS2). 48 V: orange sleeve"
   GPOS:
-    type: Gear position sensor
-    pins:
-    - SUP
-    - SIG
-    - GND
-    pinlabels:
-    - "+5V_SENS"
-    - GEAR_POS
-    - GND
-    subtype: OEM coupler
-    notes: "OEM Yamaha MT-07 coupler; pin order: verify against the MT-07 service manual. If shared with the ECU, do not power it from the GCU\
-      \ (see GCU J3 note)"
-  NSWC:
-    type: Neutral switch
+    type: Gear position switch
     pins:
     - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
     pinlabels:
     - NSW
-    subtype: OEM single-pin
-    notes: "OEM Yamaha MT-07 coupler; pin order: verify against the MT-07 service manual"
+    - GP1
+    - GP2
+    - GP3
+    - GP4
+    - GP5
+    - GP6
+    subtype: OEM gear position switch coupler (sub-wire harness)
+    notes: "7-position switch, one wire per position, grounded through the switch body in that position: 1 Sb neutral, 2 P 1st, 3 W 2nd, 4 Gy\
+      \ 3rd, 5 O 4th, 6 W/R 5th, 7 Y/W 6th (Yamaha MT07A 2014 service manual, p. 8-141)"
+  GPLAD:
+    type: Gear position resistor ladder
+    pins:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - OUT
+    pinlabels:
+    - GP1
+    - GP2
+    - GP3
+    - GP4
+    - GP5
+    - GP6
+    - GEAR_POS
+    subtype: "inline, potted in adhesive heat-shrink"
+    notes: "one 1 % 0.25 W resistor from each gear wire to GEAR_POS: 1st 649R, 2nd 1k54, 3rd 2k87, 4th 4k99, 5th 9k09, 6th 19k6. With the GCU's\
+      \ 4k7 pull-up fitted and its 32k input divider, GEAR_POS/+5V_SENS reads 0.119, 0.238, 0.359, 0.479, 0.601, 0.721 in gears 1-6 and 0.872\
+      \ (open) in neutral and between gears"
   XEG:
     type: Deutsch DTM
     pins:
@@ -481,17 +508,34 @@ cables:
     show_equiv: true
     length: 1.0
     colors:
-    - VT
     - WH
-    - BK
     - TQ
-    type: 4-core screened
+    type: 2-core screened
     wirelabels:
-    - "+5V_SENS"
     - GEAR_POS
-    - GND
     - NSW
     shield: true
+    notes: "GCU J3.1 (+5V_SENS) is not used: the switch grounds through the engine"
+  R06A:
+    gauge: 22 AWG
+    show_equiv: true
+    length: 0.1
+    colors:
+    - PK
+    - WH
+    - GY
+    - OG
+    - WHRD
+    - YEWH
+    type: 6 x 22 AWG
+    wirelabels:
+    - GP1
+    - GP2
+    - GP3
+    - GP4
+    - GP5
+    - GP6
+    notes: OEM switch coupler to the ladder
   R07:
     gauge: 22 AWG
     show_equiv: true
@@ -638,27 +682,42 @@ connections:
   - GCU_J1:
     - 3
 - - GCU_J3:
-    - 1
     - 2
-    - 3
   - R06:
     - 1
-    - 2
-    - 3
-  - GPOS:
-    - SUP
-    - SIG
-    - GND
+  - GPLAD:
+    - OUT
 - - GCU_J3:
     - 4
   - R06:
-    - 4
-  - NSWC:
+    - 2
+  - GPOS:
     - 1
 - - GCU_J3:
     - 3
   - R06:
     - s
+- - GPOS:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+  - R06A:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+  - GPLAD:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
 - - GCU_J4:
     - 1
     - 2

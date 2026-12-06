@@ -499,32 +499,41 @@ TEST(gear_decoder) {
   GearDecoder d(c);
   uint32_t t = 0;
   GearReading g{};
-  for (int k = 0; k < 5; k++) g = d.update(t++, 0.47f * 5.0f, 5.0f, false);
+  const float* n = c.gear_ratio_nominal;
+  for (int k = 0; k < 5; k++) g = d.update(t++, n[3] * 5.0f, 5.0f, false);
   CHECK(g.gear == 3 && g.valid);
   // ratiometric: supply sags to 4.8 V, sensor follows
-  for (int k = 0; k < 5; k++) g = d.update(t++, 0.47f * 4.8f, 4.8f, false);
+  for (int k = 0; k < 5; k++) g = d.update(t++, n[3] * 4.8f, 4.8f, false);
   CHECK(g.gear == 3);
   // between plateaus: keep last stable gear, flag transition
-  g = d.update(t++, 0.53f * 5.0f, 5.0f, false);
+  g = d.update(t++, 0.5f * (n[3] + n[4]) * 5.0f, 5.0f, false);
   CHECK(g.gear == 3 && g.transition);
-  for (int k = 0; k < 5; k++) g = d.update(t++, 0.59f * 5.0f, 5.0f, false);
+  for (int k = 0; k < 5; k++) g = d.update(t++, n[4] * 5.0f, 5.0f, false);
   CHECK(g.gear == 4);
-  // neutral switch wins
-  for (int k = 0; k < 5; k++) g = d.update(t++, 0.25f * 5.0f, 5.0f, true);
+  // ladder open between gears (no wire grounded) with the neutral switch open: transition, gear held
+  g = d.update(t++, n[GEAR_N] * 5.0f, 5.0f, false);
+  CHECK(g.gear == 4 && g.transition);
+  // neutral: ladder open and the neutral switch closed
+  for (int k = 0; k < 5; k++) g = d.update(t++, n[GEAR_N] * 5.0f, 5.0f, true);
   CHECK(g.gear == GEAR_N && g.valid);
   // switch closed while the sensor says 5th: inconsistent
-  g = d.update(t++, 0.71f * 5.0f, 5.0f, true);
+  g = d.update(t++, n[5] * 5.0f, 5.0f, true);
   CHECK(g.gear == GEAR_UNKNOWN && !g.valid);
   // supply out of range -> unknown
   g = d.update(t++, 2.0f, 3.0f, false);
   CHECK(g.gear == GEAR_UNKNOWN && !g.valid);
-  // stuck outside every band for > 200 ms -> unknown
+  // ladder open for > 200 ms without the neutral switch (broken GEAR_POS wire) -> unknown
   GearDecoder d2(c);
-  for (int k = 0; k < 5; k++) g = d2.update(t++, 0.83f * 5.0f, 5.0f, false);
+  for (int k = 0; k < 5; k++) g = d2.update(t++, n[6] * 5.0f, 5.0f, false);
   CHECK(g.gear == 6);
-  for (int k = 0; k < 250; k++) g = d2.update(t++, 0.95f * 5.0f, 5.0f, false);
+  for (int k = 0; k < 250; k++) g = d2.update(t++, n[GEAR_N] * 5.0f, 5.0f, false);
   CHECK(g.gear == GEAR_UNKNOWN);
-  CHECK(d.band(0.15f) == 1 && d.band(0.10f) == GEAR_UNKNOWN);
+  // bands do not overlap, and the 1 % worst case (+/-0.005) stays well inside the tolerance
+  for (int a = 0; a <= 6; a++) {
+    CHECK(d.band(n[a] + 0.005f) == a && d.band(n[a] - 0.005f) == a);
+    for (int b = a + 1; b <= 6; b++) CHECK(fabsf(n[a] - n[b]) > 2.0f * c.gear_ratio_tol);
+  }
+  CHECK(d.band(0.05f) == GEAR_UNKNOWN);
 }
 
 TEST(unknown_gear_timed_upshift) {

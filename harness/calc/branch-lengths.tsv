@@ -36,8 +36,7 @@ ecu	E07	3 wires	3	18	IGN > EB > FW_C > ENG_TOP > COIL1	1.315	1.55	1.10 x Manhatt
 ecu	E08	single wire	1	18	COIL1 > COIL2		0.25	fixed
 ecu	E09	3 wires	3	20	FB > EB > FW_C > ENG_TOP	1.066	1.30	1.10 x Manhattan + 0.10, up to 0.05
 ecu	E10	single wire	1	20	INJ1 > INJ2		0.20	fixed
-ecu	E11	3-core screened	3	22	ECU > EB > FW_C > ENG > CRANK	1.407	1.65	1.10 x Manhattan + 0.10, up to 0.05
-ecu	E12	3-core screened	3	22	ECU > EB > FW_C > ENG_TOP > CAM	1.327	1.60	1.10 x Manhattan + 0.10, up to 0.05
+ecu	E11	2-core twisted, screened	2	22	ECU > EB > FW_C > ENG > CRANK	1.407	1.65	1.10 x Manhattan + 0.10, up to 0.05
 ecu	E13	7 wires	7	22	ECU > EB > FW_C > ENG	0.928	1.15	1.10 x Manhattan + 0.10, up to 0.05
 ecu	E14	3 wires	3	22	ENG > MAP	0.429	0.60	1.10 x Manhattan + 0.10, up to 0.05
 ecu	E15	3 wires	3	22	ENG > OILP	0.491	0.65	1.10 x Manhattan + 0.10, up to 0.05
@@ -89,7 +88,8 @@ rear-gear	R02	2 wires, twisted	2	16	BOOST > GCU	0.187	0.35	1.10 x Manhattan + 0.
 rear-gear	R03	4 wires, twisted in pairs (48V+UP, 48V+DN)	4	16	GCU > GA	0.371	0.55	1.10 x Manhattan + 0.10, up to 0.05
 rear-gear	R04	2 wires, twisted	2	14	FB > EB > FW_L > GCU	1.102	1.35	1.10 x Manhattan + 0.10, up to 0.05
 rear-gear	R05	2 wires	2	20	GCU		0.15	fixed
-rear-gear	R06	4-core screened	4	22	GCU > FW_L > GPOS	0.815	1.00	1.10 x Manhattan + 0.10, up to 0.05
+rear-gear	R06	2-core screened	2	22	GCU > FW_L > GPOS	0.815	1.00	1.10 x Manhattan + 0.10, up to 0.05
+rear-gear	R06A	6 x 22 AWG	6	22	GPOS		0.10	fixed
 rear-gear	R07	twisted pair	2	22	GCU > FW_L > FW_C	0.630	0.80	1.10 x Manhattan + 0.10, up to 0.05
 rear-gear	R08	6-core screened	6	22	FW_L > GCU	0.351	0.50	1.10 x Manhattan + 0.10, up to 0.05
 rear-gear	R10	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	FW_L > GCU	0.351	0.50	1.10 x Manhattan + 0.10, up to 0.05

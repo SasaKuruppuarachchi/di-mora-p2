@@ -48,18 +48,18 @@ connectors:
       is accepted as a second, redundant request path.
 
   J3:
-    function: "MT-07 gear position sensor + neutral switch"
+    function: "MT-07 gear position switch (via the harness resistor ladder GPLAD) + its neutral contact"
     part: "Molex Micro-Fit 3.0 43650-0415, 1x4 vertical"
     mate: "Molex 43645-0400 + 43030 crimps"
     pins:
-      1: {net: +5V_SENS, signal: "Gear-position sensor supply 5 V", current_a: 0.02, wire: "0.35 mm2"}
-      2: {net: GEAR_POS, signal: "Gear-position sensor output, 0-5 V analog (ASSUMED voltage-output; resistive ladder supported by fitting R_PU)", current_a: 0.001, wire: "0.35 mm2, screened"}
-      3: {net: GND, signal: "Sensor ground", current_a: 0.02, wire: "0.35 mm2"}
+      1: {net: +5V_SENS, signal: "5 V sensor supply (not used with the MT-07 switch: left unwired)", current_a: 0.0, wire: "-"}
+      2: {net: GEAR_POS, signal: "Gear position: resistor-ladder output, read against the fitted 4k7 pull-up (ratio 0.119-0.721 in gears 1-6, 0.872 open)", current_a: 0.001, wire: "0.35 mm2, screened"}
+      3: {net: GND, signal: "Ground (cable screen)", current_a: 0.0, wire: "0.35 mm2"}
       4: {net: NSW, signal: "Neutral switch, closes to engine ground in neutral", current_a: 0.003, wire: "0.35 mm2"}
     notes: >
-      ASSUMPTION: the MT-07 gearbox sensor gives one voltage plateau per gear when powered at 5 V; values
-      are calibrated in firmware (gear_core/config.h). If the line is shared with the Haltech or the
-      original dash, do not power it from J3.1 (leave unconnected) and keep the grounds common.
+      The MT-07 gear position switch has one wire per position, grounded in that position (Yamaha MT07A
+      2014 service manual p. 8-141). The neutral wire (Sb) goes to pin 4; the six gear wires go through
+      the harness ladder (649R/1k54/2k87/4k99/9k09/19k6) to pin 2. Ratios are in gear_config.cpp.
       If the neutral line is shared with a 12 V neutral lamp, remove R_PU_NSW (the lamp pulls it up).
 
   J4:

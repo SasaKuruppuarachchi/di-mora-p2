@@ -31,7 +31,8 @@ DT = "Deutsch DT"
 DTM = "Deutsch DTM"
 MF = "Molex Micro-Fit 3.0"
 HT_DIAG = "pins per Haltech Elite 1500 Wiring Diagram rev 3 (2015)"
-VERIFY_MT = "OEM Yamaha MT-07 coupler; pin order: verify against the MT-07 service manual"
+# Yamaha 2014 MT07A (1XB) service manual, chapter 8 circuit diagrams and component checks (pages 8-1 to 8-141)
+MT_SM = "Yamaha MT07A 2014 service manual"
 
 H = {}
 
@@ -60,7 +61,9 @@ m.conn("LVMS", "LV master switch", ["IN", "OUT"], ["BAT+", "B+SW"], "LVMS", subt
        notes="rotary battery master switch, removable key, 100 A cont. / 500 A 10 s (2026 choice). Right side of the main hoop")
 m.conn("MF1", "Main fuse holder", ["IN", "OUT"], ["B+SW", "B+MAIN"], "MF1", subtype="MIDI 50 A, M5 studs")
 m.conn("STR", "Starter relay", ["B", "M", "C+", "C-"], ["B+SW", "STARTER", "STR_COIL", "GND"], "STR",
-       subtype="M6 studs + 2-way coil plug", notes="Yamaha MT-07 OEM starter relay (coil ~3 A); " + VERIFY_MT)
+       subtype="M6 studs + 2-way coil plug", notes="Yamaha MT-07 OEM starter relay, combined with the main fuse (" + MT_SM + ", p. 8-7): B = battery (R), "
+             "M = starter motor (B), coil + = R/W, coil - = L/W (the OEM bike grounds L/W through its starting-circuit "
+             "cut-off relay)")
 m.conn("STM", "Starter motor", ["+"], ["STARTER"], "STARTER", subtype="M6 stud")
 m.conn("ENG_GND", "Engine ground stud", ["1"], ["GND"], "ENG_GND", subtype="M8 stud on the crankcase")
 m.conn("CHGND", "Chassis bond", ["1"], ["GND"], "CHGND", subtype="M6 welded tab on a floor tube")
@@ -82,11 +85,12 @@ m.conn("PB_J3", "XT30", [1, 2], ["GND", "ECU_12V"], "MCB", subtype="XT30U-M", mp
 m.conn("PB_J5", MF, [1, 2], ["+12V", "RELAY_K"], "MCB", subtype="43645-0200 receptacle", mpn="43645-0200 + 43030-0001",
        board="power-management-board", ref="J5")
 m.conn("REC_DC", "Regulator/rectifier DC", ["B+", "B-"], ["ALT_RAW", "GND"], "REC", subtype="OEM coupler",
-       notes="MT-07 OEM regulator/rectifier (CAD 'rectifier'); " + VERIFY_MT)
+       notes="MT-07 OEM regulator/rectifier (CAD 'rectifier'): B+ = R, B- = B (" + MT_SM + ", p. 8-13)")
 m.conn("REC_AC", "Regulator/rectifier AC", ["U", "V", "W"], ["STATOR_U", "STATOR_V", "STATOR_W"], "REC",
-       subtype="OEM coupler", notes=VERIFY_MT)
+       subtype="OEM coupler", notes="three white stator wires; the phases are interchangeable (" + MT_SM + ", p. 8-13)")
 m.conn("STATOR", "Stator coupler", ["U", "V", "W"], ["STATOR_U", "STATOR_V", "STATOR_W"], "STATOR",
-       subtype="OEM coupler (CAD 'AlternatorWire')", notes=VERIFY_MT)
+       subtype="OEM coupler (CAD 'AlternatorWire')",
+       notes="3 x white, phases interchangeable; 0.128-0.192 ohm W-W (" + MT_SM + ", p. 8-136)")
 m.conn("FP", DT, [1, 2], ["FPUMP_12V", "GND"], "FPUMP", subtype="DT06-2S", notes="fuel pump (in-tank, part not recorded)")
 m.conn("FAN", DT, [1, 2], ["FAN_12V", "GND"], "FAN", subtype="DT06-2S", notes="radiator fan, ~8 A (estimate)")
 m.conn("BL", DT, [1, 2], ["BL_12V", "GND"], "BL", subtype="DT06-2S", notes="LED brake light, red, centreline, ~0.5 A")
@@ -173,15 +177,15 @@ H["ecu"] = e
 #   (the diagram's own example), B19 DPO4 fan relay (the diagram's example), B7 SPI4 flat-shift switch input
 #   (the Elite 1500 has no DPI; SPIs accept switch inputs). The tune's I/O assignment must match.
 #   Not used: A25 DPO6 ECR output (the ECU supply is switched upstream by the LVMS/F11, not by an ECU relay).
-ECU_PINS = ["B11", "A13", "A26", "A10", "A11", "B15", "B14", "B16", "A9", "A19", "A20", "A3", "A4", "B1", "B2",
+ECU_PINS = ["B11", "A13", "A26", "A10", "A11", "B15", "B14", "A9", "A19", "A20", "A3", "A4", "B1", "B5",
             "A14", "A15", "A16", "B4", "B3", "B20", "A24", "B19", "B7", "B23", "B24"]
-ECU_NETS = ["ECU_PWR", "ECU_PWR", "INJ_12V", "GND", "GND", "SENS_GND", "SENS_GND", "SENS_GND", "SENS_5V", "INJ1", "INJ2",
-            "IGN1_TRIG", "IGN2_TRIG", "CRANK_SIG", "CAM_SIG", "TPS1", "MAP_SIG", "OILP_SIG", "CLT_SIG", "IAT_SIG",
+ECU_NETS = ["ECU_PWR", "ECU_PWR", "INJ_12V", "GND", "GND", "SENS_GND", "SENS_GND", "SENS_5V", "INJ1", "INJ2",
+            "IGN1_TRIG", "IGN2_TRIG", "CRANK_SIG", "CRANK_NEG", "TPS1", "MAP_SIG", "OILP_SIG", "CLT_SIG", "IAT_SIG",
             "OILT_SIG", "FPUMP_RLY_K", "FAN_RLY_K", "IGNCUT", "CAN0_H", "CAN0_L"]
 # function name -> pin, used below and by tools/fusebox.py
 EP = {"PWR_12V": "B11", "IGN_IN": "A13", "INJ_PWR_IN": "A26", "PGND1": "A10", "PGND2": "A11", "SGND": "B15",
-      "SGND_CRANK": "B14", "SGND_CAM": "B16", "5V_REF": "A9", "INJ1": "A19", "INJ2": "A20", "IGN1": "A3", "IGN2": "A4",
-      "TRIG": "B1", "HOME": "B2", "AVI_TPS": "A14", "AVI_MAP": "A15", "AVI_OILP": "A16", "ATI_CLT": "B4",
+      "SGND_CRANK": "B14", "5V_REF": "A9", "INJ1": "A19", "INJ2": "A20", "IGN1": "A3", "IGN2": "A4",
+      "TRIG": "B1", "TRIG_NEG": "B5", "AVI_TPS": "A14", "AVI_MAP": "A15", "AVI_OILP": "A16", "ATI_CLT": "B4",
       "ATI_IAT": "B3", "ATI_OILT": "B20", "DPO_FPUMP": "A24", "DPO_FAN": "B19", "SPI_FLATSHIFT": "B7",
       "CAN_H": "B23", "CAN_L": "B24"}
 e.conn("ECU", "Haltech Elite 1500 (34-pin A + 26-pin B)", ECU_PINS, ECU_NETS, "ECU",
@@ -211,16 +215,21 @@ e.conn("MB_J1", MF, [1, 2, 3, 4], ["CAN0_L", "CAN0_H", "GND", "12V_NODES"], "MCB
        notes="pin 4 (12V_NODES) not populated: the ECU and the wideband have their own supplies")
 e.conn("TERM0", "CAN0 terminator", [1, 2], ["CAN0_H", "CAN0_L"], "TERM0", subtype="DTM04-2P with 120R 0.5 W potted inside",
        notes="end of CAN0. Remove if the ECU or the wideband has its own termination enabled: CANH-CANL must read 60 R with power off")
-e.conn("INJ1", "Injector cyl. 1", [1, 2], ["INJ_12V", "INJ1"], "INJ1", subtype="OEM injector coupler", notes=VERIFY_MT)
-e.conn("INJ2", "Injector cyl. 2", [1, 2], ["INJ_12V", "INJ2"], "INJ2", subtype="OEM injector coupler", notes=VERIFY_MT)
-e.conn("COIL1", "Ignition coil cyl. 1", ["+", "-"], ["IGN_12V", "COIL1_NEG"], "COIL1", subtype="OEM coil primary", notes=VERIFY_MT)
-e.conn("COIL2", "Ignition coil cyl. 2", ["+", "-"], ["IGN_12V", "COIL2_NEG"], "COIL2", subtype="OEM coil primary", notes=VERIFY_MT)
-e.conn("CRANK", "Crank position sensor", ["SUP", "SIG", "GND"], ["SENS_5V", "CRANK_SIG", "SENS_GND"], "CRANK",
-       subtype="OEM coupler", notes="Hall per the 2017 notebook. If the MT-07 part is a 2-wire VR pickup, leave SUP open "
-                                    "and set the Haltech trigger to reluctor. " + VERIFY_MT)
-e.conn("CAM", "Cam / cylinder ID sensor", ["SUP", "SIG", "GND"], ["SENS_5V", "CAM_SIG", "SENS_GND"], "CAM",
-       subtype="OEM coupler", notes="Hall, 3-wire. " + VERIFY_MT)
-e.conn("CLT", "Coolant temperature (NTC)", [1, 2], ["CLT_SIG", "SENS_GND"], "CLT", subtype="OEM coupler", notes=VERIFY_MT)
+e.conn("INJ1", "Injector cyl. 1", [1, 2], ["INJ_12V", "INJ1"], "INJ1", subtype="OEM gray 2-way injector coupler",
+       notes="OEM wires: R/L = supply, R/B = ECU low side; 12.0 ohm, no polarity (" + MT_SM + ", pp. 8-33, 8-141)")
+e.conn("INJ2", "Injector cyl. 2", [1, 2], ["INJ_12V", "INJ2"], "INJ2", subtype="OEM gray 2-way injector coupler",
+       notes="OEM wires: R/L = supply, G/B = ECU low side; 12.0 ohm, no polarity (" + MT_SM + ", pp. 8-33, 8-141)")
+e.conn("COIL1", "Ignition coil cyl. 1", ["+", "-"], ["IGN_12V", "COIL1_NEG"], "COIL1", subtype="OEM black 2-way coil coupler",
+       notes="OEM wires: + = R/B (shared by both coils), - = O; primary 1.19-1.61 ohm (" + MT_SM + ", pp. 8-1, 8-134)")
+e.conn("COIL2", "Ignition coil cyl. 2", ["+", "-"], ["IGN_12V", "COIL2_NEG"], "COIL2", subtype="OEM black 2-way coil coupler",
+       notes="OEM wires: + = R/B (shared by both coils), - = Gy/R; primary 1.19-1.61 ohm (" + MT_SM + ", pp. 8-1, 8-134)")
+e.conn("CRANK", "Crank position sensor (VR pickup)", [1, 2], ["CRANK_SIG", "CRANK_NEG"], "CRANK",
+       subtype="OEM 2-way coupler",
+       notes="2-wire variable-reluctance pickup, 228-342 ohm: terminal 1 gray, terminal 2 black (" + MT_SM + ", p. 8-135). "
+             "Gray to trigger (+) B1, black to trigger (-) B5; set the Haltech trigger to reluctor and check the polarity "
+             "on the Haltech trigger scope. The 2017 notebook's 'Hall' crank sensor was wrong for the OEM part")
+e.conn("CLT", "Coolant temperature (NTC)", [1, 2], ["CLT_SIG", "SENS_GND"], "CLT", subtype="OEM 2-way coupler",
+       notes="NTC, no polarity; 2510-2780 ohm at 20 C (" + MT_SM + ", p. 8-138): calibrate the Haltech CLT input to it")
 e.conn("IAT", "Intake air temperature (NTC)", [1, 2], ["IAT_SIG", "SENS_GND"], "IAT", subtype="DTM06-2S",
        notes="part not recorded in 2018")
 e.conn("MAP", "MAP sensor 0-5 V", [1, 2, 3], ["SENS_5V", "MAP_SIG", "SENS_GND"], "MAP", subtype="DTM06-3S",
@@ -286,14 +295,12 @@ e.connect(("ECU", [EP["INJ2"]]), ("E09", [3]), ("INJ2", [2]))
 e.cable("E10", 20, ["PK"], ["INJ1", "INJ2"], fixed=0.2, labels=["INJ_12V"], current=1, circuit="F14 5 A")
 e.connect(("INJ1", [1]), ("E10", [1]), ("INJ2", [1]))
 # triggers (shielded, shield to SGND at the ECU end only)
-e.cable("E11", 22, ["VT", "WH", "BN"], ["ECU", "EB", "FW_C", "ENG", "CRANK"], shield=True,
-        type="3-core screened", labels=["SENS_5V", "CRANK_SIG", "SENS_GND"], notes="screen grounded at the ECU end only")
-e.connect(("ECU", [EP["5V_REF"], EP["TRIG"], EP["SGND_CRANK"]]), ("E11", [1, 2, 3]), ("CRANK", ["SUP", "SIG", "GND"]))
+e.cable("E11", 22, ["WH", "BK"], ["ECU", "EB", "FW_C", "ENG", "CRANK"], shield=True, twisted=True,
+        type="2-core twisted, screened", labels=["CRANK_SIG", "CRANK_NEG"], notes="screen grounded at the ECU end only")
+e.connect(("ECU", [EP["TRIG"], EP["TRIG_NEG"]]), ("E11", [1, 2]), ("CRANK", [1, 2]))
 e.connect(("ECU", [EP["SGND_CRANK"]]), ("E11", ["s"]))
-e.cable("E12", 22, ["VT", "WH", "BN"], ["ECU", "EB", "FW_C", "ENG_TOP", "CAM"], shield=True,
-        type="3-core screened", labels=["SENS_5V", "CAM_SIG", "SENS_GND"], notes="screen grounded at the ECU end only")
-e.connect(("ECU", [EP["5V_REF"], EP["HOME"], EP["SGND_CAM"]]), ("E12", [1, 2, 3]), ("CAM", ["SUP", "SIG", "GND"]))
-e.connect(("ECU", [EP["SGND_CAM"]]), ("E12", ["s"]))
+# The MT-07 has no cam / cylinder identification sensor (the 2014 service manual lists none): the Haltech
+# home input B2 is unused and the tune runs crank-only (wasted spark, batch or semi-sequential injection).
 # analogue sensors via splices at the engine
 e.cable("E13", 22, ["VT", "BN", "WHOG", "WHYE", "WHBN", "WHGY", "WHPK"], ["ECU", "EB", "FW_C", "ENG"],
         labels=["SENS_5V", "SENS_GND", "MAP_SIG", "OILP_SIG", "CLT_SIG", "IAT_SIG", "OILT_SIG"],
@@ -602,9 +609,16 @@ r.conn("BST_IN", "Boost module input", ["IN+", "IN-"], ["BOOST_12V", "GND"], "BO
 r.conn("BST_OUT", "Boost module output", ["OUT+", "OUT-"], ["+48V_IN", "PGND"], "BOOST", subtype="screw terminals, ferrules")
 r.conn("GA", DT, [1, 2, 3, 4], ["+48V", "COIL_UP", "+48V", "COIL_DN"], "GA", subtype="DT06-4S",
        notes="double-acting gear solenoid on the MT-07 shift shaft (CAD GearActuatorASS2). 48 V: orange sleeve")
-r.conn("GPOS", "Gear position sensor", ["SUP", "SIG", "GND"], ["+5V_SENS", "GEAR_POS", "GND"], "GPOS",
-       subtype="OEM coupler", notes=VERIFY_MT + ". If shared with the ECU, do not power it from the GCU (see GCU J3 note)")
-r.conn("NSWC", "Neutral switch", ["1"], ["NSW"], "NSW", subtype="OEM single-pin", notes=VERIFY_MT)
+r.conn("GPOS", "Gear position switch", [1, 2, 3, 4, 5, 6, 7], ["NSW", "GP1", "GP2", "GP3", "GP4", "GP5", "GP6"], "GPOS",
+       subtype="OEM gear position switch coupler (sub-wire harness)",
+       notes="7-position switch, one wire per position, grounded through the switch body in that position: 1 Sb neutral, "
+             "2 P 1st, 3 W 2nd, 4 Gy 3rd, 5 O 4th, 6 W/R 5th, 7 Y/W 6th (" + MT_SM + ", p. 8-141)")
+r.conn("GPLAD", "Gear position resistor ladder", ["1", "2", "3", "4", "5", "6", "OUT"],
+       ["GP1", "GP2", "GP3", "GP4", "GP5", "GP6", "GEAR_POS"], "GPOS",
+       subtype="inline, potted in adhesive heat-shrink",
+       notes="one 1 % 0.25 W resistor from each gear wire to GEAR_POS: 1st 649R, 2nd 1k54, 3rd 2k87, 4th 4k99, 5th 9k09, "
+             "6th 19k6. With the GCU's 4k7 pull-up fitted and its 32k input divider, GEAR_POS/+5V_SENS reads 0.119, 0.238, "
+             "0.359, 0.479, 0.601, 0.721 in gears 1-6 and 0.872 (open) in neutral and between gears")
 r.conn("XEG", DTM, [1, 2], ["IGNCUT", "SENS_GND"], "FW_C", subtype="DTM04-2P", notes="to the ECU harness")
 r.conn("XRL", DTM, list(range(1, 9)), CORNER, "XRL", subtype="DTM06-08SA (chassis side)")
 r.conn("XRR", DTM, list(range(1, 9)), CORNER, "XRR", subtype="DTM06-08SA (chassis side)",
@@ -629,11 +643,14 @@ r.connect(("FB-D", [4]), ("R04", [2]), ("S_GCUG", [1]))
 r.cable("R05", 20, ["OG", "BK"], ["GCU"], fixed=0.15, labels=["GCU_12V", "GND"], current=0.5, circuit="F09 2 A")
 r.connect(("S_GCU12", [1]), ("R05", [1]), ("GCU_J1", [4]))
 r.connect(("S_GCUG", [1]), ("R05", [2]), ("GCU_J1", [3]))
-r.cable("R06", 22, ["VT", "WH", "BK", "TQ"], ["GCU", "FW_L", "GPOS"], shield=True, type="4-core screened",
-        labels=["+5V_SENS", "GEAR_POS", "GND", "NSW"])
-r.connect(("GCU_J3", [1, 2, 3]), ("R06", [1, 2, 3]), ("GPOS", ["SUP", "SIG", "GND"]))
-r.connect(("GCU_J3", [4]), ("R06", [4]), ("NSWC", ["1"]))
+r.cable("R06", 22, ["WH", "TQ"], ["GCU", "FW_L", "GPOS"], shield=True, type="2-core screened",
+        labels=["GEAR_POS", "NSW"], notes="GCU J3.1 (+5V_SENS) is not used: the switch grounds through the engine")
+r.connect(("GCU_J3", [2]), ("R06", [1]), ("GPLAD", ["OUT"]))
+r.connect(("GCU_J3", [4]), ("R06", [2]), ("GPOS", [1]))
 r.connect(("GCU_J3", [3]), ("R06", ["s"]))
+r.cable("R06A", 22, ["PK", "WH", "GY", "OG", "WHRD", "YEWH"], ["GPOS"], fixed=0.1, type="6 x 22 AWG",
+        labels=["GP1", "GP2", "GP3", "GP4", "GP5", "GP6"], notes="OEM switch coupler to the ladder")
+r.connect(("GPOS", [2, 3, 4, 5, 6, 7]), ("R06A", [1, 2, 3, 4, 5, 6]), ("GPLAD", ["1", "2", "3", "4", "5", "6"]))
 r.cable("R07", 22, ["TQ", "BN"], ["GCU", "FW_L", "FW_C"], labels=["IGNCUT", "SENS_GND"], twisted=True)
 r.connect(("GCU_J4", [1, 2]), ("R07", [1, 2]), ("XEG", [1, 2]))
 r.cable("R08", 22, ["TQ", "TQ", "TQ", "WH", "VT", "BK"], ["FW_L", "GCU"], shield=True, type="6-core screened",

@@ -3,10 +3,10 @@ Id	Description	Qty	Unit	Designators	MPN
 2	Cable, 2 wires, 2 x 18 AWG	0.7	m	E03, E04	
 3	Cable, 2 wires, 2 x 20 AWG	0.15	m	E30	
 4	Cable, 2 wires, 2 x 22 AWG	2.4	m	E06, E16, E17, E18, E27	
-5	Cable, 3 wires, 3 x 18 AWG	1.55	m	E07	
-6	Cable, 3 wires, 3 x 20 AWG	1.3	m	E09	
-7	Cable, 3 wires, 3 x 22 AWG	1.25	m	E14, E15	
-8	Cable, 3-core screened, 3 x 22 AWG shielded	3.25	m	E11, E12	
+5	Cable, 2-core twisted, screened, 2 x 22 AWG shielded	1.65	m	E11	
+6	Cable, 3 wires, 3 x 18 AWG	1.55	m	E07	
+7	Cable, 3 wires, 3 x 20 AWG	1.3	m	E09	
+8	Cable, 3 wires, 3 x 22 AWG	1.25	m	E14, E15	
 9	Cable, 6-core screened (sensor extension), 6 x 20 AWG shielded	0.75	m	E26	
 10	Cable, 7 wires, 7 x 22 AWG	1.15	m	E13	
 11	Cable, single wire, 1 x 18 AWG	1.1	m	E01, E05, E08, E29	
@@ -19,36 +19,35 @@ Id	Description	Qty	Unit	Designators	MPN
 18	Cable, twisted pair, backbone, 2 x 22 AWG	0.25	m	E23	
 19	Connector, Bosch LSU 4.9 lambda sensor, Bosch 6-way (LSU 4.9), 6 pins	1		LSU	
 20	Connector, CAN0 terminator, DTM04-2P with 120R 0.5 W potted inside, 2 pins	1		TERM0	
-21	Connector, Cam / cylinder ID sensor, OEM coupler, 3 pins	1		CAM	
-22	Connector, Coolant temperature (NTC), OEM coupler, 2 pins	1		CLT	
-23	Connector, Crank position sensor, OEM coupler, 3 pins	1		CRANK	
-24	Connector, Deutsch DT, DT06-08SA (plug), 8 pins	1		FB-A	DT06-08SA + W8S
-25	Connector, Deutsch DTM, DTM04-2P (receptacle in chassis-front), 2 pins	1		XEA	
-26	Connector, Deutsch DTM, DTM06-2S (receptacle in rear-gear), 2 pins	1		XEG	
-27	Connector, Fuse box ground stud (star point), M6 stud, 1 pins	1		FB_GND	
-28	Connector, Haltech Elite 1500 (34-pin A + 26-pin B), connector A (34-way) + B (26-way), Haltech harness plugs, 26 pins	1		ECU	
-29	Connector, Haltech igniter (CAD 'HaltechIgnighter'), igniter connector, 6 pins	1		IGNR	
-30	Connector, Ignition coil cyl. 1, OEM coil primary, 2 pins	1		COIL1	
-31	Connector, Ignition coil cyl. 2, OEM coil primary, 2 pins	1		COIL2	
-32	Connector, Injector cyl. 1, OEM injector coupler, 2 pins	1		INJ1	
-33	Connector, Injector cyl. 2, OEM injector coupler, 2 pins	1		INJ2	
-34	Connector, Intake air temperature (NTC), DTM06-2S, 2 pins	1		IAT	
-35	Connector, MAP sensor 0-5 V, DTM06-3S, 3 pins	1		MAP	
-36	Connector, Molex Micro-Fit 3.0, 43645-0400 receptacle, 4 pins	1		MB_J1	43645-0400 + 43030-0001
-37	Connector, Oil pressure 0-10 bar, 0.5-4.5 V, DTM06-3S, 3 pins	1		OILP	
-38	Connector, Oil temperature (NTC), DTM06-2S, 2 pins	1		OILT	
-39	Connector, Splice CAN0_H, ultrasonic splice + adhesive heat-shrink	2			
-40	Connector, Splice CAN0_L, ultrasonic splice + adhesive heat-shrink	2			
-41	Connector, Splice CLT_SIG, ultrasonic splice + adhesive heat-shrink	1			
-42	Connector, Splice ECU_PWR, ultrasonic splice + adhesive heat-shrink	1			
-43	Connector, Splice GND, ultrasonic splice + adhesive heat-shrink	1			
-44	Connector, Splice IAT_SIG, ultrasonic splice + adhesive heat-shrink	1			
-45	Connector, Splice IGN_12V, ultrasonic splice + adhesive heat-shrink	1			
-46	Connector, Splice INJ_12V, ultrasonic splice + adhesive heat-shrink	1			
-47	Connector, Splice MAP_SIG, ultrasonic splice + adhesive heat-shrink	1			
-48	Connector, Splice OILP_SIG, ultrasonic splice + adhesive heat-shrink	1			
-49	Connector, Splice OILT_SIG, ultrasonic splice + adhesive heat-shrink	1			
-50	Connector, Splice SENS_5V, ultrasonic splice + adhesive heat-shrink	1			
-51	Connector, Splice SENS_GND, ultrasonic splice + adhesive heat-shrink	1			
-52	Connector, Wideband controller CAN connector (CAD 'HaltechWB'), DTM06-4S, 4 pins	1		WBC	
-53	Connector, Wideband controller sensor connector, controller side, 6 pins	1		WBC_S	
+21	Connector, Coolant temperature (NTC), OEM 2-way coupler, 2 pins	1		CLT	
+22	Connector, Crank position sensor (VR pickup), OEM 2-way coupler, 2 pins	1		CRANK	
+23	Connector, Deutsch DT, DT06-08SA (plug), 8 pins	1		FB-A	DT06-08SA + W8S
+24	Connector, Deutsch DTM, DTM04-2P (receptacle in chassis-front), 2 pins	1		XEA	
+25	Connector, Deutsch DTM, DTM06-2S (receptacle in rear-gear), 2 pins	1		XEG	
+26	Connector, Fuse box ground stud (star point), M6 stud, 1 pins	1		FB_GND	
+27	Connector, Haltech Elite 1500 (34-pin A + 26-pin B), connector A (34-way) + B (26-way), Haltech harness plugs, 25 pins	1		ECU	
+28	Connector, Haltech igniter (CAD 'HaltechIgnighter'), igniter connector, 6 pins	1		IGNR	
+29	Connector, Ignition coil cyl. 1, OEM black 2-way coil coupler, 2 pins	1		COIL1	
+30	Connector, Ignition coil cyl. 2, OEM black 2-way coil coupler, 2 pins	1		COIL2	
+31	Connector, Injector cyl. 1, OEM gray 2-way injector coupler, 2 pins	1		INJ1	
+32	Connector, Injector cyl. 2, OEM gray 2-way injector coupler, 2 pins	1		INJ2	
+33	Connector, Intake air temperature (NTC), DTM06-2S, 2 pins	1		IAT	
+34	Connector, MAP sensor 0-5 V, DTM06-3S, 3 pins	1		MAP	
+35	Connector, Molex Micro-Fit 3.0, 43645-0400 receptacle, 4 pins	1		MB_J1	43645-0400 + 43030-0001
+36	Connector, Oil pressure 0-10 bar, 0.5-4.5 V, DTM06-3S, 3 pins	1		OILP	
+37	Connector, Oil temperature (NTC), DTM06-2S, 2 pins	1		OILT	
+38	Connector, Splice CAN0_H, ultrasonic splice + adhesive heat-shrink	2			
+39	Connector, Splice CAN0_L, ultrasonic splice + adhesive heat-shrink	2			
+40	Connector, Splice CLT_SIG, ultrasonic splice + adhesive heat-shrink	1			
+41	Connector, Splice ECU_PWR, ultrasonic splice + adhesive heat-shrink	1			
+42	Connector, Splice GND, ultrasonic splice + adhesive heat-shrink	1			
+43	Connector, Splice IAT_SIG, ultrasonic splice + adhesive heat-shrink	1			
+44	Connector, Splice IGN_12V, ultrasonic splice + adhesive heat-shrink	1			
+45	Connector, Splice INJ_12V, ultrasonic splice + adhesive heat-shrink	1			
+46	Connector, Splice MAP_SIG, ultrasonic splice + adhesive heat-shrink	1			
+47	Connector, Splice OILP_SIG, ultrasonic splice + adhesive heat-shrink	1			
+48	Connector, Splice OILT_SIG, ultrasonic splice + adhesive heat-shrink	1			
+49	Connector, Splice SENS_5V, ultrasonic splice + adhesive heat-shrink	1			
+50	Connector, Splice SENS_GND, ultrasonic splice + adhesive heat-shrink	1			
+51	Connector, Wideband controller CAN connector (CAD 'HaltechWB'), DTM06-4S, 4 pins	1		WBC	
+52	Connector, Wideband controller sensor connector, controller side, 6 pins	1		WBC_S	

@@ -107,13 +107,13 @@ b.text("Pin map = firmware/gear-controller/include/pins.h.\nPWM: D5/D6/D9/D10 (F
        g(6), g(112))
 
 # =============================================================== 7. inputs
-b.box(g(64), g(48), g(190), g(120), "7. Paddles, neutral, gear-position sensor, monitors (ESD + RC + clamp)")
+b.box(g(64), g(48), g(190), g(120), "7. Paddles, neutral, gear position (ladder), monitors (ESD + RC + clamp)")
 b.add("Connector_Generic:Conn_01x06", "J2", "Paddles (Micro-Fit 6)", g(72), g(60),
       {"1": "PAD_UP", "2": "PAD_DN", "3": "NBTN", "4": "CLUTCH_PAD", "5": "+5V_SENS", "6": "GND"}, fp=FP["MF6"],
       src="2018: paddle micro-switches signal the GCU directly (blog; shifter.SLDASM); connector 2026")
 b.add("Connector_Generic:Conn_01x04", "J3", "Gear pos + neutral (Micro-Fit 4)", g(72), g(80),
       {"1": "+5V_SENS", "2": "GEAR_POS", "3": "GND", "4": "NSW"}, fp=FP["MF4"],
-      src="2026 ASSUMPTION: MT-07 gear-position sensor 5 V analog; neutral switch to ground")
+      src="MT-07 gear position switch (MT07A 2014 service manual p. 8-141) via a harness resistor ladder; neutral to NSW")
 b.add("Power_Protection:SP0504BAHT", "U4", "SP0504BAHT", g(70), g(100),
       {"1": "PAD_UP", "3": "PAD_DN", "4": "NBTN", "5": "CLUTCH_PAD", "2": "GND"}, fp=FP["SOT235"], src="2026 ESD")
 b.add("Power_Protection:SP0504BAHT", "U5", "SP0504BAHT", g(80), g(100),
@@ -148,12 +148,12 @@ cond(g(54), "PAD_UP", "PAD_UP_IN", "10k", "20k", "100n", pu="2k2")
 cond(g(61), "PAD_DN", "PAD_DN_IN", "10k", "20k", "100n", pu="2k2")
 cond(g(68), "NBTN", "NBTN_IN", "10k", "20k", "100n", pu="2k2")
 cond(g(75), "NSW", "NSW_IN", "10k", "20k", "100n", pu="2k2")
-cond(g(82), "GEAR_POS", "GEAR_POS_ADC", "12k", "20k", "100n", pu="4k7", pu_dnp=True)
+cond(g(82), "GEAR_POS", "GEAR_POS_ADC", "12k", "20k", "100n", pu="4k7")  # ladder pull-up (MT-07 switch)
 cond(g(89), "CLUTCH_PAD", "CLUTCH_PAD_ADC", "12k", "20k", "100n", pd="100k")
 cond(g(96), "+12V", "V12_ADC", "47k", "10k", "10n", clamp=False)
 cond(g(103), "+5V_SENS", "SENS5_ADC", "12k", "20k", "10n", clamp=False)
 b.text("Switch inputs (NO to GND): 2k2 wetting pull-up\nto +5V_SENS, 10k/20k (5 V -> 3.3 V), 100n:\n"
-       "0.67 ms RC, BAT54S clamp.\nGEAR_POS 4k7 pull-up DNP: fit for a\nresistor-ladder sensor. NSW 2k2: remove\n"
+       "0.67 ms RC, BAT54S clamp.\nGEAR_POS 4k7 pull-up fitted: the MT-07\nswitch feeds an inline resistor ladder. NSW 2k2: remove\n"
        "if a 12 V lamp shares the neutral line.", g(66), g(106))
 
 # =============================================================== 5. gate command, isolation option, drivers

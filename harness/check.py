@@ -55,6 +55,7 @@ NOT_HARNESS = {("power-management-board", "J6"): "analog rails for external sens
 UNWIRED_OK = {("main-control-board", "J1", 4): "12V_NODES not sent to the ECU/wideband (own supplies)",
               ("main-control-board", "J1", 3): "CAN0 is a 2-wire pair; ground reference via the star ground",
               ("dashboard", "J4", 2): "dash grounds through J1",
+              ("gear-shift-controller", "J3", 1): "the gear position switch grounds through the engine; +5V_SENS not needed",
               }
 
 errors, warnings, info = [], [], []

@@ -27,10 +27,7 @@ connectors:
         signal: signal ground
       B14:
         net: SENS_GND
-        signal: signal ground (crank sensor)
-      B16:
-        net: SENS_GND
-        signal: signal ground (cam sensor)
+        signal: signal ground (crank cable screen)
       A9:
         net: SENS_5V
         signal: "+5 V sensor supply"
@@ -48,10 +45,10 @@ connectors:
         signal: ignition 2 logic output
       B1:
         net: CRANK_SIG
-        signal: trigger (+) crank input; B5 trigger (-) isolated for a Hall sensor
-      B2:
-        net: CAM_SIG
-        signal: home (+) cam / cylinder ID input; B6 home (-) isolated for a Hall sensor
+        signal: "trigger (+): MT-07 crank VR pickup, gray wire"
+      B5:
+        net: CRANK_NEG
+        signal: "trigger (-): crank VR pickup, black wire (reluctor mode)"
       A14:
         net: TPS1
         signal: "AVI10 (recommended TPS): DV-E5 TPS1 tap, pull-up OFF"

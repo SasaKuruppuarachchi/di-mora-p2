@@ -13,152 +13,154 @@ Id	Description	MPN	Qty	Unit	Used in
 12	Cable, 2 wires, twisted, 2 x 18 AWG		3.7	m	chassis-front, main
 13	Cable, 2 wires, twisted, 2 x 20 AWG		6.1	m	chassis-front, main
 14	Cable, 2 x 26 AWG, 2 x 26 AWG		0.15	m	steering-wheel
-15	Cable, 3 wires, 3 x 14 AWG		1.05	m	main
-16	Cable, 3 wires, 3 x 18 AWG		1.55	m	ecu
-17	Cable, 3 wires, 3 x 20 AWG		1.3	m	ecu
-18	Cable, 3 wires, 3 x 22 AWG		1.25	m	ecu
-19	Cable, 3-core screened, 3 x 22 AWG shielded		5.45	m	chassis-front, corner-fl, corner-fr, corner-rl, corner-rr, ecu
-20	Cable, 3-core, 3 x 22 AWG		4.7	m	corner-fl, corner-fr, corner-rl, corner-rr
-21	Cable, 4 wires, twisted in pairs (48V+UP, 48V+DN), 4 x 16 AWG		0.55	m	rear-gear
-22	Cable, 4-core screened, 4 x 22 AWG shielded		3.5	m	chassis-front, rear-gear
-23	Cable, 4-core screened, 4 x 24 AWG shielded		1.2	m	corner-fl, corner-fr, corner-rl, corner-rr
-24	Cable, 5-core screened, 5 x 24 AWG shielded		2.2	m	corner-fl, corner-fr, corner-rl, corner-rr
-25	Cable, 6 x 26 AWG ground jumpers inside the wheel, 6 x 26 AWG		0.15	m	steering-wheel
-26	Cable, 6-core screened (sensor extension), 6 x 20 AWG shielded		0.75	m	ecu
-27	Cable, 6-core screened, 6 x 22 AWG shielded		4.35	m	chassis-front, rear-gear
-28	Cable, 7 wires, 7 x 22 AWG		1.15	m	ecu
-29	Cable, 8-way flat/round, inside the ETC enclosure, 8 x 24 AWG		0.2	m	chassis-front
-30	Cable, single wire, 1 x 10 AWG		0.35	m	main
-31	Cable, single wire, 1 x 18 AWG		1.1	m	ecu
-32	Cable, single wire, 1 x 20 AWG		9	m	chassis-front, ecu, main
-33	Cable, single wire, 1 x 22 AWG		0.8	m	chassis-front, ecu
-34	Cable, single wire, 1 x 6 AWG		3.7	m	main
-35	Cable, single wire, 1 x 8 AWG		1.55	m	main
-36	Cable, twisted pair (stub), 2 x 22 AWG		1	m	chassis-front, ecu, rear-gear
-37	Cable, twisted pair 16 AWG, 2 x 16 AWG		2.35	m	chassis-front
-38	Cable, twisted pair, 2 x 22 AWG		1.5	m	ecu, rear-gear
-39	Cable, twisted pair, 22 AWG, 40 twists/m, 2 x 22 AWG		0.8	m	ecu
-40	Cable, twisted pair, backbone end, 2 x 22 AWG		0.25	m	ecu
-41	Cable, twisted pair, backbone, 2 x 22 AWG		0.25	m	ecu
-42	Connector, AMG8833 Grid-EYE pod, DTM06-6S (pin 6 empty), 5 pins		4		corner-fl, corner-fr, corner-rl, corner-rr
-43	Connector, APPS 1 (Bosch 0 280 122 001-type), Bosch 3-way, 3 pins		1		chassis-front
-44	Connector, APPS 2 (Bosch 0 280 122 001-type), Bosch 3-way, 3 pins		1		chassis-front
-45	Connector, Backbone tee, 4 splices under one adhesive heat-shrink boot, 4 pins		4		chassis-front, rear-gear
-46	Connector, Battery terminals, M6 ring lugs, 2 pins	Antigravity AG-801 (8-cell Li)	1		main
-47	Connector, Boost module input, screw terminals, ferrules, 2 pins		1		rear-gear
-48	Connector, Boost module output, screw terminals, ferrules, 2 pins		1		rear-gear
-49	Connector, Bosch DV-E5 40 mm throttle body, Bosch 6-way, 6 pins		1		chassis-front
-50	Connector, Bosch LSU 4.9 lambda sensor, Bosch 6-way (LSU 4.9), 6 pins		1		ecu
-51	Connector, Brake light pressure switch, DT06-2S, 2 pins		1		chassis-front
-52	Connector, Brake over-travel switch, DT06-2S, 2 pins		1		chassis-front
-53	Connector, Brake pressure sensor (Bosch, BSE), Bosch 3-way, 3 pins		1		chassis-front
-54	Connector, Brake-disc IR sensor (TMP007 / MLX90614), DTM06-4S, 4 pins		4		corner-fl, corner-fr, corner-rl, corner-rr
-55	Connector, CAN0 terminator, DTM04-2P with 120R 0.5 W potted inside, 2 pins		1		ecu
-56	Connector, Cam / cylinder ID sensor, OEM coupler, 3 pins		1		ecu
-57	Connector, Chassis bond, M6 welded tab on a floor tube, 1 pins		1		main
-58	Connector, Cockpit shutdown button (dash E-stop), NC contact block, 6.3 mm tabs, 2 pins		1		chassis-front
-59	Connector, Coolant temperature (NTC), OEM coupler, 2 pins		1		ecu
-60	Connector, Crank position sensor, OEM coupler, 3 pins		1		ecu
-61	Connector, Damper position pot, DTM06-3S, 3 pins		4		corner-fl, corner-fr, corner-rl, corner-rr
-62	Connector, Deutsch DT, DT06-08SA (plug), 8 pins	DT06-08SA + W8S	1		ecu
-63	Connector, Deutsch DT, DT06-12SB (plug, harness side), 12 pins	DT06-12SB + W12S + 0462-201-16141	1		main
-64	Connector, Deutsch DT, DT06-12SC (plug), 12 pins	DT06-12SC + W12S	1		chassis-front
-65	Connector, Deutsch DT, DT06-2S, 2 pins		3		main
-66	Connector, Deutsch DT, DT06-4S, 4 pins		1		rear-gear
-67	Connector, Deutsch DTM, DTM04-08PA (corner side), 8 pins		4		corner-fl, corner-fr, corner-rl, corner-rr
-68	Connector, Deutsch DTM, DTM04-12PA (column bracket), 12 pins		1		chassis-front
-69	Connector, Deutsch DTM, DTM04-12PA (firewall bulkhead, left), 12 pins		1		rear-gear
-70	Connector, Deutsch DTM, DTM04-2P (receptacle in chassis-front), 2 pins		1		ecu
-71	Connector, Deutsch DTM, DTM04-2P, 2 pins		1		rear-gear
-72	Connector, Deutsch DTM, DTM06-08SA (chassis side), 8 pins		4		chassis-front, rear-gear
-73	Connector, Deutsch DTM, DTM06-12SA (coiled lead), 12 pins		1		steering-wheel
-74	Connector, Deutsch DTM, DTM06-12SA (firewall bulkhead, left), 12 pins		1		chassis-front
-75	Connector, Deutsch DTM, DTM06-2S (receptacle in rear-gear), 2 pins		1		ecu
-76	Connector, Deutsch DTM, DTM06-2S, 2 pins		1		chassis-front
-77	Connector, Deutsch DTP, DTP06-4S (plug), 4 pins	DTP06-4S + WP-4S + 0462-203-12141	1		rear-gear
-78	Connector, Downshift paddle micro-switch, solder tabs, 2 pins		1		steering-wheel
-79	Connector, Engine ground stud, M8 stud on the crankcase, 1 pins		1		main
-80	Connector, Fuse box ground stud (star point), M6 stud, 1 pins		2		ecu, main
-81	Connector, Fuse box stud ALT IN, M5 stud, 1 pins		1		main
-82	Connector, Fuse box stud ALT OUT, M5 stud, 1 pins		1		main
-83	Connector, Fuse box stud B+ IN, M6 stud, 1 pins		1		main
-84	Connector, Fuse box stud ENG bus IN, M5 stud, 1 pins		1		main
-85	Connector, Fuse box stud F01 out, M5 stud, 1 pins		1		main
-86	Connector, Gear position sensor, OEM coupler, 3 pins		1		rear-gear
-87	Connector, Haltech Elite 1500 (34-pin A + 26-pin B), connector A (34-way) + B (26-way), Haltech harness plugs, 26 pins		1		ecu
-88	Connector, Haltech igniter (CAD 'HaltechIgnighter'), igniter connector, 6 pins		1		ecu
-89	Connector, Hand-clutch paddle pot, solder tabs, 3 pins		1		steering-wheel
-90	Connector, IBT-2 logic header, 2x4 2.54 mm Dupont housing, 8 pins		1		chassis-front
-91	Connector, IBT-2 power terminals, screw terminals, ferrules, 4 pins		1		chassis-front
-92	Connector, IDC socket 2x5, 3M 89110-0101, 10 pins		2		chassis-front
-93	Connector, Ignition coil cyl. 1, OEM coil primary, 2 pins		1		ecu
-94	Connector, Ignition coil cyl. 2, OEM coil primary, 2 pins		1		ecu
-95	Connector, In-line fuse holder, mini blade 0.5 A, sealed, 2 pins		1		chassis-front
-96	Connector, Inertia switch, DTM06-3S (pin 3 NO unused), 2 pins		1		main
-97	Connector, Injector cyl. 1, OEM injector coupler, 2 pins		1		ecu
-98	Connector, Injector cyl. 2, OEM injector coupler, 2 pins		1		ecu
-99	Connector, Intake air temperature (NTC), DTM06-2S, 2 pins		1		ecu
-100	Connector, JST PH, PHR-4, 4 pins	PHR-4 + SPH-002T-P0.5S	4		corner-fl, corner-fr, corner-rl, corner-rr
-101	Connector, JST PH, PHR-5, 5 pins	PHR-5 + SPH-002T-P0.5S	4		corner-fl, corner-fr, corner-rl, corner-rr
-102	Connector, LV master switch, M8 studs, 2 pins		1		main
-103	Connector, MAP sensor 0-5 V, DTM06-3S, 3 pins		1		ecu
-104	Connector, Main fuse holder, MIDI 50 A, M5 studs, 2 pins		1		main
-105	Connector, Molex Micro-Fit 3.0, 43025-0800, 8 pins	43025-0800 + 43030-0001	1		chassis-front
-106	Connector, Molex Micro-Fit 3.0, 43025-1000, 10 pins	43025-1000 + 43030-0001	1		chassis-front
-107	Connector, Molex Micro-Fit 3.0, 43645-0200 (18 AWG crimps 43030-0007), 2 pins	43645-0200 + 43030-0007	1		chassis-front
-108	Connector, Molex Micro-Fit 3.0, 43645-0200 receptacle, 2 pins	43645-0200 + 43030-0001	1		main
-109	Connector, Molex Micro-Fit 3.0, 43645-0200, 2 pins	43645-0200 + 43030-0001	2		chassis-front, rear-gear
-110	Connector, Molex Micro-Fit 3.0, 43645-0300, 3 pins	43645-0300 + 43030-0001	9		chassis-front, corner-fl, corner-fr, corner-rl, corner-rr
-111	Connector, Molex Micro-Fit 3.0, 43645-0400 receptacle, 4 pins	43645-0400 + 43030-0001	2		chassis-front, ecu
-112	Connector, Molex Micro-Fit 3.0, 43645-0400, 4 pins	43645-0400 + 43030-0001	12		chassis-front, corner-fl, corner-fr, corner-rl, corner-rr, rear-gear
-113	Connector, Molex Micro-Fit 3.0, 43645-0600, 6 pins	43645-0600 + 43030-0001	3		chassis-front, rear-gear
-114	Connector, Molex Mini-Fit Jr, 5557-04R + 5556 crimps (16 AWG), 4 pins	5557-04R	1		rear-gear
-115	Connector, Neutral button (PB-2P-MPBS), solder tabs, 2 pins		1		steering-wheel
-116	Connector, Neutral switch, OEM single-pin, 1 pins		1		rear-gear
-117	Connector, Oil pressure 0-10 bar, 0.5-4.5 V, DTM06-3S, 3 pins		1		ecu
-118	Connector, Oil temperature (NTC), DTM06-2S, 2 pins		1		ecu
-119	Connector, Regulator/rectifier AC, OEM coupler, 3 pins		1		main
-120	Connector, Regulator/rectifier DC, OEM coupler, 2 pins		1		main
-121	Connector, Shutdown button (side), NC contact block, 6.3 mm tabs, 2 pins		1		main
-122	Connector, Start push-button (dash switch panel), 6.3 mm tabs, 2 pins		1		chassis-front
-123	Connector, Starter motor, M6 stud, 1 pins		1		main
-124	Connector, Starter relay, M6 studs + 2-way coil plug, 4 pins		1		main
-125	Connector, Stator coupler, OEM coupler (CAD 'AlternatorWire'), 3 pins		1		main
-126	Connector, Upshift paddle micro-switch, solder tabs, 2 pins		1		steering-wheel
-127	Connector, Wheel button left (PB-2P-MPBS), solder tabs, 2 pins		1		steering-wheel
-128	Connector, Wheel button right (IC184), solder tabs, 2 pins		1		steering-wheel
-129	Connector, Wheel indicator LED + resistor, solder tabs, 2 pins		1		steering-wheel
-130	Connector, Wheel speed sensor Cherry GS101201, DTM06-3S on the sensor lead, 3 pins		4		corner-fl, corner-fr, corner-rl, corner-rr
-131	Connector, Wideband controller CAN connector (CAD 'HaltechWB'), DTM06-4S, 4 pins		1		ecu
-132	Connector, Wideband controller sensor connector, controller side, 6 pins		1		ecu
-133	Connector, XT30, XT30U-M, 2 pins	AMASS XT30U-M	2		main, rear-gear
-134	Connector, XT60, XT60H-F, 2 pins	AMASS XT60H-F	2		main
-135	Convoluted/DR-25 sleeving and adhesive boots, per branch (allow 1 m per 1 m of bundle)		1		all
-136	Firewall grommet, split, potted (ECU, throttle-body and stator leads at the main hoop)		1		all
-137	Fuse ATO 1 A (F10)		1		fuse-relay-box
-138	Fuse ATO 10 A (F02)		1		fuse-relay-box
-139	Fuse ATO 10 A (F03)		1		fuse-relay-box
-140	Fuse ATO 10 A (F12)		1		fuse-relay-box
-141	Fuse ATO 10 A (F13)		1		fuse-relay-box
-142	Fuse ATO 2 A (F09)		1		fuse-relay-box
-143	Fuse ATO 25 A (F04)		1		fuse-relay-box
-144	Fuse ATO 3 A (F06)		1		fuse-relay-box
-145	Fuse ATO 3 A (F08)		1		fuse-relay-box
-146	Fuse ATO 30 A (F01)		1		fuse-relay-box
-147	Fuse ATO 30 A (F_ALT)		1		fuse-relay-box
-148	Fuse ATO 5 A (F05)		1		fuse-relay-box
-149	Fuse ATO 5 A (F07)		1		fuse-relay-box
-150	Fuse ATO 5 A (F11)		1		fuse-relay-box
-151	Fuse ATO 5 A (F14)		1		fuse-relay-box
-152	Fuse ATO 5 A (F15)		1		fuse-relay-box
-153	Fuse ATO 5 A (F16)		1		fuse-relay-box
-154	Fuse MIDI 50 A (MF1)		1		fuse-relay-box
-155	Fuse/relay box enclosure 130x80x61 mm (CAD 'FuseBoc') with ATO holders, relay sockets, 6 studs, 4 flanged Deutsch receptacles DT04-08PA, DT04-12PB, DT04-12PC, DTP04-4P		1		all
-156	Relay K1: mini ISO 280, SPST-NO 30 A, coil 12 V ~150 mA, diode-suppressed		1		fuse-relay-box
-157	Relay K2: mini ISO 280, SPST-NO 20 A		1		fuse-relay-box
-158	Relay K3: mini ISO 280, SPST-NO 20 A		1		fuse-relay-box
-159	Relay K4: micro ISO 280, SPST-NO 20 A		1		fuse-relay-box
-160	Relay K5: mini ISO 280, SPST-NO 20 A		1		fuse-relay-box
-161	Relay K_ALT: mini ISO 280, SPDT 30/20 A, NC contact used		1		fuse-relay-box
-162	Splice / tee (ultrasonic splice + adhesive heat-shrink)		20		chassis-front, ecu, rear-gear, steering-wheel
-163	Tie-wraps / P-clips on the frame tubes every 150 mm		1		all
+15	Cable, 2-core screened, 2 x 22 AWG shielded		1	m	rear-gear
+16	Cable, 2-core twisted, screened, 2 x 22 AWG shielded		1.65	m	ecu
+17	Cable, 3 wires, 3 x 14 AWG		1.05	m	main
+18	Cable, 3 wires, 3 x 18 AWG		1.55	m	ecu
+19	Cable, 3 wires, 3 x 20 AWG		1.3	m	ecu
+20	Cable, 3 wires, 3 x 22 AWG		1.25	m	ecu
+21	Cable, 3-core screened, 3 x 22 AWG shielded		2.2	m	chassis-front, corner-fl, corner-fr, corner-rl, corner-rr
+22	Cable, 3-core, 3 x 22 AWG		4.7	m	corner-fl, corner-fr, corner-rl, corner-rr
+23	Cable, 4 wires, twisted in pairs (48V+UP, 48V+DN), 4 x 16 AWG		0.55	m	rear-gear
+24	Cable, 4-core screened, 4 x 22 AWG shielded		2.5	m	chassis-front
+25	Cable, 4-core screened, 4 x 24 AWG shielded		1.2	m	corner-fl, corner-fr, corner-rl, corner-rr
+26	Cable, 5-core screened, 5 x 24 AWG shielded		2.2	m	corner-fl, corner-fr, corner-rl, corner-rr
+27	Cable, 6 x 22 AWG, 6 x 22 AWG		0.1	m	rear-gear
+28	Cable, 6 x 26 AWG ground jumpers inside the wheel, 6 x 26 AWG		0.15	m	steering-wheel
+29	Cable, 6-core screened (sensor extension), 6 x 20 AWG shielded		0.75	m	ecu
+30	Cable, 6-core screened, 6 x 22 AWG shielded		4.35	m	chassis-front, rear-gear
+31	Cable, 7 wires, 7 x 22 AWG		1.15	m	ecu
+32	Cable, 8-way flat/round, inside the ETC enclosure, 8 x 24 AWG		0.2	m	chassis-front
+33	Cable, single wire, 1 x 10 AWG		0.35	m	main
+34	Cable, single wire, 1 x 18 AWG		1.1	m	ecu
+35	Cable, single wire, 1 x 20 AWG		9	m	chassis-front, ecu, main
+36	Cable, single wire, 1 x 22 AWG		0.8	m	chassis-front, ecu
+37	Cable, single wire, 1 x 6 AWG		3.7	m	main
+38	Cable, single wire, 1 x 8 AWG		1.55	m	main
+39	Cable, twisted pair (stub), 2 x 22 AWG		1	m	chassis-front, ecu, rear-gear
+40	Cable, twisted pair 16 AWG, 2 x 16 AWG		2.35	m	chassis-front
+41	Cable, twisted pair, 2 x 22 AWG		1.5	m	ecu, rear-gear
+42	Cable, twisted pair, 22 AWG, 40 twists/m, 2 x 22 AWG		0.8	m	ecu
+43	Cable, twisted pair, backbone end, 2 x 22 AWG		0.25	m	ecu
+44	Cable, twisted pair, backbone, 2 x 22 AWG		0.25	m	ecu
+45	Connector, AMG8833 Grid-EYE pod, DTM06-6S (pin 6 empty), 5 pins		4		corner-fl, corner-fr, corner-rl, corner-rr
+46	Connector, APPS 1 (Bosch 0 280 122 001-type), Bosch 3-way, 3 pins		1		chassis-front
+47	Connector, APPS 2 (Bosch 0 280 122 001-type), Bosch 3-way, 3 pins		1		chassis-front
+48	Connector, Backbone tee, 4 splices under one adhesive heat-shrink boot, 4 pins		4		chassis-front, rear-gear
+49	Connector, Battery terminals, M6 ring lugs, 2 pins	Antigravity AG-801 (8-cell Li)	1		main
+50	Connector, Boost module input, screw terminals, ferrules, 2 pins		1		rear-gear
+51	Connector, Boost module output, screw terminals, ferrules, 2 pins		1		rear-gear
+52	Connector, Bosch DV-E5 40 mm throttle body, Bosch 6-way, 6 pins		1		chassis-front
+53	Connector, Bosch LSU 4.9 lambda sensor, Bosch 6-way (LSU 4.9), 6 pins		1		ecu
+54	Connector, Brake light pressure switch, DT06-2S, 2 pins		1		chassis-front
+55	Connector, Brake over-travel switch, DT06-2S, 2 pins		1		chassis-front
+56	Connector, Brake pressure sensor (Bosch, BSE), Bosch 3-way, 3 pins		1		chassis-front
+57	Connector, Brake-disc IR sensor (TMP007 / MLX90614), DTM06-4S, 4 pins		4		corner-fl, corner-fr, corner-rl, corner-rr
+58	Connector, CAN0 terminator, DTM04-2P with 120R 0.5 W potted inside, 2 pins		1		ecu
+59	Connector, Chassis bond, M6 welded tab on a floor tube, 1 pins		1		main
+60	Connector, Cockpit shutdown button (dash E-stop), NC contact block, 6.3 mm tabs, 2 pins		1		chassis-front
+61	Connector, Coolant temperature (NTC), OEM 2-way coupler, 2 pins		1		ecu
+62	Connector, Crank position sensor (VR pickup), OEM 2-way coupler, 2 pins		1		ecu
+63	Connector, Damper position pot, DTM06-3S, 3 pins		4		corner-fl, corner-fr, corner-rl, corner-rr
+64	Connector, Deutsch DT, DT06-08SA (plug), 8 pins	DT06-08SA + W8S	1		ecu
+65	Connector, Deutsch DT, DT06-12SB (plug, harness side), 12 pins	DT06-12SB + W12S + 0462-201-16141	1		main
+66	Connector, Deutsch DT, DT06-12SC (plug), 12 pins	DT06-12SC + W12S	1		chassis-front
+67	Connector, Deutsch DT, DT06-2S, 2 pins		3		main
+68	Connector, Deutsch DT, DT06-4S, 4 pins		1		rear-gear
+69	Connector, Deutsch DTM, DTM04-08PA (corner side), 8 pins		4		corner-fl, corner-fr, corner-rl, corner-rr
+70	Connector, Deutsch DTM, DTM04-12PA (column bracket), 12 pins		1		chassis-front
+71	Connector, Deutsch DTM, DTM04-12PA (firewall bulkhead, left), 12 pins		1		rear-gear
+72	Connector, Deutsch DTM, DTM04-2P (receptacle in chassis-front), 2 pins		1		ecu
+73	Connector, Deutsch DTM, DTM04-2P, 2 pins		1		rear-gear
+74	Connector, Deutsch DTM, DTM06-08SA (chassis side), 8 pins		4		chassis-front, rear-gear
+75	Connector, Deutsch DTM, DTM06-12SA (coiled lead), 12 pins		1		steering-wheel
+76	Connector, Deutsch DTM, DTM06-12SA (firewall bulkhead, left), 12 pins		1		chassis-front
+77	Connector, Deutsch DTM, DTM06-2S (receptacle in rear-gear), 2 pins		1		ecu
+78	Connector, Deutsch DTM, DTM06-2S, 2 pins		1		chassis-front
+79	Connector, Deutsch DTP, DTP06-4S (plug), 4 pins	DTP06-4S + WP-4S + 0462-203-12141	1		rear-gear
+80	Connector, Downshift paddle micro-switch, solder tabs, 2 pins		1		steering-wheel
+81	Connector, Engine ground stud, M8 stud on the crankcase, 1 pins		1		main
+82	Connector, Fuse box ground stud (star point), M6 stud, 1 pins		2		ecu, main
+83	Connector, Fuse box stud ALT IN, M5 stud, 1 pins		1		main
+84	Connector, Fuse box stud ALT OUT, M5 stud, 1 pins		1		main
+85	Connector, Fuse box stud B+ IN, M6 stud, 1 pins		1		main
+86	Connector, Fuse box stud ENG bus IN, M5 stud, 1 pins		1		main
+87	Connector, Fuse box stud F01 out, M5 stud, 1 pins		1		main
+88	Connector, Gear position resistor ladder, inline, potted in adhesive heat-shrink, 7 pins		1		rear-gear
+89	Connector, Gear position switch, OEM gear position switch coupler (sub-wire harness), 7 pins		1		rear-gear
+90	Connector, Haltech Elite 1500 (34-pin A + 26-pin B), connector A (34-way) + B (26-way), Haltech harness plugs, 25 pins		1		ecu
+91	Connector, Haltech igniter (CAD 'HaltechIgnighter'), igniter connector, 6 pins		1		ecu
+92	Connector, Hand-clutch paddle pot, solder tabs, 3 pins		1		steering-wheel
+93	Connector, IBT-2 logic header, 2x4 2.54 mm Dupont housing, 8 pins		1		chassis-front
+94	Connector, IBT-2 power terminals, screw terminals, ferrules, 4 pins		1		chassis-front
+95	Connector, IDC socket 2x5, 3M 89110-0101, 10 pins		2		chassis-front
+96	Connector, Ignition coil cyl. 1, OEM black 2-way coil coupler, 2 pins		1		ecu
+97	Connector, Ignition coil cyl. 2, OEM black 2-way coil coupler, 2 pins		1		ecu
+98	Connector, In-line fuse holder, mini blade 0.5 A, sealed, 2 pins		1		chassis-front
+99	Connector, Inertia switch, DTM06-3S (pin 3 NO unused), 2 pins		1		main
+100	Connector, Injector cyl. 1, OEM gray 2-way injector coupler, 2 pins		1		ecu
+101	Connector, Injector cyl. 2, OEM gray 2-way injector coupler, 2 pins		1		ecu
+102	Connector, Intake air temperature (NTC), DTM06-2S, 2 pins		1		ecu
+103	Connector, JST PH, PHR-4, 4 pins	PHR-4 + SPH-002T-P0.5S	4		corner-fl, corner-fr, corner-rl, corner-rr
+104	Connector, JST PH, PHR-5, 5 pins	PHR-5 + SPH-002T-P0.5S	4		corner-fl, corner-fr, corner-rl, corner-rr
+105	Connector, LV master switch, M8 studs, 2 pins		1		main
+106	Connector, MAP sensor 0-5 V, DTM06-3S, 3 pins		1		ecu
+107	Connector, Main fuse holder, MIDI 50 A, M5 studs, 2 pins		1		main
+108	Connector, Molex Micro-Fit 3.0, 43025-0800, 8 pins	43025-0800 + 43030-0001	1		chassis-front
+109	Connector, Molex Micro-Fit 3.0, 43025-1000, 10 pins	43025-1000 + 43030-0001	1		chassis-front
+110	Connector, Molex Micro-Fit 3.0, 43645-0200 (18 AWG crimps 43030-0007), 2 pins	43645-0200 + 43030-0007	1		chassis-front
+111	Connector, Molex Micro-Fit 3.0, 43645-0200 receptacle, 2 pins	43645-0200 + 43030-0001	1		main
+112	Connector, Molex Micro-Fit 3.0, 43645-0200, 2 pins	43645-0200 + 43030-0001	2		chassis-front, rear-gear
+113	Connector, Molex Micro-Fit 3.0, 43645-0300, 3 pins	43645-0300 + 43030-0001	9		chassis-front, corner-fl, corner-fr, corner-rl, corner-rr
+114	Connector, Molex Micro-Fit 3.0, 43645-0400 receptacle, 4 pins	43645-0400 + 43030-0001	2		chassis-front, ecu
+115	Connector, Molex Micro-Fit 3.0, 43645-0400, 4 pins	43645-0400 + 43030-0001	12		chassis-front, corner-fl, corner-fr, corner-rl, corner-rr, rear-gear
+116	Connector, Molex Micro-Fit 3.0, 43645-0600, 6 pins	43645-0600 + 43030-0001	3		chassis-front, rear-gear
+117	Connector, Molex Mini-Fit Jr, 5557-04R + 5556 crimps (16 AWG), 4 pins	5557-04R	1		rear-gear
+118	Connector, Neutral button (PB-2P-MPBS), solder tabs, 2 pins		1		steering-wheel
+119	Connector, Oil pressure 0-10 bar, 0.5-4.5 V, DTM06-3S, 3 pins		1		ecu
+120	Connector, Oil temperature (NTC), DTM06-2S, 2 pins		1		ecu
+121	Connector, Regulator/rectifier AC, OEM coupler, 3 pins		1		main
+122	Connector, Regulator/rectifier DC, OEM coupler, 2 pins		1		main
+123	Connector, Shutdown button (side), NC contact block, 6.3 mm tabs, 2 pins		1		main
+124	Connector, Start push-button (dash switch panel), 6.3 mm tabs, 2 pins		1		chassis-front
+125	Connector, Starter motor, M6 stud, 1 pins		1		main
+126	Connector, Starter relay, M6 studs + 2-way coil plug, 4 pins		1		main
+127	Connector, Stator coupler, OEM coupler (CAD 'AlternatorWire'), 3 pins		1		main
+128	Connector, Upshift paddle micro-switch, solder tabs, 2 pins		1		steering-wheel
+129	Connector, Wheel button left (PB-2P-MPBS), solder tabs, 2 pins		1		steering-wheel
+130	Connector, Wheel button right (IC184), solder tabs, 2 pins		1		steering-wheel
+131	Connector, Wheel indicator LED + resistor, solder tabs, 2 pins		1		steering-wheel
+132	Connector, Wheel speed sensor Cherry GS101201, DTM06-3S on the sensor lead, 3 pins		4		corner-fl, corner-fr, corner-rl, corner-rr
+133	Connector, Wideband controller CAN connector (CAD 'HaltechWB'), DTM06-4S, 4 pins		1		ecu
+134	Connector, Wideband controller sensor connector, controller side, 6 pins		1		ecu
+135	Connector, XT30, XT30U-M, 2 pins	AMASS XT30U-M	2		main, rear-gear
+136	Connector, XT60, XT60H-F, 2 pins	AMASS XT60H-F	2		main
+137	Convoluted/DR-25 sleeving and adhesive boots, per branch (allow 1 m per 1 m of bundle)		1		all
+138	Firewall grommet, split, potted (ECU, throttle-body and stator leads at the main hoop)		1		all
+139	Fuse ATO 1 A (F10)		1		fuse-relay-box
+140	Fuse ATO 10 A (F02)		1		fuse-relay-box
+141	Fuse ATO 10 A (F03)		1		fuse-relay-box
+142	Fuse ATO 10 A (F12)		1		fuse-relay-box
+143	Fuse ATO 10 A (F13)		1		fuse-relay-box
+144	Fuse ATO 2 A (F09)		1		fuse-relay-box
+145	Fuse ATO 25 A (F04)		1		fuse-relay-box
+146	Fuse ATO 3 A (F06)		1		fuse-relay-box
+147	Fuse ATO 3 A (F08)		1		fuse-relay-box
+148	Fuse ATO 30 A (F01)		1		fuse-relay-box
+149	Fuse ATO 30 A (F_ALT)		1		fuse-relay-box
+150	Fuse ATO 5 A (F05)		1		fuse-relay-box
+151	Fuse ATO 5 A (F07)		1		fuse-relay-box
+152	Fuse ATO 5 A (F11)		1		fuse-relay-box
+153	Fuse ATO 5 A (F14)		1		fuse-relay-box
+154	Fuse ATO 5 A (F15)		1		fuse-relay-box
+155	Fuse ATO 5 A (F16)		1		fuse-relay-box
+156	Fuse MIDI 50 A (MF1)		1		fuse-relay-box
+157	Fuse/relay box enclosure 130x80x61 mm (CAD 'FuseBoc') with ATO holders, relay sockets, 6 studs, 4 flanged Deutsch receptacles DT04-08PA, DT04-12PB, DT04-12PC, DTP04-4P		1		all
+158	Relay K1: mini ISO 280, SPST-NO 30 A, coil 12 V ~150 mA, diode-suppressed		1		fuse-relay-box
+159	Relay K2: mini ISO 280, SPST-NO 20 A		1		fuse-relay-box
+160	Relay K3: mini ISO 280, SPST-NO 20 A		1		fuse-relay-box
+161	Relay K4: micro ISO 280, SPST-NO 20 A		1		fuse-relay-box
+162	Relay K5: mini ISO 280, SPST-NO 20 A		1		fuse-relay-box
+163	Relay K_ALT: mini ISO 280, SPDT 30/20 A, NC contact used		1		fuse-relay-box
+164	Splice / tee (ultrasonic splice + adhesive heat-shrink)		20		chassis-front, ecu, rear-gear, steering-wheel
+165	Tie-wraps / P-clips on the frame tubes every 150 mm		1		all
