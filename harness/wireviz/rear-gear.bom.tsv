@@ -1,29 +1,35 @@
 Id	Description	Qty	Unit	Designators	MPN
-1	Cable, 2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES), 4 x 22 AWG	3.65	m	R10, R11, R13	
-2	Cable, 2 wires, 2 x 20 AWG	0.15	m	R05	
-3	Cable, 2 wires, twisted, 2 x 12 AWG	2.55	m	R01	
-4	Cable, 2 wires, twisted, 2 x 14 AWG	2.6	m	R04	
-5	Cable, 2 wires, twisted, 2 x 16 AWG	0.2	m	R02	
-6	Cable, 2-core screened, 2 x 22 AWG shielded	0.95	m	R06	
-7	Cable, 4 wires, twisted in pairs (48V+UP, 48V+DN), 4 x 16 AWG	0.85	m	R03	
-8	Cable, 6 x 22 AWG, 6 x 22 AWG	0.1	m	R06A	
-9	Cable, 6-core screened, 6 x 22 AWG shielded	1.2	m	R08	
-10	Cable, twisted pair (stub), 2 x 22 AWG	0.15	m	R12	
-11	Cable, twisted pair, 2 x 22 AWG	1.2	m	R07	
-12	Connector, Backbone tee, 4 splices under one adhesive heat-shrink boot, 4 pins	1		T_GCU	
-13	Connector, Boost module input, screw terminals, ferrules, 2 pins	1		BST_IN	
-14	Connector, Boost module output, screw terminals, ferrules, 2 pins	1		BST_OUT	
-15	Connector, Deutsch DT, DT06-4S, 4 pins	1		GA	
-16	Connector, Deutsch DTM, DTM04-12PA (inline, engine side of the firewall grommet), 12 pins	1		XFW1	
-17	Connector, Deutsch DTM, DTM04-2P, 2 pins	1		XEG	
-18	Connector, Deutsch DTM, DTM06-08SA (chassis side), 8 pins	2		XRL, XRR	
-19	Connector, Deutsch DTP, DTP06-4S (plug), 4 pins	1		FB-D	DTP06-4S + WP-4S + 0462-203-12141
-20	Connector, Gear position resistor ladder, inline, potted in adhesive heat-shrink, 7 pins	1		GPLAD	
-21	Connector, Gear position switch, OEM gear position switch coupler (sub-wire harness), 7 pins	1		GPOS	
-22	Connector, Molex Micro-Fit 3.0, 43645-0200, 2 pins	1		GCU_J4	43645-0200 + 43030-0001
-23	Connector, Molex Micro-Fit 3.0, 43645-0400, 4 pins	2		GCU_J1, GCU_J3	43645-0400 + 43030-0001
-24	Connector, Molex Micro-Fit 3.0, 43645-0600, 6 pins	1		GCU_J2	43645-0600 + 43030-0001
-25	Connector, Molex Mini-Fit Jr, 5557-04R + 5556 crimps (16 AWG), 4 pins	1		GCU_J6	5557-04R
-26	Connector, Splice GCU_12V, ultrasonic splice + adhesive heat-shrink	1			
-27	Connector, Splice GND, ultrasonic splice + adhesive heat-shrink	1			
-28	Connector, XT30, XT30U-M, 2 pins	1		GCU_J5	AMASS XT30U-M
+1	Cable, 2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES), 4 x 22 AWG	3.9	m	R10, R11, R13, R14	
+2	Cable, 2 wires, 2 x 20 AWG	0.3	m	R05, R19A	
+3	Cable, 2 wires, twisted, 2 x 12 AWG	0.8	m	R01	
+4	Cable, 2 wires, twisted, 2 x 14 AWG	4.1	m	R04, R16, R19	
+5	Cable, 2 wires, twisted, 2 x 16 AWG	1.5	m	R02	
+6	Cable, 2-core screened, 2 x 22 AWG shielded	1.15	m	R06, R20	
+7	Cable, 3-core screened, 3 x 22 AWG shielded	1.65	m	R18	
+8	Cable, 4 wires, twisted in pairs (48V+UP, 48V+DN), 4 x 16 AWG	0.7	m	R03	
+9	Cable, 4-core screened, 4 x 22 AWG shielded	1.25	m	R08	
+10	Cable, 6 x 22 AWG, 6 x 22 AWG	0.1	m	R06A	
+11	Cable, twisted pair (stub), 2 x 22 AWG	0.3	m	R12, R15	
+12	Cable, twisted pair 14 AWG, 2 x 14 AWG	2.2	m	R17	
+13	Cable, twisted pair, 2 x 22 AWG	1.2	m	R07	
+14	Connector, Backbone tee, 4 splices under one adhesive heat-shrink boot, 4 pins	2		T_CCU, T_GCU	
+15	Connector, Boost module input, screw terminals, ferrules, 2 pins	1		BST_IN	
+16	Connector, Boost module output, screw terminals, ferrules, 2 pins	1		BST_OUT	
+17	Connector, Deutsch DT, DT06-2S (14 AWG crimps 0462-201-16141), 2 pins	1		CMOT	
+18	Connector, Deutsch DT, DT06-4S, 4 pins	1		GA	
+19	Connector, Deutsch DTM, DTM04-12PA (inline, cockpit side of the firewall grommet), 12 pins	1		XFW1	
+20	Connector, Deutsch DTM, DTM04-2P, 2 pins	1		XEG	
+21	Connector, Deutsch DTM, DTM06-08SA (chassis side), 8 pins	2		XRL, XRR	
+22	Connector, Deutsch DTM, DTM06-3S, 3 pins	1		CPOS	
+23	Connector, Deutsch DTP, DTP06-4S (plug), 4 pins	2		FB-D, FB-E	DTP06-4S + WP-4S + 0462-203-12141
+24	Connector, Deutsch DTP, DTP06-4S (plug, mates the enclosure's DTP04-4P), 4 pins	1		CCU_J2	DTP06-4S + WP-4S + 0462-203-12141
+25	Connector, Gear position resistor ladder, inline, potted in adhesive heat-shrink, 7 pins	1		GPLAD	
+26	Connector, Gear position switch, OEM gear position switch coupler (sub-wire harness), 7 pins	1		GPOS	
+27	Connector, Molex Micro-Fit 3.0, 43645-0200, 2 pins	1		GCU_J4	43645-0200 + 43030-0001
+28	Connector, Molex Micro-Fit 3.0, 43645-0400, 4 pins	3		CCU_J1, GCU_J1, GCU_J3	43645-0400 + 43030-0001
+29	Connector, Molex Micro-Fit 3.0, 43645-0600, 6 pins	2		CCU_J3, GCU_J2	43645-0600 + 43030-0001
+30	Connector, Molex Mini-Fit Jr, 5557-04R + 5556 crimps (16 AWG), 4 pins	1		GCU_J6	5557-04R
+31	Connector, Splice CCU_12V, ultrasonic splice + adhesive heat-shrink	1			
+32	Connector, Splice GCU_12V, ultrasonic splice + adhesive heat-shrink	1			
+33	Connector, Splice GND, ultrasonic splice + adhesive heat-shrink	2			
+34	Connector, XT30, XT30U-M, 2 pins	1		GCU_J5	AMASS XT30U-M

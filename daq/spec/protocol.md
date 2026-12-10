@@ -25,14 +25,14 @@ generated output is stale.
 | Bus | Bit rate | Nodes | Byte order of our frames | Notes |
 |---|---|---|---|---|
 | CAN0 | 1 Mbit/s | Haltech Elite 1500 ECU, main control board | Motorola (Haltech) | Critical bus. The main board only listens and ACKs; it never transmits here, so a DAQ fault cannot load the ECU bus. |
-| CAN1 | 500 kbit/s | main control board, dashboard, gear control unit, ETC, wheel nodes FL/FR/RL/RR | Intel (little-endian) | All DAQ traffic. 120 R termination at the main board and the far-end node. |
+| CAN1 | 500 kbit/s | main control board, dashboard, gear control unit, ETC, wheel nodes FL/FR/RL/RR, clutch control unit (CCU, 2026 addition) | Intel (little-endian) | All DAQ traffic. 120 R termination at the main board and the far-end node. |
 
 All identifiers are 11-bit standard IDs. Lower ID = higher arbitration priority, so driver commands (gear) sit
 lowest, then the main board's state, then the wheel nodes, power, dash, and diagnostics.
 
 | Range (CAN1) | Use |
 |---|---|
-| 0x0A0-0x0AF | Gear control (paddle request, GCU status, torque request, GCU diagnostics, fast engine speed) |
+| 0x0A0-0x0AF | Gear and clutch control (paddle request, GCU status, torque request, GCU diagnostics, fast engine speed; clutch request, CCU status, diagnostics and commands) |
 | 0x0B0-0x0BF | ETC controller (status, sensors, diagnostics, commands) |
 | 0x100-0x13F | Main board: heartbeat, IMU, GPS, EKF state |
 | 0x200-0x22F | Wheel nodes, base + corner (0 FL, 1 FR, 2 RL, 3 RR) |
@@ -40,8 +40,9 @@ lowest, then the main board's state, then the wheel nodes, power, dash, and diag
 | 0x400-0x41F | Dashboard (main board -> dash, dash inputs, dash heartbeat) |
 | 0x7F0-0x7FF | Diagnostics / log markers |
 
-**Estimated bus load** (from the DBC cycle times, 8-byte worst-case bit stuffing): CAN1 about 1330 frames/s,
-168 kbit/s = **34 %** of 500 kbit/s (GEAR_TORQUE_REQ counted at its 100 Hz shift rate; it drops to 10 Hz between shifts). CAN0 (the Haltech subset below) about 205 frames/s, 2.8 % of 1 Mbit/s; the
+**Estimated bus load** (from the DBC cycle times, 8-byte worst-case bit stuffing): CAN1 about 1490 frames/s,
+186 kbit/s = **37 %** of 500 kbit/s (GEAR_TORQUE_REQ and CLUTCH_REQ counted at their 100 Hz active rates; both drop
+to 10 Hz when idle). The clutch control unit adds about 160 frames/s and 18 kbit/s of that. CAN0 (the Haltech subset below) about 205 frames/s, 2.8 % of 1 Mbit/s; the
 real ECU stream will be larger if more Haltech frames are enabled.
 
 ## 2. CAN1 messages
@@ -58,6 +59,10 @@ frame, so receivers can detect drops.
 | 0x0A2 | GEAR_TORQUE_REQ | GCU | 100 Hz | 4 | Request [0\|2, 1, 0]<br>IgnCutHw [2\|1, 1, 0]<br>ShiftId [4\|4, 1, 0]<br>BlipTarget [8\|8, 0.5, 0, %]<br>BlipDuration [16\|8, 2, 0, ms]<br>Counter [24\|8, 1, 0] |
 | 0x0A3 | GCU_DIAG | GCU | 10 Hz | 8 | CoilCurrentUp [0\|8, 0.1, 0, A]<br>CoilCurrentDn [8\|8, 0.1, 0, A]<br>CoilTempUp [16\|8, 1, -40, degC]<br>CoilTempDn [24\|8, 1, -40, degC]<br>SupplyVoltage48 [32\|8, 0.25, 0, V]<br>LastShiftTime [40\|8, 2, 0, ms]<br>LastReject [48\|4, 1, 0]<br>CoilsDisabled [52\|4, 1, 0]<br>Counter [56\|8, 1, 0] |
 | 0x0A4 | ENGINE_FAST | MCB | 100 Hz | 4 | EngineSpeed [0\|16, 1, 0, rpm]<br>ThrottlePosition [16\|8, 0.5, 0, %]<br>Counter [24\|8, 1, 0] |
+| 0x0A5 | CLUTCH_REQ | GCU | 100 Hz | 4 | Request [0\|2, 1, 0]<br>RequestId [4\|4, 1, 0]<br>HoldTime [8\|8, 2, 0, ms]<br>Counter [24\|8, 1, 0] |
+| 0x0A6 | CCU_STATUS | CCU | 50 Hz | 8 | ClutchPosition [0\|8, 0.5, 0, %]<br>ClutchTarget [8\|8, 0.5, 0, %]<br>State [16\|4, 1, 0]<br>Source [20\|4, 1, 0]<br>MotorCurrent [24\|8s, 0.2, 0, A]<br>FaultFlags [32\|16, 1, 0]<br>Counter [48\|8, 1, 0]<br>BitePoint [56\|8, 0.5, 0, %] |
+| 0x0A7 | CCU_DIAG | CCU | 10 Hz | 8 | PositionVoltage [0\|12, 0.002, 0, V]<br>PaddleVoltage [12\|12, 0.002, 0, V]<br>SensorSupply [24\|8, 0.025, 0, V]<br>BridgeSupply [32\|8, 0.1, 0, V]<br>MotorDuty [40\|8s, 1, 0, %]<br>BridgeTemp [48\|8, 1, -40, degC]<br>Counter [56\|8, 1, 0] |
+| 0x0A8 | CCU_CMD | DASH | event | 5 | CalCommand [0\|4, 1, 0]<br>LaunchMode [4\|2, 1, 0]<br>BitePoint [8\|8, 0.5, 0, %]<br>CalKey [16\|16, 1, 0]<br>Counter [32\|8, 1, 0] |
 | 0x0B0 | ETC_STATUS | ETC | 50 Hz | 8 | TorqueIntervention [0\|2, 1, 0]<br>BspdOk [2\|1, 1, 0]<br>BrakeActive [3\|1, 1, 0]<br>MotorEnabled [4\|1, 1, 0]<br>SdcClosed [5\|1, 1, 0]<br>ThrottleActual [8\|8, 0.5, 0, %]<br>ThrottleTarget [16\|8, 0.5, 0, %]<br>Counter [24\|8, 1, 0]<br>PedalPosition [32\|8, 0.5, 0, %]<br>State [40\|4, 1, 0]<br>Map [44\|4, 1, 0]<br>FaultFlags [48\|16, 1, 0] |
 | 0x0B1 | ETC_SENSORS | ETC | 50 Hz | 8 | Apps1Voltage [0\|12, 0.002, 0, V]<br>Apps2Voltage [12\|12, 0.002, 0, V]<br>Tps1Voltage [24\|12, 0.002, 0, V]<br>Tps2Voltage [36\|12, 0.002, 0, V]<br>MotorDuty [48\|8s, 1, 0, %]<br>Counter [56\|8, 1, 0] |
 | 0x0B2 | ETC_DIAG | ETC | 10 Hz | 8 | BseVoltage [0\|12, 0.002, 0, V]<br>MotorCurrent [12\|12, 0.01, 0, A]<br>SupplyA [24\|8, 0.025, 0, V]<br>SupplyB [32\|8, 0.025, 0, V]<br>BatteryVoltage [40\|8, 0.1, 0, V]<br>CalStep [48\|4, 1, 0]<br>Counter [56\|8, 1, 0] |
@@ -89,9 +94,9 @@ Bitfields and enumerations (also in the DBC as `VAL_` tables and comments):
 * `MCB_STATUS.LogState`: 0 off, 1 logging, 2 SD error, 3 card full. `EkfStatus`: 0 not initialised, 1 running,
   2 degraded (no GPS for > 2 s). `NodesAlive`: bit0 FL, bit1 FR, bit2 RL, bit3 RR, bit4 dash, bit5 GCU,
   bit6 ETC, bit7 ECU (seen on CAN0), each meaning "a frame within the last 500 ms".
-* Wheel `Status`: bit0 no Hall edge for > 0.5 s, bit1 damper ADC out of range (open/short pot), bit2 AMG8833 not
+* Wheel `Status`: bit0 no Hall edge for > 0.5 s, bit1 damper ADC out of range (open/short pot), bit2 Grid-EYE not
   responding, bit3 brake IR sensor not responding, bit4 brake IR is an MLX90614 (else TMP007), bit5 last reset was
-  not a power-on reset, bit6 a tyre pixel is at or above the AMG8833's 80 C limit.
+  not a power-on reset, bit6 a tyre pixel is at or above the Grid-EYE limit (AMG8834: 100 C; 2018 AMG8833: 80 C).
 * `POWER_STATUS.PowerMode`: 0 normal, 1 alternator load shed (`ALT_CUT` high), 2 low battery.
 * `DASH_DISPLAY.ShiftLights`: number of LEDs to light (0-8), 15 = flash all (limiter).
   `WarningFlags`: bit0 coolant hot, bit1 oil pressure low, bit2 battery low, bit3 not logging, bit4 a wheel node is
@@ -104,8 +109,20 @@ Bitfields and enumerations (also in the DBC as `VAL_` tables and comments):
   1 progressive, 2 aggressive, 3 wet. `FaultFlags` (16 bits): see the DBC comment.
 * `DASH_INPUTS.Buttons`: bit0 wheel L, bit1 wheel R, bit2-4 panel pushes 1-3, bit5 green button, bit6 wet-map
   switch, bit7 shutdown circuit closed.
+* Clutch control unit (2026 addition, clutch-by-wire; `firmware/clutch-controller`): clutch position is 0 % fully
+  engaged, 100 % fully disengaged. `CLUTCH_REQ.Request`: 0 none, 1 disengage, 2 hold at the bite point; the CCU
+  applies max(driver paddle, request) and drops a request after 30 ms without a frame or when `HoldTime` runs out
+  (the GCU firmware does not send it yet). `CCU_STATUS.State`: 0 init, 1 ready, 2 launch armed, 3 launch, 4 GCU
+  assist, 5 anti-stall, 6 calibration, 7 degraded (no valid paddle: engaging at a limited rate), 8 disabled (bridge
+  off). `Source`: 0 none, 1 wired paddle, 2 CAN paddle (GEAR_REQ.ClutchPaddle), 3 GCU, 4 launch, 5 anti-stall,
+  6 calibration. `MotorCurrent` positive = disengaging; `CCU_DIAG.BridgeSupply` is the CCU's own 12 V bridge supply
+  (fuse F17; the 48 V boost feeds only the GCU), `FaultFlags` bit6 = bridge supply outside 9-16 V. `FaultFlags`
+  (16 bits) and the `CCU_CMD.CalCommand` / `LaunchMode` values: see the DBC.
+  `CCU_CMD.CalKey` must be 0xC1C7 for any calibration command. `MCB_STATUS.NodesAlive` has no bit for the CCU
+  (all 8 bits are used); the main board logs its frames like any other.
 * The ETC, GCU and dashboard messages (0x0A2-0x0A4, 0x0B0-0x0B8, 0x411) came from the change requests in
-  `dbc_change_requests/`, merged on 2026-12-05. `firmware/can_conformance` checks the firmware's hand-written codecs
+  `dbc_change_requests/`, merged on 2026-12-05; the clutch control unit's (0x0A5-0x0A8) from `clutch.md`, merged on
+  2026-12-09. `firmware/can_conformance` checks the firmware's hand-written codecs
   for them against the code generated from the DBC.
 
 ### Coordinate frames
@@ -240,7 +257,7 @@ Convert with `dimora-daq log2csv LOG00001.DPL out/` (one CSV per message) or
 |---|---|---|
 | Wheel node | damper ADC sample + 25 Hz Butterworth low-pass + 15 Hz velocity filter | 1 kHz (IntervalTimer) |
 | Wheel node | Hall edges time-stamped in an interrupt; speed = (2 pi / 12 teeth) x edges / time over the last 20 ms, capped at "one tooth since the last edge" while slowing, 0 after 0.5 s without an edge | per edge, reported at 100 Hz |
-| Wheel node | AMG8833 frame -> inner/middle/outer bands; brake IR read | 10 Hz |
+| Wheel node | Grid-EYE (AMG8834) frame -> inner/middle/outer bands; brake IR read | 10 Hz |
 | Main board | IMU read, EKF predict, front-wheel-speed update | 100 Hz |
 | Main board | GPS (MTK3339 switched to 115200 baud, 10 Hz, GGA+RMC); EKF GPS update once GGA and RMC of the same epoch arrive | 10 Hz |
 | Main board | state 50 Hz, quality 10 Hz, status 10 Hz, power 20 Hz, dash 20/10 Hz, GPS time 1 Hz | |

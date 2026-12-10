@@ -27,66 +27,74 @@
 <text x="1070" y="160.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">120 R plug</text>
 <text x="1160" y="154" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">Backbone 1.65 m. Check 60 R across CANH-CANL, power off.</text>
 <text x="30" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#2e7d32">CAN1: auxiliary bus, 500 kbit/s. Backbone = 2 twisted pairs (CAN_L/H + GND/12V_NODES); wheel boards daisy-chained through their J1/J2 (no stub)</text>
-<polyline points="110,400 297,400" fill="none" stroke="#2e7d32" stroke-width="4"/>
-<rect x="173" y="382.5" width="61" height="12.5" fill="white" opacity="0.85"/>
-<text x="203.5" y="392" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2e7d32">C10 1.05 m</text>
+<polyline points="110,400 278,400" fill="none" stroke="#2e7d32" stroke-width="4"/>
+<rect x="163.5" y="356.5" width="61" height="12.5" fill="white" opacity="0.85"/>
+<text x="194" y="366" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2e7d32">C10 1.05 m</text>
 <rect x="45" y="374" width="130" height="52" rx="4" fill="#e8f4fd" stroke="#333" stroke-width="1.2"/>
 <text x="110" y="397.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">MB J2</text>
 <text x="110" y="409.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">120 R JP2</text>
-<polyline points="297,400 484,400" fill="none" stroke="#2e7d32" stroke-width="4"/>
-<rect x="360" y="382.5" width="61" height="12.5" fill="white" opacity="0.85"/>
-<text x="390.5" y="392" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2e7d32">C11 0.75 m</text>
-<circle cx="297" cy="400" r="3.2" fill="#2e7d32"/>
-<polyline points="297,400 297,470" fill="none" stroke="#2e7d32" stroke-width="2.5"/>
-<rect x="227" y="470" width="140" height="46" rx="4" fill="#e8f4fd" stroke="#333" stroke-width="1.2"/>
-<text x="297" y="490.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">Dashboard J1</text>
-<text x="297" y="502.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">stub C15 0.25 m</text>
-<polyline points="484,400 671,400" fill="none" stroke="#2e7d32" stroke-width="4"/>
-<rect x="547" y="382.5" width="61" height="12.5" fill="white" opacity="0.85"/>
-<text x="577.5" y="392" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2e7d32">C12 1.30 m</text>
-<rect x="419" y="374" width="130" height="52" rx="4" fill="#e8f4fd" stroke="#333" stroke-width="1.2"/>
-<text x="484" y="397.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">FR board</text>
-<text x="484" y="409.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">via XFR</text>
-<text x="484" y="444" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#555">out + back 1.00 m</text>
-<polyline points="671,400 858,400" fill="none" stroke="#2e7d32" stroke-width="4"/>
-<rect x="734" y="382.5" width="61" height="12.5" fill="white" opacity="0.85"/>
-<text x="764.5" y="392" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2e7d32">C13 0.65 m</text>
-<rect x="606" y="374" width="130" height="52" rx="4" fill="#e8f4fd" stroke="#333" stroke-width="1.2"/>
-<text x="671" y="397.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">FL board</text>
-<text x="671" y="409.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">via XFL</text>
-<text x="671" y="444" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#555">out + back 1.00 m</text>
-<polyline points="858,400 1045,400" fill="none" stroke="#2e7d32" stroke-width="4"/>
-<rect x="921" y="382.5" width="61" height="12.5" fill="white" opacity="0.85"/>
-<text x="951.5" y="392" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2e7d32">C14 1.70 m</text>
-<circle cx="858" cy="400" r="3.2" fill="#2e7d32"/>
-<polyline points="858,400 858,470" fill="none" stroke="#2e7d32" stroke-width="2.5"/>
-<rect x="788" y="470" width="140" height="46" rx="4" fill="#e8f4fd" stroke="#333" stroke-width="1.2"/>
-<text x="858" y="490.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">ETC J1</text>
-<text x="858" y="502.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">stub C16 0.30 m</text>
-<polyline points="1045,400 1232,400" fill="none" stroke="#2e7d32" stroke-width="4"/>
-<rect x="1108" y="382.5" width="61" height="12.5" fill="white" opacity="0.85"/>
-<text x="1138.5" y="392" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2e7d32">R10 1.20 m</text>
-<rect x="980" y="374" width="130" height="52" rx="4" fill="#eeeeee" stroke="#333" stroke-width="1.2"/>
-<text x="1045" y="397.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">XFW1</text>
-<text x="1045" y="409.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">firewall</text>
-<polyline points="1232,400 1419,400" fill="none" stroke="#2e7d32" stroke-width="4"/>
-<rect x="1295" y="382.5" width="61" height="12.5" fill="white" opacity="0.85"/>
-<text x="1325.5" y="392" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2e7d32">R11 0.85 m</text>
-<circle cx="1232" cy="400" r="3.2" fill="#2e7d32"/>
-<polyline points="1232,400 1232,470" fill="none" stroke="#2e7d32" stroke-width="2.5"/>
-<rect x="1162" y="470" width="140" height="46" rx="4" fill="#e8f4fd" stroke="#333" stroke-width="1.2"/>
-<text x="1232" y="490.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">GCU J1</text>
-<text x="1232" y="502.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">stub R12 0.15 m</text>
-<polyline points="1419,400 1606,400" fill="none" stroke="#2e7d32" stroke-width="4"/>
-<rect x="1482" y="382.5" width="61" height="12.5" fill="white" opacity="0.85"/>
-<text x="1512.5" y="392" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2e7d32">R13 1.60 m</text>
-<rect x="1354" y="374" width="130" height="52" rx="4" fill="#e8f4fd" stroke="#333" stroke-width="1.2"/>
-<text x="1419" y="397.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">RL board</text>
-<text x="1419" y="409.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">via XRL</text>
-<text x="1419" y="444" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#555">out + back 0.90 m</text>
-<rect x="1541" y="374" width="130" height="52" rx="4" fill="#e8f4fd" stroke="#333" stroke-width="1.2"/>
-<text x="1606" y="397.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">RR board</text>
-<text x="1606" y="409.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">120 R JP (end)</text>
-<text x="1606" y="444" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#555">out + back 0.60 m</text>
-<text x="60" y="570" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">CAN1 backbone total incl. the corner loops: 12.6 m (limit at 500 kbit/s ~100 m). Node supply 12V_NODES (main board, 1.1 A PTC) feeds the 4 wheel boards only; dash, ETC and GCU take a fused 12 V from the fuse box.</text>
+<polyline points="278,400 446,400" fill="none" stroke="#2e7d32" stroke-width="4"/>
+<rect x="331.5" y="356.5" width="61" height="12.5" fill="white" opacity="0.85"/>
+<text x="362" y="366" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2e7d32">C11 0.70 m</text>
+<circle cx="278" cy="400" r="3.2" fill="#2e7d32"/>
+<polyline points="278,400 278,470" fill="none" stroke="#2e7d32" stroke-width="2.5"/>
+<rect x="208" y="470" width="140" height="46" rx="4" fill="#e8f4fd" stroke="#333" stroke-width="1.2"/>
+<text x="278" y="490.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">Dashboard J1</text>
+<text x="278" y="502.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">stub C15 0.25 m</text>
+<polyline points="446,400 614,400" fill="none" stroke="#2e7d32" stroke-width="4"/>
+<rect x="499.5" y="356.5" width="61" height="12.5" fill="white" opacity="0.85"/>
+<text x="530" y="366" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2e7d32">C12 1.05 m</text>
+<rect x="381" y="374" width="130" height="52" rx="4" fill="#e8f4fd" stroke="#333" stroke-width="1.2"/>
+<text x="446" y="397.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">FR board</text>
+<text x="446" y="409.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">via XFR</text>
+<text x="446" y="444" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#555">out + back 1.30 m</text>
+<polyline points="614,400 782,400" fill="none" stroke="#2e7d32" stroke-width="4"/>
+<rect x="667.5" y="356.5" width="61" height="12.5" fill="white" opacity="0.85"/>
+<text x="698" y="366" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2e7d32">C13 0.90 m</text>
+<rect x="549" y="374" width="130" height="52" rx="4" fill="#e8f4fd" stroke="#333" stroke-width="1.2"/>
+<text x="614" y="397.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">FL board</text>
+<text x="614" y="409.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">via XFL</text>
+<text x="614" y="444" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#555">out + back 1.30 m</text>
+<polyline points="782,400 950,400" fill="none" stroke="#2e7d32" stroke-width="4"/>
+<rect x="835.5" y="356.5" width="61" height="12.5" fill="white" opacity="0.85"/>
+<text x="866" y="366" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2e7d32">C14 1.65 m</text>
+<circle cx="782" cy="400" r="3.2" fill="#2e7d32"/>
+<polyline points="782,400 782,470" fill="none" stroke="#2e7d32" stroke-width="2.5"/>
+<rect x="712" y="470" width="140" height="46" rx="4" fill="#e8f4fd" stroke="#333" stroke-width="1.2"/>
+<text x="782" y="490.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">ETC J1</text>
+<text x="782" y="502.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">stub C16 0.30 m</text>
+<polyline points="950,400 1118,400" fill="none" stroke="#2e7d32" stroke-width="4"/>
+<rect x="1003.5" y="356.5" width="61" height="12.5" fill="white" opacity="0.85"/>
+<text x="1034" y="366" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2e7d32">R10 0.50 m</text>
+<rect x="885" y="374" width="130" height="52" rx="4" fill="#eeeeee" stroke="#333" stroke-width="1.2"/>
+<text x="950" y="397.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">XFW1</text>
+<text x="950" y="409.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">firewall</text>
+<polyline points="1118,400 1286,400" fill="none" stroke="#2e7d32" stroke-width="4"/>
+<rect x="1171.5" y="356.5" width="61" height="12.5" fill="white" opacity="0.85"/>
+<text x="1202" y="366" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2e7d32">R14 1.60 m</text>
+<circle cx="1118" cy="400" r="3.2" fill="#2e7d32"/>
+<polyline points="1118,400 1118,470" fill="none" stroke="#2e7d32" stroke-width="2.5"/>
+<rect x="1048" y="470" width="140" height="46" rx="4" fill="#e8f4fd" stroke="#333" stroke-width="1.2"/>
+<text x="1118" y="490.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">CCU J1</text>
+<text x="1118" y="502.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">stub R15 0.15 m</text>
+<polyline points="1286,400 1454,400" fill="none" stroke="#2e7d32" stroke-width="4"/>
+<rect x="1339.5" y="356.5" width="61" height="12.5" fill="white" opacity="0.85"/>
+<text x="1370" y="366" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2e7d32">R11 0.55 m</text>
+<circle cx="1286" cy="400" r="3.2" fill="#2e7d32"/>
+<polyline points="1286,400 1286,470" fill="none" stroke="#2e7d32" stroke-width="2.5"/>
+<rect x="1216" y="470" width="140" height="46" rx="4" fill="#e8f4fd" stroke="#333" stroke-width="1.2"/>
+<text x="1286" y="490.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">GCU J1</text>
+<text x="1286" y="502.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">stub R12 0.15 m</text>
+<polyline points="1454,400 1622,400" fill="none" stroke="#2e7d32" stroke-width="4"/>
+<rect x="1507.5" y="356.5" width="61" height="12.5" fill="white" opacity="0.85"/>
+<text x="1538" y="366" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2e7d32">R13 1.25 m</text>
+<rect x="1389" y="374" width="130" height="52" rx="4" fill="#e8f4fd" stroke="#333" stroke-width="1.2"/>
+<text x="1454" y="397.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">RL board</text>
+<text x="1454" y="409.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">via XRL</text>
+<text x="1454" y="444" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#555">out + back 1.00 m</text>
+<rect x="1557" y="374" width="130" height="52" rx="4" fill="#e8f4fd" stroke="#333" stroke-width="1.2"/>
+<text x="1622" y="397.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">RR board</text>
+<text x="1622" y="409.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">120 R JP (end)</text>
+<text x="1622" y="444" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#555">out + back 0.55 m</text>
+<text x="60" y="570" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">CAN1 backbone total incl. the corner loops: 13.4 m (limit at 500 kbit/s ~100 m). Node supply 12V_NODES (main board, 1.1 A PTC) feeds the 4 wheel boards only; dash, ETC, GCU and CCU take a fused 12 V from the fuse box.</text>
 <text x="60" y="590" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">Bus pinout at every node and every inline DTM: 1 CAN_L, 2 CAN_H, 3 GND, 4 +12 V (TSR Fig.17 P4/P5). Twist rate &gt;= 30 twists/m; splices staggered, tees under one adhesive boot.</text></svg>

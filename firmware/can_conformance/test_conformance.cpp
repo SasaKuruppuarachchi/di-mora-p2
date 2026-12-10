@@ -1,4 +1,4 @@
-// CAN1 conformance test: the ETC and gear-controller app-level frame structs against the cantools-generated
+// CAN1 conformance test: the ETC, gear-controller and clutch-controller app-level frame structs against the cantools-generated
 // code from daq/spec/can_dbc (the single source of truth). 2026 reconstruction.
 //
 // Both firmwares pack/unpack with the generated di_mora_p2_can1_* functions; what is still firmware code is
@@ -17,6 +17,7 @@ extern "C" {
 #include "di_mora_p2_can1.h"
 }
 #include "can_proposed.h"  // gear-controller
+#include "ccu_can.h"       // clutch-controller (2026 addition)
 #include "etc_can.h"       // ETC
 
 static int g_fail = 0, g_checks = 0;
@@ -161,6 +162,8 @@ static int clampRaw(float v, float f, float off, int maxraw) {
   return r <= 0.0f ? 0 : r >= (float)maxraw ? maxraw : (int)r;
 }
 
+static int clampRawC(float v, float f, float off, int maxraw) { return clampRaw(v, f, off, maxraw); }
+
 static void gcu_diag_physical() {
   // gear pack from physical values, including out-of-range ones -> generated unpack: rounded and saturated
   // (e.g. the 48 V rail clamps at 63.75 V instead of wrapping).
@@ -209,10 +212,117 @@ static void torque_req_physical() {
   }
 }
 
+// ---------------------------------------------------------------- clutch control unit (0x0A5-0x0A8)
+static void ccu_status() {
+  for (int k = 0; k < 2000; ++k) {
+    uint8_t d[8];
+    randFrame(d, 8);
+    d[0] = (uint8_t)(d[0] % 201); d[1] = (uint8_t)(d[1] % 201); d[7] = (uint8_t)(d[7] % 201);  // 0..100 %
+    di_mora_p2_can1_ccu_status_t g;
+    CHECK(di_mora_p2_can1_ccu_status_unpack(&g, d, 8) == 0);
+    clutch::can::CcuStatus h;
+    clutch::can::unpack(h, d);
+    CHECK(r8(h.position_pct, 0.5f) == g.clutch_position && r8(h.target_pct, 0.5f) == g.clutch_target);
+    CHECK(h.state == g.state && h.source == g.source && h.faults == g.fault_flags && h.counter == g.counter);
+    const float ci = h.current_a * 5.0f;  // 0.2 A/bit
+    CHECK((int)(ci + (ci >= 0 ? 0.5f : -0.5f)) == g.motor_current && r8(h.bite_pct, 0.5f) == g.bite_point);
+    uint8_t e[8];
+    clutch::can::pack(h, e);
+    CHECK(memcmp(d, e, 8) == 0);
+  }
+  // physical, out of range: percent saturates at 100 %, current at +25.4/-25.6 A (ACS724 range +-30 A)
+  std::uniform_real_distribution<float> pct(-20.0f, 140.0f), ia(-40.0f, 40.0f);
+  for (int k = 0; k < 2000; ++k) {
+    clutch::can::CcuStatus h{pct(rng), pct(rng), (uint8_t)(rng() % 9), (uint8_t)(rng() % 7), ia(rng),
+                             (uint16_t)(rng() & 0x3FFF), (uint8_t)(rng() & 0xFF), pct(rng)};
+    uint8_t d[8];
+    clutch::can::pack(h, d);
+    di_mora_p2_can1_ccu_status_t g;
+    CHECK(di_mora_p2_can1_ccu_status_unpack(&g, d, 8) == 0);
+    CHECK(g.clutch_position == clampRawC(h.position_pct, 0.5f, 0, 200) && g.clutch_target == clampRawC(h.target_pct, 0.5f, 0, 200));
+    CHECK(g.bite_point == clampRawC(h.bite_pct, 0.5f, 0, 200));
+    const float ci = h.current_a * 5.0f;
+    const int raw = ci >= 127.0f ? 127 : ci <= -128.0f ? -128 : (int)(ci + (ci >= 0 ? 0.5f : -0.5f));
+    CHECK(g.motor_current == raw && g.state == h.state && g.source == h.source && g.fault_flags == h.faults);
+  }
+}
+
+static void ccu_diag() {
+  for (int k = 0; k < 2000; ++k) {
+    uint8_t d[8];
+    randFrame(d, 8);
+    di_mora_p2_can1_ccu_diag_t g;
+    CHECK(di_mora_p2_can1_ccu_diag_unpack(&g, d, 8) == 0);
+    clutch::can::CcuDiag h;
+    clutch::can::unpack(h, d);
+    CHECK(r8(h.v_pos, 0.002f) == g.position_voltage && r8(h.v_pad, 0.002f) == g.paddle_voltage);
+    CHECK(r8(h.v_sens, 0.025f) == g.sensor_supply && r8(h.v_bridge, 0.1f) == g.bridge_supply);
+    CHECK((int)h.duty_pct == g.motor_duty && r8(h.t_bridge_c, 1, -40) == g.bridge_temp && h.counter == g.counter);
+    uint8_t e[8];
+    clutch::can::pack(h, e);
+    CHECK(memcmp(d, e, 8) == 0);
+  }
+  {
+    clutch::can::CcuDiag n{2.0f, 2.0f, 5.0f, 13.7f, 10.0f, 60.0f, 0};
+    uint8_t dn[8];
+    clutch::can::pack(n, dn);
+    di_mora_p2_can1_ccu_diag_t gn;
+    CHECK(di_mora_p2_can1_ccu_diag_unpack(&gn, dn, 8) == 0);
+    CHECK(gn.bridge_supply == 137);
+    CHECK(di_mora_p2_can1_ccu_diag_bridge_supply_decode(gn.bridge_supply) > 13.69f &&
+          di_mora_p2_can1_ccu_diag_bridge_supply_decode(gn.bridge_supply) < 13.71f);
+  }
+  clutch::can::CcuDiag h{9.0f, -1.0f, 5.0f, 30.0f, 150.0f, 300.0f, 0};  // 30 V bridge supply clamps at 25.5 V
+  uint8_t d[8];
+  clutch::can::pack(h, d);
+  di_mora_p2_can1_ccu_diag_t g;
+  CHECK(di_mora_p2_can1_ccu_diag_unpack(&g, d, 8) == 0);
+  CHECK(g.position_voltage == 4095 && g.paddle_voltage == 0 && g.bridge_supply == 255 && g.motor_duty == 127 &&
+        g.bridge_temp == 255);
+}
+
+static void clutch_req() {
+  for (int k = 0; k < 2000; ++k) {
+    uint8_t d[8] = {0};
+    randFrame(d, 4);
+    d[0] &= ~0x0C;                     // bits 2-3 unused
+    d[2] = 0;                          // byte 2 unused
+    if ((d[0] & 3) == 3) d[0] &= ~1;   // Request 0..2
+    di_mora_p2_can1_clutch_req_t g;
+    CHECK(di_mora_p2_can1_clutch_req_unpack(&g, d, 4) == 0);
+    clutch::can::ClutchReq h;
+    CHECK(clutch::can::unpack(h, d, 4));
+    CHECK(h.request == g.request && h.request_id == g.request_id && h.hold_ms == g.hold_time * 2u && h.counter == g.counter);
+    uint8_t e[8] = {0};
+    clutch::can::pack(h, e);
+    CHECK(memcmp(d, e, 4) == 0);
+  }
+}
+
+static void ccu_cmd() {
+  for (int k = 0; k < 2000; ++k) {
+    uint8_t d[8] = {0};
+    randFrame(d, 5);
+    d[0] = (uint8_t)((d[0] & 0x07) | ((d[0] >> 4) % 3) << 4);  // CalCommand 0..7, LaunchMode 0..2, bits 6-7 unused
+    d[1] = (uint8_t)(d[1] % 201);
+    di_mora_p2_can1_ccu_cmd_t g;
+    CHECK(di_mora_p2_can1_ccu_cmd_unpack(&g, d, 5) == 0);
+    clutch::can::CcuCmd h;
+    CHECK(clutch::can::unpack(h, d, 5));
+    CHECK(h.cal_command == g.cal_command && h.launch_mode == g.launch_mode && r8(h.bite_pct, 0.5f) == g.bite_point);
+    CHECK(h.cal_key == g.cal_key && h.counter == g.counter);
+    uint8_t e[8] = {0};
+    clutch::can::pack(h, e);
+    CHECK(memcmp(d, e, 5) == 0);
+  }
+}
+
 static void sizes() {
   // the GCU parses the first bytes of ETC_STATUS; the IDs/DLCs/periods themselves come from the generated header
   CHECK(gear::proposed::ETC_STATUS_DLC <= DI_MORA_P2_CAN1_ETC_STATUS_LENGTH);
   CHECK(DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_LENGTH <= 8 && DI_MORA_P2_CAN1_ETC_CMD_LENGTH <= 8);
+  CHECK(clutch::can::CCU_STATUS_DLC == 8 && clutch::can::CCU_DIAG_DLC == 8 && clutch::can::CLUTCH_REQ_DLC == 4 &&
+        clutch::can::CCU_CMD_DLC == 5);
 }
 
 int main() {
@@ -225,6 +335,10 @@ int main() {
   etc_status_first4();
   etc_cmd();
   etc_sensors_diag();
+  ccu_status();
+  ccu_diag();
+  clutch_req();
+  ccu_cmd();
   printf("%d checks, %d failed\n", g_checks, g_fail);
   return g_fail ? 1 : 0;
 }

@@ -1002,6 +1002,726 @@ bool di_mora_p2_can1_engine_fast_counter_is_in_phys_range(float value)
     return ((value >= 0.0f) && (value <= 255.0f));
 }
 
+int di_mora_p2_can1_clutch_req_pack(
+    uint8_t *dst_p,
+    const struct di_mora_p2_can1_clutch_req_t *src_p,
+    size_t size)
+{
+    if (size < 4u) {
+        return (-EINVAL);
+    }
+
+    memset(&dst_p[0], 0, 4);
+
+    dst_p[0] |= pack_left_shift_u8(src_p->request, 0u, 0x03u);
+    dst_p[0] |= pack_left_shift_u8(src_p->request_id, 4u, 0xf0u);
+    dst_p[1] |= pack_left_shift_u8(src_p->hold_time, 0u, 0xffu);
+    dst_p[3] |= pack_left_shift_u8(src_p->counter, 0u, 0xffu);
+
+    return (4);
+}
+
+int di_mora_p2_can1_clutch_req_unpack(
+    struct di_mora_p2_can1_clutch_req_t *dst_p,
+    const uint8_t *src_p,
+    size_t size)
+{
+    if (size < 4u) {
+        return (-EINVAL);
+    }
+
+    dst_p->request = unpack_right_shift_u8(src_p[0], 0u, 0x03u);
+    dst_p->request_id = unpack_right_shift_u8(src_p[0], 4u, 0xf0u);
+    dst_p->hold_time = unpack_right_shift_u8(src_p[1], 0u, 0xffu);
+    dst_p->counter = unpack_right_shift_u8(src_p[3], 0u, 0xffu);
+
+    return (0);
+}
+
+int di_mora_p2_can1_clutch_req_init(struct di_mora_p2_can1_clutch_req_t *msg_p)
+{
+    if (msg_p == NULL) return -1;
+
+    memset(msg_p, 0, sizeof(struct di_mora_p2_can1_clutch_req_t));
+
+    return 0;
+}
+
+uint8_t di_mora_p2_can1_clutch_req_request_encode(float value)
+{
+    return (uint8_t)(cantools_unsigned_from_double(roundf(value)));
+}
+
+float di_mora_p2_can1_clutch_req_request_decode(uint8_t value)
+{
+    return ((float)value);
+}
+
+bool di_mora_p2_can1_clutch_req_request_is_in_range(uint8_t value)
+{
+    return (value <= 2u);
+}
+
+bool di_mora_p2_can1_clutch_req_request_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 2.0f));
+}
+
+uint8_t di_mora_p2_can1_clutch_req_request_id_encode(float value)
+{
+    return (uint8_t)(cantools_unsigned_from_double(roundf(value)));
+}
+
+float di_mora_p2_can1_clutch_req_request_id_decode(uint8_t value)
+{
+    return ((float)value);
+}
+
+bool di_mora_p2_can1_clutch_req_request_id_is_in_range(uint8_t value)
+{
+    return (value <= 15u);
+}
+
+bool di_mora_p2_can1_clutch_req_request_id_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 15.0f));
+}
+
+uint8_t di_mora_p2_can1_clutch_req_hold_time_encode(float value)
+{
+    return (uint8_t)(cantools_unsigned_from_double(roundf(value / 2.0f)));
+}
+
+float di_mora_p2_can1_clutch_req_hold_time_decode(uint8_t value)
+{
+    return ((float)value * 2.0f);
+}
+
+bool di_mora_p2_can1_clutch_req_hold_time_is_in_range(uint8_t value)
+{
+    (void)value;
+
+    return (true);
+}
+
+bool di_mora_p2_can1_clutch_req_hold_time_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 510.0f));
+}
+
+uint8_t di_mora_p2_can1_clutch_req_counter_encode(float value)
+{
+    return (uint8_t)(cantools_unsigned_from_double(roundf(value)));
+}
+
+float di_mora_p2_can1_clutch_req_counter_decode(uint8_t value)
+{
+    return ((float)value);
+}
+
+bool di_mora_p2_can1_clutch_req_counter_is_in_range(uint8_t value)
+{
+    (void)value;
+
+    return (true);
+}
+
+bool di_mora_p2_can1_clutch_req_counter_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 255.0f));
+}
+
+int di_mora_p2_can1_ccu_status_pack(
+    uint8_t *dst_p,
+    const struct di_mora_p2_can1_ccu_status_t *src_p,
+    size_t size)
+{
+    uint8_t motor_current;
+
+    if (size < 8u) {
+        return (-EINVAL);
+    }
+
+    memset(&dst_p[0], 0, 8);
+
+    dst_p[0] |= pack_left_shift_u8(src_p->clutch_position, 0u, 0xffu);
+    dst_p[1] |= pack_left_shift_u8(src_p->clutch_target, 0u, 0xffu);
+    dst_p[2] |= pack_left_shift_u8(src_p->state, 0u, 0x0fu);
+    dst_p[2] |= pack_left_shift_u8(src_p->source, 4u, 0xf0u);
+    motor_current = (uint8_t)src_p->motor_current;
+    dst_p[3] |= pack_left_shift_u8(motor_current, 0u, 0xffu);
+    dst_p[4] |= pack_left_shift_u16(src_p->fault_flags, 0u, 0xffu);
+    dst_p[5] |= pack_right_shift_u16(src_p->fault_flags, 8u, 0xffu);
+    dst_p[6] |= pack_left_shift_u8(src_p->counter, 0u, 0xffu);
+    dst_p[7] |= pack_left_shift_u8(src_p->bite_point, 0u, 0xffu);
+
+    return (8);
+}
+
+int di_mora_p2_can1_ccu_status_unpack(
+    struct di_mora_p2_can1_ccu_status_t *dst_p,
+    const uint8_t *src_p,
+    size_t size)
+{
+    uint8_t motor_current;
+
+    if (size < 8u) {
+        return (-EINVAL);
+    }
+
+    dst_p->clutch_position = unpack_right_shift_u8(src_p[0], 0u, 0xffu);
+    dst_p->clutch_target = unpack_right_shift_u8(src_p[1], 0u, 0xffu);
+    dst_p->state = unpack_right_shift_u8(src_p[2], 0u, 0x0fu);
+    dst_p->source = unpack_right_shift_u8(src_p[2], 4u, 0xf0u);
+    motor_current = unpack_right_shift_u8(src_p[3], 0u, 0xffu);
+    dst_p->motor_current = (int8_t)motor_current;
+    dst_p->fault_flags = unpack_right_shift_u16(src_p[4], 0u, 0xffu);
+    dst_p->fault_flags |= unpack_left_shift_u16(src_p[5], 8u, 0xffu);
+    dst_p->counter = unpack_right_shift_u8(src_p[6], 0u, 0xffu);
+    dst_p->bite_point = unpack_right_shift_u8(src_p[7], 0u, 0xffu);
+
+    return (0);
+}
+
+int di_mora_p2_can1_ccu_status_init(struct di_mora_p2_can1_ccu_status_t *msg_p)
+{
+    if (msg_p == NULL) return -1;
+
+    memset(msg_p, 0, sizeof(struct di_mora_p2_can1_ccu_status_t));
+
+    return 0;
+}
+
+uint8_t di_mora_p2_can1_ccu_status_clutch_position_encode(float value)
+{
+    return (uint8_t)(cantools_unsigned_from_double(roundf(value / 0.5f)));
+}
+
+float di_mora_p2_can1_ccu_status_clutch_position_decode(uint8_t value)
+{
+    return ((float)value * 0.5f);
+}
+
+bool di_mora_p2_can1_ccu_status_clutch_position_is_in_range(uint8_t value)
+{
+    return (value <= 200u);
+}
+
+bool di_mora_p2_can1_ccu_status_clutch_position_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 100.0f));
+}
+
+uint8_t di_mora_p2_can1_ccu_status_clutch_target_encode(float value)
+{
+    return (uint8_t)(cantools_unsigned_from_double(roundf(value / 0.5f)));
+}
+
+float di_mora_p2_can1_ccu_status_clutch_target_decode(uint8_t value)
+{
+    return ((float)value * 0.5f);
+}
+
+bool di_mora_p2_can1_ccu_status_clutch_target_is_in_range(uint8_t value)
+{
+    return (value <= 200u);
+}
+
+bool di_mora_p2_can1_ccu_status_clutch_target_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 100.0f));
+}
+
+uint8_t di_mora_p2_can1_ccu_status_state_encode(float value)
+{
+    return (uint8_t)(cantools_unsigned_from_double(roundf(value)));
+}
+
+float di_mora_p2_can1_ccu_status_state_decode(uint8_t value)
+{
+    return ((float)value);
+}
+
+bool di_mora_p2_can1_ccu_status_state_is_in_range(uint8_t value)
+{
+    return (value <= 8u);
+}
+
+bool di_mora_p2_can1_ccu_status_state_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 8.0f));
+}
+
+uint8_t di_mora_p2_can1_ccu_status_source_encode(float value)
+{
+    return (uint8_t)(cantools_unsigned_from_double(roundf(value)));
+}
+
+float di_mora_p2_can1_ccu_status_source_decode(uint8_t value)
+{
+    return ((float)value);
+}
+
+bool di_mora_p2_can1_ccu_status_source_is_in_range(uint8_t value)
+{
+    return (value <= 6u);
+}
+
+bool di_mora_p2_can1_ccu_status_source_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 6.0f));
+}
+
+int8_t di_mora_p2_can1_ccu_status_motor_current_encode(float value)
+{
+    return (int8_t)(roundf(value / 0.2f));
+}
+
+float di_mora_p2_can1_ccu_status_motor_current_decode(int8_t value)
+{
+    return ((float)value * 0.2f);
+}
+
+bool di_mora_p2_can1_ccu_status_motor_current_is_in_range(int8_t value)
+{
+    (void)value;
+
+    return (true);
+}
+
+bool di_mora_p2_can1_ccu_status_motor_current_is_in_phys_range(float value)
+{
+    return ((value >= -25.6f) && (value <= 25.4f));
+}
+
+uint16_t di_mora_p2_can1_ccu_status_fault_flags_encode(float value)
+{
+    return (uint16_t)(cantools_unsigned_from_double(roundf(value)));
+}
+
+float di_mora_p2_can1_ccu_status_fault_flags_decode(uint16_t value)
+{
+    return ((float)value);
+}
+
+bool di_mora_p2_can1_ccu_status_fault_flags_is_in_range(uint16_t value)
+{
+    (void)value;
+
+    return (true);
+}
+
+bool di_mora_p2_can1_ccu_status_fault_flags_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 65535.0f));
+}
+
+uint8_t di_mora_p2_can1_ccu_status_counter_encode(float value)
+{
+    return (uint8_t)(cantools_unsigned_from_double(roundf(value)));
+}
+
+float di_mora_p2_can1_ccu_status_counter_decode(uint8_t value)
+{
+    return ((float)value);
+}
+
+bool di_mora_p2_can1_ccu_status_counter_is_in_range(uint8_t value)
+{
+    (void)value;
+
+    return (true);
+}
+
+bool di_mora_p2_can1_ccu_status_counter_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 255.0f));
+}
+
+uint8_t di_mora_p2_can1_ccu_status_bite_point_encode(float value)
+{
+    return (uint8_t)(cantools_unsigned_from_double(roundf(value / 0.5f)));
+}
+
+float di_mora_p2_can1_ccu_status_bite_point_decode(uint8_t value)
+{
+    return ((float)value * 0.5f);
+}
+
+bool di_mora_p2_can1_ccu_status_bite_point_is_in_range(uint8_t value)
+{
+    return (value <= 200u);
+}
+
+bool di_mora_p2_can1_ccu_status_bite_point_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 100.0f));
+}
+
+int di_mora_p2_can1_ccu_diag_pack(
+    uint8_t *dst_p,
+    const struct di_mora_p2_can1_ccu_diag_t *src_p,
+    size_t size)
+{
+    uint8_t motor_duty;
+
+    if (size < 8u) {
+        return (-EINVAL);
+    }
+
+    memset(&dst_p[0], 0, 8);
+
+    dst_p[0] |= pack_left_shift_u16(src_p->position_voltage, 0u, 0xffu);
+    dst_p[1] |= pack_right_shift_u16(src_p->position_voltage, 8u, 0x0fu);
+    dst_p[1] |= pack_left_shift_u16(src_p->paddle_voltage, 4u, 0xf0u);
+    dst_p[2] |= pack_right_shift_u16(src_p->paddle_voltage, 4u, 0xffu);
+    dst_p[3] |= pack_left_shift_u8(src_p->sensor_supply, 0u, 0xffu);
+    dst_p[4] |= pack_left_shift_u8(src_p->bridge_supply, 0u, 0xffu);
+    motor_duty = (uint8_t)src_p->motor_duty;
+    dst_p[5] |= pack_left_shift_u8(motor_duty, 0u, 0xffu);
+    dst_p[6] |= pack_left_shift_u8(src_p->bridge_temp, 0u, 0xffu);
+    dst_p[7] |= pack_left_shift_u8(src_p->counter, 0u, 0xffu);
+
+    return (8);
+}
+
+int di_mora_p2_can1_ccu_diag_unpack(
+    struct di_mora_p2_can1_ccu_diag_t *dst_p,
+    const uint8_t *src_p,
+    size_t size)
+{
+    uint8_t motor_duty;
+
+    if (size < 8u) {
+        return (-EINVAL);
+    }
+
+    dst_p->position_voltage = unpack_right_shift_u16(src_p[0], 0u, 0xffu);
+    dst_p->position_voltage |= unpack_left_shift_u16(src_p[1], 8u, 0x0fu);
+    dst_p->paddle_voltage = unpack_right_shift_u16(src_p[1], 4u, 0xf0u);
+    dst_p->paddle_voltage |= unpack_left_shift_u16(src_p[2], 4u, 0xffu);
+    dst_p->sensor_supply = unpack_right_shift_u8(src_p[3], 0u, 0xffu);
+    dst_p->bridge_supply = unpack_right_shift_u8(src_p[4], 0u, 0xffu);
+    motor_duty = unpack_right_shift_u8(src_p[5], 0u, 0xffu);
+    dst_p->motor_duty = (int8_t)motor_duty;
+    dst_p->bridge_temp = unpack_right_shift_u8(src_p[6], 0u, 0xffu);
+    dst_p->counter = unpack_right_shift_u8(src_p[7], 0u, 0xffu);
+
+    return (0);
+}
+
+int di_mora_p2_can1_ccu_diag_init(struct di_mora_p2_can1_ccu_diag_t *msg_p)
+{
+    if (msg_p == NULL) return -1;
+
+    memset(msg_p, 0, sizeof(struct di_mora_p2_can1_ccu_diag_t));
+
+    return 0;
+}
+
+uint16_t di_mora_p2_can1_ccu_diag_position_voltage_encode(float value)
+{
+    return (uint16_t)(cantools_unsigned_from_double(roundf(value / 0.002f)));
+}
+
+float di_mora_p2_can1_ccu_diag_position_voltage_decode(uint16_t value)
+{
+    return ((float)value * 0.002f);
+}
+
+bool di_mora_p2_can1_ccu_diag_position_voltage_is_in_range(uint16_t value)
+{
+    return (value <= 4095u);
+}
+
+bool di_mora_p2_can1_ccu_diag_position_voltage_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 8.19f));
+}
+
+uint16_t di_mora_p2_can1_ccu_diag_paddle_voltage_encode(float value)
+{
+    return (uint16_t)(cantools_unsigned_from_double(roundf(value / 0.002f)));
+}
+
+float di_mora_p2_can1_ccu_diag_paddle_voltage_decode(uint16_t value)
+{
+    return ((float)value * 0.002f);
+}
+
+bool di_mora_p2_can1_ccu_diag_paddle_voltage_is_in_range(uint16_t value)
+{
+    return (value <= 4095u);
+}
+
+bool di_mora_p2_can1_ccu_diag_paddle_voltage_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 8.19f));
+}
+
+uint8_t di_mora_p2_can1_ccu_diag_sensor_supply_encode(float value)
+{
+    return (uint8_t)(cantools_unsigned_from_double(roundf(value / 0.025f)));
+}
+
+float di_mora_p2_can1_ccu_diag_sensor_supply_decode(uint8_t value)
+{
+    return ((float)value * 0.025f);
+}
+
+bool di_mora_p2_can1_ccu_diag_sensor_supply_is_in_range(uint8_t value)
+{
+    (void)value;
+
+    return (true);
+}
+
+bool di_mora_p2_can1_ccu_diag_sensor_supply_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 6.375f));
+}
+
+uint8_t di_mora_p2_can1_ccu_diag_bridge_supply_encode(float value)
+{
+    return (uint8_t)(cantools_unsigned_from_double(roundf(value / 0.1f)));
+}
+
+float di_mora_p2_can1_ccu_diag_bridge_supply_decode(uint8_t value)
+{
+    return ((float)value * 0.1f);
+}
+
+bool di_mora_p2_can1_ccu_diag_bridge_supply_is_in_range(uint8_t value)
+{
+    (void)value;
+
+    return (true);
+}
+
+bool di_mora_p2_can1_ccu_diag_bridge_supply_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 25.5f));
+}
+
+int8_t di_mora_p2_can1_ccu_diag_motor_duty_encode(float value)
+{
+    return (int8_t)(roundf(value));
+}
+
+float di_mora_p2_can1_ccu_diag_motor_duty_decode(int8_t value)
+{
+    return ((float)value);
+}
+
+bool di_mora_p2_can1_ccu_diag_motor_duty_is_in_range(int8_t value)
+{
+    (void)value;
+
+    return (true);
+}
+
+bool di_mora_p2_can1_ccu_diag_motor_duty_is_in_phys_range(float value)
+{
+    return ((value >= -128.0f) && (value <= 127.0f));
+}
+
+uint8_t di_mora_p2_can1_ccu_diag_bridge_temp_encode(float value)
+{
+    return (uint8_t)(cantools_unsigned_from_double(roundf(value - -40.0f)));
+}
+
+float di_mora_p2_can1_ccu_diag_bridge_temp_decode(uint8_t value)
+{
+    return ((float)value + -40.0f);
+}
+
+bool di_mora_p2_can1_ccu_diag_bridge_temp_is_in_range(uint8_t value)
+{
+    (void)value;
+
+    return (true);
+}
+
+bool di_mora_p2_can1_ccu_diag_bridge_temp_is_in_phys_range(float value)
+{
+    return ((value >= -40.0f) && (value <= 215.0f));
+}
+
+uint8_t di_mora_p2_can1_ccu_diag_counter_encode(float value)
+{
+    return (uint8_t)(cantools_unsigned_from_double(roundf(value)));
+}
+
+float di_mora_p2_can1_ccu_diag_counter_decode(uint8_t value)
+{
+    return ((float)value);
+}
+
+bool di_mora_p2_can1_ccu_diag_counter_is_in_range(uint8_t value)
+{
+    (void)value;
+
+    return (true);
+}
+
+bool di_mora_p2_can1_ccu_diag_counter_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 255.0f));
+}
+
+int di_mora_p2_can1_ccu_cmd_pack(
+    uint8_t *dst_p,
+    const struct di_mora_p2_can1_ccu_cmd_t *src_p,
+    size_t size)
+{
+    if (size < 5u) {
+        return (-EINVAL);
+    }
+
+    memset(&dst_p[0], 0, 5);
+
+    dst_p[0] |= pack_left_shift_u8(src_p->cal_command, 0u, 0x0fu);
+    dst_p[0] |= pack_left_shift_u8(src_p->launch_mode, 4u, 0x30u);
+    dst_p[1] |= pack_left_shift_u8(src_p->bite_point, 0u, 0xffu);
+    dst_p[2] |= pack_left_shift_u16(src_p->cal_key, 0u, 0xffu);
+    dst_p[3] |= pack_right_shift_u16(src_p->cal_key, 8u, 0xffu);
+    dst_p[4] |= pack_left_shift_u8(src_p->counter, 0u, 0xffu);
+
+    return (5);
+}
+
+int di_mora_p2_can1_ccu_cmd_unpack(
+    struct di_mora_p2_can1_ccu_cmd_t *dst_p,
+    const uint8_t *src_p,
+    size_t size)
+{
+    if (size < 5u) {
+        return (-EINVAL);
+    }
+
+    dst_p->cal_command = unpack_right_shift_u8(src_p[0], 0u, 0x0fu);
+    dst_p->launch_mode = unpack_right_shift_u8(src_p[0], 4u, 0x30u);
+    dst_p->bite_point = unpack_right_shift_u8(src_p[1], 0u, 0xffu);
+    dst_p->cal_key = unpack_right_shift_u16(src_p[2], 0u, 0xffu);
+    dst_p->cal_key |= unpack_left_shift_u16(src_p[3], 8u, 0xffu);
+    dst_p->counter = unpack_right_shift_u8(src_p[4], 0u, 0xffu);
+
+    return (0);
+}
+
+int di_mora_p2_can1_ccu_cmd_init(struct di_mora_p2_can1_ccu_cmd_t *msg_p)
+{
+    if (msg_p == NULL) return -1;
+
+    memset(msg_p, 0, sizeof(struct di_mora_p2_can1_ccu_cmd_t));
+
+    return 0;
+}
+
+uint8_t di_mora_p2_can1_ccu_cmd_cal_command_encode(float value)
+{
+    return (uint8_t)(cantools_unsigned_from_double(roundf(value)));
+}
+
+float di_mora_p2_can1_ccu_cmd_cal_command_decode(uint8_t value)
+{
+    return ((float)value);
+}
+
+bool di_mora_p2_can1_ccu_cmd_cal_command_is_in_range(uint8_t value)
+{
+    return (value <= 7u);
+}
+
+bool di_mora_p2_can1_ccu_cmd_cal_command_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 7.0f));
+}
+
+uint8_t di_mora_p2_can1_ccu_cmd_launch_mode_encode(float value)
+{
+    return (uint8_t)(cantools_unsigned_from_double(roundf(value)));
+}
+
+float di_mora_p2_can1_ccu_cmd_launch_mode_decode(uint8_t value)
+{
+    return ((float)value);
+}
+
+bool di_mora_p2_can1_ccu_cmd_launch_mode_is_in_range(uint8_t value)
+{
+    return (value <= 2u);
+}
+
+bool di_mora_p2_can1_ccu_cmd_launch_mode_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 2.0f));
+}
+
+uint8_t di_mora_p2_can1_ccu_cmd_bite_point_encode(float value)
+{
+    return (uint8_t)(cantools_unsigned_from_double(roundf(value / 0.5f)));
+}
+
+float di_mora_p2_can1_ccu_cmd_bite_point_decode(uint8_t value)
+{
+    return ((float)value * 0.5f);
+}
+
+bool di_mora_p2_can1_ccu_cmd_bite_point_is_in_range(uint8_t value)
+{
+    return (value <= 200u);
+}
+
+bool di_mora_p2_can1_ccu_cmd_bite_point_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 100.0f));
+}
+
+uint16_t di_mora_p2_can1_ccu_cmd_cal_key_encode(float value)
+{
+    return (uint16_t)(cantools_unsigned_from_double(roundf(value)));
+}
+
+float di_mora_p2_can1_ccu_cmd_cal_key_decode(uint16_t value)
+{
+    return ((float)value);
+}
+
+bool di_mora_p2_can1_ccu_cmd_cal_key_is_in_range(uint16_t value)
+{
+    (void)value;
+
+    return (true);
+}
+
+bool di_mora_p2_can1_ccu_cmd_cal_key_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 65535.0f));
+}
+
+uint8_t di_mora_p2_can1_ccu_cmd_counter_encode(float value)
+{
+    return (uint8_t)(cantools_unsigned_from_double(roundf(value)));
+}
+
+float di_mora_p2_can1_ccu_cmd_counter_decode(uint8_t value)
+{
+    return ((float)value);
+}
+
+bool di_mora_p2_can1_ccu_cmd_counter_is_in_range(uint8_t value)
+{
+    (void)value;
+
+    return (true);
+}
+
+bool di_mora_p2_can1_ccu_cmd_counter_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 255.0f));
+}
+
 int di_mora_p2_can1_etc_status_pack(
     uint8_t *dst_p,
     const struct di_mora_p2_can1_etc_status_t *src_p,

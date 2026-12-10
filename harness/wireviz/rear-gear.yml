@@ -4,8 +4,9 @@
 metadata:
   title: DI-MORA P2 - Rear DAQ / gear-shift harness (2026 reconstruction)
   pn: DM-P2-HAR-REAR-GEAR
-  description: "Gear-shift controller (GCU), 12-48 V boost module, gear actuator, gear position and neutral, ignition-cut to the ECU, rear of\
-    \ the CAN1 backbone with the RL/RR corner connectors, fuse box FB-D"
+  description: "Gear-shift controller (GCU), 12-48 V boost module, gear actuator, gear position and neutral, ignition-cut to the ECU, clutch control\
+    \ unit (CCU) with the clutch actuator motor and position sensor and the hand-clutch paddle line, rear of the CAN1 backbone with the RL/RR\
+    \ corner connectors, fuse box FB-D, FB-E"
   location_on_car: "engine bay left side, main-hoop bracing, rear suspension box"
   status: "2026 RECONSTRUCTION, not built. MT-07 coupler and igniter pin numbers: verify"
   board_mates:
@@ -30,6 +31,18 @@ metadata:
     GCU_J6:
       board: gear-shift-controller
       ref: J6
+    FB-E:
+      board: fuse-relay-box
+      ref: FB-E
+    CCU_J1:
+      board: clutch-control-unit
+      ref: J1
+    CCU_J2:
+      board: clutch-control-unit
+      ref: J2
+    CCU_J3:
+      board: clutch-control-unit
+      ref: J3
   can_terminations:
   - - CAN1
     - main-control-board JP2
@@ -37,13 +50,19 @@ metadata:
     - wheel-sensor-board RR JP
   connector_locations:
     FB-D: FB
-    XFW1: FWX
+    XFW1: FWC
     GCU_J1: GCU
     GCU_J2: GCU
     GCU_J3: GCU
     GCU_J4: GCU
     GCU_J5: GCU
     GCU_J6: GCU
+    FB-E: FB
+    CCU_J1: CCU
+    CCU_J2: CCU
+    CCU_J3: CCU
+    CMOT: CMOT
+    CPOS: CPOS
     BST_IN: BOOST
     BST_OUT: BOOST
     GA: GA
@@ -53,6 +72,9 @@ metadata:
     XRL: XRL
     XRR: XRR
     T_GCU: GCU
+    T_CCU: CCU
+    S_CCU12: CCU
+    S_CCUG: CCU
     S_GCU12: GCU
     S_GCUG: GCU
   cable_meta:
@@ -60,17 +82,17 @@ metadata:
       route:
       - FB
       - EB
-      - FW
       - BOOST
-      route_m: 1.041
+      route_m: 0.513
       fixed_length: false
       current_a: 18
       circuit: F04 25 A
     R02:
       route:
       - BOOST
+      - FW
       - GCU
-      route_m: 0.139
+      route_m: 0.727
       fixed_length: false
       current_a: 4
       circuit: GCU F1 15 A
@@ -78,7 +100,7 @@ metadata:
       route:
       - GCU
       - GA
-      route_m: 0.371
+      route_m: 0.339
       fixed_length: false
       current_a: 3
       circuit: GCU F1 15 A
@@ -88,7 +110,7 @@ metadata:
       - EB
       - FW
       - GCU
-      route_m: 1.108
+      route_m: 1.24
       fixed_length: false
       current_a: 0.5
       circuit: F09 2 A
@@ -103,7 +125,7 @@ metadata:
       route:
       - GCU
       - GPOS
-      route_m: 0.599
+      route_m: 0.527
       fixed_length: false
     R06A:
       route:
@@ -114,27 +136,89 @@ metadata:
       route:
       - GCU
       - FWX
-      route_m: 0.558
+      route_m: 0.627
       fixed_length: false
     R08:
       route:
-      - FWX
+      - FWC
+      - FW
       - GCU
-      route_m: 0.558
+      route_m: 0.747
+      fixed_length: false
+    R20:
+      route:
+      - FWC
+      - CCU
+      route_m: 0.38
       fixed_length: false
     R10:
       route:
-      - FWX
-      - GCU
-      route_m: 0.558
+      - FWC
+      - CCU
+      route_m: 0.38
       fixed_length: false
       current_a: 0.2
       circuit: MB PTC 1.1 A
+    R14:
+      route:
+      - CCU
+      - FW
+      - GCU
+      route_m: 0.939
+      fixed_length: false
+      current_a: 0.2
+      circuit: MB PTC 1.1 A
+    R15:
+      route:
+      - CCU
+      route_m: null
+      fixed_length: true
+    R16:
+      route:
+      - FB
+      - EB
+      - CCU
+      route_m: 0.581
+      fixed_length: false
+      current_a: 7
+      circuit: F17 20 A
+    R17:
+      route:
+      - CCU
+      - FW
+      - CMOT
+      route_m: 0.981
+      fixed_length: false
+      current_a: 7
+      circuit: F17 20 A
+    R18:
+      route:
+      - CCU
+      - FW
+      - CPOS
+      route_m: 1.137
+      fixed_length: false
+    R19:
+      route:
+      - FB
+      - EB
+      - CCU
+      route_m: 0.581
+      fixed_length: false
+      current_a: 0.4
+      circuit: F07 2 A
+    R19A:
+      route:
+      - CCU
+      route_m: null
+      fixed_length: true
+      current_a: 0.4
+      circuit: F07 2 A
     R11:
       route:
       - GCU
       - XRL
-      route_m: 0.851
+      route_m: 0.488
       fixed_length: false
       current_a: 0.2
       circuit: MB PTC 1.1 A
@@ -147,7 +231,7 @@ metadata:
       route:
       - XRL
       - XRR
-      route_m: 0.413
+      route_m: 0.799
       fixed_length: false
       current_a: 0.1
       circuit: MB PTC 1.1 A
@@ -203,7 +287,7 @@ connectors:
     - GND
     - SHIELD
     - SPARE
-    subtype: "DTM04-12PA (inline, engine side of the firewall grommet)"
+    subtype: "DTM04-12PA (inline, cockpit side of the firewall grommet)"
   GCU_J1:
     type: Molex Micro-Fit 3.0
     pins:
@@ -284,6 +368,88 @@ connectors:
     - COIL_DN
     subtype: 5557-04R + 5556 crimps (16 AWG)
     mpn: 5557-04R
+  FB-E:
+    type: Deutsch DTP
+    pins:
+    - 1
+    - 2
+    - 3
+    - 4
+    pinlabels:
+    - CCU_PWR
+    - GND
+    - CCU_12V
+    - GND
+    subtype: DTP06-4S (plug)
+    mpn: DTP06-4S + WP-4S + 0462-203-12141
+  CCU_J1:
+    type: Molex Micro-Fit 3.0
+    pins:
+    - 1
+    - 2
+    - 3
+    - 4
+    pinlabels:
+    - CAN_L
+    - CAN_H
+    - GND
+    - "+12V_IN"
+    subtype: 43645-0400
+    mpn: 43645-0400 + 43030-0001
+  CCU_J2:
+    type: Deutsch DTP
+    pins:
+    - 1
+    - 2
+    - 3
+    - 4
+    pinlabels:
+    - "+12V_PWR"
+    - GND
+    - MOTOR_A
+    - MOTOR_B
+    subtype: "DTP06-4S (plug, mates the enclosure's DTP04-4P)"
+    mpn: DTP06-4S + WP-4S + 0462-203-12141
+  CCU_J3:
+    type: Molex Micro-Fit 3.0
+    pins:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    pinlabels:
+    - "+5V_POS"
+    - CLUTCH_POS
+    - GND
+    - CLUTCH_PAD
+    - "+5V_SENS"
+    - GND
+    subtype: 43645-0600
+    mpn: 43645-0600 + 43030-0001
+  CMOT:
+    type: Deutsch DT
+    pins:
+    - 1
+    - 2
+    pinlabels:
+    - MOTOR_A
+    - MOTOR_B
+    subtype: DT06-2S (14 AWG crimps 0462-201-16141)
+    notes: "clutch actuator: 42 mm brushed DC motor, 12 V class, on a ball screw (2026). Pin 1 positive = disengage"
+  CPOS:
+    type: Deutsch DTM
+    pins:
+    - 1
+    - 2
+    - 3
+    pinlabels:
+    - "+5V_POS"
+    - CLUTCH_POS
+    - GND
+    subtype: DTM06-3S
+    notes: "clutch actuator position sensor (linear pot on the ball-screw nut), 0.5-4.5 V"
   BST_IN:
     type: Boost module input
     pins:
@@ -426,6 +592,29 @@ connectors:
     - GND
     - 12V_NODES
     subtype: 4 splices under one adhesive heat-shrink boot
+  T_CCU:
+    type: Backbone tee
+    pins:
+    - 1
+    - 2
+    - 3
+    - 4
+    pinlabels:
+    - CAN1_L
+    - CAN1_H
+    - GND
+    - 12V_NODES
+    subtype: 4 splices under one adhesive heat-shrink boot
+  S_CCU12:
+    type: Splice CCU_12V
+    subtype: ultrasonic splice + adhesive heat-shrink
+    style: simple
+    pincount: 1
+  S_CCUG:
+    type: Splice GND
+    subtype: ultrasonic splice + adhesive heat-shrink
+    style: simple
+    pincount: 1
   S_GCU12:
     type: Splice GCU_12V
     subtype: ultrasonic splice + adhesive heat-shrink
@@ -440,7 +629,7 @@ cables:
   R01:
     gauge: 12 AWG
     show_equiv: true
-    length: 2.55
+    length: 0.8
     colors:
     - RD
     - BK
@@ -452,7 +641,7 @@ cables:
   R02:
     gauge: 16 AWG
     show_equiv: true
-    length: 0.2
+    length: 1.5
     colors:
     - RDBK
     - BK
@@ -460,11 +649,12 @@ cables:
     wirelabels:
     - "+48V_IN"
     - PGND
-    notes: ≤ 0.5 m (GCU J5 note)
+    notes: "boost on the cockpit face of the firewall, GCU on the engine side: through the grommet, about 0.9 m (the GCU J5 note asks ≤ 0.5 m:\
+      \ keep the GCU's J5 bulk capacitor fitted)"
   R03:
     gauge: 16 AWG
     show_equiv: true
-    length: 0.85
+    length: 0.7
     colors:
     - RDBK
     - WHBK
@@ -480,7 +670,7 @@ cables:
   R04:
     gauge: 14 AWG
     show_equiv: true
-    length: 2.6
+    length: 1.9
     colors:
     - OG
     - BK
@@ -503,7 +693,7 @@ cables:
   R06:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.95
+    length: 0.65
     colors:
     - WH
     - TQ
@@ -547,27 +737,37 @@ cables:
   R08:
     gauge: 22 AWG
     show_equiv: true
-    length: 1.2
+    length: 1.25
     colors:
     - TQ
     - TQ
     - TQ
-    - WH
-    - VT
     - BK
-    type: 6-core screened
+    type: 4-core screened
     wirelabels:
     - PAD_UP
     - PAD_DN
     - NBTN
-    - CLUTCH_PAD
-    - "+5V_SENS"
     - GND
     shield: true
+    notes: "GCU J2.4/J2.5 (clutch pot) not wired: the clutch control unit owns the hand-clutch pot"
+  R20:
+    gauge: 22 AWG
+    show_equiv: true
+    length: 0.5
+    colors:
+    - WH
+    - VT
+    type: 2-core screened
+    wirelabels:
+    - CLUTCH_PAD
+    - "+5V_SENS"
+    shield: true
+    notes: "hand-clutch pot wiper and its 5 V supply (sourced by the CCU); screen to CCU J3.6, open at XFW1"
   R10:
     gauge: 22 AWG
     show_equiv: true
-    length: 1.2
+    length: 0.5
     colors:
     - GN
     - YE
@@ -579,10 +779,98 @@ cables:
     - CAN1_H
     - GND
     - 12V_NODES
+  R14:
+    gauge: 22 AWG
+    show_equiv: true
+    length: 1.6
+    colors:
+    - GN
+    - YE
+    - BK
+    - OG
+    type: "2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)"
+    wirelabels:
+    - CAN1_L
+    - CAN1_H
+    - GND
+    - 12V_NODES
+  R15:
+    gauge: 22 AWG
+    show_equiv: true
+    length: 0.15
+    colors:
+    - GN
+    - YE
+    type: twisted pair (stub)
+    wirelabels:
+    - CAN1_L
+    - CAN1_H
+  R16:
+    gauge: 14 AWG
+    show_equiv: true
+    length: 1.1
+    colors:
+    - RD
+    - BK
+    type: "2 wires, twisted"
+    wirelabels:
+    - CCU_PWR
+    - GND
+    notes: "H-bridge supply: about 9 A while disengaging, 6.5 A holding the clutch out, 20 A peak"
+  R17:
+    gauge: 14 AWG
+    show_equiv: true
+    length: 2.2
+    colors:
+    - WHRD
+    - WHBK
+    type: twisted pair 14 AWG
+    wirelabels:
+    - MOTOR_A
+    - MOTOR_B
+    notes: "20 kHz PWM: keep 100 mm from sensor and CAN leads where possible"
+  R18:
+    gauge: 22 AWG
+    show_equiv: true
+    length: 1.65
+    colors:
+    - VT
+    - WH
+    - BK
+    type: 3-core screened
+    wirelabels:
+    - "+5V_POS"
+    - CLUTCH_POS
+    - GND
+    shield: true
+    notes: "screen to CCU J3.3, open at the sensor"
+  R19:
+    gauge: 14 AWG
+    show_equiv: true
+    length: 1.1
+    colors:
+    - OG
+    - BK
+    type: "2 wires, twisted"
+    wirelabels:
+    - CCU_12V
+    - GND
+    notes: 14 AWG only because the DTP contact needs it; reduced to 20 AWG at the splices
+  R19A:
+    gauge: 20 AWG
+    show_equiv: true
+    length: 0.15
+    colors:
+    - OG
+    - BK
+    type: 2 wires
+    wirelabels:
+    - CCU_12V
+    - GND
   R11:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.85
+    length: 0.55
     colors:
     - GN
     - YE
@@ -608,7 +896,7 @@ cables:
   R13:
     gauge: 22 AWG
     show_equiv: true
-    length: 1.6
+    length: 1.25
     colors:
     - GN
     - YE
@@ -728,26 +1016,33 @@ connections:
     - 5
     - 6
     - 7
-    - 8
-    - 9
     - 10
   - R08:
     - 1
     - 2
     - 3
     - 4
-    - 5
-    - 6
   - GCU_J2:
     - 1
     - 2
     - 3
-    - 4
-    - 5
     - 6
 - - XFW1:
     - 11
   - R08:
+    - s
+- - XFW1:
+    - 8
+    - 9
+  - R20:
+    - 1
+    - 2
+  - CCU_J3:
+    - 4
+    - 5
+- - CCU_J3:
+    - 6
+  - R20:
     - s
 - - XFW1:
     - 1
@@ -759,11 +1054,93 @@ connections:
     - 2
     - 3
     - 4
+  - T_CCU:
+    - 1
+    - 2
+    - 3
+    - 4
+- - T_CCU:
+    - 1
+    - 2
+    - 3
+    - 4
+  - R14:
+    - 1
+    - 2
+    - 3
+    - 4
   - T_GCU:
     - 1
     - 2
     - 3
     - 4
+- - T_CCU:
+    - 1
+    - 2
+  - R15:
+    - 1
+    - 2
+  - CCU_J1:
+    - 1
+    - 2
+- - FB-E:
+    - 1
+    - 2
+  - R16:
+    - 1
+    - 2
+  - CCU_J2:
+    - 1
+    - 2
+- - CCU_J2:
+    - 3
+    - 4
+  - R17:
+    - 1
+    - 2
+  - CMOT:
+    - 1
+    - 2
+- - CCU_J3:
+    - 1
+    - 2
+    - 3
+  - R18:
+    - 1
+    - 2
+    - 3
+  - CPOS:
+    - 1
+    - 2
+    - 3
+- - CCU_J3:
+    - 3
+  - R18:
+    - s
+- - FB-E:
+    - 3
+  - R19:
+    - 1
+  - S_CCU12:
+    - 1
+- - FB-E:
+    - 4
+  - R19:
+    - 2
+  - S_CCUG:
+    - 1
+- - S_CCU12:
+    - 1
+  - R19A:
+    - 1
+  - CCU_J1:
+    - 4
+- - S_CCUG:
+    - 1
+  - R19A:
+    - 2
+  - CCU_J1:
+    - 3
 - - T_GCU:
     - 1
     - 2

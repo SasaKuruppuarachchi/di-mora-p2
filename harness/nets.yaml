@@ -25,3 +25,8 @@ gear-shift-controller:
   "+12V_IN": GCU_12V        # fuse box F09 2 A
   IGNCUT_C: IGNCUT          # to the Haltech flat-shift DPI
   IGNCUT_E: SENS_GND        # Haltech sensor ground
+clutch-control-unit:
+  CAN_L: CAN1_L
+  CAN_H: CAN1_H
+  "+12V_IN": CCU_12V        # fuse box F07 2 A (logic)
+  "+12V_PWR": CCU_PWR       # fuse box F17 20 A (H-bridge)

@@ -76,7 +76,7 @@ metadata:
       - BAT
       - EB
       - LVMS
-      route_m: 0.95
+      route_m: 1.06
       fixed_length: false
       current_a: 150
       circuit: "starter (unfused, short, double-insulated)"
@@ -84,7 +84,7 @@ metadata:
       route:
       - LVMS
       - STR
-      route_m: 0.13
+      route_m: 0.24
       fixed_length: false
       current_a: 150
       circuit: starter
@@ -94,7 +94,7 @@ metadata:
       - MH_R
       - FW
       - STARTER
-      route_m: 1.032
+      route_m: 0.758
       fixed_length: false
       current_a: 150
       circuit: starter
@@ -104,7 +104,7 @@ metadata:
       - EB
       - FW
       - ENG_GND
-      route_m: 0.822
+      route_m: 1.04
       fixed_length: false
       current_a: 150
       circuit: starter return
@@ -112,7 +112,7 @@ metadata:
       route:
       - LVMS
       - MF1
-      route_m: 0.535
+      route_m: 0.645
       fixed_length: false
       current_a: 40
       circuit: MF1 50 A
@@ -195,7 +195,7 @@ metadata:
       - FW
       - EB
       - REC
-      route_m: 0.88
+      route_m: 1.08
       fixed_length: false
       current_a: 17
       circuit: stator (unfused AC)
@@ -205,7 +205,7 @@ metadata:
       - EB
       - FW
       - FPUMP
-      route_m: 0.712
+      route_m: 1.401
       fixed_length: false
       current_a: 5
       circuit: F12 10 A
@@ -213,9 +213,8 @@ metadata:
       route:
       - FB
       - EB
-      - FW
       - FAN
-      route_m: 1.163
+      route_m: 0.651
       fixed_length: false
       current_a: 8
       circuit: F02 10 A
@@ -225,7 +224,7 @@ metadata:
       - EB
       - FW
       - BL
-      route_m: 1.042
+      route_m: 1.61
       fixed_length: false
       current_a: 0.5
       circuit: F05 5 A
@@ -244,7 +243,7 @@ metadata:
       - EB
       - MH_R
       - SDB_SIDE
-      route_m: 1.021
+      route_m: 1.061
       fixed_length: false
       current_a: 0.3
       circuit: F06 3 A
@@ -254,7 +253,7 @@ metadata:
       - MH_R
       - EB
       - INERTIA
-      route_m: 1.2
+      route_m: 1.24
       fixed_length: false
       current_a: 0.3
       circuit: F06 3 A
@@ -550,21 +549,21 @@ cables:
   W02:
     gauge: 6 AWG
     show_equiv: true
-    length: 0.25
+    length: 0.35
     colors:
     - RD
     type: single wire
   W03:
     gauge: 6 AWG
     show_equiv: true
-    length: 1.45
+    length: 1.05
     colors:
     - RD
     type: single wire
   W04:
     gauge: 6 AWG
     show_equiv: true
-    length: 1.2
+    length: 1.5
     colors:
     - BK
     type: single wire
@@ -572,21 +571,21 @@ cables:
   W05:
     gauge: 8 AWG
     show_equiv: true
-    length: 0.8
+    length: 0.6
     colors:
     - RD
     type: single wire
   W06:
     gauge: 8 AWG
     show_equiv: true
-    length: 0.4
+    length: 0.2
     colors:
     - RD
     type: single wire
   W07:
     gauge: 8 AWG
     show_equiv: true
-    length: 1.45
+    length: 0.4
     colors:
     - BK
     type: single wire
@@ -602,7 +601,7 @@ cables:
   W10:
     gauge: 12 AWG
     show_equiv: true
-    length: 0.65
+    length: 0.75
     colors:
     - RD
     - BK
@@ -611,7 +610,7 @@ cables:
   W11:
     gauge: 12 AWG
     show_equiv: true
-    length: 0.65
+    length: 0.75
     colors:
     - RD
     - BK
@@ -620,7 +619,7 @@ cables:
   W12:
     gauge: 14 AWG
     show_equiv: true
-    length: 0.65
+    length: 0.75
     colors:
     - RD
     - BK
@@ -629,7 +628,7 @@ cables:
   W13:
     gauge: 20 AWG
     show_equiv: true
-    length: 0.65
+    length: 0.75
     colors:
     - OG
     - TQ
@@ -641,25 +640,26 @@ cables:
   W14:
     gauge: 12 AWG
     show_equiv: true
-    length: 0.6
+    length: 0.3
     colors:
     - RD
     - BK
     type: "2 wires, twisted"
   W15:
-    gauge: 14 AWG
+    gauge: 12 AWG
     show_equiv: true
-    length: 1.1
+    length: 1.6
     colors:
     - YE
     - YE
     - YE
     type: 3 wires
-    notes: "3-phase stator AC, ~30 A peak DC equivalent shared over 3 phases"
+    notes: "3-phase stator AC, ~30 A peak DC equivalent shared over 3 phases; 12 AWG since iteration 8 (1.5 m via the moved grommet, 14 AWG gave\
+      \ 4.1 % drop)"
   W16:
     gauge: 16 AWG
     show_equiv: true
-    length: 1.75
+    length: 2.1
     colors:
     - RD
     - BK
@@ -667,7 +667,7 @@ cables:
   W17:
     gauge: 16 AWG
     show_equiv: true
-    length: 1.05
+    length: 0.95
     colors:
     - RD
     - BK
@@ -675,7 +675,7 @@ cables:
   W18:
     gauge: 20 AWG
     show_equiv: true
-    length: 1.55
+    length: 2.65
     colors:
     - RD
     - BK
@@ -683,7 +683,7 @@ cables:
   W19:
     gauge: 18 AWG
     show_equiv: true
-    length: 0.8
+    length: 0.7
     colors:
     - PK
     - BK
@@ -692,7 +692,7 @@ cables:
   W20:
     gauge: 20 AWG
     show_equiv: true
-    length: 1.1
+    length: 0.8
     colors:
     - BU
     type: single wire
@@ -701,7 +701,7 @@ cables:
   W21:
     gauge: 20 AWG
     show_equiv: true
-    length: 1.15
+    length: 0.9
     colors:
     - BUWH
     type: single wire
@@ -710,7 +710,7 @@ cables:
   W22:
     gauge: 20 AWG
     show_equiv: true
-    length: 0.45
+    length: 0.5
     colors:
     - BUWH
     type: single wire

@@ -124,8 +124,8 @@ def test_tyre_bands_match_python(harness):
     rng = np.random.default_rng(5)
     for flag in (0, 1):
         grid = 40 + 10 * rng.random(64)
-        grid[3] = 85.0  # saturated pixel in row 0 (outside tread rows) -> ignored
-        grid[2 * 8 + 6] = 81.0
+        grid[3] = 105.0  # saturated pixel in row 0 (outside tread rows) -> ignored
+        grid[2 * 8 + 6] = 101.0  # AMG8834 limit 100 C: saturated at 99.5 C
         inp = " ".join(f"{v:.4f}" for v in grid) + f" {flag}\n"
         r = subprocess.run([harness, "tyre"], input=inp, check=True, capture_output=True, text=True)
         c = [float(v) for v in r.stdout.split()]

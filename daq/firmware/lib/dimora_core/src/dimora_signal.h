@@ -115,7 +115,8 @@ class HallSpeed {
 };
 
 // ---------------------------------------------------------------- tyre bands
-// AMG8833 8x8 grid (row-major, pixels[row*8 + col], deg C). Columns span the tread
+// AMG88 Grid-EYE 8x8 grid (row-major, pixels[row*8 + col], deg C; AMG8834 on the 2026 build, object
+// range -20..100 C, so saturated at 99.5 C; the 2018 AMG8833 read 0..80 C: pass 79.5f for it). Columns span the tread
 // laterally; rows run around the circumference. The tread is split into thirds.
 struct TyreBands {
   float inner, middle, outer, max;
@@ -125,7 +126,7 @@ struct TyreBands {
 // inboard_is_col0: true when column 0 looks at the inboard shoulder (right-hand
 // corners with the 2026 mirror-image bracket), false for left-hand corners.
 inline TyreBands tyreBands(const float* px, bool inboard_is_col0, int row_first = 2, int row_last = 5,
-                           int col_first = 0, int col_last = 7, float saturation_c = 79.5f) {
+                           int col_first = 0, int col_last = 7, float saturation_c = 99.5f) {
   float colmean[8] = {0};
   TyreBands b;
   b.max = -100.0f;

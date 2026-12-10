@@ -1,0 +1,8 @@
+{
+  "name": "clutch_core",
+  "version": "0.1.0",
+  "description": "DI-MORA P2 clutch control unit core (2026 addition): paddle/position conditioning, actuator position loop, supervisor (launch, anti-stall, GCU assist, calibration, fail-safes), CAN1 frame mapping. No Arduino dependency; unit-tested on the host.",
+  "license": "MIT",
+  "frameworks": "*",
+  "platforms": "*"
+}

@@ -1,19 +1,19 @@
 Id	Description	Qty	Unit	Designators	MPN
-1	Cable, 2 wires, 2 x 16 AWG	0.4	m	E02	
-2	Cable, 2 wires, 2 x 18 AWG	0.9	m	E03, E04	
+1	Cable, 2 wires, 2 x 16 AWG	0.2	m	E02	
+2	Cable, 2 wires, 2 x 18 AWG	0.95	m	E03, E04	
 3	Cable, 2 wires, 2 x 20 AWG	0.15	m	E30	
 4	Cable, 2 wires, 2 x 22 AWG	3	m	E06, E16, E17, E18, E27	
-5	Cable, 2-core twisted, screened, 2 x 22 AWG shielded	1.4	m	E11	
-6	Cable, 3 wires, 3 x 18 AWG	3.75	m	E07	
-7	Cable, 3 wires, 3 x 20 AWG	2.5	m	E09	
-8	Cable, 3 wires, 3 x 22 AWG	0.9	m	E14, E15	
-9	Cable, 6-core screened (sensor extension), 6 x 20 AWG shielded	2.05	m	E26	
-10	Cable, 7 wires, 7 x 22 AWG	2.15	m	E13	
-11	Cable, single wire, 1 x 18 AWG	2.1	m	E01, E05, E08, E29	
-12	Cable, single wire, 1 x 20 AWG	1.5	m	E10, E28, E31, E32	
+5	Cable, 2-core twisted, screened, 2 x 22 AWG shielded	1.55	m	E11	
+6	Cable, 3 wires, 3 x 16 AWG	2.75	m	E07	
+7	Cable, 3 wires, 3 x 18 AWG	3	m	E09	
+8	Cable, 3 wires, 3 x 22 AWG	1	m	E14, E15	
+9	Cable, 6-core screened (sensor extension), 6 x 20 AWG shielded	1.65	m	E26	
+10	Cable, 7 wires, 7 x 22 AWG	1.35	m	E13	
+11	Cable, single wire, 1 x 18 AWG	1.95	m	E01, E05, E08, E29	
+12	Cable, single wire, 1 x 20 AWG	1.35	m	E10, E28, E31, E32	
 13	Cable, single wire, 1 x 22 AWG	0.3	m	E19	
 14	Cable, twisted pair (stub), 2 x 22 AWG	0.3	m	E22, E24	
-15	Cable, twisted pair, 2 x 22 AWG	1	m	E20	
+15	Cable, twisted pair, 2 x 22 AWG	0.65	m	E20	
 16	Cable, twisted pair, 22 AWG, 40 twists/m, 2 x 22 AWG	0.55	m	E21	
 17	Cable, twisted pair, backbone end, 2 x 22 AWG	0.45	m	E25	
 18	Cable, twisted pair, backbone, 2 x 22 AWG	0.65	m	E23	

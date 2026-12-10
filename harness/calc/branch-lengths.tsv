@@ -1,121 +1,129 @@
 harness	cable	type	wires	awg	route	manhattan_m	path_3d_m	cut_length_m	method
-main	W01	single wire	1	6	BAT > EB > LVMS	0.950	0.907	1.10	1.10 x 3D path + 0.10, up to 0.05
-main	W02	single wire	1	6	LVMS > STR	0.130	0.127	0.25	1.10 x 3D path + 0.10, up to 0.05
-main	W03	single wire	1	6	STR > MH_R > FW > STARTER	1.032	1.198	1.45	1.10 x 3D path + 0.10, up to 0.05
-main	W04	single wire	1	6	BAT > EB > FW > ENG_GND	0.822	0.964	1.20	1.10 x 3D path + 0.10, up to 0.05
-main	W05	single wire	1	8	LVMS > MF1	0.535	0.631	0.80	1.10 x 3D path + 0.10, up to 0.05
-main	W06	single wire	1	8	MF1 > FB	0.130	0.270	0.40	1.10 x 3D path + 0.10, up to 0.05
-main	W07	single wire	1	8	BAT > FB	0.367	1.209	1.45	1.10 x 3D path + 0.10, up to 0.05
-main	W08	single wire	1	10	FB > EB > CHGND	0.280	0.506	0.70	1.10 x 3D path + 0.10, up to 0.05
-main	W10	2 wires, twisted	2	12	FB > EB > RF_R > MCB	0.860	0.497	0.65	1.10 x 3D path + 0.10, up to 0.05
-main	W11	2 wires, twisted	2	12	FB > EB > RF_R > MCB	0.860	0.497	0.65	1.10 x 3D path + 0.10, up to 0.05
-main	W12	2 wires, twisted	2	14	FB > EB > RF_R > MCB	0.860	0.497	0.65	1.10 x 3D path + 0.10, up to 0.05
-main	W13	2 wires	2	20	FB > EB > RF_R > MCB	0.860	0.497	0.65	1.10 x 3D path + 0.10, up to 0.05
-main	W14	2 wires, twisted	2	12	REC > FB	0.244	0.430	0.60	1.10 x 3D path + 0.10, up to 0.05
-main	W15	3 wires	3	14	STATOR > FW > EB > REC	0.880	0.895	1.10	1.10 x 3D path + 0.10, up to 0.05
-main	W16	2 wires, twisted	2	16	FB > EB > FW > FPUMP	0.712	1.472	1.75	1.10 x 3D path + 0.10, up to 0.05
-main	W17	2 wires, twisted	2	16	FB > EB > FW > FAN	1.163	0.835	1.05	1.10 x 3D path + 0.10, up to 0.05
-main	W18	2 wires, twisted	2	20	FB > EB > FW > BL	1.042	1.312	1.55	1.10 x 3D path + 0.10, up to 0.05
-main	W19	2 wires, twisted	2	18	FB > EB > STR	0.701	0.601	0.80	1.10 x 3D path + 0.10, up to 0.05
-main	W20	single wire	1	20	FB > EB > MH_R > SDB_SIDE	1.021	0.864	1.10	1.10 x 3D path + 0.10, up to 0.05
-main	W21	single wire	1	20	SDB_SIDE > MH_R > EB > INERTIA	1.200	0.928	1.15	1.10 x 3D path + 0.10, up to 0.05
-main	W22	single wire	1	20	INERTIA > FB	0.183	0.277	0.45	1.10 x 3D path + 0.10, up to 0.05
-ecu	E01	single wire	1	18	FB > ECU	0.116	0.267	0.40	1.10 x 3D path + 0.10, up to 0.05
+main	W01	single wire	1	6	BAT > EB > LVMS	1.060	0.896	1.10	1.10 x 3D path + 0.10, up to 0.05
+main	W02	single wire	1	6	LVMS > STR	0.240	0.216	0.35	1.10 x 3D path + 0.10, up to 0.05
+main	W03	single wire	1	6	STR > MH_R > FW > STARTER	0.758	0.843	1.05	1.10 x 3D path + 0.10, up to 0.05
+main	W04	single wire	1	6	BAT > EB > FW > ENG_GND	1.040	1.268	1.50	1.10 x 3D path + 0.10, up to 0.05
+main	W05	single wire	1	8	LVMS > MF1	0.645	0.451	0.60	1.10 x 3D path + 0.10, up to 0.05
+main	W06	single wire	1	8	MF1 > FB	0.130	0.072	0.20	1.10 x 3D path + 0.10, up to 0.05
+main	W07	single wire	1	8	BAT > FB	0.367	0.257	0.40	1.10 x 3D path + 0.10, up to 0.05
+main	W08	single wire	1	10	FB > EB > CHGND	0.280	0.533	0.70	1.10 x 3D path + 0.10, up to 0.05
+main	W10	2 wires, twisted	2	12	FB > EB > RF_R > MCB	0.860	0.546	0.75	1.10 x 3D path + 0.10, up to 0.05
+main	W11	2 wires, twisted	2	12	FB > EB > RF_R > MCB	0.860	0.546	0.75	1.10 x 3D path + 0.10, up to 0.05
+main	W12	2 wires, twisted	2	14	FB > EB > RF_R > MCB	0.860	0.546	0.75	1.10 x 3D path + 0.10, up to 0.05
+main	W13	2 wires	2	20	FB > EB > RF_R > MCB	0.860	0.546	0.75	1.10 x 3D path + 0.10, up to 0.05
+main	W14	2 wires, twisted	2	12	REC > FB	0.244	0.177	0.30	1.10 x 3D path + 0.10, up to 0.05
+main	W15	3 wires	3	12	STATOR > FW > EB > REC	1.080	1.319	1.60	1.10 x 3D path + 0.10, up to 0.05
+main	W16	2 wires, twisted	2	16	FB > EB > FW > FPUMP	1.401	1.778	2.10	1.10 x 3D path + 0.10, up to 0.05
+main	W17	2 wires, twisted	2	16	FB > EB > FAN	0.651	0.739	0.95	1.10 x 3D path + 0.10, up to 0.05
+main	W18	2 wires, twisted	2	20	FB > EB > FW > BL	1.610	2.275	2.65	1.10 x 3D path + 0.10, up to 0.05
+main	W19	2 wires, twisted	2	18	FB > EB > STR	0.701	0.544	0.70	1.10 x 3D path + 0.10, up to 0.05
+main	W20	single wire	1	20	FB > EB > MH_R > SDB_SIDE	1.061	0.617	0.80	1.10 x 3D path + 0.10, up to 0.05
+main	W21	single wire	1	20	SDB_SIDE > MH_R > EB > INERTIA	1.240	0.709	0.90	1.10 x 3D path + 0.10, up to 0.05
+main	W22	single wire	1	20	INERTIA > FB	0.183	0.326	0.50	1.10 x 3D path + 0.10, up to 0.05
+ecu	E01	single wire	1	18	FB > ECU	0.116	0.088	0.20	1.10 x 3D path + 0.10, up to 0.05
 ecu	E30	2 wires	2	20	ECU			0.15	fixed
 ecu	E31	single wire	1	20	FB			0.10	fixed
-ecu	E32	single wire	1	20	FB > ECU	0.116	0.267	0.40	1.10 x 3D path + 0.10, up to 0.05
-ecu	E27	2 wires	2	22	FB > ECU	0.116	0.267	0.40	1.10 x 3D path + 0.10, up to 0.05
-ecu	E02	2 wires	2	16	FB > ECU	0.116	0.267	0.40	1.10 x 3D path + 0.10, up to 0.05
-ecu	E03	2 wires	2	18	FB > EB	0.126	0.106	0.25	1.10 x 3D path + 0.10, up to 0.05
+ecu	E32	single wire	1	20	FB > ECU	0.116	0.088	0.20	1.10 x 3D path + 0.10, up to 0.05
+ecu	E27	2 wires	2	22	FB > ECU	0.116	0.088	0.20	1.10 x 3D path + 0.10, up to 0.05
+ecu	E02	2 wires	2	16	FB > ECU	0.116	0.088	0.20	1.10 x 3D path + 0.10, up to 0.05
+ecu	E03	2 wires	2	18	FB > EB	0.126	0.155	0.30	1.10 x 3D path + 0.10, up to 0.05
 ecu	E04	2 wires	2	18	EB > IGN > WBC	0.367	0.487	0.65	1.10 x 3D path + 0.10, up to 0.05
-ecu	E28	single wire	1	20	FB > EB > WBC	0.303	0.593	0.80	1.10 x 3D path + 0.10, up to 0.05
-ecu	E05	single wire	1	18	FB > EB > IGN	0.394	1.081	1.30	1.10 x 3D path + 0.10, up to 0.05
+ecu	E28	single wire	1	20	FB > EB > WBC	0.303	0.642	0.85	1.10 x 3D path + 0.10, up to 0.05
+ecu	E05	single wire	1	18	FB > EB > IGN	0.394	1.130	1.35	1.10 x 3D path + 0.10, up to 0.05
 ecu	E29	single wire	1	18	IGN			0.15	fixed
-ecu	E06	2 wires	2	22	ECU > IGN	0.362	1.136	1.35	1.10 x 3D path + 0.10, up to 0.05
-ecu	E07	3 wires	3	18	IGN > EB > FW > ENG_TOP > COIL1	1.445	3.298	3.75	1.10 x 3D path + 0.10, up to 0.05
+ecu	E06	2 wires	2	22	ECU > IGN	0.362	1.270	1.50	1.10 x 3D path + 0.10, up to 0.05
+ecu	E07	3 wires	3	16	IGN > EB > FW > ENG_TOP > COIL1	1.625	2.386	2.75	1.10 x 3D path + 0.10, up to 0.05
 ecu	E08	single wire	1	18	COIL1 > COIL2			0.25	fixed
-ecu	E09	3 wires	3	20	FB > EB > FW > ENG_TOP	1.122	2.152	2.50	1.10 x 3D path + 0.10, up to 0.05
+ecu	E09	3 wires	3	18	FB > EB > FW > ENG_TOP	1.302	2.615	3.00	1.10 x 3D path + 0.10, up to 0.05
 ecu	E10	single wire	1	20	INJ1 > INJ2			0.20	fixed
-ecu	E11	2-core twisted, screened	2	22	ECU > EB > FW > ENG > CRANK	1.437	1.148	1.40	1.10 x 3D path + 0.10, up to 0.05
-ecu	E13	7 wires	7	22	ECU > EB > FW > ENG	0.958	1.835	2.15	1.10 x 3D path + 0.10, up to 0.05
-ecu	E14	3 wires	3	22	ENG > MAP	0.429	0.283	0.45	1.10 x 3D path + 0.10, up to 0.05
+ecu	E11	2-core twisted, screened	2	22	ECU > EB > FW > ENG > CRANK	1.617	1.315	1.55	1.10 x 3D path + 0.10, up to 0.05
+ecu	E13	7 wires	7	22	ECU > EB > FW > ENG	1.138	1.100	1.35	1.10 x 3D path + 0.10, up to 0.05
+ecu	E14	3 wires	3	22	ENG > MAP	0.601	0.370	0.55	1.10 x 3D path + 0.10, up to 0.05
 ecu	E15	3 wires	3	22	ENG > OILP	0.491	0.295	0.45	1.10 x 3D path + 0.10, up to 0.05
 ecu	E16	2 wires	2	22	ENG > CLT	0.119	0.102	0.25	1.10 x 3D path + 0.10, up to 0.05
-ecu	E17	2 wires	2	22	ENG > IAT	0.514	0.321	0.50	1.10 x 3D path + 0.10, up to 0.05
+ecu	E17	2 wires	2	22	ENG > IAT	0.584	0.370	0.55	1.10 x 3D path + 0.10, up to 0.05
 ecu	E18	2 wires	2	22	ENG > OILT	0.536	0.319	0.50	1.10 x 3D path + 0.10, up to 0.05
 ecu	E19	single wire	1	22	EB > ECU	0.222	0.161	0.30	1.10 x 3D path + 0.10, up to 0.05
-ecu	E20	twisted pair	2	22	FWX > FW > EB > ECU	0.678	0.789	1.00	1.10 x 3D path + 0.10, up to 0.05
+ecu	E20	twisted pair	2	22	FWX > FW > EB > ECU	0.827	0.478	0.65	1.10 x 3D path + 0.10, up to 0.05
 ecu	E21	twisted pair, 22 AWG, 40 twists/m	2	22	MCB > RF_R > EB	0.734	0.391	0.55	1.10 x 3D path + 0.10, up to 0.05
 ecu	E22	twisted pair (stub)	2	22	EB > ECU			0.15	fixed
 ecu	E23	twisted pair, backbone	2	22	EB > WBC	0.177	0.487	0.65	1.10 x 3D path + 0.10, up to 0.05
 ecu	E24	twisted pair (stub)	2	22	WBC			0.15	fixed
 ecu	E25	twisted pair, backbone end	2	22	WBC > TERM0	0.132	0.283	0.45	1.10 x 3D path + 0.10, up to 0.05
-ecu	E26	6-core screened (sensor extension)	6	20	WBC > EB > FW > LAMBDA	0.693	1.761	2.05	1.10 x 3D path + 0.10, up to 0.05
+ecu	E26	6-core screened (sensor extension)	6	20	WBC > EB > FW > LAMBDA	0.985	1.390	1.65	1.10 x 3D path + 0.10, up to 0.05
 chassis-front	C01	10-way 1.27 mm flat ribbon	10	28	MCB			0.10	fixed
-chassis-front	C10	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	MCB > RF_R > FH_R > FH_RU > DASH_T	0.739	0.858	1.05	1.10 x 3D path + 0.10, up to 0.05
-chassis-front	C11	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	DASH_T > FH_RU > FH_R > XFR	0.670	0.556	0.75	1.10 x 3D path + 0.10, up to 0.05
-chassis-front	C12	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	XFR > XFL	0.463	1.052	1.30	1.10 x 3D path + 0.10, up to 0.05
-chassis-front	C13	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	XFL > RF_L	0.293	0.474	0.65	1.10 x 3D path + 0.10, up to 0.05
-chassis-front	C14	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	RF_L > BB_L > FW > FWX	1.029	1.448	1.70	1.10 x 3D path + 0.10, up to 0.05
+chassis-front	C10	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	MCB > RF_R > FH_R > FH_RU > DASH_T	0.739	0.840	1.05	1.10 x 3D path + 0.10, up to 0.05
+chassis-front	C11	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	DASH_T > FH_RU > FH_R > XFR	0.974	0.537	0.70	1.10 x 3D path + 0.10, up to 0.05
+chassis-front	C12	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	XFR > XFL	0.469	0.856	1.05	1.10 x 3D path + 0.10, up to 0.05
+chassis-front	C13	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	XFL > RF_L	0.627	0.700	0.90	1.10 x 3D path + 0.10, up to 0.05
+chassis-front	C14	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	RF_L > BB_L > FWC	1.100	1.379	1.65	1.10 x 3D path + 0.10, up to 0.05
 chassis-front	C15	twisted pair (stub)	2	22	DASH_T > DASH	0.148	0.096	0.25	1.10 x 3D path + 0.10, up to 0.05
 chassis-front	C16	twisted pair (stub)	2	22	RF_L > ETC			0.30	fixed
-chassis-front	C17	2 wires, twisted	2	20	FB > EB > RF_L > ETC	0.905	0.906	1.10	1.10 x 3D path + 0.10, up to 0.05
-chassis-front	C18	2 wires, twisted	2	18	FB > EB > RF_R > FH_R > FH_RU > DASH	1.379	1.207	1.45	1.10 x 3D path + 0.10, up to 0.05
-chassis-front	C19	2 wires, twisted	2	18	FB > EB > RF_L > IBT	0.995	0.748	0.95	1.10 x 3D path + 0.10, up to 0.05
+chassis-front	C17	2 wires, twisted	2	20	FB > EB > RF_L > ETC	0.905	0.955	1.20	1.10 x 3D path + 0.10, up to 0.05
+chassis-front	C18	2 wires, twisted	2	18	FB > EB > RF_R > FH_R > FH_RU > DASH	1.379	1.238	1.50	1.10 x 3D path + 0.10, up to 0.05
+chassis-front	C19	2 wires, twisted	2	18	FB > EB > RF_L > IBT	0.995	0.760	0.95	1.10 x 3D path + 0.10, up to 0.05
 chassis-front	C20	8-way flat/round, inside the ETC enclosure	8	24	ETC > IBT			0.20	fixed
-chassis-front	C21	twisted pair 16 AWG	2	16	IBT > RF_L > BB_L > FW > ENG_TOP > TB	2.192	2.235	2.60	1.10 x 3D path + 0.10, up to 0.05
+chassis-front	C21	twisted pair 16 AWG	2	16	IBT > RF_L > BB_L > FW > ENG_TOP > TB	2.474	2.618	3.00	1.10 x 3D path + 0.10, up to 0.05
 chassis-front	C22	4-core screened	4	22	ETC > RF_L > EB	0.779	0.799	1.00	1.10 x 3D path + 0.10, up to 0.05
-chassis-front	C23	4-core screened	4	22	EB > FW > ENG_TOP > TB	1.405	2.121	2.45	1.10 x 3D path + 0.10, up to 0.05
+chassis-front	C23	4-core screened	4	22	EB > FW > ENG_TOP > TB	1.585	2.013	2.35	1.10 x 3D path + 0.10, up to 0.05
 chassis-front	C24	single wire	1	22	EB			0.15	fixed
-chassis-front	C25	6-core screened	6	22	ETC > RF_L > FH_L > PED_L > PEDAL > APPS	1.181	1.364	1.65	1.10 x 3D path + 0.10, up to 0.05
-chassis-front	C26	3-core screened	3	22	ETC > RF_L > FH_L > PED_L > PEDAL > BSE	1.232	0.977	1.20	1.10 x 3D path + 0.10, up to 0.05
-chassis-front	C27	2 wires	2	20	FB > EB > RF_R > FH_R > FH_RU > ESTOP	1.352	1.096	1.35	1.10 x 3D path + 0.10, up to 0.05
-chassis-front	C28	single wire	1	20	ESTOP > DASH	0.211	0.162	0.30	1.10 x 3D path + 0.10, up to 0.05
-chassis-front	C29	single wire	1	20	DASH > FH_RU > FH_R > PED_R > PEDAL > BOTS	1.448	1.077	1.30	1.10 x 3D path + 0.10, up to 0.05
-chassis-front	C30	single wire	1	20	BOTS > PEDAL > PED_L > FH_L > RF_L > ETC	1.134	0.934	1.15	1.10 x 3D path + 0.10, up to 0.05
-chassis-front	C31	single wire	1	20	ETC > RF_L > RF_R > EB > FB	1.215	0.906	1.10	1.10 x 3D path + 0.10, up to 0.05
+chassis-front	C25	6-core screened	6	22	ETC > RF_L > FH_L > PED_L > PEDAL > APPS	1.181	1.735	2.05	1.10 x 3D path + 0.10, up to 0.05
+chassis-front	C26	3-core screened	3	22	ETC > RF_L > FH_L > PED_L > PEDAL > BSE	1.232	1.240	1.50	1.10 x 3D path + 0.10, up to 0.05
+chassis-front	C27	2 wires	2	20	FB > EB > RF_R > FH_R > FH_RU > ESTOP	1.352	1.127	1.35	1.10 x 3D path + 0.10, up to 0.05
+chassis-front	C28	single wire	1	20	ESTOP > DASH	0.211	0.125	0.25	1.10 x 3D path + 0.10, up to 0.05
+chassis-front	C29	single wire	1	20	DASH > FH_RU > FH_R > PED_R > PEDAL > BOTS	1.448	1.112	1.35	1.10 x 3D path + 0.10, up to 0.05
+chassis-front	C30	single wire	1	20	BOTS > PEDAL > PED_L > FH_L > RF_L > ETC	1.134	1.197	1.45	1.10 x 3D path + 0.10, up to 0.05
+chassis-front	C31	single wire	1	20	ETC > RF_L > RF_R > EB > FB	1.215	0.955	1.20	1.10 x 3D path + 0.10, up to 0.05
 chassis-front	C32	single wire	1	22	DASH			0.20	fixed
 chassis-front	C33	single wire	1	22	DASH			0.15	fixed
-chassis-front	C34	2 wires, twisted	2	20	FB > EB > RF_L > FH_L > PED_L > PEDAL > BLSW	1.911	1.699	2.00	1.10 x 3D path + 0.10, up to 0.05
-chassis-front	C35	2 wires, twisted	2	20	FB > EB > RF_R > FH_R > FH_RU > DASH	1.379	1.207	1.45	1.10 x 3D path + 0.10, up to 0.05
-chassis-front	C36	10-core screened	10	22	SWQR > COL > DASH	0.226	0.496	0.65	1.10 x 3D path + 0.10, up to 0.05
-chassis-front	C37	6-core screened	6	22	DASH > FH_RU > FH_R > RF_R > RF_L > BB_L > FW > FWX	2.147	2.255	2.60	1.10 x 3D path + 0.10, up to 0.05
-steering-wheel	SW1	10-core screened coiled lead (0.25 m retracted)	10	24	SWQR			0.60	fixed
+chassis-front	C34	2 wires, twisted	2	20	FB > EB > RF_L > FH_L > PED_L > PEDAL > BLSW	1.911	2.107	2.45	1.10 x 3D path + 0.10, up to 0.05
+chassis-front	C35	2 wires, twisted	2	20	FB > EB > RF_R > FH_R > FH_RU > DASH	1.379	1.238	1.50	1.10 x 3D path + 0.10, up to 0.05
+chassis-front	C36	10-core screened	10	22	SWCB > COL > DASH	0.240	0.209	0.35	1.10 x 3D path + 0.10, up to 0.05
+chassis-front	C37	6-core screened	6	22	DASH > FH_RU > FH_R > RF_R > RF_L > BB_L > FWC	2.218	1.318	1.55	1.10 x 3D path + 0.10, up to 0.05
+steering-wheel	SW1	10-core screened coiled lead: 8.5 turns, 32 mm mean diameter, 61 mm retracted, about 0.9 m in the coil; enters the wheel through a gland in the wheel plate (wheel side of the quick release)	10	24	SWQR			1.20	fixed
 steering-wheel	SW2	6 x 26 AWG ground jumpers inside the wheel	6	26	SWQR			0.15	fixed
 steering-wheel	SW3	2 x 26 AWG	2	26	SWQR			0.15	fixed
-rear-gear	R01	2 wires, twisted	2	12	FB > EB > FW > BOOST	1.041	2.220	2.55	1.10 x 3D path + 0.10, up to 0.05
-rear-gear	R02	2 wires, twisted	2	16	BOOST > GCU	0.139	0.070	0.20	1.10 x 3D path + 0.10, up to 0.05
-rear-gear	R03	4 wires, twisted in pairs (48V+UP, 48V+DN)	4	16	GCU > GA	0.371	0.682	0.85	1.10 x 3D path + 0.10, up to 0.05
-rear-gear	R04	2 wires, twisted	2	14	FB > EB > FW > GCU	1.108	2.251	2.60	1.10 x 3D path + 0.10, up to 0.05
+rear-gear	R01	2 wires, twisted	2	12	FB > EB > BOOST	0.513	0.601	0.80	1.10 x 3D path + 0.10, up to 0.05
+rear-gear	R02	2 wires, twisted	2	16	BOOST > FW > GCU	0.727	1.245	1.50	1.10 x 3D path + 0.10, up to 0.05
+rear-gear	R03	4 wires, twisted in pairs (48V+UP, 48V+DN)	4	16	GCU > GA	0.339	0.533	0.70	1.10 x 3D path + 0.10, up to 0.05
+rear-gear	R04	2 wires, twisted	2	14	FB > EB > FW > GCU	1.240	1.618	1.90	1.10 x 3D path + 0.10, up to 0.05
 rear-gear	R05	2 wires	2	20	GCU			0.15	fixed
-rear-gear	R06	2-core screened	2	22	GCU > GPOS	0.599	0.748	0.95	1.10 x 3D path + 0.10, up to 0.05
+rear-gear	R06	2-core screened	2	22	GCU > GPOS	0.527	0.498	0.65	1.10 x 3D path + 0.10, up to 0.05
 rear-gear	R06A	6 x 22 AWG	6	22	GPOS			0.10	fixed
-rear-gear	R07	twisted pair	2	22	GCU > FWX	0.558	0.991	1.20	1.10 x 3D path + 0.10, up to 0.05
-rear-gear	R08	6-core screened	6	22	FWX > GCU	0.558	0.991	1.20	1.10 x 3D path + 0.10, up to 0.05
-rear-gear	R10	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	FWX > GCU	0.558	0.991	1.20	1.10 x 3D path + 0.10, up to 0.05
-rear-gear	R11	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	GCU > XRL	0.851	0.671	0.85	1.10 x 3D path + 0.10, up to 0.05
+rear-gear	R07	twisted pair	2	22	GCU > FWX	0.627	0.976	1.20	1.10 x 3D path + 0.10, up to 0.05
+rear-gear	R08	4-core screened	4	22	FWC > FW > GCU	0.747	1.036	1.25	1.10 x 3D path + 0.10, up to 0.05
+rear-gear	R20	2-core screened	2	22	FWC > CCU	0.380	0.325	0.50	1.10 x 3D path + 0.10, up to 0.05
+rear-gear	R10	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	FWC > CCU	0.380	0.325	0.50	1.10 x 3D path + 0.10, up to 0.05
+rear-gear	R14	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	CCU > FW > GCU	0.939	1.362	1.60	1.10 x 3D path + 0.10, up to 0.05
+rear-gear	R15	twisted pair (stub)	2	22	CCU			0.15	fixed
+rear-gear	R16	2 wires, twisted	2	14	FB > EB > CCU	0.581	0.867	1.10	1.10 x 3D path + 0.10, up to 0.05
+rear-gear	R17	twisted pair 14 AWG	2	14	CCU > FW > CMOT	0.981	1.903	2.20	1.10 x 3D path + 0.10, up to 0.05
+rear-gear	R18	3-core screened	3	22	CCU > FW > CPOS	1.137	1.404	1.65	1.10 x 3D path + 0.10, up to 0.05
+rear-gear	R19	2 wires, twisted	2	14	FB > EB > CCU	0.581	0.867	1.10	1.10 x 3D path + 0.10, up to 0.05
+rear-gear	R19A	2 wires	2	20	CCU			0.15	fixed
+rear-gear	R11	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	GCU > XRL	0.488	0.398	0.55	1.10 x 3D path + 0.10, up to 0.05
 rear-gear	R12	twisted pair (stub)	2	22	GCU			0.15	fixed
-rear-gear	R13	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	XRL > XRR	0.413	1.328	1.60	1.10 x 3D path + 0.10, up to 0.05
-corner-fl	K1	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	XFL > UFL	0.438	0.348	0.50	1.10 x 3D path + 0.10, up to 0.05
-corner-fl	K2	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	UFL > XFL	0.438	0.348	0.50	1.10 x 3D path + 0.10, up to 0.05
-corner-fl	K3	3-core screened	3	22	UFL > WSFL	0.090	0.067	0.20	1.10 x 3D path + 0.10, up to 0.05
-corner-fl	K4	3-core	3	22	UFL > XFL > DFL	1.001	0.587	0.75	1.10 x 3D path + 0.10, up to 0.05
-corner-fl	K5	5-core screened	5	24	UFL > TTFL	0.400	0.291	0.45	1.10 x 3D path + 0.10, up to 0.05
-corner-fl	K6	4-core screened	4	24	UFL > IRFL	0.180	0.108	0.25	1.10 x 3D path + 0.10, up to 0.05
-corner-fr	K1	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	XFR > UFR	0.439	0.349	0.50	1.10 x 3D path + 0.10, up to 0.05
-corner-fr	K2	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	UFR > XFR	0.439	0.349	0.50	1.10 x 3D path + 0.10, up to 0.05
-corner-fr	K3	3-core screened	3	22	UFR > WSFR	0.090	0.067	0.20	1.10 x 3D path + 0.10, up to 0.05
-corner-fr	K4	3-core	3	22	UFR > XFR > DFR	1.001	0.587	0.75	1.10 x 3D path + 0.10, up to 0.05
-corner-fr	K5	5-core screened	5	24	UFR > TTFR	0.400	0.291	0.45	1.10 x 3D path + 0.10, up to 0.05
-corner-fr	K6	4-core screened	4	24	UFR > IRFR	0.180	0.108	0.25	1.10 x 3D path + 0.10, up to 0.05
-corner-rl	K1	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	XRL > URL	0.498	0.316	0.45	1.10 x 3D path + 0.10, up to 0.05
-corner-rl	K2	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	URL > XRL	0.498	0.316	0.45	1.10 x 3D path + 0.10, up to 0.05
-corner-rl	K3	3-core screened	3	22	URL > WSRL	0.090	0.067	0.20	1.10 x 3D path + 0.10, up to 0.05
-corner-rl	K4	3-core	3	22	URL > XRL > DRL	0.886	0.491	0.65	1.10 x 3D path + 0.10, up to 0.05
-corner-rl	K5	5-core screened	5	24	URL > TTRL	0.400	0.291	0.45	1.10 x 3D path + 0.10, up to 0.05
-corner-rl	K6	4-core screened	4	24	URL > IRRL	0.180	0.108	0.25	1.10 x 3D path + 0.10, up to 0.05
-corner-rr	K1	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	XRR > URR	0.499	0.411	0.60	1.10 x 3D path + 0.10, up to 0.05
-corner-rr	K3	3-core screened	3	22	URR > WSRR	0.090	0.067	0.20	1.10 x 3D path + 0.10, up to 0.05
-corner-rr	K4	3-core	3	22	URR > XRR > DRR	0.886	0.491	0.65	1.10 x 3D path + 0.10, up to 0.05
-corner-rr	K5	5-core screened	5	24	URR > TTRR	0.400	0.291	0.45	1.10 x 3D path + 0.10, up to 0.05
-corner-rr	K6	4-core screened	4	24	URR > IRRR	0.180	0.108	0.25	1.10 x 3D path + 0.10, up to 0.05
+rear-gear	R13	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	XRL > XRR	0.799	1.011	1.25	1.10 x 3D path + 0.10, up to 0.05
+corner-fl	K1	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	XFL > U1FL	0.401	0.499	0.65	1.10 x 3D path + 0.10, up to 0.05
+corner-fl	K2	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	U2FL > XFL	0.415	0.498	0.65	1.10 x 3D path + 0.10, up to 0.05
+corner-fl	K3	3-core screened	3	22	U3FL > WSFL	0.203	0.183	0.35	1.10 x 3D path + 0.10, up to 0.05
+corner-fl	K4	3-core	3	22	U4FL > XFL > DFL	0.865	0.854	1.05	1.10 x 3D path + 0.10, up to 0.05
+corner-fl	K5	5-core screened	5	24	U5FL > TTFL	0.304	0.346	0.50	1.10 x 3D path + 0.10, up to 0.05
+corner-fl	K6	4-core screened	4	24	U6FL > IRFL	0.109	0.103	0.25	1.10 x 3D path + 0.10, up to 0.05
+corner-fr	K1	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	XFR > U1FR	0.401	0.499	0.65	1.10 x 3D path + 0.10, up to 0.05
+corner-fr	K2	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	U2FR > XFR	0.415	0.498	0.65	1.10 x 3D path + 0.10, up to 0.05
+corner-fr	K3	3-core screened	3	22	U3FR > WSFR	0.203	0.183	0.35	1.10 x 3D path + 0.10, up to 0.05
+corner-fr	K4	3-core	3	22	U4FR > XFR > DFR	0.865	0.840	1.05	1.10 x 3D path + 0.10, up to 0.05
+corner-fr	K5	5-core screened	5	24	U5FR > TTFR	0.304	0.346	0.50	1.10 x 3D path + 0.10, up to 0.05
+corner-fr	K6	4-core screened	4	24	U6FR > IRFR	0.109	0.103	0.25	1.10 x 3D path + 0.10, up to 0.05
+corner-rl	K1	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	XRL > U1RL	0.365	0.332	0.50	1.10 x 3D path + 0.10, up to 0.05
+corner-rl	K2	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	U2RL > XRL	0.348	0.336	0.50	1.10 x 3D path + 0.10, up to 0.05
+corner-rl	K3	3-core screened	3	22	U3RL > WSRL	0.190	0.184	0.35	1.10 x 3D path + 0.10, up to 0.05
+corner-rl	K4	3-core	3	22	U4RL > XRL > DRL	1.186	0.533	0.70	1.10 x 3D path + 0.10, up to 0.05
+corner-rl	K5	5-core screened	5	24	U5RL > TTRL	0.267	0.254	0.40	1.10 x 3D path + 0.10, up to 0.05
+corner-rl	K6	4-core screened	4	24	U6RL > IRRL	0.109	0.103	0.25	1.10 x 3D path + 0.10, up to 0.05
+corner-rr	K1	2 twisted pairs, 22 AWG, jacketed (CAN1_L/H + GND/12V_NODES)	4	22	XRR > U1RR	0.325	0.366	0.55	1.10 x 3D path + 0.10, up to 0.05
+corner-rr	K3	3-core screened	3	22	U3RR > WSRR	0.190	0.184	0.35	1.10 x 3D path + 0.10, up to 0.05
+corner-rr	K4	3-core	3	22	U4RR > XRR > DRR	1.086	0.884	1.10	1.10 x 3D path + 0.10, up to 0.05
+corner-rr	K5	5-core screened	5	24	U5RR > TTRR	0.267	0.254	0.40	1.10 x 3D path + 0.10, up to 0.05
+corner-rr	K6	4-core screened	4	24	U6RR > IRRR	0.109	0.103	0.25	1.10 x 3D path + 0.10, up to 0.05

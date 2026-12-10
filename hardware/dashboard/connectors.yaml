@@ -21,9 +21,11 @@ conventions:
     Normally-open contact to GND. Dash-owned inputs (wheel buttons, panel buttons) are pulled up to +5V
     through 4.7k on the dash (about 1 mA wetting current; the Teensy 3.5 pins are 5 V tolerant).
   paddle_lines: >
-    The paddle, neutral and hand-clutch lines belong to the gear-shift controller (GCU). They arrive
-    from the steering-wheel quick-release on J2 and leave UNCHANGED on J3 to the GCU's J2 (pin-for-pin
-    the GCU's own pinout). The GCU pulls them up (2.2k to its +5V_SENS) and supplies the clutch pot.
+    The paddle and neutral lines belong to the gear-shift controller (GCU), the hand-clutch pot to the
+    clutch control unit (CCU, 2026 clutch by wire). They arrive from the steering-wheel quick-release on
+    J2 and leave UNCHANGED on J3: pins 1-3 and 6 to the GCU's J2 (pin-for-pin the GCU's own pinout), pins
+    4-5 to the CCU's J3 (harness R08/R20 via XFW1). The GCU pulls its lines up (2.2k to its +5V_SENS);
+    the CCU supplies the clutch pot.
     The dash only taps them through 10k / 100k (high impedance) for display and diagnostics; it never
     drives them. 2018 blog: "each one presses a micro-switch, which signals the gear controller".
   ground: "All GND pins are the same net (logic ground, star point at the power board)."
@@ -54,8 +56,8 @@ connectors:
       1: {net: PAD_UP, signal: "Upshift paddle micro-switch, NO to GND (GCU-owned, passed to J3.1)", current_a: 0.003, wire: "0.35 mm2"}
       2: {net: PAD_DN, signal: "Downshift paddle micro-switch, NO to GND (GCU-owned, passed to J3.2)", current_a: 0.003, wire: "0.35 mm2"}
       3: {net: NBTN, signal: "Neutral button, NO to GND (GCU-owned, passed to J3.3)", current_a: 0.003, wire: "0.35 mm2"}
-      4: {net: CLUTCH_PAD, signal: "Hand-clutch pot wiper 0-5 V (GCU-owned, passed to J3.4)", current_a: 0.001, wire: "0.35 mm2, screened"}
-      5: {net: +5V_SENS, signal: "Clutch pot supply 5 V from the GCU (J3.5), passed through", current_a: 0.01, wire: "0.35 mm2"}
+      4: {net: CLUTCH_PAD, signal: "Hand-clutch pot wiper 0-5 V (owned by the clutch control unit, passed to J3.4; the dash reads it too)", current_a: 0.001, wire: "0.35 mm2, screened"}
+      5: {net: +5V_SENS, signal: "Clutch pot supply 5 V from the clutch control unit (via J3.5), passed through", current_a: 0.01, wire: "0.35 mm2"}
       6: {net: GND, signal: "Switch and pot return", current_a: 0.02, wire: "0.35 mm2"}
       7: {net: WBTN_L, signal: "Wheel push-button left (green), NO to GND: OLED page", current_a: 0.002, wire: "0.35 mm2"}
       8: {net: WBTN_R, signal: "Wheel push-button right (green), NO to GND: acknowledge / log marker", current_a: 0.002, wire: "0.35 mm2"}
@@ -66,7 +68,7 @@ connectors:
       2x PB-2P-MPBS push-buttons and one micro-switch per paddle; the button functions are 2026 choices.
 
   J3:
-    function: "Paddle / neutral / clutch lines to the gear-shift controller J2 (straight 1:1 cable)"
+    function: "Paddle / neutral lines to the gear-shift controller J2, hand-clutch pot to the clutch control unit J3"
     part: "Molex Micro-Fit 3.0 43650-0615, 1x6 vertical"
     mate: "Molex 43645-0600 + 43030 crimps"
     side: back
@@ -74,8 +76,8 @@ connectors:
       1: {net: PAD_UP, signal: "to GCU J2.1", current_a: 0.003, wire: "0.35 mm2"}
       2: {net: PAD_DN, signal: "to GCU J2.2", current_a: 0.003, wire: "0.35 mm2"}
       3: {net: NBTN, signal: "to GCU J2.3", current_a: 0.003, wire: "0.35 mm2"}
-      4: {net: CLUTCH_PAD, signal: "to GCU J2.4", current_a: 0.001, wire: "0.35 mm2, screened"}
-      5: {net: +5V_SENS, signal: "from GCU J2.5 (pot supply)", current_a: 0.01, wire: "0.35 mm2"}
+      4: {net: CLUTCH_PAD, signal: "to the clutch control unit J3.4 (via XFW1.8)", current_a: 0.001, wire: "0.35 mm2, screened"}
+      5: {net: +5V_SENS, signal: "from the clutch control unit J3.5 (pot supply, via XFW1.9)", current_a: 0.01, wire: "0.35 mm2"}
       6: {net: GND, signal: "to GCU J2.6", current_a: 0.02, wire: "0.35 mm2"}
     notes: "Pinout identical to hardware/gear-shift-controller/connectors.yaml J2, so the cable is pin 1 to pin 1."
 

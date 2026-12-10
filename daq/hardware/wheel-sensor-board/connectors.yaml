@@ -53,7 +53,7 @@ connectors:
       2: {net: "DAMPER_WIPER", signal: "wiper", max_current_a: 0.001}
       3: {net: "GND", signal: "ground", max_current_a: 0.01}
   J5:
-    function: "AMG8833 Grid-EYE tyre-temperature camera (I2C 0x69)"
+    function: "Grid-EYE tyre-temperature camera (I2C 0x69; AMG8834 pod, 2018: AMG8833)"
     value: "AMG8833 Grid-EYE (JST-PH 5)"
     footprint: "Connector_JST:JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical"
     part_number: "JST PH B5B-PH-K-S, 1x5, 2.00 mm, vertical THT"
@@ -64,7 +64,7 @@ connectors:
       2: {net: "GND", signal: "ground", max_current_a: 0.01}
       3: {net: "I2C_SDA", signal: "I2C SDA", max_current_a: 0.003}
       4: {net: "I2C_SCL", signal: "I2C SCL", max_current_a: 0.003}
-      5: {net: "AMG_INT", signal: "AMG8833 INT (open drain, 10k pull-up)", max_current_a: 0.001}
+      5: {net: "AMG_INT", signal: "Grid-EYE INT (open drain, 10k pull-up)", max_current_a: 0.001}
   J6:
     function: "Brake-disc IR sensor TMP007 (0x40) or MLX90614 (0x5A), I2C"
     value: "Brake IR: TMP007 / MLX90614 (JST-PH 4)"

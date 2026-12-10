@@ -10,7 +10,7 @@ constexpr uint8_t PIN_CAN_RX = 4;
 constexpr uint8_t PIN_CAN_STBY = 5;       // MCP2562 STBY, LOW = normal
 constexpr uint8_t PIN_WHEEL_SPEED = 2;    // 2018 WS_OUT, Cherry GS101201, FALLING edges
 constexpr uint8_t PIN_DAMPER_POS = 14;    // A0, ratiometric pot on 3V3A
-constexpr uint8_t PIN_I2C_SDA = 18;       // Wire: AMG8833 + TMP007/MLX90614
+constexpr uint8_t PIN_I2C_SDA = 18;       // Wire: Grid-EYE (AMG8834, 2018: AMG8833) + TMP007/MLX90614
 constexpr uint8_t PIN_I2C_SCL = 19;
 constexpr uint8_t PIN_AMG8833_INT = 22;
 constexpr uint8_t PIN_AUX_A1 = 15;

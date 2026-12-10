@@ -95,11 +95,12 @@ def main():
            "GCU": "GCU", "DASH": "dash", "LVMS": "LVMS +\nside SD btn", "XFL": "XFL", "XFR": "XFR", "XRL": "XRL", "XRR": "XRR",
            "UFL": "FL board", "UFR": "FR board", "URL": "RL board", "URR": "RR board", "APPS": "pedal box",
            "TB": "DV-E5", "WBC": "wideband", "IGN": "igniter", "REC": "rectifier", "BOOST": "48 V boost", "FAN": "fan",
-           "FW": "firewall grommet", "FWX": "XFW1/XEG", "BL": "brake light", "INERTIA": "inertia sw", "FPUMP": "fuel pump", "GA": "gear actuator"}
+           "FW": "firewall grommet", "FWX": "XEG", "FWC": "XFW1", "BL": "brake light", "INERTIA": "inertia sw", "FPUMP": "fuel pump", "GA": "gear actuator",
+           "CCU": "clutch ctrl unit", "CMOT": "clutch motor"}
     for k, t in lab.items():
         x, y = top(LOC[k][0])
         a1.annotate(t, (x, y), xytext=(4, 4), textcoords="offset points", fontsize=7.5, zorder=5)
-    for k in ("BAT", "ECU", "MCB", "DASH", "GCU", "TB", "BL", "FAN", "APPS", "LVMS", "GA"):
+    for k in ("BAT", "ECU", "MCB", "DASH", "GCU", "TB", "BL", "FAN", "APPS", "LVMS", "GA", "CCU"):
         x, y = side(LOC[k][0])
         a2.annotate(lab[k], (x, y), xytext=(4, 4), textcoords="offset points", fontsize=7.5, zorder=5)
     a1.set_title("DI-MORA P2 harness routing, top view (2026 reconstruction; frame and yellow boxes from the 2018 CAD, "

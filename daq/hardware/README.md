@@ -88,7 +88,7 @@ flowchart TB
   T32 -- "CAN 3/4, STBY 5" --> CAN[MCP2562 VDD 5 V / VIO 3.3 V] --> J1
   HALL[J3 Cherry GS101201 Hall<br/>4.7k pull-up to 5 V] -- "1k/1n + 74LVC1G17" --> T32
   DMP[J4 damper pot, 3.3VA excitation] -- "1k/1u + BAT54S clamp" --> T32
-  T32 -- "I2C 18/19, 4.7k pull-ups" --> AMG[J5 AMG8833 Grid-EYE] & IR[J6 brake IR TMP007 / MLX90614]
+  T32 -- "I2C 18/19, 4.7k pull-ups" --> AMG[J5 Grid-EYE AMG8834] & IR[J6 brake IR TMP007 / MLX90614]
   T32 --- AIO[J7 AIO: A1 A2 A6 A7]
   T32 --- ID[JP2/JP3 corner ID]
 ```
@@ -162,7 +162,7 @@ the session back, pours GND on both layers, adds stitching vias and checks conne
 Footprints keep their schematic links (UUIDs are now deterministic), so `--schematic-parity`
 compares the board against the schematic.
 
-* **Wheel board.** Sensor connectors (Hall J3, damper J4, AMG8833 J5) on the top edge, I2C/AIO
+* **Wheel board.** Sensor connectors (Hall J3, damper J4, Grid-EYE J5) on the top edge, I2C/AIO
   (J6, J7) on the right edge, the CAN daisy chain J1/J2 on the bottom edge. The 12 V protection,
   LC filter and LT1084 are in a column on the left, next to J1 pin 4. The Teensy 3.2 sits in the
   middle with its USB end towards the regulator. Low SMD parts (MCP2562, Hall conditioning,

@@ -36,94 +36,102 @@
 <polyline points="325,264 325,300" fill="none" stroke="#c62828" stroke-width="3"/>
 <rect x="250" y="300" width="760" height="830" rx="8" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="8,4"/>
 <text x="262" y="320" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#666">FUSE / RELAY BOX (FuseBoc)</text>
-<polyline points="325,300 325,760" fill="none" stroke="#c62828" stroke-width="5"/>
+<polyline points="325,300 325,720" fill="none" stroke="#c62828" stroke-width="5"/>
 <text x="332" y="345" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="bold" fill="#c62828">B+MAIN (S1)</text>
-<circle cx="325" cy="370" r="3.2" fill="#c62828"/>
-<polyline points="325,370 380,370" fill="none" stroke="#c62828" stroke-width="1.8"/>
-<rect x="380" y="361" width="57.6" height="18" rx="2" fill="white" stroke="#c62828" stroke-width="1.4"/>
-<text x="408.8" y="374" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">F01 30 A</text>
-<polyline points="437.6,370 1040,370" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
-<rect x="998" y="357.5" width="34.6" height="11.5" fill="white" opacity="0.85"/>
-<text x="1000" y="366" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" text-anchor="end" font-weight="normal" fill="#555">12 AWG</text>
-<text x="1048" y="374" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">Power board J1 (battery node, XT60)</text>
-<circle cx="325" cy="410" r="3.2" fill="#c62828"/>
-<polyline points="325,410 380,410" fill="none" stroke="#c62828" stroke-width="1.8"/>
-<rect x="380" y="401" width="57.6" height="18" rx="2" fill="white" stroke="#c62828" stroke-width="1.4"/>
-<text x="408.8" y="414" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">F02 10 A</text>
-<polyline points="437.6,410 462.6,410" fill="none" stroke="#c62828" stroke-width="1.8"/>
-<rect x="462.6" y="399" width="40" height="22" rx="2" fill="#fff3e0" stroke="#c62828" stroke-width="1.4"/>
-<text x="482.6" y="414" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#000">K3</text>
-<polyline points="502.6,410 1040,410" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
-<rect x="998" y="397.5" width="34.6" height="11.5" fill="white" opacity="0.85"/>
-<text x="1000" y="406" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" text-anchor="end" font-weight="normal" fill="#555">16 AWG</text>
-<text x="1048" y="414" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">Radiator fan (K3 coil - from ECU DPO)</text>
-<circle cx="325" cy="450" r="3.2" fill="#c62828"/>
-<polyline points="325,450 380,450" fill="none" stroke="#c62828" stroke-width="1.8"/>
-<rect x="380" y="441" width="57.6" height="18" rx="2" fill="white" stroke="#c62828" stroke-width="1.4"/>
-<text x="408.8" y="454" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">F03 10 A</text>
-<polyline points="437.6,450 462.6,450" fill="none" stroke="#c62828" stroke-width="1.8"/>
-<rect x="462.6" y="439" width="40" height="22" rx="2" fill="#fff3e0" stroke="#c62828" stroke-width="1.4"/>
-<text x="482.6" y="454" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#000">K5</text>
-<polyline points="502.6,450 1040,450" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
-<rect x="998" y="437.5" width="49.9" height="11.5" fill="white" opacity="0.85"/>
-<text x="1000" y="446" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" text-anchor="end" font-weight="normal" fill="#555">18/16 AWG</text>
-<text x="1048" y="454" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">IBT-2 bridge -&gt; Bosch DV-E5 motor</text>
-<circle cx="325" cy="490" r="3.2" fill="#c62828"/>
-<polyline points="325,490 380,490" fill="none" stroke="#c62828" stroke-width="1.8"/>
-<rect x="380" y="481" width="57.6" height="18" rx="2" fill="white" stroke="#c62828" stroke-width="1.4"/>
-<text x="408.8" y="494" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">F04 25 A</text>
-<polyline points="437.6,490 1040,490" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
-<rect x="998" y="477.5" width="34.6" height="11.5" fill="white" opacity="0.85"/>
-<text x="1000" y="486" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" text-anchor="end" font-weight="normal" fill="#555">12 AWG</text>
-<text x="1048" y="494" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">12-&gt;48 V boost -&gt; GCU J5 -&gt; gear solenoids</text>
-<circle cx="325" cy="530" r="3.2" fill="#c62828"/>
-<polyline points="325,530 380,530" fill="none" stroke="#c62828" stroke-width="1.8"/>
-<rect x="380" y="521" width="51.4" height="18" rx="2" fill="white" stroke="#c62828" stroke-width="1.4"/>
-<text x="405.7" y="534" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">F05 5 A</text>
-<polyline points="431.4,530 1040,530" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
-<rect x="998" y="517.5" width="34.6" height="11.5" fill="white" opacity="0.85"/>
-<text x="1000" y="526" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" text-anchor="end" font-weight="normal" fill="#555">20 AWG</text>
-<text x="1048" y="534" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">Brake-light pressure switch -&gt; brake light</text>
-<circle cx="325" cy="570" r="3.2" fill="#c62828"/>
-<polyline points="325,570 380,570" fill="none" stroke="#c62828" stroke-width="1.8"/>
-<rect x="380" y="561" width="51.4" height="18" rx="2" fill="white" stroke="#c62828" stroke-width="1.4"/>
-<text x="405.7" y="574" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">F06 3 A</text>
-<polyline points="431.4,570 1040,570" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
-<rect x="998" y="557.5" width="34.6" height="11.5" fill="white" opacity="0.85"/>
-<text x="1000" y="566" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" text-anchor="end" font-weight="normal" fill="#555">20 AWG</text>
-<text x="1048" y="574" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">Shutdown circuit (sheet 2) -&gt; K1 coil</text>
-<circle cx="325" cy="610" r="3.2" fill="#c62828"/>
-<polyline points="325,610 380,610" fill="none" stroke="#c62828" stroke-width="1.8"/>
-<rect x="380" y="601" width="51.4" height="18" rx="2" fill="white" stroke="#c62828" stroke-width="1.4"/>
-<text x="405.7" y="614" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">F08 3 A</text>
-<polyline points="431.4,610 1040,610" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
-<rect x="998" y="597.5" width="34.6" height="11.5" fill="white" opacity="0.85"/>
-<text x="1000" y="606" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" text-anchor="end" font-weight="normal" fill="#555">18 AWG</text>
-<text x="1048" y="614" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">Dashboard J1.4 (DASH_12V)</text>
-<circle cx="325" cy="650" r="3.2" fill="#c62828"/>
-<polyline points="325,650 380,650" fill="none" stroke="#c62828" stroke-width="1.8"/>
-<rect x="380" y="641" width="51.4" height="18" rx="2" fill="white" stroke="#c62828" stroke-width="1.4"/>
-<text x="405.7" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">F09 2 A</text>
-<polyline points="431.4,650 1040,650" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
-<rect x="998" y="637.5" width="55" height="11.5" fill="white" opacity="0.85"/>
-<text x="1000" y="646" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" text-anchor="end" font-weight="normal" fill="#555">14-&gt;20 AWG</text>
-<text x="1048" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">Gear-shift controller J1.4 (logic)</text>
-<circle cx="325" cy="690" r="3.2" fill="#c62828"/>
-<polyline points="325,690 380,690" fill="none" stroke="#c62828" stroke-width="1.8"/>
-<rect x="380" y="681" width="51.4" height="18" rx="2" fill="white" stroke="#c62828" stroke-width="1.4"/>
-<text x="405.7" y="694" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">F10 1 A</text>
-<polyline points="431.4,690 1040,690" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
-<rect x="998" y="677.5" width="34.6" height="11.5" fill="white" opacity="0.85"/>
-<text x="1000" y="686" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" text-anchor="end" font-weight="normal" fill="#555">20 AWG</text>
-<text x="1048" y="694" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">ETC + BSPD J1.4 (logic)</text>
-<circle cx="325" cy="730" r="3.2" fill="#c62828"/>
-<polyline points="325,730 380,730" fill="none" stroke="#c62828" stroke-width="1.8"/>
-<rect x="380" y="721" width="51.4" height="18" rx="2" fill="white" stroke="#c62828" stroke-width="1.4"/>
-<text x="405.7" y="734" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">F07 5 A</text>
-<polyline points="431.4,730 1040,730" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
-<rect x="998" y="717.5" width="9.1" height="11.5" fill="white" opacity="0.85"/>
-<text x="1000" y="726" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" text-anchor="end" font-weight="normal" fill="#555">-</text>
-<text x="1048" y="734" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">spare</text>
+<circle cx="325" cy="360" r="3.2" fill="#c62828"/>
+<polyline points="325,360 380,360" fill="none" stroke="#c62828" stroke-width="1.8"/>
+<rect x="380" y="351" width="57.6" height="18" rx="2" fill="white" stroke="#c62828" stroke-width="1.4"/>
+<text x="408.8" y="364" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">F01 30 A</text>
+<polyline points="437.6,360 1040,360" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="998" y="347.5" width="34.6" height="11.5" fill="white" opacity="0.85"/>
+<text x="1000" y="356" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" text-anchor="end" font-weight="normal" fill="#555">12 AWG</text>
+<text x="1048" y="364" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">Power board J1 (battery node, XT60)</text>
+<circle cx="325" cy="396" r="3.2" fill="#c62828"/>
+<polyline points="325,396 380,396" fill="none" stroke="#c62828" stroke-width="1.8"/>
+<rect x="380" y="387" width="57.6" height="18" rx="2" fill="white" stroke="#c62828" stroke-width="1.4"/>
+<text x="408.8" y="400" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">F02 10 A</text>
+<polyline points="437.6,396 462.6,396" fill="none" stroke="#c62828" stroke-width="1.8"/>
+<rect x="462.6" y="385" width="40" height="22" rx="2" fill="#fff3e0" stroke="#c62828" stroke-width="1.4"/>
+<text x="482.6" y="400" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#000">K3</text>
+<polyline points="502.6,396 1040,396" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="998" y="383.5" width="34.6" height="11.5" fill="white" opacity="0.85"/>
+<text x="1000" y="392" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" text-anchor="end" font-weight="normal" fill="#555">16 AWG</text>
+<text x="1048" y="400" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">Radiator fan (K3 coil - from ECU DPO)</text>
+<circle cx="325" cy="432" r="3.2" fill="#c62828"/>
+<polyline points="325,432 380,432" fill="none" stroke="#c62828" stroke-width="1.8"/>
+<rect x="380" y="423" width="57.6" height="18" rx="2" fill="white" stroke="#c62828" stroke-width="1.4"/>
+<text x="408.8" y="436" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">F03 10 A</text>
+<polyline points="437.6,432 462.6,432" fill="none" stroke="#c62828" stroke-width="1.8"/>
+<rect x="462.6" y="421" width="40" height="22" rx="2" fill="#fff3e0" stroke="#c62828" stroke-width="1.4"/>
+<text x="482.6" y="436" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#000">K5</text>
+<polyline points="502.6,432 1040,432" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="998" y="419.5" width="49.9" height="11.5" fill="white" opacity="0.85"/>
+<text x="1000" y="428" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" text-anchor="end" font-weight="normal" fill="#555">18/16 AWG</text>
+<text x="1048" y="436" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">IBT-2 bridge -&gt; Bosch DV-E5 motor</text>
+<circle cx="325" cy="468" r="3.2" fill="#c62828"/>
+<polyline points="325,468 380,468" fill="none" stroke="#c62828" stroke-width="1.8"/>
+<rect x="380" y="459" width="57.6" height="18" rx="2" fill="white" stroke="#c62828" stroke-width="1.4"/>
+<text x="408.8" y="472" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">F04 25 A</text>
+<polyline points="437.6,468 1040,468" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="998" y="455.5" width="34.6" height="11.5" fill="white" opacity="0.85"/>
+<text x="1000" y="464" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" text-anchor="end" font-weight="normal" fill="#555">12 AWG</text>
+<text x="1048" y="472" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">12-&gt;48 V boost -&gt; GCU J5 -&gt; gear solenoids</text>
+<circle cx="325" cy="504" r="3.2" fill="#c62828"/>
+<polyline points="325,504 380,504" fill="none" stroke="#c62828" stroke-width="1.8"/>
+<rect x="380" y="495" width="51.4" height="18" rx="2" fill="white" stroke="#c62828" stroke-width="1.4"/>
+<text x="405.7" y="508" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">F05 5 A</text>
+<polyline points="431.4,504 1040,504" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="998" y="491.5" width="34.6" height="11.5" fill="white" opacity="0.85"/>
+<text x="1000" y="500" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" text-anchor="end" font-weight="normal" fill="#555">20 AWG</text>
+<text x="1048" y="508" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">Brake-light pressure switch -&gt; brake light</text>
+<circle cx="325" cy="540" r="3.2" fill="#c62828"/>
+<polyline points="325,540 380,540" fill="none" stroke="#c62828" stroke-width="1.8"/>
+<rect x="380" y="531" width="51.4" height="18" rx="2" fill="white" stroke="#c62828" stroke-width="1.4"/>
+<text x="405.7" y="544" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">F06 3 A</text>
+<polyline points="431.4,540 1040,540" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="998" y="527.5" width="34.6" height="11.5" fill="white" opacity="0.85"/>
+<text x="1000" y="536" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" text-anchor="end" font-weight="normal" fill="#555">20 AWG</text>
+<text x="1048" y="544" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">Shutdown circuit (sheet 2) -&gt; K1 coil</text>
+<circle cx="325" cy="576" r="3.2" fill="#c62828"/>
+<polyline points="325,576 380,576" fill="none" stroke="#c62828" stroke-width="1.8"/>
+<rect x="380" y="567" width="51.4" height="18" rx="2" fill="white" stroke="#c62828" stroke-width="1.4"/>
+<text x="405.7" y="580" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">F08 3 A</text>
+<polyline points="431.4,576 1040,576" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="998" y="563.5" width="34.6" height="11.5" fill="white" opacity="0.85"/>
+<text x="1000" y="572" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" text-anchor="end" font-weight="normal" fill="#555">18 AWG</text>
+<text x="1048" y="580" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">Dashboard J1.4 (DASH_12V)</text>
+<circle cx="325" cy="612" r="3.2" fill="#c62828"/>
+<polyline points="325,612 380,612" fill="none" stroke="#c62828" stroke-width="1.8"/>
+<rect x="380" y="603" width="51.4" height="18" rx="2" fill="white" stroke="#c62828" stroke-width="1.4"/>
+<text x="405.7" y="616" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">F09 2 A</text>
+<polyline points="431.4,612 1040,612" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="998" y="599.5" width="55" height="11.5" fill="white" opacity="0.85"/>
+<text x="1000" y="608" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" text-anchor="end" font-weight="normal" fill="#555">14-&gt;20 AWG</text>
+<text x="1048" y="616" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">Gear-shift controller J1.4 (logic)</text>
+<circle cx="325" cy="648" r="3.2" fill="#c62828"/>
+<polyline points="325,648 380,648" fill="none" stroke="#c62828" stroke-width="1.8"/>
+<rect x="380" y="639" width="51.4" height="18" rx="2" fill="white" stroke="#c62828" stroke-width="1.4"/>
+<text x="405.7" y="652" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">F10 1 A</text>
+<polyline points="431.4,648 1040,648" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="998" y="635.5" width="34.6" height="11.5" fill="white" opacity="0.85"/>
+<text x="1000" y="644" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" text-anchor="end" font-weight="normal" fill="#555">20 AWG</text>
+<text x="1048" y="652" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">ETC + BSPD J1.4 (logic)</text>
+<circle cx="325" cy="684" r="3.2" fill="#c62828"/>
+<polyline points="325,684 380,684" fill="none" stroke="#c62828" stroke-width="1.8"/>
+<rect x="380" y="675" width="51.4" height="18" rx="2" fill="white" stroke="#c62828" stroke-width="1.4"/>
+<text x="405.7" y="688" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">F07 2 A</text>
+<polyline points="431.4,684 1040,684" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="998" y="671.5" width="55" height="11.5" fill="white" opacity="0.85"/>
+<text x="1000" y="680" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" text-anchor="end" font-weight="normal" fill="#555">14-&gt;20 AWG</text>
+<text x="1048" y="688" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">Clutch control unit J1.4 (logic, FB-E3)</text>
+<circle cx="325" cy="720" r="3.2" fill="#c62828"/>
+<polyline points="325,720 380,720" fill="none" stroke="#c62828" stroke-width="1.8"/>
+<rect x="380" y="711" width="57.6" height="18" rx="2" fill="white" stroke="#c62828" stroke-width="1.4"/>
+<text x="408.8" y="724" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">F17 20 A</text>
+<polyline points="437.6,720 1040,720" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="998" y="707.5" width="34.6" height="11.5" fill="white" opacity="0.85"/>
+<text x="1000" y="716" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" text-anchor="end" font-weight="normal" fill="#555">14 AWG</text>
+<text x="1048" y="724" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#000">Clutch control unit J2 H-bridge -&gt; clutch actuator motor (FB-E1)</text>
 <rect x="30" y="800" width="150" height="56" rx="4" fill="#f4f4f4" stroke="#333" stroke-width="1.2"/>
 <text x="105" y="825.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">Stator</text>
 <text x="105" y="838.35" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">MT-07 (3-phase AC)</text>

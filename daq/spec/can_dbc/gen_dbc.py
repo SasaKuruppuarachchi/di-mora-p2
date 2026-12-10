@@ -44,12 +44,12 @@ def M(frame_id, name, dlc, sender, cycle_ms, signals, comment="", receivers=("MC
 
 
 # --------------------------------------------------------------------------- CAN1
-CAN1_NODES = ["MCB", "WN_FL", "WN_FR", "WN_RL", "WN_RR", "DASH", "GCU", "ETC"]
+CAN1_NODES = ["MCB", "WN_FL", "WN_FR", "WN_RL", "WN_RR", "DASH", "GCU", "ETC", "CCU"]
 
 WHEEL_STATUS_BITS = ("bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, "
-                     "bit2 AMG8833 not responding, bit3 brake IR sensor not responding, "
+                     "bit2 Grid-EYE not responding, bit3 brake IR sensor not responding, "
                      "bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, "
-                     "bit6 tyre pixel at/above the AMG8833 80 C limit")
+                     "bit6 tyre pixel at/above the Grid-EYE limit (AMG8834: 100 C)")
 
 CAN1 = []
 CAN1.append(M(0x0A0, "GEAR_REQ", 4, "DASH", 20, [
@@ -59,8 +59,10 @@ CAN1.append(M(0x0A0, "GEAR_REQ", 4, "DASH", 20, [
     S("Counter", 16, 8, comment="Rolling counter, increments every frame."),
 ], "Steering-wheel paddle and clutch request to the gear control unit. The paddles are wired directly to the GCU; "
    "the dash sends GEAR_REQ at 50 Hz in MONITOR mode (GearRequest = 0, LaunchArm and ClutchPaddle valid). In OWNER "
-   "mode (dash config) GearRequest is 1/2/3 for 100 ms per push; the GCU de-duplicates against its hard-wired inputs.",
-   ("GCU", "MCB")))
+   "mode (dash config) GearRequest is 1/2/3 for 100 ms per push; the GCU de-duplicates against its hard-wired inputs. "
+   "The clutch control unit (CCU, 2026) uses ClutchPaddle as the back-up to its hard-wired paddle input and LaunchArm "
+   "to arm the launch sequence.",
+   ("GCU", "MCB", "CCU")))
 
 CAN1.append(M(0x0A1, "GEAR_STATUS", 8, "GCU", 50, [
     S("Gear", 0, 4, mn=0, mx=15, comment="0 = neutral, 1..6 = gear, 15 = unknown."),
@@ -75,7 +77,7 @@ CAN1.append(M(0x0A1, "GEAR_STATUS", 8, "GCU", 50, [
     S("Counter", 40, 8),
     S("IgnitionCutRequest", 48, 1, comment="Mirrors the GCU hard-wired ignition-cut opto (J4 -> Haltech DPI). Informational; "
       "the torque request to the ETC is GEAR_TORQUE_REQ."),
-], "Gear control unit (electromagnetic shift and clutch solenoids) status.", ("MCB", "DASH")))
+], "Gear control unit (electromagnetic shift and clutch solenoids) status.", ("MCB", "DASH", "CCU")))
 
 CAN1.append(M(0x0A2, "GEAR_TORQUE_REQ", 4, "GCU", 10, [
     S("Request", 0, 2, mn=0, mx=2, comment="0 none, 1 cut (upshift: close the throttle), 2 blip (downshift: open to BlipTarget)."),
@@ -104,7 +106,52 @@ CAN1.append(M(0x0A4, "ENGINE_FAST", 4, "MCB", 10, [
     S("ThrottlePosition", 16, 8, factor=0.5, mn=0, mx=100, unit="%"),
     S("Counter", 24, 8),
 ], "Fast copy of Haltech 0x360 for the shift logic, forwarded by the MCB as each CAN0 frame arrives. "
-   "The GCU falls back to DASH_DISPLAY.EngineSpeed when it is absent.", ("GCU", "DASH")))
+   "The GCU falls back to DASH_DISPLAY.EngineSpeed when it is absent.", ("GCU", "DASH", "CCU")))
+
+# Clutch-by-wire (2026 addition, not in the 2018 car): clutch control unit (CCU) driving a DC motor + ball-screw
+# actuator on the MT-07 clutch release lever. See firmware/clutch-controller and hardware/clutch-control-unit.
+CAN1.append(M(0x0A5, "CLUTCH_REQ", 4, "GCU", 10, [
+    S("Request", 0, 2, mn=0, mx=2, comment="0 none, 1 disengage (full), 2 hold at the bite point."),
+    S("RequestId", 4, 4, comment="Rolling id, increments per new request."),
+    S("HoldTime", 8, 8, factor=2, unit="ms", comment="Remaining budget; the CCU ends the request after this even if no further frame arrives."),
+    S("Counter", 24, 8),
+], "Clutch request from the gear control unit (neutral seek from 1st, downshift assist). 100 Hz while a request is "
+   "active, 10 Hz idle. The CCU applies max(driver paddle, request) and drops the request if no frame arrives for "
+   "30 ms or HoldTime runs out.", ("CCU", "MCB")))
+
+CAN1.append(M(0x0A6, "CCU_STATUS", 8, "CCU", 20, [
+    S("ClutchPosition", 0, 8, factor=0.5, mn=0, mx=100, unit="%", comment="Measured, 0 = fully engaged (lever released), 100 = fully disengaged."),
+    S("ClutchTarget", 8, 8, factor=0.5, mn=0, mx=100, unit="%", comment="Position set-point after arbitration and rate limits."),
+    S("State", 16, 4, mn=0, mx=8),
+    S("Source", 20, 4, mn=0, mx=6, comment="Input that sets ClutchTarget now."),
+    S("MotorCurrent", 24, 8, True, 0.2, unit="A", comment="Motor current (in-line Hall sensor), positive = disengaging."),
+    S("FaultFlags", 32, 16, comment="bit0 position sensor out of range, bit1 wired paddle out of range, bit2 wired and CAN "
+      "paddle disagree >15 pp >200 ms, bit3 GEAR_REQ timeout (dash), bit4 over-current trip (latched), bit5 position "
+      "tracking error >10 pp >300 ms, bit6 bridge supply (12 V, fuse F17) outside 9-16 V, bit7 logic supply <9 V, bit8 bridge over-temperature, "
+      "bit9 no valid calibration, bit10 engine speed stale, bit11 CLUTCH_REQ timeout, bit12 watchdog reset, "
+      "bit13 paddle supply (+5V_SENS) out of range."),
+    S("Counter", 48, 8),
+    S("BitePoint", 56, 8, factor=0.5, mn=0, mx=100, unit="%", comment="Calibrated bite point in use."),
+], "Clutch control unit status (50 Hz).", ("GCU", "DASH", "MCB")))
+
+CAN1.append(M(0x0A7, "CCU_DIAG", 8, "CCU", 100, [
+    S("PositionVoltage", 0, 12, factor=0.002, unit="V", comment="Actuator position sensor at the pin."),
+    S("PaddleVoltage", 12, 12, factor=0.002, unit="V", comment="Hand-clutch paddle wiper at the pin."),
+    S("SensorSupply", 24, 8, factor=0.025, unit="V", comment="+5V_SENS paddle supply (sourced by the CCU)."),
+    S("BridgeSupply", 32, 8, factor=0.1, unit="V", comment="12 V bridge supply at J2 (fuse F17)."),
+    S("MotorDuty", 40, 8, True, unit="%", comment="Positive disengages."),
+    S("BridgeTemp", 48, 8, offset=-40, unit="degC"),
+    S("Counter", 56, 8),
+], "Clutch control unit diagnostics (logged, 10 Hz).", ("MCB",)))
+
+CAN1.append(M(0x0A8, "CCU_CMD", 5, "DASH", 0, [
+    S("CalCommand", 0, 4, mn=0, mx=7),
+    S("LaunchMode", 4, 2, mn=0, mx=2, comment="0 keep, 1 launch control off, 2 launch control on."),
+    S("BitePoint", 8, 8, factor=0.5, mn=0, mx=100, unit="%", comment="New bite point for CalCommand SetBite."),
+    S("CalKey", 16, 16, comment="Must be 0xC1C7 (49607) for any CalCommand other than 0."),
+    S("Counter", 32, 8),
+], "Calibration and mode commands to the CCU (event; also from the MCB or a laptop). Calibration only with the "
+   "engine stopped (EngineSpeed < 300 rpm or stale) and the paddle released.", ("CCU",)))
 
 CAN1.append(M(0x0B0, "ETC_STATUS", 8, "ETC", 20, [
     S("TorqueIntervention", 0, 2, mn=0, mx=2, comment="Intervention applied now: 0 none, 1 cut, 2 blip."),
@@ -235,17 +282,17 @@ for c, corner in enumerate(CORNERS):
 for c, corner in enumerate(CORNERS):
     sender = f"WN_{corner}"
     CAN1.append(M(0x210 + c, f"WHEEL_TYRE_{corner}", 8, sender, 100, [
-        S("TyreInner", 0, 16, True, 0.1, unit="degC", comment="Mean of the inboard tread band of the AMG8833 grid."),
+        S("TyreInner", 0, 16, True, 0.1, unit="degC", comment="Mean of the inboard tread band of the Grid-EYE 8x8 grid."),
         S("TyreMiddle", 16, 16, True, 0.1, unit="degC"),
         S("TyreOuter", 32, 16, True, 0.1, unit="degC"),
         S("TyreMax", 48, 16, True, 0.1, unit="degC", comment="Hottest pixel in the tread rows."),
-    ], f"{corner} tyre surface temperature bands (AMG8833, 10 Hz)."))
+    ], f"{corner} tyre surface temperature bands (Grid-EYE AMG8834, 10 Hz)."))
 for c, corner in enumerate(CORNERS):
     sender = f"WN_{corner}"
     CAN1.append(M(0x220 + c, f"WHEEL_BRAKE_{corner}", 8, sender, 100, [
         S("BrakeDiscTemp", 0, 16, True, 0.1, unit="degC", comment="IR object temperature (TMP007 or MLX90614)."),
         S("BrakeSensorTemp", 16, 16, True, 0.1, unit="degC", comment="IR sensor die/ambient temperature."),
-        S("TyreSensorTemp", 32, 16, True, 0.1, unit="degC", comment="AMG8833 thermistor."),
+        S("TyreSensorTemp", 32, 16, True, 0.1, unit="degC", comment="Grid-EYE thermistor."),
         S("Status", 48, 8, comment=WHEEL_STATUS_BITS),
         S("Counter", 56, 8),
     ], f"{corner} brake disc temperature and board health (10 Hz)."))
@@ -305,6 +352,14 @@ CAN1.append(M(0x7F0, "LOG_MARKER", 4, "MCB", 0, [
 CAN1_VALUES = {
     ("GEAR_REQ", "GearRequest"): {0: "None", 1: "Up", 2: "Down", 3: "Neutral"},
     ("GEAR_STATUS", "ShiftState"): {0: "Idle", 1: "Upshift", 2: "Downshift", 3: "NeutralSeek", 4: "Fault"},
+    ("CLUTCH_REQ", "Request"): {0: "None", 1: "Disengage", 2: "Bite"},
+    ("CCU_STATUS", "State"): {0: "Init", 1: "Ready", 2: "LaunchArmed", 3: "Launch", 4: "Assist", 5: "AntiStall",
+                              6: "Calibration", 7: "Degraded", 8: "Disabled"},
+    ("CCU_STATUS", "Source"): {0: "None", 1: "Paddle", 2: "PaddleCan", 3: "Gcu", 4: "Launch", 5: "AntiStall",
+                               6: "Calibration"},
+    ("CCU_CMD", "CalCommand"): {0: "None", 1: "Enter", 2: "StoreEngaged", 3: "StoreDisengaged", 4: "SetBite", 5: "Save",
+                                6: "Exit", 7: "Abort"},
+    ("CCU_CMD", "LaunchMode"): {0: "Keep", 1: "Off", 2: "On"},
     ("MCB_STATUS", "LogState"): {0: "Off", 1: "Logging", 2: "SdError", 3: "CardFull"},
     ("MCB_STATUS", "EkfStatus"): {0: "NotInit", 1: "Running", 2: "Degraded"},
     ("STATE_QUAL", "EkfStatus"): {0: "NotInit", 1: "Running", 2: "Degraded"},

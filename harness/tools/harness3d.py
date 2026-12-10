@@ -51,7 +51,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import defs  # noqa: E402
-from geometry import LOC, NODES  # noqa: E402
+from geometry import COLUMN3D, CORNERS3D, LOC, NODES  # noqa: E402
 from model import route_m  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -63,7 +63,7 @@ COL = {"main": "#d62728", "ecu": "#1f77b4", "chassis-front": "#2ca02c", "steerin
        "corner-rr": "#8c564b"}
 OFF = {"main": -12, "ecu": -4, "chassis-front": 4, "rear-gear": 12, "steering-wheel": 0}
 OFF_SCALE = 1.5          # mm of offset per unit, in X and Z
-NO_OFFSET = {"FWX"}      # mated inline connectors of two harnesses: both halves at the same point
+NO_OFFSET = {"FWX", "FWC"}      # mated inline connectors of two harnesses: both halves at the same point
 CONN_COLOR = "#2b2b2b"
 TIE_COLOR = "#1a1a1a"
 
@@ -114,12 +114,19 @@ def clean(route):
 
 
 GEO = json.load(open(os.path.join(os.path.dirname(HERE), "geometry", "car_geometry.json")))["components"]
+# 2026 powertrain-auxiliary parts (GCU and boost enclosures, clutch control unit, clutch actuator)
+GEO.update(json.load(open(os.path.join(os.path.dirname(HERE), "geometry", "powertrain_aux_2026.json")))["components"])
 # connectors that plug into a face of a CAD component: (component, face). The connector body sits on
 # that face, mating axis along its normal, and the cable leaves along the normal from LEAD out.
 FACE = {"BAT": ("battery_box", "+z"), "FB": ("fuse_box", "+z"), "ECU": ("ecu", "+z"), "REC": ("rectifier", "+z"),
         "IGN": ("igniter", "+z"), "WBC": ("wideband_controller", "-y"), "MCB": ("mcb_enclosure", "+z"),
-        "ETC": ("etc_box", "+z"), "COIL1": ("ignition_coil_1", "+z"), "COIL2": ("ignition_coil_2", "+z"),
-        "GCU": ("gear_controller", "-z"), "DASH": ("dash", "-y"), "GA": ("gear_actuator", "+x")}
+        # coils: the fuel tank sits 10 mm over them (iteration 8), so the coil plugs leave forward, not up
+        "ETC": ("etc_box", "+z"), "COIL1": ("ignition_coil_1", "-y"), "COIL2": ("ignition_coil_2", "-y"),
+        # 2026 parts (iteration 8): GCU plugs J1-J6 on its underside (the boost moved away); boost terminals and CCU
+        # J1-J3 on the inboard (-x) faces of the two boxes on the cockpit face of the firewall
+        "GCU": ("gcu_2026", "-z"), "DASH": ("dash", "-y"), "GA": ("gear_actuator", "+x"),
+        "BOOST": ("boost_48v", "-x"), "CCU": ("ccu", "-x"), "CMOT": ("clutch_motor_cap", "-y"),
+        "CPOS": ("clutch_pos_sensor", "+z")}
 LEAD = 22.0              # connector body length along the mating axis
 FW_LEAD = 30.0           # straight run either side of the grommet, on the grommet axis
 
@@ -146,11 +153,23 @@ def conn_dims(c, rr=1.5):
 
 
 ROUTES = os.path.join(REPO, "harness", "geometry", "routes3d.json")
+SUSP = os.path.join(REPO, "harness", "geometry", "suspension_keepout.json")
+KEEP = json.load(open(SUSP))["bodies"] if os.path.exists(SUSP) else []
+TIE_CLEAR = 1.0          # a cable tie keeps this far from the suspension (chassis tabs, rod ends), mm
+TIE_SHIFT = 70.0         # ... moving along its tube by up to this much, else it is left out
+# corner connectors and brackets placed on the 2026 corner model (geometry/corners3d.json): oriented boxes
+CONN3D = {k: v for c in CORNERS3D.values() for k, v in c["connectors"].items()}
+CONN3D.update(COLUMN3D["connectors"])          # XSW on the steering-column bracket (both halves)
+COIL_STEP = 60.0         # deg of the coiled lead's helix per polyline step (its corners are then filleted)
+COIL_PIECE = 24          # entities per pipe of the coiled lead (a few short sweeps, not one long one)
+BRACKET_COLOR = "#9a9ea6"
 # runs whose one-piece sweep SolidCraft's kernel refuses (found by building): swept entity by entity
 SPLIT_FILE = os.path.join(REPO, "cad", "harness", "sweep_split.txt")
 SPLIT = {l.strip() for l in open(SPLIT_FILE)} - {""} if os.path.exists(SPLIT_FILE) else set()
 R_BEND = 4.0             # minimum bend radius, x bundle OD (centreline)
 R_MIN = 12.0             # mm, smallest fillet asked for
+R_SPLIT = 2.0            # a bend tighter than this (x OD) is not swept: the run splits there
+ARC_MIN = 2.0            # shortest arc (x OD) swept; shallower corners get a larger radius
 GAP = 0.3                # bundle to tube surface
 TIE_PITCH = 150.0        # cable ties along a tube, mm
 TIE_END = 20.0           # first and last tie from the ends of a run along a tube
@@ -197,6 +216,47 @@ def unitv(a):
     return [x / n for x in a] if n > 1e-12 else list(a)
 
 
+# standoffs: on these (tube, side of the firewall (+1 engine, -1 cockpit), harness) a harness leaves the layered
+# stack and lies against the tube on its own, turned this many degrees from the stack towards the floor. None at
+# present: in iteration 8 the rear-gear loom stood off tube 69 (the main hoop's bottom tube, engine side) 40 deg
+# down to clear the left radiator's cold hose; with FW-A in the car mesh the stack there now runs on the tube's
+# horizontal aft lane (LANE_GAP below), where the rear-gear loom as the fourth layer is 4 mm or more from
+# everything, and 40 deg down would put it 2.6 mm into the seat-bay floor panel and the undertray
+STANDOFF = {}
+
+
+# lanes whose stack stands off its tube: (tube, side of the firewall) -> gap (mm) from the tube surface to the first
+# layer, instead of GAP. Tube 69 (the main hoop's bottom tube), engine side: FW-A hangs off the tube's aft face with its
+# bottom edge just above the tube. On the lane 30 deg up and aft the main loom ran 0.5 mm into that edge and 0.3 mm
+# from the tube (final assembly); FW-A now blocks that lane and the stack takes the horizontal aft lane, 7.5 mm off
+# the tube (12 mm or more from FW-A). The stack sits on standoff P-clips there (not modelled), so no ties are drawn
+LANE_GAP = {(69, 1): 7.5}
+
+
+def lane_gap(n):
+    """Gap (mm) from the tube surface to the first layer of the stack on this tube node."""
+    if "tube" not in n:
+        return GAP
+    return LANE_GAP.get((n["tube"], 1 if n["u"][1] > 0 else -1), GAP)
+
+
+def lane_key(n):
+    """Layering is per lane: a tube's two lanes (driver and engine side, or the two halves) stack separately."""
+    return (n["seg"], tuple(round(x, 1) for x in n["u"]))
+
+
+def standoff(n, hn):
+    """The direction of a standoff harness on this tube node, or None."""
+    if "tube" not in n:
+        return None
+    th = STANDOFF.get((n["tube"], 1 if n["u"][1] > 0 else -1, hn))
+    if th is None:
+        return None
+    ax = unitv(n["ax"])
+    a, b = rot(n["u"], ax, math.radians(th)), rot(n["u"], ax, -math.radians(th))
+    return a if a[2] < b[2] else b
+
+
 def rot(v, k, th):
     """Rodrigues: v turned by th about unit axis k."""
     c, s = math.cos(th), math.sin(th)
@@ -238,14 +298,15 @@ class Model:
                 for k in (a, b):
                     self.node_od[(hn, k)] = max(self.node_od.get((hn, k), 0), od)
                     n = self.nodes.get(k)
-                    if n and "seg" in n:
-                        d = seg_od.setdefault(n["seg"], {})
+                    if n and "seg" in n and not standoff(n, hn):
+                        d = seg_od.setdefault(lane_key(n), {})
                         d[hn] = max(d.get(hn, 0), od)
         # harnesses that share a tube are layered outward on its clear side, in OFF order, and
         # tied to it together: layer offset = sum of the ODs of the layers under it
         self.layer = {}
         self.seg_stack = {}
         self.tie_placed = {}
+        self.tie_moved, self.tie_skipped = [], []
         for seg, d in seg_od.items():
             hs = sorted(d, key=lambda h: (OFF.get(h, 0), h))
             off = 0.0
@@ -349,7 +410,10 @@ class Model:
             return [self.grommet[0] + o[0], n["p"][1], self.grommet[1] + o[1]]
         if "seg" in n:
             od = self.node_od.get((hn, k), MIN_OD)
-            return add(n["c"], mul(n["u"], n["r"] + GAP + self.layer.get((n["seg"], hn), 0.0) + od / 2))
+            so = standoff(n, hn)
+            if so:
+                return add(n["c"], mul(so, n["r"] + GAP + od / 2))
+            return add(n["c"], mul(n["u"], n["r"] + lane_gap(n) + self.layer.get((lane_key(n), hn), 0.0) + od / 2))
         return list(n["p"])
 
     def runs(self, hn):
@@ -411,23 +475,29 @@ def simplify(pts, od):
 
 def fillet(pts, od, tight, label):
     """Polyline -> pieces of tangent line/arc entities, bend radius >= R_BEND x OD where the legs allow.
-    A corner too sharp to sweep (radius under 1.0 x OD) splits the run there."""
-    want = max(R_BEND * od, R_MIN)
+    The CAD kernel will not sweep a pipe round a bend tighter than R_SPLIT x OD, nor round a very short arc
+    (a shallow corner with a small radius: its 3-point arc, rounded to the batch's precision, is no longer
+    tangent to its legs). A shallow corner therefore gets a larger radius, so its arc is at least ARC_MIN x OD
+    long; a corner that still ends up under R_SPLIT x OD or ARC_MIN x OD splits the run (a breakout boot
+    covers the joint)."""
+    want0 = max(R_BEND * od, R_MIN)
     legs = [norm(sub(b, a)) for a, b in zip(pts, pts[1:])]
     pieces, cur, start, splits = [], [], pts[0], []
     for i in range(1, len(pts) - 1):
         P = pts[i]
         u, v = unitv(sub(P, pts[i - 1])), unitv(sub(pts[i + 1], P))
         th = math.acos(max(-1.0, min(1.0, dot(u, v))))
+        want = max(want0, ARC_MIN * od / th) if th > 1e-6 else want0
         t = min(want * math.tan(th / 2), 0.48 * legs[i - 1], 0.48 * legs[i])
         R = t / math.tan(th / 2) if th < math.pi - 1e-6 else 0.0
-        if R < 1.0 * od:
+        if R < R_SPLIT * od or R * th < ARC_MIN * od - 1e-6:
             if norm(sub(P, start)) > 0.05:
                 cur.append(("line", start, P))
             pieces.append(cur)
             cur, start = [], P
             splits.append(P)
-            tight.append("%s: split at %s (bend %.0f deg)" % (label, [round(x) for x in P], math.degrees(th)))
+            tight.append("%s: split at %s (bend %.0f deg, R %.1f mm, arc %.1f mm)" % (
+                label, [round(x) for x in P], math.degrees(th), R, R * th))
             continue
         if R < 3 * od - 1e-6:
             tight.append("%s: R %.1f mm = %.1f x OD at %s" % (label, R, R / od, [round(x) for x in P]))
@@ -445,17 +515,85 @@ def fillet(pts, od, tight, label):
     return [p for p in pieces if p], splits
 
 
+def keep_dist(p, own=None):
+    """Distance (mm) from point p to the nearest suspension keep-out (cylinder or oriented box), < 0 inside."""
+    best = 1e9
+    for b in KEEP:
+        if b["name"] != own:
+            best = min(best, _elem_dist(p, b))
+    return best
+
+
+def _elem_dist(p, b):
+    """Distance from p to one keep-out element (cylinder or oriented box), < 0 inside."""
+    if True:
+        if "cyl" in b:
+            a, c = b["cyl"]
+            d = sub(c, a)
+            L2 = dot(d, d)
+            t = max(0.0, min(1.0, dot(sub(p, a), d) / L2)) if L2 > 0 else 0.0
+            q = sub(p, add(a, mul(d, t)))
+            ax = unitv(d)
+            along = dot(sub(p, a), ax)
+            rad = norm(sub(q, mul(ax, dot(q, ax))))
+            # finite cylinder: radial and axial excess
+            ex = [rad - b["r"], -along, along - math.sqrt(L2)]
+            out = [max(0.0, ex[0]), max(0.0, max(ex[1], ex[2]))]
+            dd = math.hypot(*out) if any(out) else max(ex)
+        else:
+            v = sub(p, b["centre"])
+            e = [abs(dot(v, b["axes"][i])) - b["half"][i] for i in range(3)]
+            dd = norm([max(0.0, x) for x in e]) if max(e) > 0 else max(e)
+        return dd
+
+
+# the car's parts near the harness (surface samples written by route3d.py), if given: ties keep TIE_PART_CLEAR from them
+_OBST = None
+TIE_PART_CLEAR = 3.0
+
+
+def _obstacles():
+    global _OBST
+    if _OBST is None:
+        f = os.environ.get("DIMORA_OBSTACLES")
+        _OBST = False
+        if f and os.path.exists(f):
+            import numpy as np
+            from scipy.spatial import cKDTree
+            _OBST = cKDTree(np.load(f)["P"])
+    return _OBST
+
+
+def tie_clear(R, M, own=None):
+    """Does the tie torus (major R, placement M) keep TIE_CLEAR from the suspension (but the tube `own` it is round),
+    and TIE_PART_CLEAR from the car's other parts when route3d's obstacle samples are given (DIMORA_OBSTACLES)?"""
+    kd = _obstacles()
+    ownb = next((b for b in KEEP if b["name"] == own), None) if own else None
+    for i in range(24):
+        a = 2 * math.pi * i / 24
+        loc = [R * math.cos(a), R * math.sin(a), 0.0]
+        p = [sum(M[r][c] * loc[c] for c in range(3)) + M[r][3] for r in range(3)]
+        if KEEP and keep_dist(p, own) < TIE_D / 2 + TIE_CLEAR:
+            return False
+        if kd:
+            # the car mesh has the wishbone legs too: a tie round one of them may touch that leg's own surface
+            near = kd.query_ball_point(p, TIE_D / 2 + TIE_PART_CLEAR)
+            if near and (ownb is None or any(_elem_dist(kd.data[j], ownb) > 2.0 for j in near)):
+                return False
+    return True
+
+
 def ties_for(m, hn, chain, od, placed):
     """Tie positions along the stretches of the chain that follow one tube."""
     out = []
     i = 0
     while i < len(chain) - 1:
         n0 = m.on_tube(chain[i])
-        if not n0:
+        if not n0 or n0.get("panel") or standoff(n0, hn) or lane_gap(n0) != GAP:   # P-clips there, not modelled
             i += 1
             continue
         j = i
-        while j + 1 < len(chain) and m.on_tube(chain[j + 1]) and m.on_tube(chain[j + 1])["seg"] == n0["seg"]:
+        while j + 1 < len(chain) and m.on_tube(chain[j + 1]) and lane_key(m.on_tube(chain[j + 1])) == lane_key(n0):
             j += 1
         if j > i:
             pts = [m.pos(hn, k) for k in chain[i:j + 1]]
@@ -467,24 +605,66 @@ def ties_for(m, hn, chain, od, placed):
                 ss = [L / 2]
             else:
                 ss = []
-            for s_ in ss:
+            def at(s_):
                 acc = 0.0
                 for a, b in zip(pts, pts[1:]):
                     l = norm(sub(b, a))
                     if acc + l >= s_ - 1e-9:
-                        p = add(a, mul(sub(b, a), (s_ - acc) / l))
-                        break
+                        return add(a, mul(sub(b, a), (s_ - acc) / l))
                     acc += l
-                key = (n0["seg"],)
-                if any(norm(sub(p, q)) < 40 for q in placed.get(key, [])):
+                return pts[-1]
+            for s_ in ss:
+                key = (lane_key(n0),)
+                if any(norm(sub(at(s_), q)) < 40 for q in placed.get(key, [])):
                     continue
+                # keep the tie off the suspension tabs and rod ends: slide it along the tube if it must
+                for ds in [0.0] + [d * sg for d in range(8, int(TIE_SHIFT) + 1, 8) for sg in (1, -1)]:
+                    s2 = min(L, max(0.0, s_ + ds))
+                    p = at(s2)
+                    ax = n0["ax"]
+                    c = add(n0["c"], mul(ax, dot(sub(p, n0["c"]), ax)))
+                    top, _, od_top = m.seg_stack[lane_key(n0)]
+                    b = add(c, mul(n0["u"], n0["r"] + GAP + top - od_top / 2))
+                    Rt, _, Mt = tie_torus(c, b, ax, n0["r"], od_top)
+                    if tie_clear(Rt, Mt, n0["seg"] if isinstance(n0["seg"], str) else None):
+                        break
+                else:
+                    m.tie_skipped.append((hn, [round(x) for x in at(s_)]))
+                    continue
+                if ds:
+                    m.tie_moved.append((hn, [round(x) for x in at(s_)], round(ds)))
                 placed.setdefault(key, []).append(p)
-                ax = n0["ax"]
-                c = add(n0["c"], mul(ax, dot(sub(p, n0["c"]), ax)))
-                top, _, od_top = m.seg_stack[n0["seg"]]
-                b = add(c, mul(n0["u"], n0["r"] + GAP + top - od_top / 2))
                 out.append((c, b, ax, n0["r"], od_top))
         i = max(j, i + 1)
+    return out
+
+
+def coil_pipes(cl, hn, tight, joints):
+    """The steering wheel's coiled lead (geometry.COLUMN3D): a straight tail from the XSW plug, a helix round a
+    straight axis (turns, mean radius rc, starting at `phase` deg from u towards v), and a short tail into the wheel.
+    Filleted like every run (bend radius >= 2 x OD), and cut into pipes of COIL_PIECE entities."""
+    c = defs.H[hn].cables[cl["cable"]]
+    od = bundle_od(cable_items(c))
+    a0, a1 = cl["axis"]
+    n = int(round(cl["turns"] * 360.0 / COIL_STEP))
+    pts = [list(cl["start"])]
+    for k in range(n + 1):
+        t = k / n
+        th = math.radians(cl["phase"] + 360.0 * cl["turns"] * t)
+        a = add(a0, mul(sub(a1, a0), t))
+        pts.append(add(a, add(mul(cl["u"], cl["rc"] * math.cos(th)), mul(cl["v"], cl["rc"] * math.sin(th)))))
+    pts.append(add(pts[-1], mul(unitv(sub(a1, a0)), cl["tail"])))     # on into the wheel, along the axis
+    label = "%s %s coiled lead" % (hn, cl["cable"])
+    coil_bends = []                         # the helix's own corners (2.5 x OD) are the coil, not tight bends
+    pieces, splits = fillet(pts, od, coil_bends, label)
+    tight += [t for t in coil_bends if "split" in t]
+    for p in splits:
+        kk = tuple(round(x, 1) for x in p)
+        joints[kk] = max(joints.get(kk, 0), od / 2 + 0.4)
+    out = []
+    for pc in pieces:
+        for i in range(0, len(pc), COIL_PIECE):
+            out.append(("%s %s coiled lead OD%.1f part %d" % (hn, cl["cable"], od, len(out) + 1), od, pc[i:i + COIL_PIECE]))
     return out
 
 
@@ -506,13 +686,13 @@ def tie_torus(c, b, ax, r_tube, od):
 
 
 def emit(cmds, ents):
+    # 4 decimals: a short arc's 3 points, rounded coarser, define a circle no longer tangent to its legs
+    q = lambda p: [round(x, 4) for x in p]
     for en in ents:
         if en[0] == "line":
-            cmds.append({"command": "sketch.line3d", "params": {"points": [[round(x, 3) for x in en[1]], [round(x, 3) for x in en[2]]]}})
+            cmds.append({"command": "sketch.line3d", "params": {"points": [q(en[1]), q(en[2])]}})
         else:
-            cmds.append({"command": "sketch.arc3d", "params": {"start": [round(x, 3) for x in en[1]],
-                                                               "through": [round(x, 3) for x in en[2]],
-                                                               "end": [round(x, 3) for x in en[3]]}})
+            cmds.append({"command": "sketch.arc3d", "params": {"start": q(en[1]), "through": q(en[2]), "end": q(en[3])}})
 
 
 def harness_batch(m, hn, tight, stats):
@@ -543,6 +723,9 @@ def harness_batch(m, hn, tight, stats):
             joints[kk] = max(joints.get(kk, 0), od / 2 + 0.4)
         for c, b, ax, r, od_top in ties_for(m, hn, chain, od, placed):
             ties.append((tie_torus(c, b, ax, r, od_top), "%s tie %d" % (hn, len(ties) + 1)))
+    cl = COLUMN3D.get("coil")
+    if cl and cl["harness"] == hn:
+        pipes += coil_pipes(cl, hn, tight, joints)
     # connectors (and a breakout from each one that sits off its bundle's end point)
     cab_of = {}
     for cs in h.connections:
@@ -553,7 +736,7 @@ def harness_batch(m, hn, tight, stats):
     for (a, b) in m.edges[hn]:
         adj.setdefault(a, []).append(b)
         adj.setdefault(b, []).append(a)
-    boxes, breakouts = [], []
+    boxes, breakouts, obox = [], [], []
     for des, c in sorted(h.connectors.items()):
         loc = c["_loc"]
         k = m.loc_key(loc)
@@ -561,6 +744,14 @@ def harness_batch(m, hn, tight, stats):
         items = [x for kk in sorted(cab_of.get(des, ())) for x in cable_items(h.cables[kk])]
         rr = bundle_od(items) / 2 if items else 1.5
         dims = conn_dims(c, rr)
+        if loc in CONN3D:
+            # on the 2026 corner model: an oriented box, its cable leaving from the lead point (= the anchor)
+            cc = CONN3D[loc]
+            name = "%s %s %s (%d pins)" % (hn, des, c["type"], len(c["pins"]))
+            obox.append((name, cc["dims"], cc["centre"], cc["axes"]))
+            if items and norm(sub(cc["lead"], p)) > 1:
+                breakouts.append(("%s %s breakout OD%.1f" % (hn, des, 2 * rr), 2 * rr, [("line", cc["lead"], p)]))
+            continue
         if loc in FACE:
             f, axis, sgn, side = face_frame(loc)
             q = list(f)
@@ -576,7 +767,7 @@ def harness_batch(m, hn, tight, stats):
             size[axis], size[side], size[out_ax] = dims
             q = list(p)
             q[out_ax] += math.copysign(dims[2] / 2 + m.node_od.get((hn, k), 3) / 2 + 1.0, u[out_ax])
-            q = add(q, mul(u, m.layer.get((n["seg"], hn), 0.0)))
+            q = add(q, mul(u, m.layer.get((lane_key(n), hn), 0.0)))
             # stack: one after the other along the tube (designators of every harness at this hub)
             idx = sorted({d for h2 in defs.ORDER for d, c2 in defs.H[h2].connectors.items() if c2["_loc"] == loc})
             j = idx.index(des)
@@ -655,14 +846,47 @@ def harness_batch(m, hn, tight, stats):
             "length": round(size[0], 2), "width": round(size[1], 2), "height": round(size[2], 2),
             "center": [r1(x) for x in q], "name": "Connector " + name.split(" ")[0] + " " + name.split(" ")[1],
             "body_name": name}})
+    # oriented connector boxes and the corner brackets (geometry/corners3d.json): a box at the origin, then moved
+    def moved_box(name, dims, centre, axes, feat):
+        cmds.append({"command": "solid.box", "params": {"length": round(dims[0], 2), "width": round(dims[1], 2),
+                                                       "height": round(dims[2], 2), "center": [0, 0, 0], "name": feat,
+                                                       "body_name": name}})
+        axes = [list(a) for a in axes]
+        if dot(cross(axes[0], axes[1]), axes[2]) < 0:
+            # a mirrored corner's axes are left-handed (det -1) and the kernel refuses a reflection; the box is
+            # symmetric about its centre, so flipping its Y axis gives the same box with a proper rotation
+            axes[1] = [-x for x in axes[1]]
+        M = [[round(axes[c][r], 9) for c in range(3)] + [round(centre[r], 3)] for r in range(3)]
+        cmds.append({"command": "solid.move", "params": {"bodies": [name], "matrix": M, "tolerance": 1e-6}})
+    for name, dims, centre, axes in obox:
+        moved_box(name, dims, centre, axes, "Connector " + name.split(" ")[0] + " " + name.split(" ")[1])
+    brackets = []
+    tag = hn[-2:].upper() if hn.startswith("corner-") else None
+    for b in (CORNERS3D.get(tag, {}).get("bodies", []) if tag else []):
+        if b["kind"] == "box":
+            moved_box(b["name"], b["dims"], b["centre"], b["axes"], b["name"])
+        else:   # P-clip band round the wishbone leg under the Grid-EYE pod
+            ax = unitv(b["ax"])
+            e = unitv(sub(sub(b["b"], b["c"]), mul(ax, dot(sub(b["b"], b["c"]), ax))))
+            n = cross(ax, e)
+            Rc = b["r_tube"] + TIE_D / 2 + 0.1
+            M = [[e[i], n[i], ax[i], b["c"][i]] for i in range(3)]
+            cmds.append({"command": "solid.torus", "params": {"major": round(Rc, 3), "minor": TIE_D / 2, "center": [0, 0, 0],
+                                                              "name": b["name"], "body_name": b["name"]}})
+            cmds.append({"command": "solid.move", "params": {"bodies": [b["name"]], "matrix": [[round(x, 10) for x in row] for row in M],
+                                                             "tolerance": 1e-6}})
+        brackets.append(b["name"])
     cmds.append({"command": "appearance.assign", "params": {"components": [comp], "color": COL[hn]}})
-    if boxes:
-        cmds.append({"command": "appearance.assign", "params": {"bodies": [b[0] for b in boxes], "color": CONN_COLOR}})
+    if boxes or obox:
+        cmds.append({"command": "appearance.assign", "params": {"bodies": [b[0] for b in boxes] + [b[0] for b in obox], "color": CONN_COLOR}})
+    if brackets:
+        cmds.append({"command": "appearance.assign", "params": {"bodies": brackets, "color": BRACKET_COLOR}})
     if ties:
         cmds.append({"command": "appearance.assign", "params": {"bodies": [t[1] for t in ties], "color": TIE_COLOR}})
     for sname in ([sk] if pipes else []):
         cmds.append({"command": "browser.visibility", "params": {"items": [sname], "visible": False}})
-    stats[hn] = {"pipes": len(pipes), "entities": nw, "ties": len(ties), "joints": len(joints), "connectors": len(boxes)}
+    stats[hn] = {"pipes": len(pipes), "entities": nw, "ties": len(ties), "joints": len(joints), "connectors": len(boxes) + len(obox),
+                 "brackets": len(brackets)}
     return cmds
 
 
@@ -699,7 +923,15 @@ def main():
     for f in os.listdir(OUT_DIR):
         if f.endswith(".json"):
             os.remove(os.path.join(OUT_DIR, f))
-    json.dump({"commands": firewall_batch(m)}, open(os.path.join(OUT_DIR, "00-firewall.json"), "w"), indent=1)
+    # batch 00 is a legacy no-op: the car assembly already holds FW-A with the harness hole and the grommet
+    # (built by CAD, "FW-A harness grommet"), so the harness batches must not add a second panel, hole or grommet.
+    # firewall_batch() is kept for a stand-alone harness model only (HARNESS_FIREWALL=1).
+    fw = firewall_batch(m) if os.environ.get("HARNESS_FIREWALL") == "1" else []
+    json.dump({"_comment": "LEGACY, skip when the car assembly holds FW-A (it does): the firewall panel, the harness "
+                           "hole (D%.1f at X %.0f Z %.0f) and the grommet are built in the car assembly. Empty unless "
+                           "regenerated with HARNESS_FIREWALL=1 for a stand-alone harness model."
+                           % (m.hole, m.grommet[0], m.grommet[1]),
+               "commands": fw}, open(os.path.join(OUT_DIR, "00-firewall.json"), "w"), indent=1)
     tight, stats = [], {}
     for i, hn in enumerate(defs.ORDER, 1):
         cmds = harness_batch(m, hn, tight, stats)
@@ -725,6 +957,8 @@ def main():
              m.hole + 2 * GROMMET_WALL))
     short = [r[:2] for r in rows if r[-1] == "SHORT"]
     print("3D path total %.1f m; cut lengths short of 1.1 x 3D + 0.1 m: %s" % (sum(float(r[5]) for r in rows), short or "none"))
+    print("ties moved off the suspension: %s" % (m.tie_moved or "none"))
+    print("ties left out (no clear place within %d mm): %s" % (TIE_SHIFT, m.tie_skipped or "none"))
     print("bends under 3 x OD or split: %d" % len(tight))
     for t in tight:
         print("  TIGHT " + t)

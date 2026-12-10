@@ -32,7 +32,8 @@ static const float DAMPER_FC_HZ = 25.0f;          // position low-pass cut-off
 static const float DAMPER_VEL_FC_HZ = 15.0f;      // velocity low-pass cut-off
 
 static const uint32_t FAST_PERIOD_MS = 10;        // 100 Hz
-static const uint32_t SLOW_PERIOD_MS = 100;       // 10 Hz (AMG8833 frame rate)
+static const uint32_t SLOW_PERIOD_MS = 100;       // 10 Hz (Grid-EYE frame rate)
+static const float TYRE_SATURATION_C = 99.5f;     // AMG8834 (low gain) object range -20..100 C (harness/README.md)
 
 static const char* const CORNER_NAMES[4] = {"FL", "FR", "RL", "RR"};
 
@@ -158,7 +159,7 @@ static void readSlowSensors() {
     amgThermistorC = amg.readThermistor();
     // Right-hand corners: column 0 looks at the inboard shoulder (mirror-image brackets).
     const bool inboardIsCol0 = (corner == 1 || corner == 3);
-    tyre = dimora::tyreBands(amgPixels, inboardIsCol0);
+    tyre = dimora::tyreBands(amgPixels, inboardIsCol0, 2, 5, 0, 7, TYRE_SATURATION_C);
   }
   brakeOk = brakeIr.read(&brakeDiscC, &brakeDieC);
 }
@@ -193,7 +194,7 @@ void setup() {
   attachInterrupt(digitalPinToInterrupt(PIN_WHEEL_SPEED), onHallEdge, FALLING);
   adcTimer.begin(onAdcTick, (unsigned int)(1e6f / DAMPER_FS_HZ));
 
-  Serial.printf("DI-MORA P2 wheel node %s (2026 reconstruction) AMG8833=%d brakeIR=%d\n",
+  Serial.printf("DI-MORA P2 wheel node %s (2026 reconstruction) GridEYE=%d brakeIR=%d\n",
                 CORNER_NAMES[corner], amgOk, (int)brakeIr.type());
 }
 

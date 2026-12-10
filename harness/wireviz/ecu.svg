@@ -68,7 +68,7 @@
 <polygon fill="none" stroke="black" points="981,-1419.5 981,-1442.5 1106,-1442.5 1106,-1419.5 981,-1419.5"/>
 <text text-anchor="start" x="985" y="-1427.3" font-family="DejaVu Sans" font-size="14.00">18 AWG (1 mm²)</text>
 <polygon fill="none" stroke="black" points="1106,-1419.5 1106,-1442.5 1155,-1442.5 1155,-1419.5 1106,-1419.5"/>
-<text text-anchor="start" x="1110" y="-1427.3" font-family="DejaVu Sans" font-size="14.00">0.4 m</text>
+<text text-anchor="start" x="1110" y="-1427.3" font-family="DejaVu Sans" font-size="14.00">0.2 m</text>
 <text text-anchor="start" x="931.5" y="-1406.3" font-family="DejaVu Sans" font-size="14.00"> </text>
 <text text-anchor="start" x="875" y="-1387.3" font-family="DejaVu Sans" font-size="14.00">FB&#45;A:1:ECU_PWR</text>
 <text text-anchor="start" x="999" y="-1387.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:RD:ECU_PWR &#160;&#160;&#160;</text>
@@ -134,7 +134,7 @@
 <polygon fill="none" stroke="black" points="957,-630.5 957,-653.5 1157,-653.5 1157,-630.5 957,-630.5"/>
 <text text-anchor="start" x="987.5" y="-638.3" font-family="DejaVu Sans" font-size="14.00">22 AWG (0.34 mm²)</text>
 <polygon fill="none" stroke="black" points="1157,-630.5 1157,-653.5 1259,-653.5 1259,-630.5 1157,-630.5"/>
-<text text-anchor="start" x="1187.5" y="-638.3" font-family="DejaVu Sans" font-size="14.00">0.4 m</text>
+<text text-anchor="start" x="1187.5" y="-638.3" font-family="DejaVu Sans" font-size="14.00">0.2 m</text>
 <text text-anchor="start" x="838.5" y="-617.3" font-family="DejaVu Sans" font-size="14.00"> </text>
 <text text-anchor="start" x="769" y="-598.3" font-family="DejaVu Sans" font-size="14.00">FB&#45;A:5:FPUMP_RLY_K</text>
 <text text-anchor="start" x="919" y="-598.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:TQ:FPUMP_RLY_K &#160;&#160;&#160;</text>
@@ -177,51 +177,51 @@
 <!-- E03 -->
 <g id="node43" class="node">
 <title>E03</title>
-<polygon fill="#f5f0d0" stroke="black" points="1146.5,-487.5 879.5,-487.5 879.5,-345.5 1146.5,-345.5 1146.5,-487.5"/>
-<polygon fill="none" stroke="black" points="880,-464.5 880,-487.5 1147,-487.5 1147,-464.5 880,-464.5"/>
-<text text-anchor="start" x="999.5" y="-472.3" font-family="DejaVu Sans" font-size="14.00">E03</text>
-<polygon fill="none" stroke="black" points="880,-441.5 880,-464.5 938,-464.5 938,-441.5 880,-441.5"/>
-<text text-anchor="start" x="884" y="-449.3" font-family="DejaVu Sans" font-size="14.00">2 wires</text>
-<polygon fill="none" stroke="black" points="938,-441.5 938,-464.5 964,-464.5 964,-441.5 938,-441.5"/>
-<text text-anchor="start" x="942" y="-449.3" font-family="DejaVu Sans" font-size="14.00">2x</text>
-<polygon fill="none" stroke="black" points="964,-441.5 964,-464.5 1089,-464.5 1089,-441.5 964,-441.5"/>
-<text text-anchor="start" x="968" y="-449.3" font-family="DejaVu Sans" font-size="14.00">18 AWG (1 mm²)</text>
-<polygon fill="none" stroke="black" points="1089,-441.5 1089,-464.5 1147,-464.5 1147,-441.5 1089,-441.5"/>
-<text text-anchor="start" x="1093" y="-449.3" font-family="DejaVu Sans" font-size="14.00">0.25 m</text>
-<text text-anchor="start" x="931.5" y="-428.3" font-family="DejaVu Sans" font-size="14.00"> </text>
-<text text-anchor="start" x="893" y="-409.3" font-family="DejaVu Sans" font-size="14.00">FB&#45;A:7:GND</text>
-<text text-anchor="start" x="1000.5" y="-409.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:BK:GND &#160;&#160;&#160;</text>
-<polygon fill="#000000" stroke="transparent" points="880,-401.5 880,-403.5 1147,-403.5 1147,-401.5 880,-401.5"/>
-<polygon fill="#000000" stroke="transparent" points="880,-399.5 880,-401.5 1147,-401.5 1147,-399.5 880,-399.5"/>
-<polygon fill="#000000" stroke="transparent" points="880,-397.5 880,-399.5 1147,-399.5 1147,-397.5 880,-397.5"/>
-<polygon fill="#000000" stroke="transparent" points="880,-395.5 880,-397.5 1147,-397.5 1147,-395.5 880,-395.5"/>
-<polygon fill="#000000" stroke="transparent" points="880,-393.5 880,-395.5 1147,-395.5 1147,-393.5 880,-393.5"/>
-<text text-anchor="start" x="893" y="-380.3" font-family="DejaVu Sans" font-size="14.00">FB&#45;A:8:GND</text>
-<text text-anchor="start" x="1000.5" y="-380.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;2:BK:GND &#160;&#160;&#160;</text>
-<polygon fill="#000000" stroke="transparent" points="880,-372.5 880,-374.5 1147,-374.5 1147,-372.5 880,-372.5"/>
-<polygon fill="#000000" stroke="transparent" points="880,-370.5 880,-372.5 1147,-372.5 1147,-370.5 880,-370.5"/>
-<polygon fill="#000000" stroke="transparent" points="880,-368.5 880,-370.5 1147,-370.5 1147,-368.5 880,-368.5"/>
-<polygon fill="#000000" stroke="transparent" points="880,-366.5 880,-368.5 1147,-368.5 1147,-366.5 880,-366.5"/>
-<polygon fill="#000000" stroke="transparent" points="880,-364.5 880,-366.5 1147,-366.5 1147,-364.5 880,-364.5"/>
-<text text-anchor="start" x="931.5" y="-351.3" font-family="DejaVu Sans" font-size="14.00"> </text>
+<polygon fill="#f5f0d0" stroke="black" points="1142,-487.5 884,-487.5 884,-345.5 1142,-345.5 1142,-487.5"/>
+<polygon fill="none" stroke="black" points="884,-464.5 884,-487.5 1142,-487.5 1142,-464.5 884,-464.5"/>
+<text text-anchor="start" x="999" y="-472.3" font-family="DejaVu Sans" font-size="14.00">E03</text>
+<polygon fill="none" stroke="black" points="884,-441.5 884,-464.5 942,-464.5 942,-441.5 884,-441.5"/>
+<text text-anchor="start" x="888" y="-449.3" font-family="DejaVu Sans" font-size="14.00">2 wires</text>
+<polygon fill="none" stroke="black" points="942,-441.5 942,-464.5 968,-464.5 968,-441.5 942,-441.5"/>
+<text text-anchor="start" x="946" y="-449.3" font-family="DejaVu Sans" font-size="14.00">2x</text>
+<polygon fill="none" stroke="black" points="968,-441.5 968,-464.5 1093,-464.5 1093,-441.5 968,-441.5"/>
+<text text-anchor="start" x="972" y="-449.3" font-family="DejaVu Sans" font-size="14.00">18 AWG (1 mm²)</text>
+<polygon fill="none" stroke="black" points="1093,-441.5 1093,-464.5 1142,-464.5 1142,-441.5 1093,-441.5"/>
+<text text-anchor="start" x="1097" y="-449.3" font-family="DejaVu Sans" font-size="14.00">0.3 m</text>
+<text text-anchor="start" x="934" y="-428.3" font-family="DejaVu Sans" font-size="14.00"> </text>
+<text text-anchor="start" x="895.5" y="-409.3" font-family="DejaVu Sans" font-size="14.00">FB&#45;A:7:GND</text>
+<text text-anchor="start" x="1000" y="-409.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:BK:GND &#160;&#160;&#160;</text>
+<polygon fill="#000000" stroke="transparent" points="884,-401.5 884,-403.5 1142,-403.5 1142,-401.5 884,-401.5"/>
+<polygon fill="#000000" stroke="transparent" points="884,-399.5 884,-401.5 1142,-401.5 1142,-399.5 884,-399.5"/>
+<polygon fill="#000000" stroke="transparent" points="884,-397.5 884,-399.5 1142,-399.5 1142,-397.5 884,-397.5"/>
+<polygon fill="#000000" stroke="transparent" points="884,-395.5 884,-397.5 1142,-397.5 1142,-395.5 884,-395.5"/>
+<polygon fill="#000000" stroke="transparent" points="884,-393.5 884,-395.5 1142,-395.5 1142,-393.5 884,-393.5"/>
+<text text-anchor="start" x="895.5" y="-380.3" font-family="DejaVu Sans" font-size="14.00">FB&#45;A:8:GND</text>
+<text text-anchor="start" x="1000" y="-380.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;2:BK:GND &#160;&#160;&#160;</text>
+<polygon fill="#000000" stroke="transparent" points="884,-372.5 884,-374.5 1142,-374.5 1142,-372.5 884,-372.5"/>
+<polygon fill="#000000" stroke="transparent" points="884,-370.5 884,-372.5 1142,-372.5 1142,-370.5 884,-370.5"/>
+<polygon fill="#000000" stroke="transparent" points="884,-368.5 884,-370.5 1142,-370.5 1142,-368.5 884,-368.5"/>
+<polygon fill="#000000" stroke="transparent" points="884,-366.5 884,-368.5 1142,-368.5 1142,-366.5 884,-366.5"/>
+<polygon fill="#000000" stroke="transparent" points="884,-364.5 884,-366.5 1142,-366.5 1142,-364.5 884,-364.5"/>
+<text text-anchor="start" x="934" y="-351.3" font-family="DejaVu Sans" font-size="14.00"> </text>
 </g>
 <!-- FB&#45;A&#45;&#45;E03 -->
 <g id="edge19" class="edge">
 <title>FB&#45;A:e&#45;&#45;E03:w</title>
-<path fill="none" stroke="#000000" stroke-width="2" d="M440,-589.5C649.5,-593.25 661.51,-398.25 879,-394.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M440,-591.5C651.5,-593.38 663.51,-398.38 879,-396.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M440,-593.5C653.49,-593.5 665.51,-398.5 879,-398.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M440,-595.5C655.49,-593.62 667.5,-398.62 879,-400.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M440,-597.5C657.49,-593.75 669.5,-398.75 879,-402.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M440,-589.5C651.13,-593.24 663.89,-398.24 883,-394.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M440,-591.5C653.12,-593.37 665.88,-398.37 883,-396.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M440,-593.5C655.12,-593.5 667.88,-398.5 883,-398.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M440,-595.5C657.12,-593.63 669.88,-398.63 883,-400.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M440,-597.5C659.11,-593.76 671.87,-398.76 883,-402.5"/>
 </g>
 <!-- FB&#45;A&#45;&#45;E03 -->
 <g id="edge21" class="edge">
 <title>FB&#45;A:e&#45;&#45;E03:w</title>
-<path fill="none" stroke="#000000" stroke-width="2" d="M440,-566.5C650.59,-570.3 660.41,-369.3 879,-365.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M440,-568.5C652.59,-570.4 662.41,-369.4 879,-367.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M440,-570.5C654.59,-570.5 664.41,-369.5 879,-369.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M440,-572.5C656.59,-570.6 666.41,-369.6 879,-371.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M440,-574.5C658.59,-570.7 668.41,-369.7 879,-373.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M440,-566.5C652.21,-570.29 662.8,-369.29 883,-365.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M440,-568.5C654.21,-570.39 664.8,-369.39 883,-367.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M440,-570.5C656.21,-570.5 666.79,-369.5 883,-369.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M440,-572.5C658.2,-570.61 668.79,-369.61 883,-371.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M440,-574.5C660.2,-570.71 670.79,-369.71 883,-373.5"/>
 </g>
 <!-- E28 -->
 <g id="node45" class="node">
@@ -229,14 +229,14 @@
 <polygon fill="#f5f0d0" stroke="black" points="3439,-560 3076,-560 3076,-447 3439,-447 3439,-560"/>
 <polygon fill="none" stroke="black" points="3076.5,-536.5 3076.5,-559.5 3439.5,-559.5 3439.5,-536.5 3076.5,-536.5"/>
 <text text-anchor="start" x="3244" y="-544.3" font-family="DejaVu Sans" font-size="14.00">E28</text>
-<polygon fill="none" stroke="black" points="3076.5,-513.5 3076.5,-536.5 3174.5,-536.5 3174.5,-513.5 3076.5,-513.5"/>
-<text text-anchor="start" x="3088" y="-521.3" font-family="DejaVu Sans" font-size="14.00">single wire</text>
-<polygon fill="none" stroke="black" points="3174.5,-513.5 3174.5,-536.5 3215.5,-536.5 3215.5,-513.5 3174.5,-513.5"/>
-<text text-anchor="start" x="3186" y="-521.3" font-family="DejaVu Sans" font-size="14.00">1x</text>
-<polygon fill="none" stroke="black" points="3215.5,-513.5 3215.5,-536.5 3376.5,-536.5 3376.5,-513.5 3215.5,-513.5"/>
-<text text-anchor="start" x="3226.5" y="-521.3" font-family="DejaVu Sans" font-size="14.00">20 AWG (0.75 mm²)</text>
-<polygon fill="none" stroke="black" points="3376.5,-513.5 3376.5,-536.5 3439.5,-536.5 3439.5,-513.5 3376.5,-513.5"/>
-<text text-anchor="start" x="3387.5" y="-521.3" font-family="DejaVu Sans" font-size="14.00">0.8 m</text>
+<polygon fill="none" stroke="black" points="3076.5,-513.5 3076.5,-536.5 3172.5,-536.5 3172.5,-513.5 3076.5,-513.5"/>
+<text text-anchor="start" x="3087" y="-521.3" font-family="DejaVu Sans" font-size="14.00">single wire</text>
+<polygon fill="none" stroke="black" points="3172.5,-513.5 3172.5,-536.5 3210.5,-536.5 3210.5,-513.5 3172.5,-513.5"/>
+<text text-anchor="start" x="3182.5" y="-521.3" font-family="DejaVu Sans" font-size="14.00">1x</text>
+<polygon fill="none" stroke="black" points="3210.5,-513.5 3210.5,-536.5 3369.5,-536.5 3369.5,-513.5 3210.5,-513.5"/>
+<text text-anchor="start" x="3220.5" y="-521.3" font-family="DejaVu Sans" font-size="14.00">20 AWG (0.75 mm²)</text>
+<polygon fill="none" stroke="black" points="3369.5,-513.5 3369.5,-536.5 3439.5,-536.5 3439.5,-513.5 3369.5,-513.5"/>
+<text text-anchor="start" x="3379.5" y="-521.3" font-family="DejaVu Sans" font-size="14.00">0.85 m</text>
 <text text-anchor="start" x="3130" y="-500.3" font-family="DejaVu Sans" font-size="14.00"> </text>
 <text text-anchor="start" x="3078.5" y="-481.3" font-family="DejaVu Sans" font-size="14.00">FB&#45;A:4:WB_12V</text>
 <text text-anchor="start" x="3190.5" y="-481.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:PK:WB_12V &#160;&#160;&#160;</text>
@@ -260,35 +260,35 @@
 <!-- E05 -->
 <g id="node46" class="node">
 <title>E05</title>
-<polygon fill="#f5f0d0" stroke="black" points="1154.5,-1236 871.5,-1236 871.5,-1123 1154.5,-1123 1154.5,-1236"/>
-<polygon fill="none" stroke="black" points="872,-1212.5 872,-1235.5 1155,-1235.5 1155,-1212.5 872,-1212.5"/>
-<text text-anchor="start" x="999.5" y="-1220.3" font-family="DejaVu Sans" font-size="14.00">E05</text>
-<polygon fill="none" stroke="black" points="872,-1189.5 872,-1212.5 955,-1212.5 955,-1189.5 872,-1189.5"/>
-<text text-anchor="start" x="876" y="-1197.3" font-family="DejaVu Sans" font-size="14.00">single wire</text>
-<polygon fill="none" stroke="black" points="955,-1189.5 955,-1212.5 981,-1212.5 981,-1189.5 955,-1189.5"/>
-<text text-anchor="start" x="959" y="-1197.3" font-family="DejaVu Sans" font-size="14.00">1x</text>
-<polygon fill="none" stroke="black" points="981,-1189.5 981,-1212.5 1106,-1212.5 1106,-1189.5 981,-1189.5"/>
-<text text-anchor="start" x="985" y="-1197.3" font-family="DejaVu Sans" font-size="14.00">18 AWG (1 mm²)</text>
-<polygon fill="none" stroke="black" points="1106,-1189.5 1106,-1212.5 1155,-1212.5 1155,-1189.5 1106,-1189.5"/>
-<text text-anchor="start" x="1110" y="-1197.3" font-family="DejaVu Sans" font-size="14.00">1.3 m</text>
-<text text-anchor="start" x="931" y="-1176.3" font-family="DejaVu Sans" font-size="14.00"> </text>
-<text text-anchor="start" x="878.5" y="-1157.3" font-family="DejaVu Sans" font-size="14.00">FB&#45;A:2:IGN_12V</text>
-<text text-anchor="start" x="1001" y="-1157.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:PK:IGN_12V &#160;&#160;&#160;</text>
-<polygon fill="#000000" stroke="transparent" points="872,-1149.5 872,-1151.5 1155,-1151.5 1155,-1149.5 872,-1149.5"/>
-<polygon fill="#ff66cc" stroke="transparent" points="872,-1147.5 872,-1149.5 1155,-1149.5 1155,-1147.5 872,-1147.5"/>
-<polygon fill="#ff66cc" stroke="transparent" points="872,-1145.5 872,-1147.5 1155,-1147.5 1155,-1145.5 872,-1145.5"/>
-<polygon fill="#ff66cc" stroke="transparent" points="872,-1143.5 872,-1145.5 1155,-1145.5 1155,-1143.5 872,-1143.5"/>
-<polygon fill="#000000" stroke="transparent" points="872,-1141.5 872,-1143.5 1155,-1143.5 1155,-1141.5 872,-1141.5"/>
-<text text-anchor="start" x="931" y="-1128.3" font-family="DejaVu Sans" font-size="14.00"> </text>
+<polygon fill="#f5f0d0" stroke="black" points="1159,-1236 867,-1236 867,-1123 1159,-1123 1159,-1236"/>
+<polygon fill="none" stroke="black" points="867,-1212.5 867,-1235.5 1159,-1235.5 1159,-1212.5 867,-1212.5"/>
+<text text-anchor="start" x="999" y="-1220.3" font-family="DejaVu Sans" font-size="14.00">E05</text>
+<polygon fill="none" stroke="black" points="867,-1189.5 867,-1212.5 950,-1212.5 950,-1189.5 867,-1189.5"/>
+<text text-anchor="start" x="871" y="-1197.3" font-family="DejaVu Sans" font-size="14.00">single wire</text>
+<polygon fill="none" stroke="black" points="950,-1189.5 950,-1212.5 976,-1212.5 976,-1189.5 950,-1189.5"/>
+<text text-anchor="start" x="954" y="-1197.3" font-family="DejaVu Sans" font-size="14.00">1x</text>
+<polygon fill="none" stroke="black" points="976,-1189.5 976,-1212.5 1101,-1212.5 1101,-1189.5 976,-1189.5"/>
+<text text-anchor="start" x="980" y="-1197.3" font-family="DejaVu Sans" font-size="14.00">18 AWG (1 mm²)</text>
+<polygon fill="none" stroke="black" points="1101,-1189.5 1101,-1212.5 1159,-1212.5 1159,-1189.5 1101,-1189.5"/>
+<text text-anchor="start" x="1105" y="-1197.3" font-family="DejaVu Sans" font-size="14.00">1.35 m</text>
+<text text-anchor="start" x="927.5" y="-1176.3" font-family="DejaVu Sans" font-size="14.00"> </text>
+<text text-anchor="start" x="875" y="-1157.3" font-family="DejaVu Sans" font-size="14.00">FB&#45;A:2:IGN_12V</text>
+<text text-anchor="start" x="1000.5" y="-1157.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:PK:IGN_12V &#160;&#160;&#160;</text>
+<polygon fill="#000000" stroke="transparent" points="867,-1149.5 867,-1151.5 1159,-1151.5 1159,-1149.5 867,-1149.5"/>
+<polygon fill="#ff66cc" stroke="transparent" points="867,-1147.5 867,-1149.5 1159,-1149.5 1159,-1147.5 867,-1147.5"/>
+<polygon fill="#ff66cc" stroke="transparent" points="867,-1145.5 867,-1147.5 1159,-1147.5 1159,-1145.5 867,-1145.5"/>
+<polygon fill="#ff66cc" stroke="transparent" points="867,-1143.5 867,-1145.5 1159,-1145.5 1159,-1143.5 867,-1143.5"/>
+<polygon fill="#000000" stroke="transparent" points="867,-1141.5 867,-1143.5 1159,-1143.5 1159,-1141.5 867,-1141.5"/>
+<text text-anchor="start" x="927.5" y="-1128.3" font-family="DejaVu Sans" font-size="14.00"> </text>
 </g>
 <!-- FB&#45;A&#45;&#45;E05 -->
 <g id="edge29" class="edge">
 <title>FB&#45;A:e&#45;&#45;E05:w</title>
-<path fill="none" stroke="#000000" stroke-width="2" d="M440,-705.5C716.66,-710.51 602.08,-1147.51 871,-1142.5"/>
-<path fill="none" stroke="#ff66cc" stroke-width="2" d="M440,-707.5C714.73,-710.01 600.14,-1147.01 871,-1144.5"/>
-<path fill="none" stroke="#ff66cc" stroke-width="2" d="M440,-709.5C712.79,-709.5 598.21,-1146.5 871,-1146.5"/>
-<path fill="none" stroke="#ff66cc" stroke-width="2" d="M440,-711.5C710.86,-708.99 596.27,-1145.99 871,-1148.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M440,-713.5C708.92,-708.49 594.34,-1145.49 871,-1150.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M440,-705.5C715.1,-710.53 598.63,-1147.53 866,-1142.5"/>
+<path fill="none" stroke="#ff66cc" stroke-width="2" d="M440,-707.5C713.17,-710.02 596.7,-1147.02 866,-1144.5"/>
+<path fill="none" stroke="#ff66cc" stroke-width="2" d="M440,-709.5C711.24,-709.5 594.76,-1146.5 866,-1146.5"/>
+<path fill="none" stroke="#ff66cc" stroke-width="2" d="M440,-711.5C709.3,-708.98 592.83,-1145.98 866,-1148.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M440,-713.5C707.37,-708.47 590.9,-1145.47 866,-1150.5"/>
 </g>
 <!-- S_EPWR -->
 <g id="node2" class="node">
@@ -523,14 +523,14 @@
 <polygon fill="#f5f0d0" stroke="black" points="4249,-1374.5 3785,-1374.5 3785,-1232.5 4249,-1232.5 4249,-1374.5"/>
 <polygon fill="none" stroke="black" points="3785,-1351.5 3785,-1374.5 4249,-1374.5 4249,-1351.5 3785,-1351.5"/>
 <text text-anchor="start" x="4003" y="-1359.3" font-family="DejaVu Sans" font-size="14.00">E06</text>
-<polygon fill="none" stroke="black" points="3785,-1328.5 3785,-1351.5 3887,-1351.5 3887,-1328.5 3785,-1328.5"/>
-<text text-anchor="start" x="3811" y="-1336.3" font-family="DejaVu Sans" font-size="14.00">2 wires</text>
-<polygon fill="none" stroke="black" points="3887,-1328.5 3887,-1351.5 3957,-1351.5 3957,-1328.5 3887,-1328.5"/>
-<text text-anchor="start" x="3913" y="-1336.3" font-family="DejaVu Sans" font-size="14.00">2x</text>
-<polygon fill="none" stroke="black" points="3957,-1328.5 3957,-1351.5 4148,-1351.5 4148,-1328.5 3957,-1328.5"/>
-<text text-anchor="start" x="3983" y="-1336.3" font-family="DejaVu Sans" font-size="14.00">22 AWG (0.34 mm²)</text>
-<polygon fill="none" stroke="black" points="4148,-1328.5 4148,-1351.5 4249,-1351.5 4249,-1328.5 4148,-1328.5"/>
-<text text-anchor="start" x="4173.5" y="-1336.3" font-family="DejaVu Sans" font-size="14.00">1.35 m</text>
+<polygon fill="none" stroke="black" points="3785,-1328.5 3785,-1351.5 3889,-1351.5 3889,-1328.5 3785,-1328.5"/>
+<text text-anchor="start" x="3812" y="-1336.3" font-family="DejaVu Sans" font-size="14.00">2 wires</text>
+<polygon fill="none" stroke="black" points="3889,-1328.5 3889,-1351.5 3961,-1351.5 3961,-1328.5 3889,-1328.5"/>
+<text text-anchor="start" x="3916" y="-1336.3" font-family="DejaVu Sans" font-size="14.00">2x</text>
+<polygon fill="none" stroke="black" points="3961,-1328.5 3961,-1351.5 4154,-1351.5 4154,-1328.5 3961,-1328.5"/>
+<text text-anchor="start" x="3988" y="-1336.3" font-family="DejaVu Sans" font-size="14.00">22 AWG (0.34 mm²)</text>
+<polygon fill="none" stroke="black" points="4154,-1328.5 4154,-1351.5 4249,-1351.5 4249,-1328.5 4154,-1328.5"/>
+<text text-anchor="start" x="4181" y="-1336.3" font-family="DejaVu Sans" font-size="14.00">1.5 m</text>
 <text text-anchor="start" x="3850.5" y="-1315.3" font-family="DejaVu Sans" font-size="14.00"> </text>
 <text text-anchor="start" x="3787" y="-1296.3" font-family="DejaVu Sans" font-size="14.00">ECU:A3:IGN1_TRIG</text>
 <text text-anchor="start" x="3923" y="-1296.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:WHRD:IGN1_TRIG &#160;&#160;&#160;</text>
@@ -574,14 +574,14 @@
 <polygon fill="#f5f0d0" stroke="black" points="4187,-1573 3847,-1573 3847,-1402 4187,-1402 4187,-1573"/>
 <polygon fill="none" stroke="black" points="3847,-1549.5 3847,-1572.5 4187,-1572.5 4187,-1549.5 3847,-1549.5"/>
 <text text-anchor="start" x="4003" y="-1557.3" font-family="DejaVu Sans" font-size="14.00">E09</text>
-<polygon fill="none" stroke="black" points="3847,-1526.5 3847,-1549.5 3920,-1549.5 3920,-1526.5 3847,-1526.5"/>
-<text text-anchor="start" x="3858.5" y="-1534.3" font-family="DejaVu Sans" font-size="14.00">3 wires</text>
-<polygon fill="none" stroke="black" points="3920,-1526.5 3920,-1549.5 3961,-1549.5 3961,-1526.5 3920,-1526.5"/>
-<text text-anchor="start" x="3931.5" y="-1534.3" font-family="DejaVu Sans" font-size="14.00">3x</text>
-<polygon fill="none" stroke="black" points="3961,-1526.5 3961,-1549.5 4123,-1549.5 4123,-1526.5 3961,-1526.5"/>
-<text text-anchor="start" x="3972.5" y="-1534.3" font-family="DejaVu Sans" font-size="14.00">20 AWG (0.75 mm²)</text>
-<polygon fill="none" stroke="black" points="4123,-1526.5 4123,-1549.5 4187,-1549.5 4187,-1526.5 4123,-1526.5"/>
-<text text-anchor="start" x="4134.5" y="-1534.3" font-family="DejaVu Sans" font-size="14.00">2.5 m</text>
+<polygon fill="none" stroke="black" points="3847,-1526.5 3847,-1549.5 3926,-1549.5 3926,-1526.5 3847,-1526.5"/>
+<text text-anchor="start" x="3861.5" y="-1534.3" font-family="DejaVu Sans" font-size="14.00">3 wires</text>
+<polygon fill="none" stroke="black" points="3926,-1526.5 3926,-1549.5 3973,-1549.5 3973,-1526.5 3926,-1526.5"/>
+<text text-anchor="start" x="3940.5" y="-1534.3" font-family="DejaVu Sans" font-size="14.00">3x</text>
+<polygon fill="none" stroke="black" points="3973,-1526.5 3973,-1549.5 4118,-1549.5 4118,-1526.5 3973,-1526.5"/>
+<text text-anchor="start" x="3987" y="-1534.3" font-family="DejaVu Sans" font-size="14.00">18 AWG (1 mm²)</text>
+<polygon fill="none" stroke="black" points="4118,-1526.5 4118,-1549.5 4187,-1549.5 4187,-1526.5 4118,-1526.5"/>
+<text text-anchor="start" x="4132" y="-1534.3" font-family="DejaVu Sans" font-size="14.00">3.0 m</text>
 <text text-anchor="start" x="3894" y="-1513.3" font-family="DejaVu Sans" font-size="14.00"> </text>
 <text text-anchor="start" x="3949" y="-1494.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:PK:INJ_12V &#160;&#160;&#160;</text>
 <text text-anchor="start" x="4084" y="-1494.3" font-family="DejaVu Sans" font-size="14.00">INJ1:1:INJ_12V</text>
@@ -632,16 +632,16 @@
 <polygon fill="#f5f0d0" stroke="black" points="4251,-1208 3783,-1208 3783,-1003 4251,-1003 4251,-1208"/>
 <polygon fill="none" stroke="black" points="3783,-1184.5 3783,-1207.5 4251,-1207.5 4251,-1184.5 3783,-1184.5"/>
 <text text-anchor="start" x="4003" y="-1192.3" font-family="DejaVu Sans" font-size="14.00">E11</text>
-<polygon fill="none" stroke="black" points="3783,-1161.5 3783,-1184.5 3969,-1184.5 3969,-1161.5 3783,-1161.5"/>
-<text text-anchor="start" x="3790.5" y="-1169.3" font-family="DejaVu Sans" font-size="14.00">2&#45;core twisted, screened</text>
-<polygon fill="none" stroke="black" points="3969,-1161.5 3969,-1184.5 4002,-1184.5 4002,-1161.5 3969,-1161.5"/>
-<text text-anchor="start" x="3976.5" y="-1169.3" font-family="DejaVu Sans" font-size="14.00">2x</text>
-<polygon fill="none" stroke="black" points="4002,-1161.5 4002,-1184.5 4156,-1184.5 4156,-1161.5 4002,-1161.5"/>
-<text text-anchor="start" x="4009.5" y="-1169.3" font-family="DejaVu Sans" font-size="14.00">22 AWG (0.34 mm²)</text>
-<polygon fill="none" stroke="black" points="4156,-1161.5 4156,-1184.5 4196,-1184.5 4196,-1161.5 4156,-1161.5"/>
-<text text-anchor="start" x="4163" y="-1169.3" font-family="DejaVu Sans" font-size="14.00">+ S</text>
-<polygon fill="none" stroke="black" points="4196,-1161.5 4196,-1184.5 4251,-1184.5 4251,-1161.5 4196,-1161.5"/>
-<text text-anchor="start" x="4203" y="-1169.3" font-family="DejaVu Sans" font-size="14.00">1.4 m</text>
+<polygon fill="none" stroke="black" points="3783,-1161.5 3783,-1184.5 3967,-1184.5 3967,-1161.5 3783,-1161.5"/>
+<text text-anchor="start" x="3789.5" y="-1169.3" font-family="DejaVu Sans" font-size="14.00">2&#45;core twisted, screened</text>
+<polygon fill="none" stroke="black" points="3967,-1161.5 3967,-1184.5 3998,-1184.5 3998,-1161.5 3967,-1161.5"/>
+<text text-anchor="start" x="3973.5" y="-1169.3" font-family="DejaVu Sans" font-size="14.00">2x</text>
+<polygon fill="none" stroke="black" points="3998,-1161.5 3998,-1184.5 4150,-1184.5 4150,-1161.5 3998,-1161.5"/>
+<text text-anchor="start" x="4004.5" y="-1169.3" font-family="DejaVu Sans" font-size="14.00">22 AWG (0.34 mm²)</text>
+<polygon fill="none" stroke="black" points="4150,-1161.5 4150,-1184.5 4189,-1184.5 4189,-1161.5 4150,-1161.5"/>
+<text text-anchor="start" x="4156.5" y="-1169.3" font-family="DejaVu Sans" font-size="14.00">+ S</text>
+<polygon fill="none" stroke="black" points="4189,-1161.5 4189,-1184.5 4251,-1184.5 4251,-1161.5 4189,-1161.5"/>
+<text text-anchor="start" x="4195" y="-1169.3" font-family="DejaVu Sans" font-size="14.00">1.55 m</text>
 <text text-anchor="start" x="3853.5" y="-1148.3" font-family="DejaVu Sans" font-size="14.00"> </text>
 <text text-anchor="start" x="3788" y="-1129.3" font-family="DejaVu Sans" font-size="14.00">ECU:B1:CRANK_SIG</text>
 <text text-anchor="start" x="3931.5" y="-1129.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:WH:CRANK_SIG &#160;&#160;&#160;</text>
@@ -703,7 +703,7 @@
 <polygon fill="none" stroke="black" points="3957,-882.5 3957,-905.5 4146,-905.5 4146,-882.5 3957,-882.5"/>
 <text text-anchor="start" x="3982" y="-890.3" font-family="DejaVu Sans" font-size="14.00">22 AWG (0.34 mm²)</text>
 <polygon fill="none" stroke="black" points="4146,-882.5 4146,-905.5 4246,-905.5 4246,-882.5 4146,-882.5"/>
-<text text-anchor="start" x="4171" y="-890.3" font-family="DejaVu Sans" font-size="14.00">2.15 m</text>
+<text text-anchor="start" x="4171" y="-890.3" font-family="DejaVu Sans" font-size="14.00">1.35 m</text>
 <text text-anchor="start" x="3882.5" y="-869.3" font-family="DejaVu Sans" font-size="14.00"> </text>
 <text text-anchor="start" x="3824.5" y="-850.3" font-family="DejaVu Sans" font-size="14.00">ECU:A9:SENS_5V</text>
 <text text-anchor="start" x="4019.5" y="-850.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:VT:SENS_5V &#160;&#160;&#160;</text>
@@ -845,7 +845,7 @@
 <polygon fill="none" stroke="black" points="2434.5,-1306.5 2434.5,-1329.5 2632.5,-1329.5 2632.5,-1306.5 2434.5,-1306.5"/>
 <text text-anchor="start" x="2464" y="-1314.3" font-family="DejaVu Sans" font-size="14.00">20 AWG (0.75 mm²)</text>
 <polygon fill="none" stroke="black" points="2632.5,-1306.5 2632.5,-1329.5 2732.5,-1329.5 2732.5,-1306.5 2632.5,-1306.5"/>
-<text text-anchor="start" x="2662" y="-1314.3" font-family="DejaVu Sans" font-size="14.00">0.4 m</text>
+<text text-anchor="start" x="2662" y="-1314.3" font-family="DejaVu Sans" font-size="14.00">0.2 m</text>
 <text text-anchor="start" x="2266" y="-1293.3" font-family="DejaVu Sans" font-size="14.00"> </text>
 <text text-anchor="start" x="2355.5" y="-1274.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:PK:INJ_12V &#160;&#160;&#160;</text>
 <text text-anchor="start" x="2569.5" y="-1274.3" font-family="DejaVu Sans" font-size="14.00">ECU:A26:INJ_12V</text>
@@ -906,7 +906,7 @@
 <polygon fill="none" stroke="black" points="2427.5,-1146.5 2427.5,-1169.5 2578.5,-1169.5 2578.5,-1146.5 2427.5,-1146.5"/>
 <text text-anchor="start" x="2438" y="-1154.3" font-family="DejaVu Sans" font-size="14.00">16 AWG (1.5 mm²)</text>
 <polygon fill="none" stroke="black" points="2578.5,-1146.5 2578.5,-1169.5 2640.5,-1169.5 2640.5,-1146.5 2578.5,-1146.5"/>
-<text text-anchor="start" x="2589" y="-1154.3" font-family="DejaVu Sans" font-size="14.00">0.4 m</text>
+<text text-anchor="start" x="2589" y="-1154.3" font-family="DejaVu Sans" font-size="14.00">0.2 m</text>
 <text text-anchor="start" x="2368" y="-1133.3" font-family="DejaVu Sans" font-size="14.00"> </text>
 <text text-anchor="start" x="2317.5" y="-1114.3" font-family="DejaVu Sans" font-size="14.00">FB_GND:1:GND</text>
 <text text-anchor="start" x="2427.5" y="-1114.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:BK:GND &#160;&#160;&#160;</text>
@@ -1059,14 +1059,14 @@
 <polygon fill="#f5f0d0" stroke="black" points="7386,-1377.5 6893,-1377.5 6893,-1183.5 7386,-1183.5 7386,-1377.5"/>
 <polygon fill="none" stroke="black" points="6893.5,-1354.5 6893.5,-1377.5 7386.5,-1377.5 7386.5,-1354.5 6893.5,-1354.5"/>
 <text text-anchor="start" x="7126" y="-1362.3" font-family="DejaVu Sans" font-size="14.00">E07</text>
-<polygon fill="none" stroke="black" points="6893.5,-1331.5 6893.5,-1354.5 7008.5,-1354.5 7008.5,-1331.5 6893.5,-1331.5"/>
-<text text-anchor="start" x="6926" y="-1339.3" font-family="DejaVu Sans" font-size="14.00">3 wires</text>
-<polygon fill="none" stroke="black" points="7008.5,-1331.5 7008.5,-1354.5 7091.5,-1354.5 7091.5,-1331.5 7008.5,-1331.5"/>
-<text text-anchor="start" x="7041" y="-1339.3" font-family="DejaVu Sans" font-size="14.00">3x</text>
-<polygon fill="none" stroke="black" points="7091.5,-1331.5 7091.5,-1354.5 7272.5,-1354.5 7272.5,-1331.5 7091.5,-1331.5"/>
-<text text-anchor="start" x="7123.5" y="-1339.3" font-family="DejaVu Sans" font-size="14.00">18 AWG (1 mm²)</text>
-<polygon fill="none" stroke="black" points="7272.5,-1331.5 7272.5,-1354.5 7386.5,-1354.5 7386.5,-1331.5 7272.5,-1331.5"/>
-<text text-anchor="start" x="7304.5" y="-1339.3" font-family="DejaVu Sans" font-size="14.00">3.75 m</text>
+<polygon fill="none" stroke="black" points="6893.5,-1331.5 6893.5,-1354.5 7005.5,-1354.5 7005.5,-1331.5 6893.5,-1331.5"/>
+<text text-anchor="start" x="6924.5" y="-1339.3" font-family="DejaVu Sans" font-size="14.00">3 wires</text>
+<polygon fill="none" stroke="black" points="7005.5,-1331.5 7005.5,-1354.5 7084.5,-1354.5 7084.5,-1331.5 7005.5,-1331.5"/>
+<text text-anchor="start" x="7036" y="-1339.3" font-family="DejaVu Sans" font-size="14.00">3x</text>
+<polygon fill="none" stroke="black" points="7084.5,-1331.5 7084.5,-1354.5 7275.5,-1354.5 7275.5,-1331.5 7084.5,-1331.5"/>
+<text text-anchor="start" x="7115" y="-1339.3" font-family="DejaVu Sans" font-size="14.00">16 AWG (1.5 mm²)</text>
+<polygon fill="none" stroke="black" points="7275.5,-1331.5 7275.5,-1354.5 7386.5,-1354.5 7386.5,-1331.5 7275.5,-1331.5"/>
+<text text-anchor="start" x="7306" y="-1339.3" font-family="DejaVu Sans" font-size="14.00">2.75 m</text>
 <text text-anchor="start" x="6974" y="-1318.3" font-family="DejaVu Sans" font-size="14.00"> </text>
 <text text-anchor="start" x="7085" y="-1299.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:PK:IGN_12V &#160;&#160;&#160;</text>
 <text text-anchor="start" x="7254.5" y="-1299.3" font-family="DejaVu Sans" font-size="14.00">COIL1:+:IGN_12V</text>
@@ -1408,7 +1408,7 @@
 <polygon fill="none" stroke="black" points="7080.5,-1112.5 7080.5,-1135.5 7231.5,-1135.5 7231.5,-1112.5 7080.5,-1112.5"/>
 <text text-anchor="start" x="7086.5" y="-1120.3" font-family="DejaVu Sans" font-size="14.00">22 AWG (0.34 mm²)</text>
 <polygon fill="none" stroke="black" points="7231.5,-1112.5 7231.5,-1135.5 7293.5,-1135.5 7293.5,-1112.5 7231.5,-1112.5"/>
-<text text-anchor="start" x="7237.5" y="-1120.3" font-family="DejaVu Sans" font-size="14.00">0.45 m</text>
+<text text-anchor="start" x="7237.5" y="-1120.3" font-family="DejaVu Sans" font-size="14.00">0.55 m</text>
 <text text-anchor="start" x="6988.5" y="-1099.3" font-family="DejaVu Sans" font-size="14.00"> </text>
 <text text-anchor="start" x="7011" y="-1080.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:VT:SENS_5V &#160;&#160;&#160;</text>
 <text text-anchor="start" x="7173.5" y="-1080.3" font-family="DejaVu Sans" font-size="14.00">MAP:1:SENS_5V</text>
@@ -1559,42 +1559,42 @@
 <!-- E17 -->
 <g id="node58" class="node">
 <title>E17</title>
-<polygon fill="#f5f0d0" stroke="black" points="7282.5,-602.5 6996.5,-602.5 6996.5,-460.5 7282.5,-460.5 7282.5,-602.5"/>
-<polygon fill="none" stroke="black" points="6996.5,-579.5 6996.5,-602.5 7282.5,-602.5 7282.5,-579.5 6996.5,-579.5"/>
-<text text-anchor="start" x="7125.5" y="-587.3" font-family="DejaVu Sans" font-size="14.00">E17</text>
-<polygon fill="none" stroke="black" points="6996.5,-556.5 6996.5,-579.5 7056.5,-579.5 7056.5,-556.5 6996.5,-556.5"/>
-<text text-anchor="start" x="7001.5" y="-564.3" font-family="DejaVu Sans" font-size="14.00">2 wires</text>
-<polygon fill="none" stroke="black" points="7056.5,-556.5 7056.5,-579.5 7084.5,-579.5 7084.5,-556.5 7056.5,-556.5"/>
-<text text-anchor="start" x="7061.5" y="-564.3" font-family="DejaVu Sans" font-size="14.00">2x</text>
-<polygon fill="none" stroke="black" points="7084.5,-556.5 7084.5,-579.5 7232.5,-579.5 7232.5,-556.5 7084.5,-556.5"/>
-<text text-anchor="start" x="7089" y="-564.3" font-family="DejaVu Sans" font-size="14.00">22 AWG (0.34 mm²)</text>
-<polygon fill="none" stroke="black" points="7232.5,-556.5 7232.5,-579.5 7282.5,-579.5 7282.5,-556.5 7232.5,-556.5"/>
-<text text-anchor="start" x="7237" y="-564.3" font-family="DejaVu Sans" font-size="14.00">0.5 m</text>
-<text text-anchor="start" x="6998.5" y="-543.3" font-family="DejaVu Sans" font-size="14.00"> </text>
-<text text-anchor="start" x="7009" y="-524.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:WHGY:IAT_SIG &#160;&#160;&#160;</text>
-<text text-anchor="start" x="7178.5" y="-524.3" font-family="DejaVu Sans" font-size="14.00">IAT:1:IAT_SIG</text>
-<polygon fill="#000000" stroke="transparent" points="6996.5,-516.5 6996.5,-518.5 7282.5,-518.5 7282.5,-516.5 6996.5,-516.5"/>
-<polygon fill="#ffffff" stroke="transparent" points="6996.5,-514.5 6996.5,-516.5 7282.5,-516.5 7282.5,-514.5 6996.5,-514.5"/>
-<polygon fill="#999999" stroke="transparent" points="6996.5,-512.5 6996.5,-514.5 7282.5,-514.5 7282.5,-512.5 6996.5,-512.5"/>
-<polygon fill="#ffffff" stroke="transparent" points="6996.5,-510.5 6996.5,-512.5 7282.5,-512.5 7282.5,-510.5 6996.5,-510.5"/>
-<polygon fill="#000000" stroke="transparent" points="6996.5,-508.5 6996.5,-510.5 7282.5,-510.5 7282.5,-508.5 6996.5,-508.5"/>
-<text text-anchor="start" x="7007.5" y="-495.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;2:BN:SENS_GND &#160;&#160;&#160;</text>
-<text text-anchor="start" x="7166.5" y="-495.3" font-family="DejaVu Sans" font-size="14.00">IAT:2:SENS_GND</text>
-<polygon fill="#000000" stroke="transparent" points="6996.5,-487.5 6996.5,-489.5 7282.5,-489.5 7282.5,-487.5 6996.5,-487.5"/>
-<polygon fill="#895956" stroke="transparent" points="6996.5,-485.5 6996.5,-487.5 7282.5,-487.5 7282.5,-485.5 6996.5,-485.5"/>
-<polygon fill="#895956" stroke="transparent" points="6996.5,-483.5 6996.5,-485.5 7282.5,-485.5 7282.5,-483.5 6996.5,-483.5"/>
-<polygon fill="#895956" stroke="transparent" points="6996.5,-481.5 6996.5,-483.5 7282.5,-483.5 7282.5,-481.5 6996.5,-481.5"/>
-<polygon fill="#000000" stroke="transparent" points="6996.5,-479.5 6996.5,-481.5 7282.5,-481.5 7282.5,-479.5 6996.5,-479.5"/>
-<text text-anchor="start" x="6998.5" y="-466.3" font-family="DejaVu Sans" font-size="14.00"> </text>
+<polygon fill="#f5f0d0" stroke="black" points="7284,-602.5 6995,-602.5 6995,-460.5 7284,-460.5 7284,-602.5"/>
+<polygon fill="none" stroke="black" points="6995.5,-579.5 6995.5,-602.5 7284.5,-602.5 7284.5,-579.5 6995.5,-579.5"/>
+<text text-anchor="start" x="7126" y="-587.3" font-family="DejaVu Sans" font-size="14.00">E17</text>
+<polygon fill="none" stroke="black" points="6995.5,-556.5 6995.5,-579.5 7053.5,-579.5 7053.5,-556.5 6995.5,-556.5"/>
+<text text-anchor="start" x="6999.5" y="-564.3" font-family="DejaVu Sans" font-size="14.00">2 wires</text>
+<polygon fill="none" stroke="black" points="7053.5,-556.5 7053.5,-579.5 7079.5,-579.5 7079.5,-556.5 7053.5,-556.5"/>
+<text text-anchor="start" x="7057.5" y="-564.3" font-family="DejaVu Sans" font-size="14.00">2x</text>
+<polygon fill="none" stroke="black" points="7079.5,-556.5 7079.5,-579.5 7226.5,-579.5 7226.5,-556.5 7079.5,-556.5"/>
+<text text-anchor="start" x="7083.5" y="-564.3" font-family="DejaVu Sans" font-size="14.00">22 AWG (0.34 mm²)</text>
+<polygon fill="none" stroke="black" points="7226.5,-556.5 7226.5,-579.5 7284.5,-579.5 7284.5,-556.5 7226.5,-556.5"/>
+<text text-anchor="start" x="7230.5" y="-564.3" font-family="DejaVu Sans" font-size="14.00">0.55 m</text>
+<text text-anchor="start" x="6998" y="-543.3" font-family="DejaVu Sans" font-size="14.00"> </text>
+<text text-anchor="start" x="7009.5" y="-524.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:WHGY:IAT_SIG &#160;&#160;&#160;</text>
+<text text-anchor="start" x="7180" y="-524.3" font-family="DejaVu Sans" font-size="14.00">IAT:1:IAT_SIG</text>
+<polygon fill="#000000" stroke="transparent" points="6995.5,-516.5 6995.5,-518.5 7284.5,-518.5 7284.5,-516.5 6995.5,-516.5"/>
+<polygon fill="#ffffff" stroke="transparent" points="6995.5,-514.5 6995.5,-516.5 7284.5,-516.5 7284.5,-514.5 6995.5,-514.5"/>
+<polygon fill="#999999" stroke="transparent" points="6995.5,-512.5 6995.5,-514.5 7284.5,-514.5 7284.5,-512.5 6995.5,-512.5"/>
+<polygon fill="#ffffff" stroke="transparent" points="6995.5,-510.5 6995.5,-512.5 7284.5,-512.5 7284.5,-510.5 6995.5,-510.5"/>
+<polygon fill="#000000" stroke="transparent" points="6995.5,-508.5 6995.5,-510.5 7284.5,-510.5 7284.5,-508.5 6995.5,-508.5"/>
+<text text-anchor="start" x="7008" y="-495.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;2:BN:SENS_GND &#160;&#160;&#160;</text>
+<text text-anchor="start" x="7168" y="-495.3" font-family="DejaVu Sans" font-size="14.00">IAT:2:SENS_GND</text>
+<polygon fill="#000000" stroke="transparent" points="6995.5,-487.5 6995.5,-489.5 7284.5,-489.5 7284.5,-487.5 6995.5,-487.5"/>
+<polygon fill="#895956" stroke="transparent" points="6995.5,-485.5 6995.5,-487.5 7284.5,-487.5 7284.5,-485.5 6995.5,-485.5"/>
+<polygon fill="#895956" stroke="transparent" points="6995.5,-483.5 6995.5,-485.5 7284.5,-485.5 7284.5,-483.5 6995.5,-483.5"/>
+<polygon fill="#895956" stroke="transparent" points="6995.5,-481.5 6995.5,-483.5 7284.5,-483.5 7284.5,-481.5 6995.5,-481.5"/>
+<polygon fill="#000000" stroke="transparent" points="6995.5,-479.5 6995.5,-481.5 7284.5,-481.5 7284.5,-479.5 6995.5,-479.5"/>
+<text text-anchor="start" x="6998" y="-466.3" font-family="DejaVu Sans" font-size="14.00"> </text>
 </g>
 <!-- S_SGND&#45;&#45;E17 -->
 <g id="edge88" class="edge">
 <title>S_SGND:e&#45;&#45;E17:w</title>
-<path fill="none" stroke="#000000" stroke-width="2" d="M5782,-734.5C5997.37,-734.52 6550.42,-791.81 6747.49,-710.8 6883.83,-658.78 6841.77,-485.44 6995.5,-480.5"/>
-<path fill="none" stroke="#895956" stroke-width="2" d="M5782,-736.5C5997.16,-736.51 6550.21,-793.8 6748.24,-712.65 6885.77,-658.31 6843.72,-484.97 6995.5,-482.5"/>
-<path fill="none" stroke="#895956" stroke-width="2" d="M5782,-738.5C5996.96,-738.5 6550.01,-795.79 6749,-714.5 6887.71,-657.84 6845.66,-484.5 6995.5,-484.5"/>
-<path fill="none" stroke="#895956" stroke-width="2" d="M5782,-740.5C5996.75,-740.49 6549.8,-797.78 6749.76,-716.35 6889.66,-657.37 6847.6,-484.03 6995.5,-486.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M5782,-742.5C5996.54,-742.48 6549.59,-799.76 6750.51,-718.2 6891.6,-656.89 6849.55,-483.56 6995.5,-488.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M5782,-734.5C5997.37,-734.52 6550.5,-792.01 6747.48,-710.8 6883.47,-658.77 6841.1,-485.45 6994.5,-480.5"/>
+<path fill="none" stroke="#895956" stroke-width="2" d="M5782,-736.5C5997.16,-736.51 6550.3,-794 6748.24,-712.65 6885.41,-658.3 6843.04,-484.97 6994.5,-482.5"/>
+<path fill="none" stroke="#895956" stroke-width="2" d="M5782,-738.5C5996.96,-738.5 6550.09,-795.99 6749,-714.5 6887.35,-657.82 6844.99,-484.5 6994.5,-484.5"/>
+<path fill="none" stroke="#895956" stroke-width="2" d="M5782,-740.5C5996.75,-740.49 6549.88,-797.98 6749.76,-716.35 6889.3,-657.35 6846.93,-484.03 6994.5,-486.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M5782,-742.5C5996.54,-742.48 6549.68,-799.97 6750.52,-718.2 6891.24,-656.87 6848.87,-483.55 6994.5,-488.5"/>
 </g>
 <!-- E18 -->
 <g id="node59" class="node">
@@ -1831,11 +1831,11 @@
 <!-- S_IAT&#45;&#45;E17 -->
 <g id="edge90" class="edge">
 <title>S_IAT:e&#45;&#45;E17:w</title>
-<path fill="none" stroke="#000000" stroke-width="2" d="M5770,-575.5C6313.69,-575.91 6448.28,-509.91 6995.5,-509.5"/>
-<path fill="none" stroke="#ffffff" stroke-width="2" d="M5770,-577.5C6314.58,-577.7 6449.16,-511.7 6995.5,-511.5"/>
-<path fill="none" stroke="#999999" stroke-width="2" d="M5770,-579.5C6315.46,-579.5 6450.04,-513.5 6995.5,-513.5"/>
-<path fill="none" stroke="#ffffff" stroke-width="2" d="M5770,-581.5C6316.34,-581.3 6450.92,-515.3 6995.5,-515.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M5770,-583.5C6317.22,-583.09 6451.81,-517.09 6995.5,-517.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M5770,-575.5C6313.25,-575.91 6447.73,-509.91 6994.5,-509.5"/>
+<path fill="none" stroke="#ffffff" stroke-width="2" d="M5770,-577.5C6314.13,-577.7 6448.61,-511.7 6994.5,-511.5"/>
+<path fill="none" stroke="#999999" stroke-width="2" d="M5770,-579.5C6315.01,-579.5 6449.49,-513.5 6994.5,-513.5"/>
+<path fill="none" stroke="#ffffff" stroke-width="2" d="M5770,-581.5C6315.89,-581.3 6450.37,-515.3 6994.5,-515.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M5770,-583.5C6316.77,-583.09 6451.25,-517.09 6994.5,-517.5"/>
 </g>
 <!-- S_OILT -->
 <g id="node26" class="node">
@@ -1943,14 +1943,14 @@
 <polygon fill="#f5f0d0" stroke="black" points="2694,-1026.5 2261,-1026.5 2261,-884.5 2694,-884.5 2694,-1026.5"/>
 <polygon fill="none" stroke="black" points="2261.5,-1003.5 2261.5,-1026.5 2694.5,-1026.5 2694.5,-1003.5 2261.5,-1003.5"/>
 <text text-anchor="start" x="2464" y="-1011.3" font-family="DejaVu Sans" font-size="14.00">E20</text>
-<polygon fill="none" stroke="black" points="2261.5,-980.5 2261.5,-1003.5 2382.5,-1003.5 2382.5,-980.5 2261.5,-980.5"/>
-<text text-anchor="start" x="2281" y="-988.3" font-family="DejaVu Sans" font-size="14.00">twisted pair</text>
-<polygon fill="none" stroke="black" points="2382.5,-980.5 2382.5,-1003.5 2438.5,-1003.5 2438.5,-980.5 2382.5,-980.5"/>
-<text text-anchor="start" x="2401.5" y="-988.3" font-family="DejaVu Sans" font-size="14.00">2x</text>
-<polygon fill="none" stroke="black" points="2438.5,-980.5 2438.5,-1003.5 2615.5,-1003.5 2615.5,-980.5 2438.5,-980.5"/>
-<text text-anchor="start" x="2457.5" y="-988.3" font-family="DejaVu Sans" font-size="14.00">22 AWG (0.34 mm²)</text>
-<polygon fill="none" stroke="black" points="2615.5,-980.5 2615.5,-1003.5 2694.5,-1003.5 2694.5,-980.5 2615.5,-980.5"/>
-<text text-anchor="start" x="2634.5" y="-988.3" font-family="DejaVu Sans" font-size="14.00">1.0 m</text>
+<polygon fill="none" stroke="black" points="2261.5,-980.5 2261.5,-1003.5 2379.5,-1003.5 2379.5,-980.5 2261.5,-980.5"/>
+<text text-anchor="start" x="2279.5" y="-988.3" font-family="DejaVu Sans" font-size="14.00">twisted pair</text>
+<polygon fill="none" stroke="black" points="2379.5,-980.5 2379.5,-1003.5 2433.5,-1003.5 2433.5,-980.5 2379.5,-980.5"/>
+<text text-anchor="start" x="2397.5" y="-988.3" font-family="DejaVu Sans" font-size="14.00">2x</text>
+<polygon fill="none" stroke="black" points="2433.5,-980.5 2433.5,-1003.5 2608.5,-1003.5 2608.5,-980.5 2433.5,-980.5"/>
+<text text-anchor="start" x="2451.5" y="-988.3" font-family="DejaVu Sans" font-size="14.00">22 AWG (0.34 mm²)</text>
+<polygon fill="none" stroke="black" points="2608.5,-980.5 2608.5,-1003.5 2694.5,-1003.5 2694.5,-980.5 2608.5,-980.5"/>
+<text text-anchor="start" x="2626.5" y="-988.3" font-family="DejaVu Sans" font-size="14.00">0.65 m</text>
 <text text-anchor="start" x="2323" y="-967.3" font-family="DejaVu Sans" font-size="14.00"> </text>
 <text text-anchor="start" x="2274.5" y="-948.3" font-family="DejaVu Sans" font-size="14.00">XEG:1:IGNCUT</text>
 <text text-anchor="start" x="2402.5" y="-948.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:TQ:IGNCUT &#160;&#160;&#160;</text>
@@ -2381,7 +2381,7 @@
 <polygon fill="none" stroke="black" points="1180,-1873.5 1180,-1896.5 1214,-1896.5 1214,-1873.5 1180,-1873.5"/>
 <text text-anchor="start" x="1184" y="-1881.3" font-family="DejaVu Sans" font-size="14.00">+ S</text>
 <polygon fill="none" stroke="black" points="1214,-1873.5 1214,-1896.5 1272,-1896.5 1272,-1873.5 1214,-1873.5"/>
-<text text-anchor="start" x="1218" y="-1881.3" font-family="DejaVu Sans" font-size="14.00">2.05 m</text>
+<text text-anchor="start" x="1218" y="-1881.3" font-family="DejaVu Sans" font-size="14.00">1.65 m</text>
 <text text-anchor="start" x="844" y="-1860.3" font-family="DejaVu Sans" font-size="14.00"> </text>
 <text text-anchor="start" x="788" y="-1841.3" font-family="DejaVu Sans" font-size="14.00">WBC_S:IP:LSU_IP</text>
 <text text-anchor="start" x="967" y="-1841.3" font-family="DejaVu Sans" font-size="14.00"> &#160;&#160;&#160;&#160;1:RD:LSU_IP &#160;&#160;&#160;</text>
@@ -2621,20 +2621,20 @@
 <!-- E03&#45;&#45;S_GNDE -->
 <g id="edge20" class="edge">
 <title>E03:e&#45;&#45;S_GNDE:w</title>
-<path fill="none" stroke="#000000" stroke-width="2" d="M1148,-394.5C1329.17,-395.14 1373.98,-366.14 1559.5,-365.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M1148,-396.5C1330.26,-396.82 1375.07,-367.82 1559.5,-367.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M1148,-398.5C1331.34,-398.5 1376.16,-369.5 1559.5,-369.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M1148,-400.5C1332.43,-400.18 1377.24,-371.18 1559.5,-371.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M1148,-402.5C1333.52,-401.86 1378.33,-372.86 1559.5,-373.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M1143,-394.5C1326.41,-395.13 1371.79,-366.13 1559.5,-365.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M1143,-396.5C1327.48,-396.81 1372.86,-367.81 1559.5,-367.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M1143,-398.5C1328.56,-398.5 1373.94,-369.5 1559.5,-369.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M1143,-400.5C1329.64,-400.19 1375.02,-371.19 1559.5,-371.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M1143,-402.5C1330.71,-401.87 1376.09,-372.87 1559.5,-373.5"/>
 </g>
 <!-- E03&#45;&#45;S_GNDE -->
 <g id="edge22" class="edge">
 <title>E03:e&#45;&#45;S_GNDE:w</title>
-<path fill="none" stroke="#000000" stroke-width="2" d="M1148,-365.5C1330.89,-365.5 1376.61,-365.5 1559.5,-365.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M1148,-367.5C1330.89,-367.5 1376.61,-367.5 1559.5,-367.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M1148,-369.5C1330.89,-369.5 1376.61,-369.5 1559.5,-369.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M1148,-371.5C1330.89,-371.5 1376.61,-371.5 1559.5,-371.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M1148,-373.5C1330.89,-373.5 1376.61,-373.5 1559.5,-373.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M1143,-365.5C1328.11,-365.5 1374.39,-365.5 1559.5,-365.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M1143,-367.5C1328.11,-367.5 1374.39,-367.5 1559.5,-367.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M1143,-369.5C1328.11,-369.5 1374.39,-369.5 1559.5,-369.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M1143,-371.5C1328.11,-371.5 1374.39,-371.5 1559.5,-371.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M1143,-373.5C1328.11,-373.5 1374.39,-373.5 1559.5,-373.5"/>
 </g>
 <!-- E04&#45;&#45;IGNR -->
 <g id="edge24" class="edge">
@@ -2666,11 +2666,11 @@
 <!-- E05&#45;&#45;S_IGN -->
 <g id="edge30" class="edge">
 <title>E05:e&#45;&#45;S_IGN:w</title>
-<path fill="none" stroke="#000000" stroke-width="2" d="M1156,-1142.5C1340.28,-1147.81 1263.27,-1369.89 1417.99,-1455.03 1733.57,-1636.99 2689.14,-1625.5 3055.5,-1625.5"/>
-<path fill="none" stroke="#ff66cc" stroke-width="2" d="M1156,-1144.5C1338.39,-1147.16 1261.38,-1369.23 1417,-1456.77 1733.59,-1638.99 2689.17,-1627.5 3055.5,-1627.5"/>
-<path fill="none" stroke="#ff66cc" stroke-width="2" d="M1156,-1146.5C1336.5,-1146.5 1259.49,-1368.58 1416,-1458.5 1733.62,-1640.99 2689.19,-1629.5 3055.5,-1629.5"/>
-<path fill="none" stroke="#ff66cc" stroke-width="2" d="M1156,-1148.5C1334.61,-1145.84 1257.6,-1367.92 1415,-1460.23 1733.64,-1642.99 2689.21,-1631.5 3055.5,-1631.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M1156,-1150.5C1332.72,-1145.19 1255.71,-1367.26 1414.01,-1461.97 1733.66,-1644.99 2689.24,-1633.5 3055.5,-1633.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M1160,-1142.5C1343.14,-1147.83 1264.59,-1369.88 1418.01,-1455.04 1732.87,-1638.2 2689.14,-1625.5 3055.5,-1625.5"/>
+<path fill="none" stroke="#ff66cc" stroke-width="2" d="M1160,-1144.5C1341.26,-1147.17 1262.7,-1369.22 1417,-1456.77 1732.89,-1640.2 2689.16,-1627.5 3055.5,-1627.5"/>
+<path fill="none" stroke="#ff66cc" stroke-width="2" d="M1160,-1146.5C1339.37,-1146.5 1260.81,-1368.55 1416,-1458.5 1732.92,-1642.2 2689.19,-1629.5 3055.5,-1629.5"/>
+<path fill="none" stroke="#ff66cc" stroke-width="2" d="M1160,-1148.5C1337.49,-1145.83 1258.93,-1367.88 1415,-1460.23 1732.95,-1644.2 2689.22,-1631.5 3055.5,-1631.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M1160,-1150.5C1335.6,-1145.17 1257.04,-1367.21 1413.99,-1461.96 1732.97,-1646.2 2689.24,-1633.5 3055.5,-1633.5"/>
 </g>
 <!-- E29&#45;&#45;IGNR -->
 <g id="edge32" class="edge">
@@ -2927,20 +2927,20 @@
 <!-- E17&#45;&#45;IAT -->
 <g id="edge89" class="edge">
 <title>E17:e&#45;&#45;IAT:w</title>
-<path fill="none" stroke="#000000" stroke-width="2" d="M7283.5,-480.5C7519.71,-480.51 7578.7,-483.51 7814.5,-483.5"/>
-<path fill="none" stroke="#895956" stroke-width="2" d="M7283.5,-482.5C7519.61,-482.5 7578.6,-485.5 7814.5,-485.5"/>
-<path fill="none" stroke="#895956" stroke-width="2" d="M7283.5,-484.5C7519.5,-484.5 7578.5,-487.5 7814.5,-487.5"/>
-<path fill="none" stroke="#895956" stroke-width="2" d="M7283.5,-486.5C7519.4,-486.5 7578.39,-489.5 7814.5,-489.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M7283.5,-488.5C7519.3,-488.49 7578.29,-491.49 7814.5,-491.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M7285.5,-480.5C7520.82,-480.51 7579.59,-483.51 7814.5,-483.5"/>
+<path fill="none" stroke="#895956" stroke-width="2" d="M7285.5,-482.5C7520.72,-482.5 7579.49,-485.5 7814.5,-485.5"/>
+<path fill="none" stroke="#895956" stroke-width="2" d="M7285.5,-484.5C7520.61,-484.5 7579.39,-487.5 7814.5,-487.5"/>
+<path fill="none" stroke="#895956" stroke-width="2" d="M7285.5,-486.5C7520.51,-486.5 7579.28,-489.5 7814.5,-489.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M7285.5,-488.5C7520.41,-488.49 7579.18,-491.49 7814.5,-491.5"/>
 </g>
 <!-- E17&#45;&#45;IAT -->
 <g id="edge91" class="edge">
 <title>E17:e&#45;&#45;IAT:w</title>
-<path fill="none" stroke="#000000" stroke-width="2" d="M7283.5,-509.5C7519.3,-509.51 7578.29,-506.51 7814.5,-506.5"/>
-<path fill="none" stroke="#ffffff" stroke-width="2" d="M7283.5,-511.5C7519.4,-511.5 7578.39,-508.5 7814.5,-508.5"/>
-<path fill="none" stroke="#999999" stroke-width="2" d="M7283.5,-513.5C7519.5,-513.5 7578.5,-510.5 7814.5,-510.5"/>
-<path fill="none" stroke="#ffffff" stroke-width="2" d="M7283.5,-515.5C7519.61,-515.5 7578.6,-512.5 7814.5,-512.5"/>
-<path fill="none" stroke="#000000" stroke-width="2" d="M7283.5,-517.5C7519.71,-517.49 7578.7,-514.49 7814.5,-514.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M7285.5,-509.5C7520.41,-509.51 7579.18,-506.51 7814.5,-506.5"/>
+<path fill="none" stroke="#ffffff" stroke-width="2" d="M7285.5,-511.5C7520.51,-511.5 7579.28,-508.5 7814.5,-508.5"/>
+<path fill="none" stroke="#999999" stroke-width="2" d="M7285.5,-513.5C7520.61,-513.5 7579.39,-510.5 7814.5,-510.5"/>
+<path fill="none" stroke="#ffffff" stroke-width="2" d="M7285.5,-515.5C7520.72,-515.5 7579.49,-512.5 7814.5,-512.5"/>
+<path fill="none" stroke="#000000" stroke-width="2" d="M7285.5,-517.5C7520.82,-517.49 7579.59,-514.49 7814.5,-514.5"/>
 </g>
 <!-- E18&#45;&#45;OILT -->
 <g id="edge93" class="edge">
