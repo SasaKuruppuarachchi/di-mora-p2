@@ -10,7 +10,7 @@ metadata:
   board_mates: {}
   can_terminations: []
   connector_locations:
-    XSW: SWQR
+    XSW: SWCP
     PADU: SWQR
     PADD: SWQR
     NB: SWQR
@@ -75,6 +75,7 @@ connectors:
     - SHIELD
     - SPARE
     subtype: DTM06-12SA (coiled lead)
+    notes: "static end of the coiled lead, mated to XSW on the column bracket"
   PADU:
     type: Upshift paddle micro-switch
     pins:
@@ -113,7 +114,8 @@ connectors:
     - CLUTCH_PAD
     - GND
     subtype: solder tabs
-    notes: fit only with the clutch solenoid (GCU J7)
+    notes: "clutch-by-wire command, 10k linear pot: read by the clutch control unit (CCU J3.4, ratiometric to its +5V_SENS) and by the dash (J2.4,\
+      \ sent on CAN as GEAR_REQ.ClutchPaddle)"
   WBL:
     type: Wheel button left (PB-2P-MPBS)
     pins:
@@ -141,7 +143,7 @@ connectors:
     - "+5V_SENS"
     - WLED
     subtype: solder tabs
-    notes: "anode via its resistor to +5V_SENS (GCU pot supply, 100 mA PTC)"
+    notes: "anode via its resistor to +5V_SENS (CCU paddle supply, 100 mA PTC)"
   S_SWGND:
     type: Splice GND
     subtype: ultrasonic splice + adhesive heat-shrink
@@ -156,7 +158,7 @@ cables:
   SW1:
     gauge: 24 AWG
     show_equiv: true
-    length: 0.6
+    length: 1.2
     colors:
     - TQ
     - TQ
@@ -168,7 +170,8 @@ cables:
     - TQ
     - TQ
     - BK
-    type: 10-core screened coiled lead (0.25 m retracted)
+    type: "10-core screened coiled lead: 8.5 turns, 32 mm mean diameter, 61 mm retracted, about 0.9 m in the coil; enters the wheel through a\
+      \ gland in the wheel plate (wheel side of the quick release)"
     wirelabels:
     - PAD_UP
     - PAD_DN

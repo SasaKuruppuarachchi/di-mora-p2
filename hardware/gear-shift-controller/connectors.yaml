@@ -39,8 +39,8 @@ connectors:
       1: {net: PAD_UP, signal: "Upshift paddle micro-switch, NO to GND", current_a: 0.003, wire: "0.35 mm2"}
       2: {net: PAD_DN, signal: "Downshift paddle micro-switch, NO to GND", current_a: 0.003, wire: "0.35 mm2"}
       3: {net: NBTN, signal: "Neutral button, NO to GND", current_a: 0.003, wire: "0.35 mm2"}
-      4: {net: CLUTCH_PAD, signal: "Hand-clutch paddle pot wiper, 0-5 V (only used with the clutch solenoid fitted)", current_a: 0.001, wire: "0.35 mm2, screened"}
-      5: {net: +5V_SENS, signal: "Pot supply 5 V (100 mA PTC)", current_a: 0.01, wire: "0.35 mm2"}
+      4: {net: CLUTCH_PAD, signal: "Hand-clutch paddle pot wiper, 0-5 V (only used with the clutch solenoid fitted; not wired on the 2026 car, the clutch control unit reads it)", current_a: 0.001, wire: "0.35 mm2, screened"}
+      5: {net: +5V_SENS, signal: "Pot supply 5 V (100 mA PTC; not wired on the 2026 car, the clutch control unit supplies the pot)", current_a: 0.01, wire: "0.35 mm2"}
       6: {net: GND, signal: "Switch and pot return", current_a: 0.02, wire: "0.35 mm2"}
     notes: >
       Paddles are wired DIRECTLY to the GCU (2018 blog: "each one presses a micro-switch, which signals the

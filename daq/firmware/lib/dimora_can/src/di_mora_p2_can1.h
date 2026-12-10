@@ -50,6 +50,10 @@ extern "C" {
 #define DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_FRAME_ID (0xa2u)
 #define DI_MORA_P2_CAN1_GCU_DIAG_FRAME_ID (0xa3u)
 #define DI_MORA_P2_CAN1_ENGINE_FAST_FRAME_ID (0xa4u)
+#define DI_MORA_P2_CAN1_CLUTCH_REQ_FRAME_ID (0xa5u)
+#define DI_MORA_P2_CAN1_CCU_STATUS_FRAME_ID (0xa6u)
+#define DI_MORA_P2_CAN1_CCU_DIAG_FRAME_ID (0xa7u)
+#define DI_MORA_P2_CAN1_CCU_CMD_FRAME_ID (0xa8u)
 #define DI_MORA_P2_CAN1_ETC_STATUS_FRAME_ID (0xb0u)
 #define DI_MORA_P2_CAN1_ETC_SENSORS_FRAME_ID (0xb1u)
 #define DI_MORA_P2_CAN1_ETC_DIAG_FRAME_ID (0xb2u)
@@ -89,6 +93,10 @@ extern "C" {
 #define DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_LENGTH (4u)
 #define DI_MORA_P2_CAN1_GCU_DIAG_LENGTH (8u)
 #define DI_MORA_P2_CAN1_ENGINE_FAST_LENGTH (4u)
+#define DI_MORA_P2_CAN1_CLUTCH_REQ_LENGTH (4u)
+#define DI_MORA_P2_CAN1_CCU_STATUS_LENGTH (8u)
+#define DI_MORA_P2_CAN1_CCU_DIAG_LENGTH (8u)
+#define DI_MORA_P2_CAN1_CCU_CMD_LENGTH (5u)
 #define DI_MORA_P2_CAN1_ETC_STATUS_LENGTH (8u)
 #define DI_MORA_P2_CAN1_ETC_SENSORS_LENGTH (8u)
 #define DI_MORA_P2_CAN1_ETC_DIAG_LENGTH (8u)
@@ -128,6 +136,10 @@ extern "C" {
 #define DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_IS_EXTENDED (0)
 #define DI_MORA_P2_CAN1_GCU_DIAG_IS_EXTENDED (0)
 #define DI_MORA_P2_CAN1_ENGINE_FAST_IS_EXTENDED (0)
+#define DI_MORA_P2_CAN1_CLUTCH_REQ_IS_EXTENDED (0)
+#define DI_MORA_P2_CAN1_CCU_STATUS_IS_EXTENDED (0)
+#define DI_MORA_P2_CAN1_CCU_DIAG_IS_EXTENDED (0)
+#define DI_MORA_P2_CAN1_CCU_CMD_IS_EXTENDED (0)
 #define DI_MORA_P2_CAN1_ETC_STATUS_IS_EXTENDED (0)
 #define DI_MORA_P2_CAN1_ETC_SENSORS_IS_EXTENDED (0)
 #define DI_MORA_P2_CAN1_ETC_DIAG_IS_EXTENDED (0)
@@ -167,6 +179,9 @@ extern "C" {
 #define DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_CYCLE_TIME_MS (10u)
 #define DI_MORA_P2_CAN1_GCU_DIAG_CYCLE_TIME_MS (100u)
 #define DI_MORA_P2_CAN1_ENGINE_FAST_CYCLE_TIME_MS (10u)
+#define DI_MORA_P2_CAN1_CLUTCH_REQ_CYCLE_TIME_MS (10u)
+#define DI_MORA_P2_CAN1_CCU_STATUS_CYCLE_TIME_MS (20u)
+#define DI_MORA_P2_CAN1_CCU_DIAG_CYCLE_TIME_MS (100u)
 #define DI_MORA_P2_CAN1_ETC_STATUS_CYCLE_TIME_MS (20u)
 #define DI_MORA_P2_CAN1_ETC_SENSORS_CYCLE_TIME_MS (20u)
 #define DI_MORA_P2_CAN1_ETC_DIAG_CYCLE_TIME_MS (100u)
@@ -226,6 +241,41 @@ extern "C" {
 #define DI_MORA_P2_CAN1_GCU_DIAG_LAST_REJECT_COIL_FAULT_CHOICE (9u)
 #define DI_MORA_P2_CAN1_GCU_DIAG_LAST_REJECT_ALREADY_NEUTRAL_CHOICE (10u)
 #define DI_MORA_P2_CAN1_GCU_DIAG_LAST_REJECT_NOT_ALLOWED_CHOICE (11u)
+
+#define DI_MORA_P2_CAN1_CLUTCH_REQ_REQUEST_NONE_CHOICE (0u)
+#define DI_MORA_P2_CAN1_CLUTCH_REQ_REQUEST_DISENGAGE_CHOICE (1u)
+#define DI_MORA_P2_CAN1_CLUTCH_REQ_REQUEST_BITE_CHOICE (2u)
+
+#define DI_MORA_P2_CAN1_CCU_STATUS_STATE_INIT_CHOICE (0u)
+#define DI_MORA_P2_CAN1_CCU_STATUS_STATE_READY_CHOICE (1u)
+#define DI_MORA_P2_CAN1_CCU_STATUS_STATE_LAUNCH_ARMED_CHOICE (2u)
+#define DI_MORA_P2_CAN1_CCU_STATUS_STATE_LAUNCH_CHOICE (3u)
+#define DI_MORA_P2_CAN1_CCU_STATUS_STATE_ASSIST_CHOICE (4u)
+#define DI_MORA_P2_CAN1_CCU_STATUS_STATE_ANTI_STALL_CHOICE (5u)
+#define DI_MORA_P2_CAN1_CCU_STATUS_STATE_CALIBRATION_CHOICE (6u)
+#define DI_MORA_P2_CAN1_CCU_STATUS_STATE_DEGRADED_CHOICE (7u)
+#define DI_MORA_P2_CAN1_CCU_STATUS_STATE_DISABLED_CHOICE (8u)
+
+#define DI_MORA_P2_CAN1_CCU_STATUS_SOURCE_NONE_CHOICE (0u)
+#define DI_MORA_P2_CAN1_CCU_STATUS_SOURCE_PADDLE_CHOICE (1u)
+#define DI_MORA_P2_CAN1_CCU_STATUS_SOURCE_PADDLE_CAN_CHOICE (2u)
+#define DI_MORA_P2_CAN1_CCU_STATUS_SOURCE_GCU_CHOICE (3u)
+#define DI_MORA_P2_CAN1_CCU_STATUS_SOURCE_LAUNCH_CHOICE (4u)
+#define DI_MORA_P2_CAN1_CCU_STATUS_SOURCE_ANTI_STALL_CHOICE (5u)
+#define DI_MORA_P2_CAN1_CCU_STATUS_SOURCE_CALIBRATION_CHOICE (6u)
+
+#define DI_MORA_P2_CAN1_CCU_CMD_CAL_COMMAND_NONE_CHOICE (0u)
+#define DI_MORA_P2_CAN1_CCU_CMD_CAL_COMMAND_ENTER_CHOICE (1u)
+#define DI_MORA_P2_CAN1_CCU_CMD_CAL_COMMAND_STORE_ENGAGED_CHOICE (2u)
+#define DI_MORA_P2_CAN1_CCU_CMD_CAL_COMMAND_STORE_DISENGAGED_CHOICE (3u)
+#define DI_MORA_P2_CAN1_CCU_CMD_CAL_COMMAND_SET_BITE_CHOICE (4u)
+#define DI_MORA_P2_CAN1_CCU_CMD_CAL_COMMAND_SAVE_CHOICE (5u)
+#define DI_MORA_P2_CAN1_CCU_CMD_CAL_COMMAND_EXIT_CHOICE (6u)
+#define DI_MORA_P2_CAN1_CCU_CMD_CAL_COMMAND_ABORT_CHOICE (7u)
+
+#define DI_MORA_P2_CAN1_CCU_CMD_LAUNCH_MODE_KEEP_CHOICE (0u)
+#define DI_MORA_P2_CAN1_CCU_CMD_LAUNCH_MODE_OFF_CHOICE (1u)
+#define DI_MORA_P2_CAN1_CCU_CMD_LAUNCH_MODE_ON_CHOICE (2u)
 
 #define DI_MORA_P2_CAN1_ETC_STATUS_TORQUE_INTERVENTION_NONE_CHOICE (0u)
 #define DI_MORA_P2_CAN1_ETC_STATUS_TORQUE_INTERVENTION_CUT_CHOICE (1u)
@@ -319,6 +369,10 @@ extern "C" {
 #define DI_MORA_P2_CAN1_GEAR_TORQUE_REQ_NAME "GEAR_TORQUE_REQ"
 #define DI_MORA_P2_CAN1_GCU_DIAG_NAME "GCU_DIAG"
 #define DI_MORA_P2_CAN1_ENGINE_FAST_NAME "ENGINE_FAST"
+#define DI_MORA_P2_CAN1_CLUTCH_REQ_NAME "CLUTCH_REQ"
+#define DI_MORA_P2_CAN1_CCU_STATUS_NAME "CCU_STATUS"
+#define DI_MORA_P2_CAN1_CCU_DIAG_NAME "CCU_DIAG"
+#define DI_MORA_P2_CAN1_CCU_CMD_NAME "CCU_CMD"
 #define DI_MORA_P2_CAN1_ETC_STATUS_NAME "ETC_STATUS"
 #define DI_MORA_P2_CAN1_ETC_SENSORS_NAME "ETC_SENSORS"
 #define DI_MORA_P2_CAN1_ETC_DIAG_NAME "ETC_DIAG"
@@ -383,6 +437,30 @@ extern "C" {
 #define DI_MORA_P2_CAN1_ENGINE_FAST_ENGINE_SPEED_NAME "EngineSpeed"
 #define DI_MORA_P2_CAN1_ENGINE_FAST_THROTTLE_POSITION_NAME "ThrottlePosition"
 #define DI_MORA_P2_CAN1_ENGINE_FAST_COUNTER_NAME "Counter"
+#define DI_MORA_P2_CAN1_CLUTCH_REQ_REQUEST_NAME "Request"
+#define DI_MORA_P2_CAN1_CLUTCH_REQ_REQUEST_ID_NAME "RequestId"
+#define DI_MORA_P2_CAN1_CLUTCH_REQ_HOLD_TIME_NAME "HoldTime"
+#define DI_MORA_P2_CAN1_CLUTCH_REQ_COUNTER_NAME "Counter"
+#define DI_MORA_P2_CAN1_CCU_STATUS_CLUTCH_POSITION_NAME "ClutchPosition"
+#define DI_MORA_P2_CAN1_CCU_STATUS_CLUTCH_TARGET_NAME "ClutchTarget"
+#define DI_MORA_P2_CAN1_CCU_STATUS_STATE_NAME "State"
+#define DI_MORA_P2_CAN1_CCU_STATUS_SOURCE_NAME "Source"
+#define DI_MORA_P2_CAN1_CCU_STATUS_MOTOR_CURRENT_NAME "MotorCurrent"
+#define DI_MORA_P2_CAN1_CCU_STATUS_FAULT_FLAGS_NAME "FaultFlags"
+#define DI_MORA_P2_CAN1_CCU_STATUS_COUNTER_NAME "Counter"
+#define DI_MORA_P2_CAN1_CCU_STATUS_BITE_POINT_NAME "BitePoint"
+#define DI_MORA_P2_CAN1_CCU_DIAG_POSITION_VOLTAGE_NAME "PositionVoltage"
+#define DI_MORA_P2_CAN1_CCU_DIAG_PADDLE_VOLTAGE_NAME "PaddleVoltage"
+#define DI_MORA_P2_CAN1_CCU_DIAG_SENSOR_SUPPLY_NAME "SensorSupply"
+#define DI_MORA_P2_CAN1_CCU_DIAG_BRIDGE_SUPPLY_NAME "BridgeSupply"
+#define DI_MORA_P2_CAN1_CCU_DIAG_MOTOR_DUTY_NAME "MotorDuty"
+#define DI_MORA_P2_CAN1_CCU_DIAG_BRIDGE_TEMP_NAME "BridgeTemp"
+#define DI_MORA_P2_CAN1_CCU_DIAG_COUNTER_NAME "Counter"
+#define DI_MORA_P2_CAN1_CCU_CMD_CAL_COMMAND_NAME "CalCommand"
+#define DI_MORA_P2_CAN1_CCU_CMD_LAUNCH_MODE_NAME "LaunchMode"
+#define DI_MORA_P2_CAN1_CCU_CMD_BITE_POINT_NAME "BitePoint"
+#define DI_MORA_P2_CAN1_CCU_CMD_CAL_KEY_NAME "CalKey"
+#define DI_MORA_P2_CAN1_CCU_CMD_COUNTER_NAME "Counter"
 #define DI_MORA_P2_CAN1_ETC_STATUS_TORQUE_INTERVENTION_NAME "TorqueIntervention"
 #define DI_MORA_P2_CAN1_ETC_STATUS_BSPD_OK_NAME "BspdOk"
 #define DI_MORA_P2_CAN1_ETC_STATUS_BRAKE_ACTIVE_NAME "BrakeActive"
@@ -546,7 +624,7 @@ extern "C" {
 /**
  * Signals in message GEAR_REQ.
  *
- * Steering-wheel paddle and clutch request to the gear control unit. The paddles are wired directly to the GCU; the dash sends GEAR_REQ at 50 Hz in MONITOR mode (GearRequest = 0, LaunchArm and ClutchPaddle valid). In OWNER mode (dash config) GearRequest is 1/2/3 for 100 ms per push; the GCU de-duplicates against its hard-wired inputs.
+ * Steering-wheel paddle and clutch request to the gear control unit. The paddles are wired directly to the GCU; the dash sends GEAR_REQ at 50 Hz in MONITOR mode (GearRequest = 0, LaunchArm and ClutchPaddle valid). In OWNER mode (dash config) GearRequest is 1/2/3 for 100 ms per push; the GCU de-duplicates against its hard-wired inputs. The clutch control unit (CCU, 2026) uses ClutchPaddle as the back-up to its hard-wired paddle input and LaunchArm to arm the launch sequence.
  *
  * All signal values are as on the CAN bus.
  */
@@ -825,6 +903,244 @@ struct di_mora_p2_can1_engine_fast_t {
      * Offset: 0
      */
     uint8_t throttle_position;
+
+    /**
+     * Range: 0..255 (0..255 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t counter;
+};
+
+/**
+ * Signals in message CLUTCH_REQ.
+ *
+ * Clutch request from the gear control unit (neutral seek from 1st, downshift assist). 100 Hz while a request is active, 10 Hz idle. The CCU applies max(driver paddle, request) and drops the request if no frame arrives for 30 ms or HoldTime runs out.
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct di_mora_p2_can1_clutch_req_t {
+    /**
+     * 0 none, 1 disengage (full), 2 hold at the bite point.
+     *
+     * Range: 0..2 (0..2 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t request;
+
+    /**
+     * Rolling id, increments per new request.
+     *
+     * Range: 0..15 (0..15 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t request_id;
+
+    /**
+     * Remaining budget; the CCU ends the request after this even if no further frame arrives.
+     *
+     * Range: 0..255 (0..510 ms)
+     * Scale: 2
+     * Offset: 0
+     */
+    uint8_t hold_time;
+
+    /**
+     * Range: 0..255 (0..255 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t counter;
+};
+
+/**
+ * Signals in message CCU_STATUS.
+ *
+ * Clutch control unit status (50 Hz).
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct di_mora_p2_can1_ccu_status_t {
+    /**
+     * Measured, 0 = fully engaged (lever released), 100 = fully disengaged.
+     *
+     * Range: 0..200 (0..100 %)
+     * Scale: 0.5
+     * Offset: 0
+     */
+    uint8_t clutch_position;
+
+    /**
+     * Position set-point after arbitration and rate limits.
+     *
+     * Range: 0..200 (0..100 %)
+     * Scale: 0.5
+     * Offset: 0
+     */
+    uint8_t clutch_target;
+
+    /**
+     * Range: 0..8 (0..8 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t state;
+
+    /**
+     * Input that sets ClutchTarget now.
+     *
+     * Range: 0..6 (0..6 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t source;
+
+    /**
+     * Motor current (in-line Hall sensor), positive = disengaging.
+     *
+     * Range: -128..127 (-25.6..25.4 A)
+     * Scale: 0.2
+     * Offset: 0
+     */
+    int8_t motor_current;
+
+    /**
+     * bit0 position sensor out of range, bit1 wired paddle out of range, bit2 wired and CAN paddle disagree >15 pp >200 ms, bit3 GEAR_REQ timeout (dash), bit4 over-current trip (latched), bit5 position tracking error >10 pp >300 ms, bit6 bridge supply (12 V, fuse F17) outside 9-16 V, bit7 logic supply <9 V, bit8 bridge over-temperature, bit9 no valid calibration, bit10 engine speed stale, bit11 CLUTCH_REQ timeout, bit12 watchdog reset, bit13 paddle supply (+5V_SENS) out of range.
+     *
+     * Range: 0..65535 (0..65535 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint16_t fault_flags;
+
+    /**
+     * Range: 0..255 (0..255 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t counter;
+
+    /**
+     * Calibrated bite point in use.
+     *
+     * Range: 0..200 (0..100 %)
+     * Scale: 0.5
+     * Offset: 0
+     */
+    uint8_t bite_point;
+};
+
+/**
+ * Signals in message CCU_DIAG.
+ *
+ * Clutch control unit diagnostics (logged, 10 Hz).
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct di_mora_p2_can1_ccu_diag_t {
+    /**
+     * Actuator position sensor at the pin.
+     *
+     * Range: 0..4095 (0.0..8.19 V)
+     * Scale: 0.002
+     * Offset: 0
+     */
+    uint16_t position_voltage;
+
+    /**
+     * Hand-clutch paddle wiper at the pin.
+     *
+     * Range: 0..4095 (0.0..8.19 V)
+     * Scale: 0.002
+     * Offset: 0
+     */
+    uint16_t paddle_voltage;
+
+    /**
+     * +5V_SENS paddle supply (sourced by the CCU).
+     *
+     * Range: 0..255 (0.0..6.375 V)
+     * Scale: 0.025
+     * Offset: 0
+     */
+    uint8_t sensor_supply;
+
+    /**
+     * 12 V bridge supply at J2 (fuse F17).
+     *
+     * Range: 0..255 (0.0..25.5 V)
+     * Scale: 0.1
+     * Offset: 0
+     */
+    uint8_t bridge_supply;
+
+    /**
+     * Positive disengages.
+     *
+     * Range: -128..127 (-128..127 %)
+     * Scale: 1
+     * Offset: 0
+     */
+    int8_t motor_duty;
+
+    /**
+     * Range: 0..255 (-40..215 degC)
+     * Scale: 1
+     * Offset: -40
+     */
+    uint8_t bridge_temp;
+
+    /**
+     * Range: 0..255 (0..255 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t counter;
+};
+
+/**
+ * Signals in message CCU_CMD.
+ *
+ * Calibration and mode commands to the CCU (event; also from the MCB or a laptop). Calibration only with the engine stopped (EngineSpeed < 300 rpm or stale) and the paddle released.
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct di_mora_p2_can1_ccu_cmd_t {
+    /**
+     * Range: 0..7 (0..7 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t cal_command;
+
+    /**
+     * 0 keep, 1 launch control off, 2 launch control on.
+     *
+     * Range: 0..2 (0..2 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t launch_mode;
+
+    /**
+     * New bite point for CalCommand SetBite.
+     *
+     * Range: 0..200 (0..100 %)
+     * Scale: 0.5
+     * Offset: 0
+     */
+    uint8_t bite_point;
+
+    /**
+     * Must be 0xC1C7 (49607) for any CalCommand other than 0.
+     *
+     * Range: 0..65535 (0..65535 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint16_t cal_key;
 
     /**
      * Range: 0..255 (0..255 -)
@@ -1559,7 +1875,7 @@ struct di_mora_p2_can1_wheel_fast_fl_t {
     int16_t damper_vel;
 
     /**
-     * bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 AMG8833 not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the AMG8833 80 C limit
+     * bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 Grid-EYE not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the Grid-EYE limit (AMG8834: 100 C)
      *
      * Range: 0..255 (0..255 -)
      * Scale: 1
@@ -1611,7 +1927,7 @@ struct di_mora_p2_can1_wheel_fast_fr_t {
     int16_t damper_vel;
 
     /**
-     * bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 AMG8833 not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the AMG8833 80 C limit
+     * bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 Grid-EYE not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the Grid-EYE limit (AMG8834: 100 C)
      *
      * Range: 0..255 (0..255 -)
      * Scale: 1
@@ -1663,7 +1979,7 @@ struct di_mora_p2_can1_wheel_fast_rl_t {
     int16_t damper_vel;
 
     /**
-     * bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 AMG8833 not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the AMG8833 80 C limit
+     * bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 Grid-EYE not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the Grid-EYE limit (AMG8834: 100 C)
      *
      * Range: 0..255 (0..255 -)
      * Scale: 1
@@ -1715,7 +2031,7 @@ struct di_mora_p2_can1_wheel_fast_rr_t {
     int16_t damper_vel;
 
     /**
-     * bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 AMG8833 not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the AMG8833 80 C limit
+     * bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 Grid-EYE not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the Grid-EYE limit (AMG8834: 100 C)
      *
      * Range: 0..255 (0..255 -)
      * Scale: 1
@@ -1734,13 +2050,13 @@ struct di_mora_p2_can1_wheel_fast_rr_t {
 /**
  * Signals in message WHEEL_TYRE_FL.
  *
- * FL tyre surface temperature bands (AMG8833, 10 Hz).
+ * FL tyre surface temperature bands (Grid-EYE AMG8834, 10 Hz).
  *
  * All signal values are as on the CAN bus.
  */
 struct di_mora_p2_can1_wheel_tyre_fl_t {
     /**
-     * Mean of the inboard tread band of the AMG8833 grid.
+     * Mean of the inboard tread band of the Grid-EYE 8x8 grid.
      *
      * Range: -32768..32767 (-3276.8..3276.7 degC)
      * Scale: 0.1
@@ -1775,13 +2091,13 @@ struct di_mora_p2_can1_wheel_tyre_fl_t {
 /**
  * Signals in message WHEEL_TYRE_FR.
  *
- * FR tyre surface temperature bands (AMG8833, 10 Hz).
+ * FR tyre surface temperature bands (Grid-EYE AMG8834, 10 Hz).
  *
  * All signal values are as on the CAN bus.
  */
 struct di_mora_p2_can1_wheel_tyre_fr_t {
     /**
-     * Mean of the inboard tread band of the AMG8833 grid.
+     * Mean of the inboard tread band of the Grid-EYE 8x8 grid.
      *
      * Range: -32768..32767 (-3276.8..3276.7 degC)
      * Scale: 0.1
@@ -1816,13 +2132,13 @@ struct di_mora_p2_can1_wheel_tyre_fr_t {
 /**
  * Signals in message WHEEL_TYRE_RL.
  *
- * RL tyre surface temperature bands (AMG8833, 10 Hz).
+ * RL tyre surface temperature bands (Grid-EYE AMG8834, 10 Hz).
  *
  * All signal values are as on the CAN bus.
  */
 struct di_mora_p2_can1_wheel_tyre_rl_t {
     /**
-     * Mean of the inboard tread band of the AMG8833 grid.
+     * Mean of the inboard tread band of the Grid-EYE 8x8 grid.
      *
      * Range: -32768..32767 (-3276.8..3276.7 degC)
      * Scale: 0.1
@@ -1857,13 +2173,13 @@ struct di_mora_p2_can1_wheel_tyre_rl_t {
 /**
  * Signals in message WHEEL_TYRE_RR.
  *
- * RR tyre surface temperature bands (AMG8833, 10 Hz).
+ * RR tyre surface temperature bands (Grid-EYE AMG8834, 10 Hz).
  *
  * All signal values are as on the CAN bus.
  */
 struct di_mora_p2_can1_wheel_tyre_rr_t {
     /**
-     * Mean of the inboard tread band of the AMG8833 grid.
+     * Mean of the inboard tread band of the Grid-EYE 8x8 grid.
      *
      * Range: -32768..32767 (-3276.8..3276.7 degC)
      * Scale: 0.1
@@ -1922,7 +2238,7 @@ struct di_mora_p2_can1_wheel_brake_fl_t {
     int16_t brake_sensor_temp;
 
     /**
-     * AMG8833 thermistor.
+     * Grid-EYE thermistor.
      *
      * Range: -32768..32767 (-3276.8..3276.7 degC)
      * Scale: 0.1
@@ -1931,7 +2247,7 @@ struct di_mora_p2_can1_wheel_brake_fl_t {
     int16_t tyre_sensor_temp;
 
     /**
-     * bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 AMG8833 not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the AMG8833 80 C limit
+     * bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 Grid-EYE not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the Grid-EYE limit (AMG8834: 100 C)
      *
      * Range: 0..255 (0..255 -)
      * Scale: 1
@@ -1974,7 +2290,7 @@ struct di_mora_p2_can1_wheel_brake_fr_t {
     int16_t brake_sensor_temp;
 
     /**
-     * AMG8833 thermistor.
+     * Grid-EYE thermistor.
      *
      * Range: -32768..32767 (-3276.8..3276.7 degC)
      * Scale: 0.1
@@ -1983,7 +2299,7 @@ struct di_mora_p2_can1_wheel_brake_fr_t {
     int16_t tyre_sensor_temp;
 
     /**
-     * bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 AMG8833 not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the AMG8833 80 C limit
+     * bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 Grid-EYE not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the Grid-EYE limit (AMG8834: 100 C)
      *
      * Range: 0..255 (0..255 -)
      * Scale: 1
@@ -2026,7 +2342,7 @@ struct di_mora_p2_can1_wheel_brake_rl_t {
     int16_t brake_sensor_temp;
 
     /**
-     * AMG8833 thermistor.
+     * Grid-EYE thermistor.
      *
      * Range: -32768..32767 (-3276.8..3276.7 degC)
      * Scale: 0.1
@@ -2035,7 +2351,7 @@ struct di_mora_p2_can1_wheel_brake_rl_t {
     int16_t tyre_sensor_temp;
 
     /**
-     * bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 AMG8833 not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the AMG8833 80 C limit
+     * bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 Grid-EYE not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the Grid-EYE limit (AMG8834: 100 C)
      *
      * Range: 0..255 (0..255 -)
      * Scale: 1
@@ -2078,7 +2394,7 @@ struct di_mora_p2_can1_wheel_brake_rr_t {
     int16_t brake_sensor_temp;
 
     /**
-     * AMG8833 thermistor.
+     * Grid-EYE thermistor.
      *
      * Range: -32768..32767 (-3276.8..3276.7 degC)
      * Scale: 0.1
@@ -2087,7 +2403,7 @@ struct di_mora_p2_can1_wheel_brake_rr_t {
     int16_t tyre_sensor_temp;
 
     /**
-     * bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 AMG8833 not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the AMG8833 80 C limit
+     * bit0 speed timeout (no Hall edge for >0.5 s), bit1 damper ADC out of range, bit2 Grid-EYE not responding, bit3 brake IR sensor not responding, bit4 brake IR is MLX90614 (else TMP007), bit5 last reset was not a power-on reset, bit6 tyre pixel at/above the Grid-EYE limit (AMG8834: 100 C)
      *
      * Range: 0..255 (0..255 -)
      * Scale: 1
@@ -3789,6 +4105,1114 @@ bool di_mora_p2_can1_engine_fast_counter_is_in_range(uint8_t value);
  * @return true if in range, false otherwise.
  */
 bool di_mora_p2_can1_engine_fast_counter_is_in_phys_range(float value);
+
+/**
+ * Pack message CLUTCH_REQ.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code.
+ */
+int di_mora_p2_can1_clutch_req_pack(
+    uint8_t *dst_p,
+    const struct di_mora_p2_can1_clutch_req_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message CLUTCH_REQ.
+ *
+ * @param[out] dst_p Object to unpack the message into.
+ * @param[in] src_p Message to unpack.
+ * @param[in] size Size of src_p.
+ *
+ * @return zero(0) or negative error code.
+ */
+int di_mora_p2_can1_clutch_req_unpack(
+    struct di_mora_p2_can1_clutch_req_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Init message fields to default values from CLUTCH_REQ.
+ *
+ * @param[in] msg_p Message to init.
+ *
+ * @return zero(0) on success or (-1) in case of nullptr argument.
+ */
+int di_mora_p2_can1_clutch_req_init(struct di_mora_p2_can1_clutch_req_t *msg_p);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_clutch_req_request_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_clutch_req_request_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_clutch_req_request_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_clutch_req_request_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_clutch_req_request_id_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_clutch_req_request_id_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_clutch_req_request_id_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_clutch_req_request_id_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_clutch_req_hold_time_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_clutch_req_hold_time_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_clutch_req_hold_time_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_clutch_req_hold_time_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_clutch_req_counter_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_clutch_req_counter_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_clutch_req_counter_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_clutch_req_counter_is_in_phys_range(float value);
+
+/**
+ * Pack message CCU_STATUS.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code.
+ */
+int di_mora_p2_can1_ccu_status_pack(
+    uint8_t *dst_p,
+    const struct di_mora_p2_can1_ccu_status_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message CCU_STATUS.
+ *
+ * @param[out] dst_p Object to unpack the message into.
+ * @param[in] src_p Message to unpack.
+ * @param[in] size Size of src_p.
+ *
+ * @return zero(0) or negative error code.
+ */
+int di_mora_p2_can1_ccu_status_unpack(
+    struct di_mora_p2_can1_ccu_status_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Init message fields to default values from CCU_STATUS.
+ *
+ * @param[in] msg_p Message to init.
+ *
+ * @return zero(0) on success or (-1) in case of nullptr argument.
+ */
+int di_mora_p2_can1_ccu_status_init(struct di_mora_p2_can1_ccu_status_t *msg_p);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_ccu_status_clutch_position_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_ccu_status_clutch_position_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_status_clutch_position_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_status_clutch_position_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_ccu_status_clutch_target_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_ccu_status_clutch_target_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_status_clutch_target_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_status_clutch_target_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_ccu_status_state_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_ccu_status_state_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_status_state_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_status_state_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_ccu_status_source_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_ccu_status_source_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_status_source_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_status_source_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+int8_t di_mora_p2_can1_ccu_status_motor_current_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_ccu_status_motor_current_decode(int8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_status_motor_current_is_in_range(int8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_status_motor_current_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t di_mora_p2_can1_ccu_status_fault_flags_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_ccu_status_fault_flags_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_status_fault_flags_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_status_fault_flags_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_ccu_status_counter_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_ccu_status_counter_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_status_counter_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_status_counter_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_ccu_status_bite_point_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_ccu_status_bite_point_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_status_bite_point_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_status_bite_point_is_in_phys_range(float value);
+
+/**
+ * Pack message CCU_DIAG.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code.
+ */
+int di_mora_p2_can1_ccu_diag_pack(
+    uint8_t *dst_p,
+    const struct di_mora_p2_can1_ccu_diag_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message CCU_DIAG.
+ *
+ * @param[out] dst_p Object to unpack the message into.
+ * @param[in] src_p Message to unpack.
+ * @param[in] size Size of src_p.
+ *
+ * @return zero(0) or negative error code.
+ */
+int di_mora_p2_can1_ccu_diag_unpack(
+    struct di_mora_p2_can1_ccu_diag_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Init message fields to default values from CCU_DIAG.
+ *
+ * @param[in] msg_p Message to init.
+ *
+ * @return zero(0) on success or (-1) in case of nullptr argument.
+ */
+int di_mora_p2_can1_ccu_diag_init(struct di_mora_p2_can1_ccu_diag_t *msg_p);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t di_mora_p2_can1_ccu_diag_position_voltage_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_ccu_diag_position_voltage_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_diag_position_voltage_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_diag_position_voltage_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t di_mora_p2_can1_ccu_diag_paddle_voltage_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_ccu_diag_paddle_voltage_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_diag_paddle_voltage_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_diag_paddle_voltage_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_ccu_diag_sensor_supply_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_ccu_diag_sensor_supply_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_diag_sensor_supply_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_diag_sensor_supply_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_ccu_diag_bridge_supply_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_ccu_diag_bridge_supply_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_diag_bridge_supply_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_diag_bridge_supply_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+int8_t di_mora_p2_can1_ccu_diag_motor_duty_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_ccu_diag_motor_duty_decode(int8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_diag_motor_duty_is_in_range(int8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_diag_motor_duty_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_ccu_diag_bridge_temp_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_ccu_diag_bridge_temp_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_diag_bridge_temp_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_diag_bridge_temp_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_ccu_diag_counter_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_ccu_diag_counter_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_diag_counter_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_diag_counter_is_in_phys_range(float value);
+
+/**
+ * Pack message CCU_CMD.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code.
+ */
+int di_mora_p2_can1_ccu_cmd_pack(
+    uint8_t *dst_p,
+    const struct di_mora_p2_can1_ccu_cmd_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message CCU_CMD.
+ *
+ * @param[out] dst_p Object to unpack the message into.
+ * @param[in] src_p Message to unpack.
+ * @param[in] size Size of src_p.
+ *
+ * @return zero(0) or negative error code.
+ */
+int di_mora_p2_can1_ccu_cmd_unpack(
+    struct di_mora_p2_can1_ccu_cmd_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Init message fields to default values from CCU_CMD.
+ *
+ * @param[in] msg_p Message to init.
+ *
+ * @return zero(0) on success or (-1) in case of nullptr argument.
+ */
+int di_mora_p2_can1_ccu_cmd_init(struct di_mora_p2_can1_ccu_cmd_t *msg_p);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_ccu_cmd_cal_command_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_ccu_cmd_cal_command_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_cmd_cal_command_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_cmd_cal_command_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_ccu_cmd_launch_mode_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_ccu_cmd_launch_mode_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_cmd_launch_mode_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_cmd_launch_mode_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_ccu_cmd_bite_point_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_ccu_cmd_bite_point_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_cmd_bite_point_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_cmd_bite_point_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t di_mora_p2_can1_ccu_cmd_cal_key_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_ccu_cmd_cal_key_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_cmd_cal_key_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_cmd_cal_key_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t di_mora_p2_can1_ccu_cmd_counter_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float di_mora_p2_can1_ccu_cmd_counter_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_cmd_counter_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool di_mora_p2_can1_ccu_cmd_counter_is_in_phys_range(float value);
 
 /**
  * Pack message ETC_STATUS.

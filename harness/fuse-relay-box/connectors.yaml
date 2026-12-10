@@ -59,12 +59,12 @@ fuses:
   design_current_a: 0.3
   wire_awg: 20
 - id: F07
-  rating_a: 5
+  rating_a: 2
   type: ATO
   from: B+MAIN
-  feeds: spare
-  design_current_a: 0
-  wire_awg: null
+  feeds: clutch control unit logic J1.4 (FB-E3)
+  design_current_a: 0.4
+  wire_awg: 14
 - id: F08
   rating_a: 3
   type: ATO
@@ -86,6 +86,13 @@ fuses:
   feeds: ETC + BSPD logic J1.4 (FB-C3)
   design_current_a: 0.4
   wire_awg: 20
+- id: F17
+  rating_a: 20
+  type: ATO
+  from: B+MAIN
+  feeds: "clutch control unit H-bridge J2.1 -> clutch actuator motor (FB-E1)"
+  design_current_a: 7
+  wire_awg: 14
 - id: PB-F1
   rating_a: 15
   type: ATO on the power board
@@ -330,6 +337,22 @@ connectors:
       3:
         net: GCU_12V
         signal: F09 out
+      4:
+        net: GND
+        signal: ground
+  FB-E:
+    function: to the rear-gear harness (clutch control unit)
+    part: Deutsch DTP04-4P (box side)
+    pins:
+      1:
+        net: CCU_PWR
+        signal: F17 out
+      2:
+        net: GND
+        signal: ground
+      3:
+        net: CCU_12V
+        signal: F07 out
       4:
         net: GND
         signal: ground

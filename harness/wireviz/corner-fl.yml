@@ -4,8 +4,8 @@
 metadata:
   title: DI-MORA P2 - Corner harness FL (2026 reconstruction)
   pn: DM-P2-HAR-CORNER-FL
-  description: "Chassis connector XFL along the wishbone to the FL wheel sensor board, plus its sensors (wheel speed, damper pot, Grid-EYE, brake-disc\
-    \ IR)"
+  description: "Chassis connector XFL along the upper-wishbone front leg to the FL wheel sensor board on the upright, plus its sensors (wheel\
+    \ speed, damper pot, Grid-EYE AMG8834, brake-disc IR)"
   location_on_car: FL upright and wishbones
   status: "2026 RECONSTRUCTION, not built. MT-07 coupler and igniter pin numbers: verify"
   board_mates:
@@ -30,12 +30,12 @@ metadata:
   can_terminations: []
   connector_locations:
     XFL: XFL
-    WB_J1: UFL
-    WB_J2: UFL
-    WB_J3: UFL
-    WB_J4: UFL
-    WB_J5: UFL
-    WB_J6: UFL
+    WB_J1: U1FL
+    WB_J2: U2FL
+    WB_J3: U3FL
+    WB_J4: U4FL
+    WB_J5: U5FL
+    WB_J6: U6FL
     WS_FL: WSFL
     DMP_FL: DFL
     TT_FL: TTFL
@@ -44,43 +44,43 @@ metadata:
     K1:
       route:
       - XFL
-      - UFL
-      route_m: 0.438
+      - U1FL
+      route_m: 0.401
       fixed_length: false
       current_a: 0.4
       circuit: MB PTC 1.1 A
     K2:
       route:
-      - UFL
+      - U2FL
       - XFL
-      route_m: 0.438
+      route_m: 0.415
       fixed_length: false
       current_a: 0.3
       circuit: MB PTC 1.1 A
     K3:
       route:
-      - UFL
+      - U3FL
       - WSFL
-      route_m: 0.09
+      route_m: 0.203
       fixed_length: false
     K4:
       route:
-      - UFL
+      - U4FL
       - XFL
       - DFL
-      route_m: 1.001
+      route_m: 0.865
       fixed_length: false
     K5:
       route:
-      - UFL
+      - U5FL
       - TTFL
-      route_m: 0.4
+      route_m: 0.304
       fixed_length: false
     K6:
       route:
-      - UFL
+      - U6FL
       - IRFL
-      route_m: 0.18
+      route_m: 0.109
       fixed_length: false
 options:
   fontname: DejaVu Sans
@@ -206,7 +206,8 @@ connectors:
     - WS_IN
     - GND
     subtype: DTM06-3S on the sensor lead
-    notes: "Hall, open collector; sensor lead pin order: verify"
+    notes: "Hall, open collector, in the upright boss reading the outer disc drill row (16 pulses/rev); DTM on a 30 mm sensor pigtail; sensor\
+      \ lead pin order: verify"
   DMP_FL:
     type: Damper position pot
     pins:
@@ -218,9 +219,9 @@ connectors:
     - DAMPER_WIPER
     - GND
     subtype: DTM06-3S
-    notes: "linear pot on the inboard damper (2018 'ASS035', unverified)"
+    notes: "linear pot parallel to the damper, behind it (2018 'ASS035', unverified)"
   TT_FL:
-    type: AMG8833 Grid-EYE pod
+    type: AMG8834 Grid-EYE pod (low gain)
     pins:
     - 1
     - 2
@@ -234,7 +235,10 @@ connectors:
     - I2C_SCL
     - AMG_INT
     subtype: DTM06-6S (pin 6 empty)
-    notes: "I2C over cable: keep this leg ≤ 0.5 m"
+    mpn: Panasonic AMG8834 on a 5-pin pod board
+    notes: "AMG88 8x8 as in 2018, low-gain AMG8834 (object -20..100 C) instead of the AMG8833 (0..80 C): same footprint, I2C address and registers\
+      \ (harness/README.md, 'Tyre-temperature sensor'). Clamped to the upper-wishbone front leg, about 170 mm from the inner tread shoulder it\
+      \ looks at; I2C over cable: keep this leg ≤ 0.5 m"
   IR_FL:
     type: Brake-disc IR sensor (TMP007 / MLX90614)
     pins:
@@ -248,12 +252,13 @@ connectors:
     - I2C_SDA
     - I2C_SCL
     subtype: DTM06-4S
-    notes: "I2C over cable: keep ≤ 0.3 m"
+    notes: "on a 3 mm bracket off the speed-sensor web, 14 mm from the disc's inboard face, 22 deg below the rear horizontal (clear of caliper\
+      \ and speed sensor); I2C over cable: keep ≤ 0.3 m"
 cables:
   K1:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.5
+    length: 0.65
     colors:
     - GN
     - YE
@@ -268,7 +273,7 @@ cables:
   K2:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.5
+    length: 0.65
     colors:
     - GN
     - YE
@@ -283,7 +288,7 @@ cables:
   K3:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.2
+    length: 0.35
     colors:
     - VT
     - WH
@@ -297,7 +302,7 @@ cables:
   K4:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.75
+    length: 1.05
     colors:
     - GY
     - WH
@@ -311,7 +316,7 @@ cables:
   K5:
     gauge: 24 AWG
     show_equiv: true
-    length: 0.45
+    length: 0.5
     colors:
     - GY
     - BK

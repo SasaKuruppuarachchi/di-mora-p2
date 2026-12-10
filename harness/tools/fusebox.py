@@ -2,7 +2,7 @@
 
 The 2018 CAD has a 130 x 80 x 61 mm box called FuseBoc next to the ECU and the battery. Its
 content is not recorded. This file defines a 2026 content for it: fuses, relays, studs and four
-Deutsch connectors. build.py writes it out as harness/fuse-relay-box/connectors.yaml so that
+Deutsch connectors (a fifth, FB-E, for the 2026 clutch control unit). build.py writes it out as harness/fuse-relay-box/connectors.yaml so that
 check.py can treat it like any other board.
 """
 
@@ -16,10 +16,11 @@ FUSES = [
     ("F04", 25, "ATO", "B+MAIN", "12->48 V boost module for the gear solenoids (FB-D1)", 18, 12),
     ("F05", 5, "ATO", "B+MAIN", "brake light via pressure switch (FB-C9 -> FB-C10 -> FB-B5)", 0.5, 20),
     ("F06", 3, "ATO", "B+MAIN", "shutdown circuit (SDC_1, FB-B8) -> K1 coil", 0.3, 20),
-    ("F07", 5, "ATO", "B+MAIN", "spare", 0, None),
+    ("F07", 2, "ATO", "B+MAIN", "clutch control unit logic J1.4 (FB-E3)", 0.4, 14),
     ("F08", 3, "ATO", "B+MAIN", "dashboard J1 (FB-C7)", 1.6, 18),
     ("F09", 2, "ATO", "B+MAIN", "gear-shift controller logic J1.4 (FB-D3)", 0.5, 14),
     ("F10", 1, "ATO", "B+MAIN", "ETC + BSPD logic J1.4 (FB-C3)", 0.4, 20),
+    ("F17", 20, "ATO", "B+MAIN", "clutch control unit H-bridge J2.1 -> clutch actuator motor (FB-E1)", 7, 14),
     ("PB-F1", 15, "ATO on the power board", "power board VLOAD (after TOT_CURRENT)", "ENG bus (fuse box stud S6)", 10, 14),
     ("F11", 5, "ATO", "ENG bus", "ECU main power (FB-A1)", 1.0, 18),
     ("F12", 10, "ATO", "ENG_RUN (K1)", "K2 -> fuel pump (FB-B1)", 5, 16),
@@ -70,6 +71,8 @@ CONNECTORS = {
               "brake-light switch return (-> FB-B5)", "F16 out to the start button", "start button return -> K4 coil +"]),
     "FB-D": ("DTP04-4P", "to the rear-gear harness",
              ["BOOST_12V", "GND", "GCU_12V", "GND"], ["F04 out", "ground", "F09 out", "ground"]),
+    "FB-E": ("DTP04-4P", "to the rear-gear harness (clutch control unit)",
+             ["CCU_PWR", "GND", "CCU_12V", "GND"], ["F17 out", "ground", "F07 out", "ground"]),
 }
 
 # Haltech Elite 1500: pins used by this harness (pin, net, function). Pin numbers from Haltech's

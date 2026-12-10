@@ -1,0 +1,131 @@
+{
+ "source": "2026 powertrain-auxiliary layout of the reconstruction (mechanical design; the CAD itself is not published). Iteration 8 of the layout. Bounding boxes in the STEP frame, mm: +X = vehicle left (centreline X 381.3), -Y = forward, +Z = up.",
+ "components": {
+  "gcu_2026": {
+   "min": [
+    585.0,
+    -1506.0,
+    1040.0
+   ],
+   "max": [
+    701.0,
+    -1462.0,
+    1148.0
+   ],
+   "centre": [
+    643.0,
+    -1484.0,
+    1094.0
+   ],
+   "what": "2026 gear control unit on the left main-hoop leg, engine side, clamped to the hoop; connectors J1-J4 on the underside (Z 1040-1052, included)"
+  },
+  "boost_48v": {
+   "min": [
+    258.0,
+    -1559.0,
+    755.0
+   ],
+   "max": [
+    332.0,
+    -1511.0,
+    875.0
+   ],
+   "centre": [
+    295.0,
+    -1535.0,
+    815.0
+   ],
+   "what": "500 W 12->48 V boost module on the cockpit face of the firewall (FW-A), 6 mm standoffs; screw terminals on the -X face (X 258-268, included)"
+  },
+  "ccu": {
+   "min": [
+    460.0,
+    -1559.0,
+    757.0
+   ],
+   "max": [
+    548.0,
+    -1511.0,
+    853.0
+   ],
+   "centre": [
+    504.0,
+    -1535.0,
+    805.0
+   ],
+   "what": "clutch control unit on the cockpit face of the firewall (FW-A), 6 mm standoffs; J1-J3 on the -X face (X 460-472, included)"
+  },
+  "clutch_motor": {
+   "min": [
+    611.0,
+    -1345.0,
+    941.0
+   ],
+   "max": [
+    653.0,
+    -1280.0,
+    983.0
+   ],
+   "centre": [
+    632.0,
+    -1312.5,
+    962.0
+   ],
+   "what": "clutch actuator: 42 mm brushed DC motor, axis along Y, outboard of the engine's left cover"
+  },
+  "clutch_motor_cap": {
+   "min": [
+    614.0,
+    -1353.0,
+    944.0
+   ],
+   "max": [
+    650.0,
+    -1345.0,
+    980.0
+   ],
+   "centre": [
+    632.0,
+    -1349.0,
+    962.0
+   ],
+   "what": "clutch actuator motor end cap: motor connector"
+  },
+  "clutch_pos_sensor": {
+   "min": [
+    626.0,
+    -1250.0,
+    978.0
+   ],
+   "max": [
+    638.0,
+    -1200.0,
+    990.0
+   ],
+   "centre": [
+    632.0,
+    -1225.0,
+    984.0
+   ],
+   "what": "clutch actuator position sensor on the ball-screw housing"
+  },
+  "oil_tank": {
+   "min": [
+    324.0,
+    -1035.0,
+    905.0
+   ],
+   "max": [
+    472.0,
+    -886.0,
+    1110.0
+   ],
+   "centre": [
+    398.0,
+    -960.5,
+    1007.5
+   ],
+   "what": "dry-sump oil tank over the differential"
+  }
+ }
+}

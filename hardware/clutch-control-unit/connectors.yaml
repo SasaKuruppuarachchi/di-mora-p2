@@ -1,0 +1,64 @@
+# DI-MORA P2 clutch control unit (CCU), 2026 ADDITION: board connector pinout.
+#
+# Contract for the wiring harness (harness/tools/defs.py, checked by harness/check.py) and for the firmware
+# (firmware/clutch-controller/include/pins.h). There is no PCB yet: this file and the README fix the interface.
+#
+# The 2018 car did not have clutch-by-wire. Its gear control unit had a (not fitted) clutch-solenoid channel
+# (hardware/gear-shift-controller J7, DNP). The 2026 reconstruction adds a DC-motor + ball-screw clutch actuator on
+# the MT-07 clutch release lever, driven by this unit. Enclosure 96 x 34 x 76 mm on the engine side of the firewall,
+# left of the grommet, below the 48 V boost module (mechanical layout, 2026). Architecture (lead engineer, 2026-12-09):
+# full H-bridge of 4x 40 V MOSFETs, gate driver, ACS Hall current sense, Teensy 3.2, CAN1; bridge fed from 12 V.
+#
+# current_a: worst case the pin must carry (pulse = during a fast disengagement, < 200 ms; rms = over a launch /
+# pit-lane sequence with the clutch held). Wire gauges are recommendations.
+board: clutch-control-unit
+revision: R0-2026
+status: "2026 addition, interface only: not designed in detail, not built, not tested"
+
+conventions:
+  can_harness: "Same 4-pin CAN pinout as every DI-MORA P2 node: 1 CANL, 2 CANH, 3 GND, 4 +12V (TSR Fig.17 P4/P5)"
+  clutch_position: "0 % = clutch fully engaged (release lever at rest), 100 % = fully disengaged"
+  power: "J2 carries the 12 V bridge supply (F17 20 A). The 12->48 V boost module stays dedicated to the GCU shift solenoids."
+
+connectors:
+  J1:
+    function: "CAN1 + 12 V logic supply (fuse box F07 2 A, FB-E)"
+    part: "Molex Micro-Fit 3.0 43650-0415, 1x4 vertical"
+    mate: "Molex 43645-0400 + 43030 crimps"
+    pins:
+      1: {net: CAN_L, signal: "CAN1 low", current_a: 0.07, wire: "twisted pair with pin 2, 0.35 mm2"}
+      2: {net: CAN_H, signal: "CAN1 high", current_a: 0.07, wire: "twisted pair with pin 1, 0.35 mm2"}
+      3: {net: GND, signal: "logic ground (chassis star)", current_a: 0.4, wire: "0.5 mm2"}
+      4: {net: +12V_IN, signal: "+12 V logic, gate-driver bootstrap supply, sensor regulators", current_a: 0.4, wire: "0.5 mm2, 2 A fuse F07 in the fuse box"}
+    notes: "No termination on this node (it is a stub on the CAN1 backbone, tee T_CCU)."
+
+  J2:
+    function: "12 V bridge supply (fuse box F17 20 A, FB-E) + clutch actuator motor"
+    part: "Deutsch DTP04-4P flange receptacle on the enclosure wall, 14 AWG pigtails to the PCB"
+    mate: "Deutsch DTP06-4S + WP-4S + 0462-203-12141 (12-14 AWG)"
+    pins:
+      1: {net: +12V_PWR, signal: "+12 V bridge supply from B+MAIN via F17 20 A (not switched by the shutdown circuit)", current_a: {pulse: 20, rms: 7}, wire: "2.0 mm2 (14 AWG)"}
+      2: {net: GND, signal: "Bridge power ground to the fuse-box star point", current_a: {pulse: 20, rms: 7}, wire: "2.0 mm2 (14 AWG)"}
+      3: {net: MOTOR_A, signal: "H-bridge half A (positive = disengage)", current_a: {pulse: 20, rms: 7}, wire: "2.0 mm2 (14 AWG), twisted with pin 4"}
+      4: {net: MOTOR_B, signal: "H-bridge half B", current_a: {pulse: 20, rms: 7}, wire: "2.0 mm2 (14 AWG), twisted with pin 3"}
+    notes: >
+      Full bridge of four 40 V N-MOSFETs (automotive, < 2 mOhm class) with a gate driver, 20 kHz PWM. Motor current
+      by a bidirectional Hall sensor in series with the motor (ACS724-30AB class, +-30 A, isolated, reads direction
+      while the bridge freewheels). Cycle-by-cycle limit 30 A in hardware, software limit 20 A, trip 25 A for 20 ms,
+      I2t trip above 10 A continuous. Design currents: about 9 A while disengaging in 60-80 ms, 6.5 A to hold the
+      clutch disengaged, 7 A rms over a launch-line wait (mech_work sizing note). SMBJ24A TVS at the input.
+
+  J3:
+    function: "Actuator position sensor + hand-clutch paddle (the CCU owns the steering-wheel clutch pot)"
+    part: "Molex Micro-Fit 3.0 43650-0615, 1x6 vertical"
+    mate: "Molex 43645-0600 + 43030 crimps"
+    pins:
+      1: {net: +5V_POS, signal: "5 V supply of the actuator position sensor (own LDO, 50 mA PTC)", current_a: 0.01, wire: "0.35 mm2"}
+      2: {net: CLUTCH_POS, signal: "Actuator position, 0.5-4.5 V ratiometric (linear pot on the ball-screw nut)", current_a: 0.001, wire: "0.35 mm2, screened"}
+      3: {net: GND, signal: "Position sensor return, cable screens", current_a: 0.01, wire: "0.35 mm2"}
+      4: {net: CLUTCH_PAD, signal: "Hand-clutch paddle pot wiper 0-5 V, read ratiometric to pin 5 (the dash reads it too)", current_a: 0.001, wire: "0.35 mm2, screened"}
+      5: {net: +5V_SENS, signal: "Paddle pot + wheel LED supply 5 V (100 mA PTC), via XFW1.9, dash J3.5/J2.5, XSW.5", current_a: 0.04, wire: "0.35 mm2"}
+      6: {net: GND, signal: "Paddle cable screen (grounded at this end only)", current_a: 0.0, wire: "screen drain"}
+    notes: >
+      +5V_SENS used to come from the GCU (J2.5). With clutch-by-wire the CCU sources it, so the pot is read against
+      its own supply; GCU J2.4/J2.5 are left unwired (the GCU's clutch channel J7 stays not fitted).

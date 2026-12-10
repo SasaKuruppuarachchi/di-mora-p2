@@ -19,7 +19,8 @@ class TyreBands:
     saturated: bool
 
 
-def tyre_bands(grid, inboard_is_col0: bool, rows=(2, 5), cols=(0, 7), saturation_c=79.5) -> TyreBands:
+def tyre_bands(grid, inboard_is_col0: bool, rows=(2, 5), cols=(0, 7), saturation_c=99.5) -> TyreBands:
+    """saturation_c: 99.5 for the 2026 AMG8834 (object -20..100 C); pass 79.5 for 2018 AMG8833 frames (0..80 C)."""
     g = np.asarray(grid, dtype=float).reshape(8, 8)
     tread = g[rows[0]:rows[1] + 1, cols[0]:cols[1] + 1]
     colmean = tread.mean(axis=0)

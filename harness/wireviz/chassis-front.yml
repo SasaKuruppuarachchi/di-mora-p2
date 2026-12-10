@@ -77,10 +77,10 @@ metadata:
     DASH_J4: DASH
     ESTOP: ESTOP
     STARTB: DASH
-    XSW: SWQR
+    XSW: SWCB
     FSDF: DASH
     XEA: EB
-    XFW1: FWX
+    XFW1: FWC
     XFL: XFL
     XFR: XFR
     T_DASH: DASH_T
@@ -110,7 +110,7 @@ metadata:
       - FH_RU
       - FH_R
       - XFR
-      route_m: 0.67
+      route_m: 0.974
       fixed_length: false
       current_a: 0.5
       circuit: MB PTC 1.1 A
@@ -118,7 +118,7 @@ metadata:
       route:
       - XFR
       - XFL
-      route_m: 0.463
+      route_m: 0.469
       fixed_length: false
       current_a: 0.4
       circuit: MB PTC 1.1 A
@@ -126,7 +126,7 @@ metadata:
       route:
       - XFL
       - RF_L
-      route_m: 0.293
+      route_m: 0.627
       fixed_length: false
       current_a: 0.3
       circuit: MB PTC 1.1 A
@@ -134,9 +134,8 @@ metadata:
       route:
       - RF_L
       - BB_L
-      - FW
-      - FWX
-      route_m: 1.029
+      - FWC
+      route_m: 1.1
       fixed_length: false
       current_a: 0.3
       circuit: MB PTC 1.1 A
@@ -198,7 +197,7 @@ metadata:
       - FW
       - ENG_TOP
       - TB
-      route_m: 2.192
+      route_m: 2.474
       fixed_length: false
       current_a: 4
       circuit: F03 10 A
@@ -215,7 +214,7 @@ metadata:
       - FW
       - ENG_TOP
       - TB
-      route_m: 1.405
+      route_m: 1.585
       fixed_length: false
     C24:
       route:
@@ -334,10 +333,10 @@ metadata:
       circuit: F16 5 A
     C36:
       route:
-      - SWQR
+      - SWCB
       - COL
       - DASH
-      route_m: 0.226
+      route_m: 0.24
       fixed_length: false
     C37:
       route:
@@ -347,9 +346,8 @@ metadata:
       - RF_R
       - RF_L
       - BB_L
-      - FW
-      - FWX
-      route_m: 2.147
+      - FWC
+      route_m: 2.218
       fixed_length: false
 options:
   fontname: DejaVu Sans
@@ -771,7 +769,8 @@ connectors:
     - SHIELD
     - SPARE
     subtype: DTM04-12PA (column bracket)
-    notes: mates the steering-wheel coiled lead. Unplug before removing the wheel
+    notes: "on a bracket clamped to the static column-support tube, 27-57 mm off the column axis; mates the steering-wheel coiled lead. Unplug\
+      \ before removing the wheel"
   FSDF:
     type: In-line fuse holder
     pins:
@@ -820,8 +819,8 @@ connectors:
     - GND
     - SHIELD
     - SPARE
-    subtype: "DTM06-12SA (inline, engine side of the firewall grommet)"
-    notes: CAN1 backbone + GCU paddle lines to the rear harness
+    subtype: "DTM06-12SA (inline, cockpit side of the firewall grommet)"
+    notes: "CAN1 backbone, paddle lines to the GCU and the clutch pot to the CCU (rear harness)"
   XFL:
     type: Deutsch DTM
     pins:
@@ -946,7 +945,7 @@ cables:
   C11:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.75
+    length: 0.7
     colors:
     - GN
     - YE
@@ -961,7 +960,7 @@ cables:
   C12:
     gauge: 22 AWG
     show_equiv: true
-    length: 1.3
+    length: 1.05
     colors:
     - GN
     - YE
@@ -976,7 +975,7 @@ cables:
   C13:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.65
+    length: 0.9
     colors:
     - GN
     - YE
@@ -991,7 +990,7 @@ cables:
   C14:
     gauge: 22 AWG
     show_equiv: true
-    length: 1.7
+    length: 1.65
     colors:
     - GN
     - YE
@@ -1030,7 +1029,7 @@ cables:
   C17:
     gauge: 20 AWG
     show_equiv: true
-    length: 1.1
+    length: 1.2
     colors:
     - OG
     - BK
@@ -1041,7 +1040,7 @@ cables:
   C18:
     gauge: 18 AWG
     show_equiv: true
-    length: 1.45
+    length: 1.5
     colors:
     - OG
     - BK
@@ -1087,7 +1086,7 @@ cables:
   C21:
     gauge: 16 AWG
     show_equiv: true
-    length: 2.6
+    length: 3.0
     colors:
     - RD
     - BK
@@ -1116,7 +1115,7 @@ cables:
   C23:
     gauge: 22 AWG
     show_equiv: true
-    length: 2.45
+    length: 2.35
     colors:
     - VT
     - WH
@@ -1142,7 +1141,7 @@ cables:
   C25:
     gauge: 22 AWG
     show_equiv: true
-    length: 1.65
+    length: 2.05
     colors:
     - VT
     - WH
@@ -1163,7 +1162,7 @@ cables:
   C26:
     gauge: 22 AWG
     show_equiv: true
-    length: 1.2
+    length: 1.5
     colors:
     - VT
     - WHGN
@@ -1188,7 +1187,7 @@ cables:
   C28:
     gauge: 20 AWG
     show_equiv: true
-    length: 0.3
+    length: 0.25
     colors:
     - BUWH
     type: single wire
@@ -1197,7 +1196,7 @@ cables:
   C29:
     gauge: 20 AWG
     show_equiv: true
-    length: 1.3
+    length: 1.35
     colors:
     - BUWH
     type: single wire
@@ -1206,7 +1205,7 @@ cables:
   C30:
     gauge: 20 AWG
     show_equiv: true
-    length: 1.15
+    length: 1.45
     colors:
     - BUWH
     type: single wire
@@ -1215,7 +1214,7 @@ cables:
   C31:
     gauge: 20 AWG
     show_equiv: true
-    length: 1.1
+    length: 1.2
     colors:
     - BUWH
     type: single wire
@@ -1243,7 +1242,7 @@ cables:
   C34:
     gauge: 20 AWG
     show_equiv: true
-    length: 2.0
+    length: 2.45
     colors:
     - RD
     - RDWH
@@ -1254,7 +1253,7 @@ cables:
   C35:
     gauge: 20 AWG
     show_equiv: true
-    length: 1.45
+    length: 1.5
     colors:
     - PK
     - PKWH
@@ -1266,7 +1265,7 @@ cables:
   C36:
     gauge: 22 AWG
     show_equiv: true
-    length: 0.65
+    length: 0.35
     colors:
     - TQ
     - TQ
@@ -1294,7 +1293,7 @@ cables:
   C37:
     gauge: 22 AWG
     show_equiv: true
-    length: 2.6
+    length: 1.55
     colors:
     - TQ
     - TQ
@@ -1311,7 +1310,7 @@ cables:
     - "+5V_SENS"
     - GND
     shield: true
-    notes: "dash J3 to the GCU (via XFW1), straight 1:1; screen to XFW1 pin 11, open at the dash"
+    notes: "dash J3 via XFW1 to the GCU (paddles, neutral) and the CCU (clutch pot), straight 1:1; screen to XFW1 pin 11, open at the dash"
 connections:
 - - PB_J4:
     - 1

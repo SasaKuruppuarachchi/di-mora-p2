@@ -111,19 +111,20 @@ def sheet_power():
     s.e.append('<rect x="250" y="300" width="760" height="830" rx="8" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="8,4"/>')
     s.text(262, 320, "FUSE / RELAY BOX (FuseBoc)", 13, weight="bold", color="#666")
     # B+MAIN bus
-    s.line([(325, 300), (325, 760)], C["bplus"], 5)
+    s.line([(325, 300), (325, 720)], C["bplus"], 5)
     s.text(332, 345, "B+MAIN (S1)", 11, weight="bold", color=C["bplus"])
     rows = [
-        ("F01", "30 A", None, "Power board J1 (battery node, XT60)", "12 AWG", 370),
-        ("F02", "10 A", "K3", "Radiator fan (K3 coil - from ECU DPO)", "16 AWG", 410),
-        ("F03", "10 A", "K5", "IBT-2 bridge -> Bosch DV-E5 motor", "18/16 AWG", 450),
-        ("F04", "25 A", None, "12->48 V boost -> GCU J5 -> gear solenoids", "12 AWG", 490),
-        ("F05", "5 A", None, "Brake-light pressure switch -> brake light", "20 AWG", 530),
-        ("F06", "3 A", None, "Shutdown circuit (sheet 2) -> K1 coil", "20 AWG", 570),
-        ("F08", "3 A", None, "Dashboard J1.4 (DASH_12V)", "18 AWG", 610),
-        ("F09", "2 A", None, "Gear-shift controller J1.4 (logic)", "14->20 AWG", 650),
-        ("F10", "1 A", None, "ETC + BSPD J1.4 (logic)", "20 AWG", 690),
-        ("F07", "5 A", None, "spare", "-", 730),
+        ("F01", "30 A", None, "Power board J1 (battery node, XT60)", "12 AWG", 360),
+        ("F02", "10 A", "K3", "Radiator fan (K3 coil - from ECU DPO)", "16 AWG", 396),
+        ("F03", "10 A", "K5", "IBT-2 bridge -> Bosch DV-E5 motor", "18/16 AWG", 432),
+        ("F04", "25 A", None, "12->48 V boost -> GCU J5 -> gear solenoids", "12 AWG", 468),
+        ("F05", "5 A", None, "Brake-light pressure switch -> brake light", "20 AWG", 504),
+        ("F06", "3 A", None, "Shutdown circuit (sheet 2) -> K1 coil", "20 AWG", 540),
+        ("F08", "3 A", None, "Dashboard J1.4 (DASH_12V)", "18 AWG", 576),
+        ("F09", "2 A", None, "Gear-shift controller J1.4 (logic)", "14->20 AWG", 612),
+        ("F10", "1 A", None, "ETC + BSPD J1.4 (logic)", "20 AWG", 648),
+        ("F07", "2 A", None, "Clutch control unit J1.4 (logic, FB-E3)", "14->20 AWG", 684),
+        ("F17", "20 A", None, "Clutch control unit J2 H-bridge -> clutch actuator motor (FB-E1)", "14 AWG", 720),
     ]
     for fid, a, k, load, g, y in rows:
         s.dot(325, y, C["bplus"])
@@ -274,19 +275,20 @@ def sheet_can():
            "wheel boards daisy-chained through their J1/J2 (no stub)", 13, weight="bold", color=C["can"])
     nodes = [("MB J2", "120 R JP2", None), ("tee", None, ("Dashboard J1", "C15", "chassis-front")),
              ("FR board", "via XFR", None), ("FL board", "via XFL", None), ("tee", None, ("ETC J1", "C16", "chassis-front")),
-             ("XFW1", "firewall", None), ("tee", None, ("GCU J1", "R12", "rear-gear")), ("RL board", "via XRL", None),
+             ("XFW1", "firewall", None), ("tee", None, ("CCU J1", "R15", "rear-gear")),
+             ("tee", None, ("GCU J1", "R12", "rear-gear")), ("RL board", "via XRL", None),
              ("RR board", "120 R JP (end)", None)]
     segs = [("chassis-front", "C10"), ("chassis-front", "C11"), ("chassis-front", "C12"), ("chassis-front", "C13"),
-            ("chassis-front", "C14"), ("rear-gear", "R10"), ("rear-gear", "R11"), ("rear-gear", "R13")]
+            ("chassis-front", "C14"), ("rear-gear", "R10"), ("rear-gear", "R14"), ("rear-gear", "R11"), ("rear-gear", "R13")]
     corner_loop = {"FR board": "corner-fr", "FL board": "corner-fl", "RL board": "corner-rl", "RR board": "corner-rr"}
-    x0, dx = 110, 187
+    x0, dx = 110, 168
     tot = 0.0
     for i, (n, sub, stub) in enumerate(nodes):
         x = x0 + i * dx
         if i < len(segs):
             h, cname = segs[i]
             s.line([(x, y), (x + dx, y)], C["can"], 4)
-            s.label(x + dx / 2, y - 8, "%s %.2f m" % (cname, L(h, cname)), C["can"])
+            s.label(x + dx / 2, y - 34, "%s %.2f m" % (cname, L(h, cname)), C["can"])   # above the boxes
             tot += L(h, cname)
         if stub:
             s.dot(x, y, C["can"])
@@ -301,7 +303,7 @@ def sheet_can():
                 tot += loop
                 s.text(x, y + 44, "out + back %.2f m" % loop, 9.5, "middle", color="#555")
     s.text(60, y + 170, "CAN1 backbone total incl. the corner loops: %.1f m (limit at 500 kbit/s ~100 m). Node supply 12V_NODES "
-           "(main board, 1.1 A PTC) feeds the 4 wheel boards only; dash, ETC and GCU take a fused 12 V from the fuse box." % tot, 10.5)
+           "(main board, 1.1 A PTC) feeds the 4 wheel boards only; dash, ETC, GCU and CCU take a fused 12 V from the fuse box." % tot, 10.5)
     s.text(60, y + 190, "Bus pinout at every node and every inline DTM: 1 CAN_L, 2 CAN_H, 3 GND, 4 +12 V (TSR Fig.17 P4/P5). "
            "Twist rate >= 30 twists/m; splices staggered, tees under one adhesive boot.", 10.5)
     s.save("3-can-topology.svg")

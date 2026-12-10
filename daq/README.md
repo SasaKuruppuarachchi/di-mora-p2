@@ -120,7 +120,7 @@ flowchart LR
 * **wheel-node** ([`src/main.cpp`](firmware/wheel-node/src/main.cpp)): reads its corner (FL/FR/RL/RR) from two
   solder jumpers, time-stamps Hall edges in an interrupt and converts them to wheel angular speed (12-tooth trigger
   wheel assumed), samples the damper pot at 1 kHz through a 25 Hz Butterworth low-pass and differentiates it for
-  damper velocity, splits the AMG8833 grid into inner/middle/outer tread bands (Adafruit_AMG88xx), reads a TMP007
+  damper velocity, splits the Grid-EYE grid into inner/middle/outer tread bands (Adafruit_AMG88xx; AMG8834 on the 2026 build), reads a TMP007
   or, if absent, an MLX90614 on the same I2C bus, and transmits at fixed rates. All four corners share one frame
   layout at `base + corner`.
 * **main-control-board** ([`src/main.cpp`](firmware/main-control-board/src/main.cpp)): FlexCAN_T4 on both
@@ -205,12 +205,13 @@ Before driving with it:
    (its firmware and the frames enabled in the tune), and check the DLC, which the document does not state.
 2. Calibrate each damper (`DAMPER_ZERO_COUNTS`, `DAMPER_STROKE_MM`), count the trigger teeth (`TRIGGER_TEETH`),
    measure the rolling radius (`EkfParams.wheel_radius`), and set the IMU mounting (`IMU_AXIS`, `IMU_SIGN`).
-3. Point each AMG8833 so that its columns span the tread, and check which side is inboard on each corner.
+3. Point each Grid-EYE (AMG8834) so that its columns span the tread, and check which side is inboard on each corner.
 
 ## 4. Known limitations
 
-* **Sensor ranges.** The AMG8833 reads up to 80 C (hot slicks can exceed that; the wheel node flags saturated
-  pixels). The TMP007 is obsolete and its object range is far below brake-disc temperatures, so in practice the
+* **Sensor ranges.** The 2018 AMG8833 read only up to 80 C, which hot slicks exceed; the 2026 build fits the
+  low-gain AMG8834 of the same family (object -20..100 C, same footprint, address and registers; decision in
+  [`harness/README.md`](../harness/README.md)), and the wheel node flags pixels at 99.5 C as saturated. The TMP007 is obsolete and its object range is far below brake-disc temperatures, so in practice the
   wheel node also accepts an MLX90614 (a high-temperature variant is needed for discs).
 * **Vehicle model.** The EKF assumes the car moves along its heading (no side-slip), a flat road, and a known
   rolling radius; GPS latency is ignored. The simulator has the same simplifications, which flatters the results.

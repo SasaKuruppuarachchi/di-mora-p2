@@ -20,7 +20,7 @@ where possible, and documented here. Some parts are original, some recovered, an
 | ECU | Haltech Elite 1500 (speed-density, tuned on a dynamometer) |
 | Chassis | 4130 steel tube space frame, carbon-fibre body |
 | Drivetrain | Chain, limited-slip differential |
-| Shifting | Steering-wheel paddles driving custom solenoid clutch and gear actuators |
+| Shifting | Steering-wheel paddles driving a custom solenoid gear actuator; the 2018 design added a solenoid clutch actuator on the gear control unit (the 2026 reconstruction replaces it with clutch by wire, see below) |
 | Throttle | Electronic throttle control (Bosch DV-E5 40 mm) with a hard-wired BSPD |
 | Mass | **209 kg** at FSUK 2018 scrutineering (target 210 kg) |
 
@@ -39,7 +39,8 @@ Two separate CAN buses keep engine-critical traffic away from everything else:
 * **CAN0** carries the **Haltech Elite 1500 ECU** and the main control board.
 * **CAN1** (DAQ / auxiliary) carries the main control board, the **dashboard** (Teensy 3.5), the **ETC + BSPD**
   unit (Teensy 3.2), the **gear control unit** for the solenoids, and **four wheel sensor boards** (Teensy 3.2:
-  wheel speed, damper travel, tyre temperature, brake-disc temperature).
+  wheel speed, damper travel, tyre temperature, brake-disc temperature). The 2026 reconstruction adds a **clutch
+  control unit** (Teensy 3.2, H-bridge, DC-motor clutch actuator) on CAN1.
 
 The **main control board** (Teensy 3.6, two native CAN controllers) is the only node on both buses. It also carries
 the GPS, an absolute-orientation IMU, data logging, power management (LT3501 buck, ACS713 current sensors) and a
@@ -51,6 +52,7 @@ flowchart LR
   MB <-- CAN1 --> DASH["Dashboard<br/>Teensy 3.5"]
   MB <-- CAN1 --> ETC["ETC + BSPD<br/>Teensy 3.2"]
   MB <-- CAN1 --> GCU["Gear control unit<br/>(solenoids)"]
+  MB <-- CAN1 --> CCU["Clutch control unit (2026)<br/>Teensy 3.2, H-bridge"]
   MB <-- CAN1 --> WB["4x wheel sensor boards<br/>Teensy 3.2"]
   MB -. "XTend 900 MHz" .-> PIT["Pit laptop logger"]
 ```
@@ -69,6 +71,7 @@ Nodes, buses, sensors and their purpose: [`docs/architecture.md`](docs/architect
 | ETC + BSPD, 2026 revision | [`hardware/etc-bspd/rev-2026/`](hardware/etc-bspd/rev-2026/), [`firmware/etc/`](firmware/etc/) | **Reconstructed** in 2026 (the 2018 firmware is lost) | Board revision fixing the 2018 errata (CAN on the right pins, external IBT-2 bridge as built, an MCU-independent BSPD with a comparator and latch, relay in the shutdown circuit). Routed PCB, Gerbers. Firmware: APPS/TPS plausibility, PID with spring feed-forward, blip/cut over CAN, limp modes (543 host checks, CI-built) |
 | Dashboard | [`hardware/dashboard/`](hardware/dashboard/), [`firmware/dashboard/`](firmware/dashboard/), [`cad/`](cad/) | CAD mesh and photos **recovered**; PCB and firmware **reconstructed** in 2026 | Teensy 3.5 on CAN1, 8 NeoPixel shift lights, 4-digit display, gear digit, OLED. Routed 181 x 74 mm PCB sized from the dash CAD. Firmware: shift lights, warning priority, pages, daylight brightness (1056 host checks, CI-built) |
 | Gear-shift controller | [`hardware/gear-shift-controller/`](hardware/gear-shift-controller/), [`firmware/gear-controller/`](firmware/gear-controller/) | 2018 driver schematic survives as an image; **reconstructed** in 2026 | Four 48 V low-side solenoid channels with gate drivers, current sense and a fast-decay clamp; ignition-cut output. Routed PCB. Firmware: up/down-shift sequences with cut/blip over CAN, gear sensing, interlocks, coil thermal model (27 host tests, 146 checks, CI-built) |
+| Clutch by wire (2026 addition) | [`hardware/clutch-control-unit/`](hardware/clutch-control-unit/), [`firmware/clutch-controller/`](firmware/clutch-controller/) | **New** in 2026, replaces the 2018 solenoid clutch; not built or tested | Interface contract (connectors checked by `harness/check.py`): full H-bridge of four 40 V MOSFETs, ACS724 current sense, Teensy 3.2 on CAN1, driving a 12 V DC motor and ball screw on the MT-07 release lever. Firmware: position loop, hand-clutch paddle map, launch bite point, GCU clutch dips over CAN, fail-safes on CAN loss, over-current and supply (24 host tests, 4764 checks, CI-built) |
 | Wiring and wire harness | [`harness/`](harness/) | **Reconstructed** in 2026 (the 2018 harness drawings are lost) | System diagrams (power distribution, shutdown circuit, CAN topology), 9 WireViz sub-harnesses with lengths from the car CAD, wire-gauge and fuse calcs, BOM, and `check.py`, which cross-checks every harness pin against the boards (CI). 3D model of the harness and a firewall with a single grommet in the car CAD (SolidCraft, STEP, GLB), checked for interference |
 | System architecture and sensor list | [`docs/`](docs/) | **Reconstructed** in 2026 from the 2018 report, slides and notebook | Architecture write-up, sensor CSV, results |
 | DAQ: main board, wheel boards, power board, logger | [`daq/`](daq/) | 2018 files **lost** (images only); **reconstructed** in 2026 | KiCad 9 schematics and routed 2-layer PCBs for 3 boards (ERC/DRC clean, Gerbers), Teensy firmware (PlatformIO, CI-built), CAN DBC + protocol, Python ground station with EKF + lap simulator (38 tests). Not yet run on hardware |
@@ -99,7 +102,8 @@ To spin the car in 3D: `cd cad && python3 -m http.server`, then open `http://loc
 hardware/etc-bspd/     ETC + BSPD board: Altium originals, KiCad 9 conversion, exports, docs; rev-2026/ redesign
 hardware/dashboard/    2026 dashboard board (KiCad, generated + routed)
 hardware/gear-shift-controller/  2026 solenoid driver / gear control unit board
-firmware/              2026 firmware: etc/, dashboard/, gear-controller/ (PlatformIO, host tests)
+hardware/clutch-control-unit/    2026 clutch-by-wire unit: interface contract (connectors.yaml)
+firmware/              2026 firmware: etc/, dashboard/, gear-controller/, clutch-controller/ (PlatformIO, host tests)
 harness/               2026 wiring + harness design (WireViz, system diagrams, check.py)
 cad/                   recovered STEP, meshes (GLB/STL), renders, viewer.html, extraction script
 docs/                  architecture.md, sensors.csv, results.md, solenoid/ (coil calculator), img/
