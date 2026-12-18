@@ -375,7 +375,7 @@ placeholder box (80 x 45 x 25 mm) and does not match the HPI4 (104 x 55 x 40 mm,
 specification), so the CAD cannot identify the model either.
 
 The MT-07 parts follow the Yamaha MT07A 2014 factory service manual (chapter 8 circuit diagrams and component
-checks; a copy is hosted publicly by a parts retailer, https://www.veloxracing.com/downloads/manuals/MT07%201XB.pdf).
+checks).
 It changed three 2026 assumptions:
 
 * **Crank sensor:** a 2-wire variable-reluctance pickup (terminal 1 gray, 2 black, 228-342 ohm), not the Hall
@@ -418,10 +418,10 @@ and not part of this harness. Consistency: the corner harness part (`TT_xx`, 5-p
 AMG8834; the wheel node flags a pixel at 99.5 C as saturated (`WHEEL_BRAKE_xx.Status` bit6), and
 `daq/README.md` and `daq/spec/protocol.md` say the same.
 
-## Length estimate
+## Length estimate (snapshot of 2026-12-06)
 
-Positions come from the exact STEP of the car (`cad/step`): the bounding box of each electrical part in
-`cad_recovery/step_out/eval.json` (battery box, rectifier, fuse box, MCB enclosure, ETC box, ECU, igniter,
+Positions come from the exact STEP of the car (`cad/step`): the bounding box of each electrical part (battery
+box, rectifier, fuse box, MCB enclosure, ETC box, ECU, igniter,
 wideband, gear controller, dash, steering quick-release, pedal box with its Bosch TPS bodies, coils, alternator
 wire, gear actuator), extracted by [`tools/extract_geometry.py`](tools/extract_geometry.py) into
 `geometry/car_geometry.json` together with a chassis outline from the cached mesh. Parts that are not in the 2018

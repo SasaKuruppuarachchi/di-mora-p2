@@ -32,6 +32,34 @@ where possible, and documented here. Some parts are original, some recovered, an
 
 More in [`docs/results.md`](docs/results.md).
 
+## 2026 mechanical reconstruction (CAD and simulation only)
+
+In 2026 the car was also rebuilt mechanically, in CAD: the surviving 2018 frame, engine and drivetrain, plus new
+suspension corners, frame joints, aero package, two radiators, firewall and the 2018 livery. Each aero part stayed
+only if full-car CFD showed a real gain, and every structural check had its pass rule fixed before the run.
+
+**None of it has been built or tested.** All 2026 numbers are calculated or simulated. The 2026 mechanical CAD is not
+published; renders only.
+
+| 2026 reconstruction, at 60 km/h | Value |
+|---|---|
+| Downforce / drag (CFD) | 273 ± 6 N / 200 ± 3 N (L/D 1.36) |
+| Front-axle share of downforce | 48.5 ± 0.9 % |
+| Diffuser gain, same car with and without | +36.9 N (27.9 N after uncertainties, pass line 20 N) |
+| Frame torsional stiffness at the wheels | about 1100 Nm/deg, up from about 940 (calculated) |
+| Mass, CAD estimate (not a weighing) | 241.8 kg without driver, with full fuel (4.87 L), oil and coolant; 316.8 kg with a 75 kg driver |
+
+Details: [`docs/aero.md`](docs/aero.md), [`docs/mechanical.md`](docs/mechanical.md),
+[`docs/livery.md`](docs/livery.md). Write-up:
+[DI-MORA P2 in 2026: re-engineering a Formula Student car in CAD, CFD and FEA](https://sasakuruppuarachchi.github.io/projects:%20other/teamshark/2026/12/18/di-mora-p2-2026-re-engineering.html).
+
+> **Safety:** the 2018 car should not be driven again before its old welds have been dye checked
+> ([why](docs/mechanical.md#safety-note)).
+
+| | |
+|---|---|
+| ![2026 reconstruction, front three-quarter](docs/img/2026/renders/hero-front34.jpg) | ![2026 reconstruction, rear three-quarter](docs/img/2026/renders/hero-rear34.jpg) |
+
 ## Architecture in one picture
 
 Two separate CAN buses keep engine-critical traffic away from everything else:
@@ -76,6 +104,9 @@ Nodes, buses, sensors and their purpose: [`docs/architecture.md`](docs/architect
 | System architecture and sensor list | [`docs/`](docs/) | **Reconstructed** in 2026 from the 2018 report, slides and notebook | Architecture write-up, sensor CSV, results |
 | DAQ: main board, wheel boards, power board, logger | [`daq/`](daq/) | 2018 files **lost** (images only); **reconstructed** in 2026 | KiCad 9 schematics and routed 2-layer PCBs for 3 boards (ERC/DRC clean, Gerbers), Teensy firmware (PlatformIO, CI-built), CAN DBC + protocol, Python ground station with EKF + lap simulator (38 tests). Not yet run on hardware |
 | Haltech tune, 2018 harness drawings, 2018 firmware | - | **Not recovered** | Haltech Elite 1500 pins and CAN broadcast frames are now checked against Haltech's published wiring diagram and CAN protocol V2.35; the MT-07 parts now follow Yamaha's 2014 service manual; the igniter is still marked "verify" |
+| Mechanical reconstruction: frame joints, suspension corners | [`docs/mechanical.md`](docs/mechanical.md) | **Reconstructed** in 2026, CAD and FEA only; not built | Floor shear panels, five tubes with thicker walls, new pickup brackets, rocker joints, damper bridges; uprights, hubs, disc carriers, 7010 bearings; life limits and dye-check intervals. Mechanical CAD not published, renders only |
+| Aero and cooling | [`docs/aero.md`](docs/aero.md) | **Reconstructed** in 2026, CFD only; the 2018 car raced without wings | Two-element wings, undertray and diffuser, engine cover, two radiators; full-car OpenFOAM results, diffuser A/B, balance trim, cooling margin |
+| Livery | [`docs/livery.md`](docs/livery.md) | 2018 scheme **reconstructed** from photos and video; two 2026 additions | Stripes, marks, Yaka mask on the rear wing; renders in the unveiling state |
 
 ## Renders
 
@@ -96,6 +127,12 @@ against public datasheets (sources in each board's README). None has been fabric
 
 To spin the car in 3D: `cd cad && python3 -m http.server`, then open `http://localhost:8000/viewer.html`.
 
+2026 mechanical reconstruction, in the unveiling livery (renders only; the 2026 mechanical CAD is not published):
+
+| Side | Top | Front |
+|---|---|---|
+| ![Side](docs/img/2026/renders/side.jpg) | ![Top](docs/img/2026/renders/top.jpg) | ![Front](docs/img/2026/renders/front.jpg) |
+
 ## Repository layout
 
 ```
@@ -106,7 +143,8 @@ hardware/clutch-control-unit/    2026 clutch-by-wire unit: interface contract (c
 firmware/              2026 firmware: etc/, dashboard/, gear-controller/, clutch-controller/ (PlatformIO, host tests)
 harness/               2026 wiring + harness design (WireViz, system diagrams, check.py)
 cad/                   recovered STEP, meshes (GLB/STL), renders, viewer.html, extraction script
-docs/                  architecture.md, sensors.csv, results.md, solenoid/ (coil calculator), img/
+docs/                  architecture.md, sensors.csv, results.md, aero.md, mechanical.md, livery.md, solenoid/, img/
+docs/img/2026/         renders and CFD plots of the 2026 mechanical reconstruction (no CAD)
 daq/legacy-2018/       original 2017-18 DAQ code (tyre-thermal)
 daq/                   2026 DAQ reconstruction (hardware/, firmware/, software/, spec/)
 LICENSES/              licence texts

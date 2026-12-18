@@ -174,4 +174,7 @@ and harness in [`harness/`](../harness/). Their CAN messages are in the DBC
 ([`daq/spec/protocol.md`](../daq/spec/protocol.md)); the reasoning behind them is in
 [`daq/spec/dbc_change_requests/`](../daq/spec/dbc_change_requests/).
 
+The 2026 mechanical reconstruction moves the wheel sensor boards onto aluminium adapter plates on the new uprights;
+see [`mechanical.md`](mechanical.md).
+
 *Figures: Team SHARK Racing, University of Moratuwa (2017-18 report, slides and notebook). CC-BY-4.0.*

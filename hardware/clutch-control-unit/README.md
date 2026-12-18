@@ -16,10 +16,13 @@
 ## What it drives
 
 A 42 mm brushed DC motor (12 V class: kt about 0.025 N m/A, 0.25 Ohm, about 5000 rpm no-load) turns a 1.5:1 spur
-stage and a 6 mm-lead ball screw; the screw nut pulls a short cable to the MT-07 clutch release lever on the left
-crankcase (18 mm stroke, design cable force 300 N). A linear pot on the nut gives the position. The clutch's own
-spring engages it: with the motor unpowered the clutch is always engaged, the same as a cable clutch with the lever
-released. Enclosure 96 x 34 x 76 mm on the cockpit face of the firewall (FW-A), left of the 48 V boost module and the harness
+stage and a 6 mm-lead ball screw; the screw nut pulls a sheathed cable to the MT-07 clutch release lever on the right
+side of the engine, in the clutch cover (18 mm stroke, design cable force 300 N). The lever position, pull direction,
+cable force and stroke are assumed and are to be measured on the engine. The actuator lies across the car above the
+gearbox. This assumes a solid-mounted engine (an assumption, not confirmed): with rubber engine mounts the engine
+moves too far for that position, and the actuator would hang on the engine instead. A linear pot on the nut gives the
+position. The clutch's own spring engages it: with the motor unpowered the clutch is always engaged, the same as a
+cable clutch with the lever released. Enclosure 96 x 34 x 76 mm on the cockpit face of the firewall (FW-A), left of the 48 V boost module and the harness
 grommet, on 6 mm standoffs (2026 mechanical layout, iteration 8; the boost does not feed this unit).
 
 Design currents (2026 sizing): about 9 A while disengaging in 60-80 ms, 6.5 A holding the clutch disengaged, 7 A rms

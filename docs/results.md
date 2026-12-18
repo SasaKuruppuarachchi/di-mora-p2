@@ -37,3 +37,11 @@ The car was designed, built and run in about ten months.
 ![Rear view at the 2018 unveiling: MT-07 engine bay, chain drive and differential](img/photos/rear-engine-bay.jpg)
 
 *Photos: Team SHARK Racing. CC-BY-4.0.*
+
+## After 2018
+
+The car drove about 300 km in total. At FSUK 2018 it raced without wings; the wings were shown at the unveiling.
+The engine cover was made but never fitted.
+
+The 2026 reconstruction (CAD and simulation only, not built) is described in [`aero.md`](aero.md),
+[`mechanical.md`](mechanical.md) and [`livery.md`](livery.md). Its numbers are not results of the 2018 car.
