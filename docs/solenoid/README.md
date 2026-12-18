@@ -4,7 +4,8 @@ DI-MORA P2 shifted with custom electromagnetic solenoids: a single-acting **clut
 **gear** solenoid on the Yamaha MT-07 shift shaft, driven from the steering-wheel paddles through the gear control
 unit (see [`../architecture.md`](../architecture.md)). This folder holds what survives of the design: the trade
 study, the first-iteration coil calculation (reproduced in [`coil_calc.py`](coil_calc.py)), and the Ansoft Maxwell
-results. The solenoid CAD is in [`../../cad/`](../../cad/) (`gear_actuator` mesh). The driver electronics were not
+results. Renders of the solenoid CAD are in [`../../cad/renders/`](../../cad/renders/) (`sub_gear_actuator.png`); the CAD
+itself is kept private. The driver electronics were not
 recovered.
 
 ## Why solenoids

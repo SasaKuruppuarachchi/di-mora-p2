@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Frame-tube centrelines of DI-MORA P2 from the exact STEP, for routing the harness along the tubes.
 
-Reads the car STEP (cad/step/DI-MORA_P2_Chassis_ColumnMount.step.zip, unzipped) and, for every
+Reads the car STEP (DI-MORA_P2_Chassis_ColumnMount.step; not in the repository, the car CAD is kept
+private) and, for every
 solid of the space frame ('chassis 5.8'), takes its outer cylindrical faces (straight tube
 sections) and toroidal faces (bends) and writes their centrelines as polylines:
 

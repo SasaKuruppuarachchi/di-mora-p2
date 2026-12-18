@@ -38,8 +38,11 @@ daq/legacy-2018/**/*.elf
 *.vlw
 GUI_BUILDER_DATA/
 
-# Unzipped whole-car STL (ship the .zip only)
-cad/mesh/Chassis_ColumnMount.stl
-
 # Unzipped Gerbers (the zip next to them is the deliverable)
 hardware/dashboard/exports/gerbers/
+
+# Car CAD and data extracted from it are kept private (only renders are published)
+cad/*
+!cad/README.md
+!cad/renders/
+harness/geometry/

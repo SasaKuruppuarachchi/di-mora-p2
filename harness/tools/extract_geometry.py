@@ -2,7 +2,7 @@
 """Extract the harness-relevant geometry of DI-MORA P2 from the recovered CAD.
 
 Inputs (from the CAD recovery, not in this repo):
-  eval.json      per-body bounding boxes of the exact STEP (cad/step), mm, STEP frame
+  eval.json      per-body bounding boxes of the exact STEP of the car, mm, STEP frame
   chassis STL    cached SolidWorks tessellation of the whole car (first N triangles = 'chassis 5.8')
 
 Output: harness/geometry/car_geometry.json with

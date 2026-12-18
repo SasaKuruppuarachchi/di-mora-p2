@@ -19,8 +19,8 @@ PENALTY x on that tube and everything is routed again (LAYER_PASSES), keeping th
 Kept out of:
   * the driver: the seat shell's convex hull (the driver sits in it), plus boxes for the legs,
     the feet and the shoulders (DRIVER boxes below);
-  * every other part of the car (surface samples of every non-frame mesh of
-    cad/mesh/DI-MORA_P2_exact.glb, CLEAR mm of clearance plus the nominal bundle radius);
+  * every other part of the car (surface samples of every non-frame mesh of the car GLB,
+    CLEAR mm of clearance plus the nominal bundle radius);
   * the frame itself (no edge may cut through a tube);
   * the firewall: no edge crosses the main-hoop plane inside the frame, except the one grommet.
 
@@ -35,7 +35,8 @@ Needs numpy, scipy and trimesh (the output is committed, so the rest of the tool
 Usage: python3 -I harness/tools/route3d.py [--glb CAR.glb]
 
 The car mesh: --glb, else the environment variable DIMORA_CAR_GLB, else cad/mesh/DI-MORA_P2_exact.glb (the
-published 2018 car). The 2026 reconstruction is routed against the whole-car assembly of the reconstruction
+2018 car). The car model is not in the repository (the CAD is kept private), so a run needs a car GLB from
+outside it. The 2026 reconstruction is routed against the whole-car assembly of the reconstruction
 (suspension, steering, body, floor shear panels, sidepods, radiator and shroud, dry-sump tank and lines, clutch
 actuator, GCU / boost / clutch-control-unit enclosures), which is not published: pass its GLB (glTF, metres,
 Y up) from outside the repository. Bodies of an earlier harness model in that file (names starting with a harness
@@ -111,7 +112,7 @@ DRIVER = [  # boxes (min, max): legs, feet, shoulders; the seat hull is added fr
     ((205, -1760, 1000), (557, -1560, 1760)),
 ]
 # Parts that may be missing from the car mesh, as boxes (min, max) grown by RB + CLEAR: the dry-sump oil tank over
-# the diff (2026-12, from the team's photos; not in cad/mesh/DI-MORA_P2_exact.glb).
+# the diff (2026-12, from the team's photos; not in the 2018 car GLB).
 KEEPOUT = [
     ((324 - 10, -1035 - 10, 905 - 10), (472 + 10, -886 + 10, 1110 + 10)),
 ]

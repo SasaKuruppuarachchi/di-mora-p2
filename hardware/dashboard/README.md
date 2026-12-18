@@ -1,7 +1,7 @@
 # Dashboard PCB (2026 reconstruction)
 
 > **This is not the 2018 board.** The schematic, PCB and firmware sources of the DI-MORA P2 dashboard
-> (Team SHARK Racing, 2017-18) are lost. What survives is the dash CAD (`cad/mesh/subassemblies/dash.glb`),
+> (Team SHARK Racing, 2017-18) are lost. What survives is the dash CAD (`Dash.SLDASM`, kept private),
 > photos, the TSR report (Fig. 13: the dash is a CAN1 node) and the blog. Everything here was rebuilt in 2026
 > from those sources. Where a 2018 fact was not available, the value is a 2026 assumption, and the
 > provenance table below says which is which. Each schematic symbol also has a `Provenance` field (it is in
@@ -126,7 +126,8 @@ committed board.
 
 ## Board outline and mounting
 
-Source: `cad/mesh/subassemblies/dash.glb` (Dash.SLDASM, Jan 2018). Its meshes were read with a small GLB
+Source: the dash mesh recovered from the 2018 CAD (Dash.SLDASM, Jan 2018; the CAD is kept private and is not in
+the repository, render in [`../../cad/renders/sub_dash.png`](../../cad/renders/sub_dash.png)). Its meshes were read with a small GLB
 parser (2026, numpy). The panel is a shallow V, about 4 degrees per half. The board uses panel coordinates
 (u, v) in its mean plane (normal (0, -0.28, 0.96) in CAD axes):
 

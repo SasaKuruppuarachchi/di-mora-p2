@@ -23,6 +23,5 @@ daq/legacy-2018/**/*.pde   -text
 *.png         binary
 *.jpg         binary
 
-# GitHub language statistics: exports and meshes are not source
+# GitHub language statistics: exports are not source
 hardware/**/exports/**  linguist-generated
-cad/mesh/**             linguist-generated

@@ -18,7 +18,7 @@ Racing, 2018.
 | System diagrams (SVG, PDF, PNG) | [`schematic/1-power-distribution`](schematic/1-power-distribution.svg), [`2-shutdown-circuit`](schematic/2-shutdown-circuit.svg), [`3-can-topology`](schematic/3-can-topology.svg) |
 | Harness drawings + per-harness BOM (WireViz 0.4.1) | [`wireviz/`](wireviz/): `<harness>.yml` (input), `.svg`/`.png` (drawing), `.bom.tsv`, `.html` |
 | Routing on the car (top + side view) | [`img/harness-routing.svg`](img/harness-routing.svg) |
-| 3D model in the car CAD (SolidCraft design, STEP, GLB) | [`../cad/harness/`](../cad/harness/), see [3D model](#3d-model) |
+| 3D model in the car CAD (SolidCraft design, STEP, GLB) | kept private (not in the repository); renders and method in [3D model](#3d-model) |
 | Consolidated BOM | [`bom/harness-bom.tsv`](bom/harness-bom.tsv) |
 | Wire gauge calculation, branch lengths | [`calc/wire-gauge.tsv`](calc/wire-gauge.tsv), [`calc/branch-lengths.tsv`](calc/branch-lengths.tsv) |
 | Fuse/relay box as a "board" | [`fuse-relay-box/connectors.yaml`](fuse-relay-box/connectors.yaml) |
@@ -420,16 +420,16 @@ AMG8834; the wheel node flags a pixel at 99.5 C as saturated (`WHEEL_BRAKE_xx.St
 
 ## Length estimate (snapshot of 2026-12-06)
 
-Positions come from the exact STEP of the car (`cad/step`): the bounding box of each electrical part (battery
+Positions come from the exact STEP of the car (kept private): the bounding box of each electrical part (battery
 box, rectifier, fuse box, MCB enclosure, ETC box, ECU, igniter,
 wideband, gear controller, dash, steering quick-release, pedal box with its Bosch TPS bodies, coils, alternator
 wire, gear actuator), extracted by [`tools/extract_geometry.py`](tools/extract_geometry.py) into
-`geometry/car_geometry.json` together with a chassis outline from the cached mesh. Parts that are not in the 2018
+`geometry/car_geometry.json` (kept private, like the rest of `geometry/`) together with a chassis outline from the cached mesh. Parts that are not in the 2018
 CAD (suspension, sensors, fuel tank, radiator, switches, boost module) are placed by estimate (`EST` in
 [`tools/geometry.py`](tools/geometry.py)). The corners come from the 2026 corner model: wheelbase 1637.8 mm
 (front axle Y -2561.5, rear axle Y -923.7) and 1200/1160 mm track. The 2026 powertrain parts (GCU, 48 V boost
 module, clutch control unit, clutch actuator motor and position sensor, dry-sump oil tank) are bounding boxes from
-the 2026 mechanical layout in [`geometry/powertrain_aux_2026.json`](geometry/powertrain_aux_2026.json).
+the 2026 mechanical layout in `geometry/powertrain_aux_2026.json`.
 
 Each cable has a route through these points (the electronics bay over the boxes, the floor rails, the front-hoop
 side tube, past the pedal-tray crossmember, and the one firewall grommet at the main hoop). The 3D router
@@ -451,16 +451,18 @@ Manhattan estimate was 280 m of wire and 99 m of cut cable.
 
 ![Top view: the cockpit harness runs round the frame, clear of the seat and the driver's legs](../cad/renders/harness_top.png)
 
-The harness is modelled in SolidCraft in the frame of the car's STEP (`cad/step`). It is laid out the way a loom
+The harness is modelled in SolidCraft in the frame of the car's STEP (the car CAD and the 3D harness model are
+kept private; this section describes the method, and the renders above show the result). It is laid out the way a loom
 is built on a car: along the frame tubes and tied to them, clear of the driver. Three scripts do it:
 
 1. [`tools/extract_tubes.py`](tools/extract_tubes.py) reads the exact car STEP and writes the centreline of every
    straight and bent section of the space frame (271 sections, 25.4 mm tube) to
-   [`geometry/chassis_tubes.json`](geometry/chassis_tubes.json). It needs build123d; its output is committed.
+   `geometry/chassis_tubes.json`. It needs build123d. Its output, like everything in `geometry/`, is data extracted from the car CAD and is kept private (not in the repository).
 2. [`tools/route3d.py`](tools/route3d.py) builds a routing graph and lays every cable in it, writing
-   [`geometry/routes3d.json`](geometry/routes3d.json). Needs numpy, scipy and trimesh.
+   `geometry/routes3d.json`. Needs numpy, scipy and trimesh.
    * **Car mesh:** `--glb PATH`, else the environment variable `DIMORA_CAR_GLB`, else
-     `cad/mesh/DI-MORA_P2_exact.glb` (the 2018 CAD). The committed routes were made against the final 2026
+     `cad/mesh/DI-MORA_P2_exact.glb` (the 2018 CAD, not in the repository: the car model is kept private, so a
+     run needs a car GLB from outside it). The committed routes were made against the final 2026
      full assembly: iteration 8 plus the CAD close-out (FW-A with its single grommet, floor shear panels, undertray,
      radiator lids) (iteration 7: 2026 suspension, uprights, dry-sump engine and oil tank, GCU, clutch
      actuator, floor panels, coolant hoses, wing struts; iteration 8 adds the firewall panels FW-A..FW-E, the boost
@@ -505,10 +507,10 @@ is built on a car: along the frame tubes and tied to them, clear of the driver. 
      the parts and the other tubes. Where the outer layer would touch a part, that harness is charged 40 x for
      that tube and all cables are routed again (up to 6 passes, the pass with the fewest failures and hits kept).
    * **Suspension:** the 2026 suspension (wishbones, rod ends, chassis tabs, pushrods, tie rods, rockers, dampers;
-     [`geometry/suspension_keepout.json`](geometry/suspension_keepout.json), cylinders and oriented boxes) is an
+     `geometry/suspension_keepout.json`, cylinders and oriented boxes) is an
      obstacle like the car's parts, so no lane, jog, drop or hub enters it.
    * **Corners:** the corner looms follow the 2026 corner model,
-     [`geometry/corners3d.json`](geometry/corners3d.json) (from the suspension hardpoints v2 and the uprights).
+     `geometry/corners3d.json` (from the suspension hardpoints v2 and the uprights).
      The wheel-sensor board sits on a pad on the inboard side of each upright, forward of the hub; its six
      connectors (U1xx..U6xx = J1..J6) plug into the board's inboard face. The trunk (K1, K2, K4, K5) leaves the
      board inboard, makes a **service loop** beside the upper ball joint (steering +-21.5 deg, checked against the
@@ -527,8 +529,9 @@ is built on a car: along the frame tubes and tied to them, clear of the driver. 
    * **Result (final car, with FW-A):** 112 cables laid (13 direct or jumpers, 20 on the corner model), 80.6 m of path,
      24 through the grommet, none failed; one (harness, tube) layer still touches a part (chassis-front on the
      cockpit side tube 161 against the seat shell).
-3. [`tools/harness3d.py`](tools/harness3d.py) turns the routes into SolidCraft batches, one per harness, in
-   [`../cad/harness/batch/`](../cad/harness/batch/) (`00-firewall.json` is a legacy no-op, see below). Each harness
+3. [`tools/harness3d.py`](tools/harness3d.py) turns the routes into SolidCraft batches, one per harness, written
+   to `cad/harness/batch/` (not in the repository: the 3D model is kept private; `00-firewall.json` is a legacy
+   no-op, see below). Each harness
    becomes a component with:
    * **Route sketch:** a 3D sketch (`Route <harness>`) of fixed 3D lines and true arcs (0 degrees of freedom).
      Each run between branch points is simplified, then filleted at every corner with a bend radius of
@@ -577,16 +580,17 @@ Outputs:
 
 | File | What |
 |---|---|
-| [`../cad/harness/DI-MORA_P2_harness.sc`](../cad/harness/DI-MORA_P2_harness.sc) | SolidCraft design: firewall + nine harness components with their route sketches and features (598 bodies) |
-| [`../cad/step/DI-MORA_P2_harness.step.zip`](../cad/step/DI-MORA_P2_harness.step.zip) | the same solids as STEP AP242, mm, car frame (35 MB unzipped: SolidCraft writes the swept bends as B-splines) |
-| [`../cad/mesh/DI-MORA_P2_harness.glb`](../cad/mesh/DI-MORA_P2_harness.glb), [`DI-MORA_P2_exact_with_harness.glb`](../cad/mesh/DI-MORA_P2_exact_with_harness.glb) | light meshes for the web viewer, the second with the car ([`../cad/scripts/harness_glb.py`](../cad/scripts/harness_glb.py)) |
+| SolidCraft design `DI-MORA_P2_harness.sc` (kept private, not in the repository) | firewall + nine harness components with their route sketches and features (598 bodies) |
+| STEP `DI-MORA_P2_harness.step` (kept private) | the same solids as STEP AP242, mm, car frame (35 MB: SolidCraft writes the swept bends as B-splines) |
+| GLB meshes `DI-MORA_P2_harness.glb`, `DI-MORA_P2_exact_with_harness.glb` (kept private) | light meshes of the harness alone and with the car |
 | [`calc/harness-3d.tsv`](calc/harness-3d.tsv) | per cable: how it is laid (lanes, direct, local), 3D path length, Manhattan length, cut length |
 
-The batches and `routes3d.json` are the iteration-8 routing. The `.sc`, STEP and GLB above (and the renders) are
-still the earlier routing on the 2018 CAD: they are rebuilt by running the batches in the CAD session that holds
-the car, and the full car CAD stays out of the repository for now (renders only).
+`routes3d.json` (and the batches made from it) is the iteration-8 routing. The `.sc`, STEP and GLB above (and the
+renders) are still the earlier routing on the 2018 CAD: they are rebuilt by running the batches in the CAD session
+that holds the car. The car CAD and the 3D harness model are kept private (renders only).
 
-To put the harness into the car in SolidCraft, open `cad/step/DI-MORA_P2_Chassis_ColumnMount.step` (unzipped).
+To put the harness into the car in SolidCraft, open the car STEP `DI-MORA_P2_Chassis_ColumnMount.step` (not in
+the repository: the car CAD is kept private).
 Then either insert `DI-MORA_P2_harness.sc` (`component.insert_design`), or run the batch files in order
 (`00-firewall.json` is empty and is skipped when the car already holds FW-A and its grommet). To regenerate everything after a change to `defs.py` or `geometry.py`:
 
@@ -596,7 +600,8 @@ python3 -I harness/tools/harness3d.py                 # batches
 harness/tools/build.sh                   # drawings, cut lengths, BOM, checks
 ```
 
-A run whose sweep fails in SolidCraft can be listed in [`../cad/harness/sweep_split.txt`](../cad/harness/sweep_split.txt).
+A run whose sweep fails in SolidCraft can be listed in `cad/harness/sweep_split.txt` (a local file, read by
+`harness3d.py` if present; not in the repository).
 It is then swept entity by entity, with a sphere at each joint.
 
 **Checked in SolidCraft (final car, 2026-12-09).** Batches 01-03 and 05-09 were run unchanged in the CAD session
@@ -715,8 +720,8 @@ iteration-7 car; "after" is the committed routing.
   tee on the backbone beside the box.
 * **Expected contacts:** connectors and leads sit inside the pedal box (the APPS, BSE, BOTS and brake-light switch
   are mounted there).
-* **SolidCraft files in the repository:** the final routing is checked in SolidCraft (above), but the harness
-  `.sc`, STEP and GLB in the repository are still the earlier routing; the full car CAD stays out of it.
+* **SolidCraft files:** the final routing is checked in SolidCraft (above), but the harness `.sc`, STEP and GLB
+  are still the earlier routing. They, and the car CAD, are kept private and are not in the repository.
 
 **Assumptions** (the 2018 team never modelled the harness):
 

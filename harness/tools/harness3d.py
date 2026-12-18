@@ -3,7 +3,8 @@
 
 Every cable in defs.py has a route through the location keys in geometry.LOC (the same
 routes the cut lengths come from). This script turns those routes into SolidCraft batch files
-(cad/harness/batch/*.json), one per harness plus one for the firewall. Each harness batch:
+(written to cad/harness/batch/*.json; the 3D harness model is kept private, so the batches are not
+in the repository), one per harness plus one for the firewall. Each harness batch:
 
   1. makes a component "Harness <name>" and a 3D sketch "Route <name>" in it, with one 3D line
      (sketch.line3d) per bundle segment between two route points, all fixed (0 DOF);
@@ -18,8 +19,9 @@ The firewall batch makes a 1 mm aluminium firewall on the engine side of the mai
 the hoop below the shoulder-harness bar and stopping under the seat, with ONE hole: a grommet on
 the centreline above the floor tube, through which every driver-cell <-> engine-bay cable runs.
 
-Run the batches in SolidCraft after inserting cad/step/DI-MORA_P2_Chassis_ColumnMount.step
-(unzipped) with file.insert_step {flatten: true}; harness/README.md, "3D model", has the steps.
+Run the batches in SolidCraft after inserting the car STEP (DI-MORA_P2_Chassis_ColumnMount.step,
+not in the repository: the car CAD is kept private) with file.insert_step {flatten: true};
+harness/README.md, "3D model", has the steps.
 Also writes harness/calc/harness-3d.tsv: per-cable 3D path length against the cut length.
 
 STEP frame: +X = vehicle left (centreline X = 381), -Y = forward, +Z = up, mm.

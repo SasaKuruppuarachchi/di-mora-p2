@@ -1,7 +1,7 @@
 """Dashboard PCB layout in PANEL coordinates (u, v), mm. 2026 reconstruction.
 
 Dimension source (derivation in ../README.md, section 'Board outline and mounting'):
-  cad/mesh/subassemblies/dash.glb (TopPlate1 / BasePlate / Outer of Dash.SLDASM, Jan 2018) and the
+  the dash mesh of the 2018 CAD (TopPlate1 / BasePlate / Outer of Dash.SLDASM, Jan 2018; kept private) and the
   component envelopes of the vendor parts in the same assembly (cad_recovery Dash.glb).
   u = across the panel (+ = driver's right), 0 = the centre crease of the V-shaped panel.
   v = up the panel face, measured in the panel's mean plane (normal (0, -0.28, 0.96) in CAD axes).

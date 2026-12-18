@@ -1,6 +1,6 @@
 """Connector and route-node positions for the harness length estimate.
 
-Frame: STEP frame of cad/step (mm). +X = vehicle LEFT (centreline X = 381), -Y = forward
+Frame: STEP frame of the car CAD (mm; the CAD is kept private). +X = vehicle LEFT (centreline X = 381), -Y = forward
 (front bulkhead Y = -3116, main hoop Y = -1524), +Z = up (floor tubes Z = 711).
 
 Every position is tagged:
